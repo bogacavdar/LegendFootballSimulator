@@ -44,6 +44,9 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Bütçeler gerçekteki gibi uçurum farklıdır (Real Madrid ile Eskişehirspor) |
 | 22.12.2026 | Yalnızca transferden kazanılmaz. Sponsor, şampiyonluk ve Avrupa kupası ödülleri bütçeyi etkiler |
 | 22.12.2026 | Antrenman, gözlemci (scout) ekibi ve taraftar olur |
+| 22.12.2026 | Kariyere Şampiyonlar Ligi, UEFA Kupası ve yerel kupa eklendi. Ödülleri kasaya girer, itibarı, taraftarı ve sponsoru etkiler |
+| 22.12.2026 | Kupalar döneme uyar: 1992 öncesi gruplar yoktur, 2021'e kadar deplasman golü geçerlidir, İngiliz kulüpleri 1985-1990 arasında cezalıdır (Claude'un uygulama seçimi) |
+| 22.12.2026 | Veri hedefi bütün dünyadır: alt ligler (örnek Almanya 3. Ligi) ve İsviçre, İsveç, Yunanistan gibi ülkeler dahil akla gelen her takım ve futbolcu |
 | 22.12.2026 | Sıra: 1 kariyer ve transfer, 2 Avrupa kupaları ve yerel kupa, 3 iş teklifi, milli takım, mutsuz oyuncu, basın |
 
 ## Maç dengesi

@@ -53,6 +53,8 @@ Kupa ve lig: gruplar + eleme turları ya da tam / yarım sezon. Rakiplerin maçl
 
 Takım kurma: kulüp ya da milli takım seçilir. Ya her bölge için şansına çıkan 5 futbolcudan biri seçilir (bütçe yok) ya da o takımın istenen bir yılının gerçek kadrosuyla oynanır. Birlikte oynanmış yıllar uyum verir: o takımda birlikte oynamış futbolcular sahada yan yana gelince özellikleri artar (en çok %10). Denge ölçümü: `node araclar/denge.js Galatasaray 6`.
 
+Kariyer kupaları: Şampiyonlar Ligi, UEFA Kupası ve yerel kupa `oyun/kupalar.js` içinde. Altı lig dışındaki 110 kadar Avrupa kulübünün yıl yıl kadrosu `araclar/avrupa_verisi.py` ile üretilir (`oyun/avrupa/`).
+
 Kariyer: yıl ve kulüp seçilir, sezonlar arka arkaya oynanır. Oyuncunun dokunmadığı her şey gerçek tarihe göre akar. Transfer, sözleşme, sponsor, antrenman, gözlemci ekibi, taraftar, yönetim hedefi ve kovulma vardır; bütçe kulübün son 10 yılına, ligin o dönemki zenginliğine ve yılın fiyatlarına bağlıdır. Kurallar `oyun/kariyer.js`, ekranlar `oyun/kariyer_ekran.js`, yıl yıl oyuncu puanları `oyun/kart/`. Ekransız deneme: `node araclar/kariyer_dene.js TR 1999 Galatasaray 5 aktif`.
 
 Gerçek sezon: Türkiye, İngiltere, İspanya, İtalya, Almanya ve Fransa ligleri, 1975-76'dan 2025-26'ya, o sezonun takımları ve kadrolarıyla. Sezon listeleri `araclar/lig_sezon.py` ile `veri/ligler.json` dosyasına alınır, kadroları `araclar/havuz_verisi.py` hazırlar. Kontrol: `node araclar/yil_dene.js TR-1999`. Oyunda 1975 öncesi yoktur; `veri/` klasöründe eski yıllar durur.

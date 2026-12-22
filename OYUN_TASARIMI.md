@@ -41,6 +41,14 @@ Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır:
 ### Zaman
 Altı lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa), 1975-76'dan 2025-26'ya. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
 
+### Kupalar
+- Geçen sezonun lig sırası Avrupa biletini belirler. Oyuncunun liginde oynanan sezon, öteki liglerde gerçek sıra geçerlidir. Yerel kupayı kazanan da Avrupa'ya gider.
+- Şampiyonlar Ligi: 1992'ye kadar 32 takımlı eleme, sonra gruplar (16, 24, 32 takım). UEFA Kupası (2009'dan sonra Avrupa Ligi): 32 takımlı eleme. Finaller tek maç, öteki eleme turları iki maçlı.
+- Yerel kupa: ligdeki takımlar, tek maçlı, her turda yeni kura.
+- Kupa maçı lig haftasının arasına girer. Yorgunluk, sakatlık ve ceza ligle ortaktır, bu yüzden kadro derinliği önemlidir.
+- Ödül: katılım, galibiyet, tur, kupa. Tutar döneme göre büyür. Altı lig dışındaki rakipler güçlerine göre biraz rastlantıyla seçilir, gerçek katılımcı listesi değildir.
+- Oyuncunun olmadığı Avrupa kupası oynanmaz. Kural: `oyun/kupalar.js`, rakip kadrolar `oyun/avrupa/<yıl>.js`.
+
 ### Para
 Tutarlar içeride 2020 fiyatıyla tutulur, ekranda o yılın fiyatına çevrilir.
 

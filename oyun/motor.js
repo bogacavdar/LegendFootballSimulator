@@ -61,7 +61,7 @@ class Mac {
   constructor(ev, dep, ay = {}) {
     let t = (ay.tohum ?? Math.floor(Math.random() * 2 ** 31)) >>> 0;
     this.r = () => { t = t + 0x6D2B79F5 | 0; let x = Math.imul(t ^ t >>> 15, 1 | t); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
-    this.uzatma = !!ay.uzatma; this.hak = ay.hak || 5;
+    this.uzatma = !!ay.uzatma; this.ilkMac = ay.ilk || null; this.dis = !!ay.dis; this.evN = ay.ev || 0; this.hak = ay.hak || 5;
     this.tk = [ev, dep].map((T, n) => this.takim(T, n));
     this.faz = 1; this.sn = 0; this.sonDk = 0; this.ekSn = 0; this.olay = []; this.bitti = false; this.penalti = null;
     this.ilkSantra = this.r() < .5 ? 0 : 1; this.bas = { tur: 'santra', t: this.ilkSantra };
@@ -110,7 +110,7 @@ class Mac {
     const dk = Math.floor(this.sn / 60); for (const T of this.tk) if (T.yz) this.yapayZeka(T, dk);
   }
   yapayZeka(T, dk) {
-    const R = this.tk[T === this.tk[0] ? 1 : 0], f = T.gol - R.gol;
+    const n = T === this.tk[0] ? 0 : 1, R = this.tk[1 - n], o_ = this.ilkMac ? this.onde() : -1, f0 = T.gol - R.gol + (this.ilkMac ? this.ilkMac[n] - this.ilkMac[1 - n] : 0), f = f0 || (o_ < 0 ? 0 : o_ === n ? 1 : -1);
     for (const [o] of this.sahadakiler(T)) if (o.sakat) this.yzDegistir(T, o);
     if (dk >= 55) T.anlayis = f < 0 ? (dk > 78 ? 2 : 1) : f > 0 && dk > 75 ? -1 : f > 1 ? -1 : R.guc - T.guc > 7 ? -1 : 0;
     if (dk > 80 && f < 0) T.pas = 2;
@@ -166,8 +166,13 @@ class Mac {
     while (this.sonDk < dk) { this.sonDk++; this.dakika(); }
     h.olay = this.olay.slice(n0); h.sakat = this.yeniSakat; return h;
   }
+  /* Turu geçen: 0, 1 ya da -1 (eşit). Rövanşta ilkMac = ilk maçın golleri; dis: deplasman golü kuralı, evN: rövanşın ev sahibi */
+  onde() {
+    const [A, B] = this.tk, I = this.ilkMac || [0, 0], a = A.gol + I[0], b = B.gol + I[1]; if (a !== b) return a > b ? 0 : 1;
+    if (this.ilkMac && this.dis) { const h = this.evN, p = I[h], q = this.tk[1 - h].gol; if (p !== q) return p > q ? h : 1 - h; } return -1;
+  }
   fazBitir() {
-    const [A, B] = this.tk, es = A.gol === B.gol, f = this.faz; this.ekSn = 0; this.tas = null;
+    const es = this.onde() < 0, f = this.faz; this.ekSn = 0; this.tas = null;
     const dinlen = d => { for (const T of this.tk) for (const [o] of this.sahadakiler(T)) o.kond = kis(o.kond + d, 0, 100); };
     if (f === 1 || (f === 2 && es && this.uzatma) || f === 3) {
       this.faz++; this.sn = this.sonDk = [0, 0, 45, 90, 105][this.faz] ; this.sn *= 60; dinlen(f === 1 ? 7 : 3);
@@ -175,7 +180,7 @@ class Mac {
       return { devre: f, metin: f === 1 ? 'İlk yarı sona erdi.' : f === 2 ? 'Doksan dakika bitti, uzatmalara gidiyoruz.' : 'Uzatmanın ilk yarısı bitti.' };
     }
     if (f === 4 && es) this.penaltilar();
-    this.bitti = true; this.kazanan = this.penalti ? this.penalti.kazanan : A.gol > B.gol ? 0 : A.gol < B.gol ? 1 : -1;
+    this.bitti = true; this.kazanan = this.penalti ? this.penalti.kazanan : this.onde();
     return { devre: 'son', metin: 'Hakem son düdüğü çaldı.' };
   }
   penaltilar() {

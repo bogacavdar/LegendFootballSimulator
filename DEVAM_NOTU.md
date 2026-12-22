@@ -11,7 +11,8 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
-- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.9.0) eklendi.
+- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.10.0) eklendi.
+- 0.10.0: gol, para ve itibar dengesi düzeltildi. Tesisler, altyapı, başarımlar ve rekorlar eklendi. Milli sakatlık kulübe yansıyor. Gol ölçümü: `araclar/gol_dene.js`.
 - Gerçek telefonda deneme yapılmadı.
 
 ## Dünya verisi
@@ -23,16 +24,13 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-Kariyer yol haritasının adımları bitti. Sıradaki iş konuşulacak. Adaylar aşağıdaki sınırlarda.
+Astra değerlendirmesine göre belirlenecek (hedef 9/10). Ses sonraya bırakıldı.
 
 ## Bilinen sınırlar
 
-- Büyük kulüpte harcamadan oynanırsa kasada çok para birikiyor.
 - Büyük kulüple oynamak kolay, küçük kulüple zor.
-- Milli takım rakipleri ve eleme grupları gerçek kura değil. Milli maçtaki sakatlık kulübe yansımıyor.
-- İyi giden kariyerde itibar birkaç sezonda tavana çıkıyor.
+- Milli takım eleme grupları gerçek kura değil. Bunun için maç sonuçları verisi indirilmeli, izin bekliyor.
 - Bazı takım-sezonların kadrosu eksik (5.823'ün 35'i), onlar listelenmez.
-- Golcüler gerçekten biraz fazla atıyor (sezonda 40 gol civarı).
 - Telefonda gözlemci ekibinin ücret yazısı açılır listede kesik görünüyor, listeyi açınca tam okunuyor.
 - Gerçekte oynanabilir ligler dışına giden oyuncuda kulüp adı yerine "başka bir lige" yazar.
 

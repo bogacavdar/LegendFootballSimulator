@@ -79,6 +79,18 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Mutsuz oyuncu sekiz maç oynayınca ya da yeni sözleşme alınca barışır |
 | 22.12.2026 | Oyunun sürüm numarası açılış ekranında ve ana menüde yazar, dokununca yenilikler açılır. Her yüklemede artar |
 
+## Denge, tesis, altyapı, başarım
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Ses şimdilik sonraya bırakıldı. Öteki iyileştirmeler yapılır, sonra oyun Astra'ya değerlendirtilir. Hedef 10 üzerinden 9 |
+| 22.12.2026 | Goller takıma yayılır: şut çeken oyuncu sıkı tutulur, orta saha ve kanatlar ceza sahasına koşar. Gol kralı çoğunlukla 25-40 arasında kalır |
+| 22.12.2026 | Büyük kulüpte ek gelirlerin yarıya yakını stat, personel ve vergiye gider. Yazın kasada duran paranın çoğunu yönetim alır, oyuncu bunu tesislere yatırabilir |
+| 22.12.2026 | İtibar yükseldikçe kazanması zorlaşır. 95 üstü ancak üst üste büyük kupalarla görülür |
+| 22.12.2026 | Altyapıdan gerçekte olmayan gençler çıkar. Bu, ekranda açıkça yazılır. Oyuncu almazsa gerçek tarih değişmez (Claude'un uygulama seçimi) |
+| 22.12.2026 | Tesis üç tanedir ve sezonda tek iş yapılır, oyun basit kalsın |
+| 22.12.2026 | Milli maçtaki sakatlık ve yorgunluk kulübe, kulüpteki de milli takıma yansır |
+
 ## Maç görünümü
 
 | Tarih | Karar |

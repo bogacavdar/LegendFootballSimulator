@@ -84,7 +84,14 @@ Tutarlar içeride 2020 fiyatıyla tutulur, ekranda o yılın fiyatına çevrilir
 | Lig ödülü | Sıra, şampiyonlukta ek prim |
 | Oyuncu satışı | Pazarlık |
 
-Giderler: maaşlar, transfer, gözlemci ekibi, tazminat. Yaz başında kasada biriken paranın bir kısmını yönetim geri alır.
+Giderler: maaşlar, transfer, gözlemci ekibi, tazminat, tesis yatırımı, stat ve personel (`giderPay`, kulüp büyüdükçe artar). Yaz başında kasada biriken paranın çoğunu yönetim geri alır.
+
+### Tesisler ve altyapı
+- `K.ts`: stat (bilet geliri), altyapı (gençlerin kalitesi), antrenman tesisi (gelişme hızı). Her biri 0-5 seviye, başlangıç kulübün büyüklüğüne bağlı.
+- Her yaz `gencler` 2-3 genç üretir. Adlar `oyun/ad.js` (üreten: `araclar/ad_verisi.js`), kimlik eksi sayıdır. `pot` gizli tavandır, ekranda hocanın tahmini `th` görünür. `buyu` ile büyürler, oynayan daha hızlı.
+
+### Başarımlar ve rekorlar
+`oyun/basari.js`. Başarımlar kariyerler arasında kalır (`lfs-bas`), yenisi için `B` tablosuna satır eklemek yeter. Rekorlar kariyere aittir.
 
 ### Transfer
 - Yazın ve sezon ortasında açıktır.
@@ -124,4 +131,4 @@ Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da
 | `oyun/oyun.js` | Maç ekranı ve ortak yardımcılar |
 | `oyun/kadro/`, `havuz/`, `sezon/`, `kart/` | Hazırlanmış oyuncu verisi |
 
-Kayıtlar tarayıcıda durur: `lfs-kar` kariyer, `lfs-lig` lig, `lfs-kupa` kupa, `lfs-muze` müze.
+Kayıtlar tarayıcıda durur: `lfs-kar` kariyer, `lfs-bas` başarımlar, `lfs-lig` lig, `lfs-kupa` kupa, `lfs-muze` müze.

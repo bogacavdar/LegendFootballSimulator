@@ -75,14 +75,19 @@ const hedefYaz = m => m.as === 'eleme' ? m.bek <= m.gec ? `${m.tr.ad} biletini a
 
 /* ---------- maçlardan sonra ---------- */
 const sonuc = (K, s) => { const m = K.mt; (K.mil ??= []).unshift({ y: m.tr.y, u: m.u, ad: m.tr.ad, s }); };
-const itb = (K, n) => K.itibar = kis(Math.round(K.itibar + n), 5, 99);
+const itb = KY.itb;
+/* Kulüp takımındaki hali ile milli takımdaki hali eşlenir: f(milli durum, kulüp durumu, oyuncu) */
+function ortak(K, c, f) { const t = c.takimlar[0], b = K.c && K.c.takimlar[0]; if (!b) return; t.L.forEach((o, j) => { if (t.d[j].st) return; const p = K.P.find(q => q.ad === o[0] && Math.abs(K.y + 1 - q.dog - o[3]) <= 1); if (!p) return; const i = b.L.findIndex((x, n) => x[10] === p.id && !b.d[n].st); if (i >= 0) f(t.d[j], b.d[i], p); }); }
+/* Milli maçtan önce: kulüpte sakat ya da yorgun olan milli takıma da öyle gider */
+const esitle = (K, c) => { if (c.bitti || c.es === c.i || !c.eleme && c.i) return; c.es = c.i; ortak(K, c, (d, b) => { d.sk = c.eleme ? b.sk : Math.max(d.sk, b.sk); d.k = Math.min(d.k, b.k); }); };
 function kapat(K, c) {
   const m = K.mt, T = c.tur[c.i], mac = KP.benim(c, T); if (mac && c.eleme) { const ev = mac[0] === 0, f = (mac[2][0] - mac[2][1]) * (ev ? 1 : -1), r = c.takimlar[ev ? mac[1] : mac[0]]; m.guven = kis(m.guven + (f > 0 ? 5 : f ? (r.guc > c.takimlar[0].guc + 2 ? -2 : -7) : 0), 0, 100); }
+  if (mac && c.eleme) ortak(K, c, (d, b, p) => { if (d.sk > b.sk) { b.sk = d.sk; KY.haber(K, `${p.ad} milli maçta sakatlandı, ${d.sk} maç yok.`); } b.k = Math.min(b.k, d.k); });
   if (c.eleme && c.i === c.tur.length - 1) { T.m.forEach(x => x[2] || S.simule(c, x)); c.i++; c.bitti = true; const s = S.tablo(c.gruplar[0], c.tur.flatMap(t => t.m)).findIndex(x => x.i === 0) + 1; m.sira = s;
     if (s <= m.gec) { m.as = 'hazir'; m.guven = kis(m.guven + 12, 0, 100); itb(K, 2); KY.haber(K, `${m.u} ile ${m.tr.ad} biletini aldın!`); }
     else { sonuc(K, 'Elemeleri geçemedi'); m.as = 'bitti'; KY.haber(K, `${m.u}, ${m.tr.ad} biletini alamadı.`); m.guven -= m.bek <= m.gec ? 32 : 4; itb(K, m.bek <= m.gec ? -3 : 0); kovar(K); } return; }
   if (c.eleme) { T.m.forEach(x => x[2] || S.simule(c, x)); c.i++; return; }
-  S.turBitir(c); if (!c.bitti) return; const d = S.derece(c, 0), e = c.tur.filter(t => t.eleme && KP.benim(c, t)).pop(), no = c.sampiyon === 0 ? 1 : e ? e.eleme : 99, dk = dunyaMi(m.tr) ? 1.4 : 1; m.as = 'bitti'; sonuc(K, d);
+  S.turBitir(c); if (!c.bitti) return; K.milSk = {}; ortak(K, c, (d, b, p) => { if (d.sk > 2) K.milSk[p.id] = d.sk - 2; }); const d = S.derece(c, 0), e = c.tur.filter(t => t.eleme && KP.benim(c, t)).pop(), no = c.sampiyon === 0 ? 1 : e ? e.eleme : 99, dk = dunyaMi(m.tr) ? 1.4 : 1; m.as = 'bitti'; sonuc(K, d);
   const tut = no <= m.hd; if (no === 1) { itb(K, 12 * dk); m.guven = 100; KY.haber(K, `${m.u} ile ${m.tr.ad} şampiyonu oldun!`); KY.tarOyna(K, 8, `Hocalarının ${m.tr.ad} zaferiyle gurur duyuyorlar.`); } else { itb(K, tut ? (no < m.hd || m.hd < 99 ? 4 : 1) * dk : -3); m.guven = kis(m.guven + (tut ? 15 : -30), 0, 100); KY.haber(K, `${m.ad || m.tr.ad}: ${m.u} ile yolculuğun bitti (${d.toLocaleLowerCase('tr')}).`); } kovar(K);
 }
 function kovar(K) { const m = K.mt; if (m.guven >= 35) return; m.bitis = 1; KY.haber(K, `${m.u} federasyonu görevine son verdi.`); }
@@ -103,6 +108,6 @@ function kadroKur(K, sec) {
 }
 const acik = m => !(m.as === 'turnuva' && m.c && (m.c.i > 0 || m.c.tur[0].m.some(x => x[2])));   // turnuva başlayınca kadro kilitlenir
 const birak = K => { const m = K.mt; KY.haber(K, `${m.u} Milli Takımı görevini bıraktın.`); if (m.as === 'eleme' || m.as === 'turnuva' || m.as === 'hazir') itb(K, -3); K.mt = null; };
-const D = { konf, kod, turnuva, donemGuc, havuzYil, yeter, oto, adaylar, goreve, sezonAc, elemeAday, elemeKur, turnuvaKur, hedefYaz, kapat, kapanis, bitirEleme, kadroKur, acik, birak };
+const D = { esitle, konf, kod, turnuva, donemGuc, havuzYil, yeter, oto, adaylar, goreve, sezonAc, elemeAday, elemeKur, turnuvaKur, hedefYaz, kapat, kapanis, bitirEleme, kadroKur, acik, birak };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.MILLI = D;
 })(typeof window !== 'undefined' ? window : globalThis);

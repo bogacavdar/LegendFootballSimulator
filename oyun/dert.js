@@ -16,7 +16,7 @@ function hafta(K) {
     const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st); if (i < 0) continue; const d = t.d[i], mo = d.o + (d.ko || 0), oy = mo > (p.mo || 0); p.mo = mo; if (oy) p.yd = 0; else if (!d.sk && !d.cz) p.yd = (p.yd || 0) + 1;
     if (p.sz) { if (mo - p.sz.o >= SOZ_M) { p.sz = null; p.kir = 0; mor(K, p, 12); KY.haber(K, `${p.ad} sözünü tuttuğun için sana minnettar.`); } else if (d.sk) p.sz.h++; else if (h >= p.sz.h) { p.sz = null; mor(K, p, -20); hep(K, -3); kus(K, p, 'forma sözünü tutmadın'); } }
     if (p.mut) { mor(K, p, -1.5); if (oy && (p.iyi = (p.iyi || 0) + 1) >= 8 && !p.bv) { gonlu(K, p); KY.haber(K, `${p.ad} yeniden mutlu, oynadıkça yüzü güldü.`); } }
-    if (p.sz || p.id < 0 || h - (p.dh ?? -9) < 8) continue; const yas = KY.yasi(p.dog, K.y);
+    if (p.sz || p.id < 0 && !p.pot || h - (p.dh ?? -9) < 8) continue; const yas = KY.yasi(p.dog, K.y);
     if (p.mut) { if (!p.lis && !p.bv && h > 3) aday.push([p, 'git', 3]); continue; }
     if (p.yd >= 4 && yas > 19 && !p.lis) { const k = hak(K, p); if (k === 2 || k === 1 && p.yd >= 8) { aday.push([p, 'sure', 4]); continue; } }
     if (h > 5 && p.ov >= b && KY.maasT(p.ov) > p.maas * 1.4 && p.mz !== K.y && KY.zar(p.id, K.y, 'mz') < .5) aday.push([p, 'maas', 2]);

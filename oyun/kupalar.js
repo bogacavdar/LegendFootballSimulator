@@ -70,7 +70,7 @@ const benim = (c, T) => T && T.m.find(m => m[0] === 0 || m[1] === 0);
 function sira(K) {
   const mc = K.mt && K.mt.c; if (K.kov) return mc && !mc.bitti && !mc.eleme ? siraMil(K, mc) : null; if (mc) { const m = siraMil(K, mc); if (m) return m; } for (const c of K.kup || []) while (!c.bitti && c.h[Math.min(c.i, c.h.length - 1)] <= K.c.i) { if (S.insanMac(c).length) return c; kapat(K, c); } return null;
 }
-const siraMil = (K, c) => { while (!c.bitti && c.h[Math.min(c.i, c.h.length - 1)] <= K.c.i) { if (S.insanMac(c).length) return c; g.MILLI.kapat(K, c); } return null; };
+const siraMil = (K, c) => { while (!c.bitti && c.h[Math.min(c.i, c.h.length - 1)] <= K.c.i) { if (S.insanMac(c).length) { g.MILLI.esitle(K, c); return c; } g.MILLI.kapat(K, c); } return null; };
 /* Kulübün kupaları ve milli takımın yarışı */
 const tumu = K => [...(K.kup || []), ...(K.mt && K.mt.c ? [K.mt.c] : [])];
 /* Ödül birimi: kupanın o dönemki parası */
@@ -82,15 +82,15 @@ function kapat(K, c) {
   if (c.kod === 'mt') return g.MILLI.kapat(K, c); const T = c.tur[c.i], m = benim(c, T), key = c.kod === 'yk' ? 'kupa' : 'avrupa'; if (!c.gir) { c.gir = 1; const o = odul(K, c.kod, 'gir'); if (o) KY.isle(K, key, o); }
   S.turBitir(c); const Y = c.tur[c.i], ic = m && benim(c, Y) && !c.bitti;
   if (m) {
-    const ev = m[0] === 0, r = c.takimlar[ev ? m[1] : m[0]], f = (m[2][0] - m[2][1]) * (ev ? 1 : -1), o = odul(K, c.kod, f > 0 ? 'gal' : f ? '' : 'ber'), b = K.c.takimlar[0]; if (o) KY.isle(K, key, o);
-    if (ev && !T.notr) { K.dolu = kis(KY.doluluk(K, r.guc - b.guc) + (c.kod === 'cl' ? 12 : 0), 15, 100); KY.isle(K, 'bilet', K.gelir * .36 / (K.c.tur.length / 2) * K.dolu / 72 * KY.BILET[K.bilet].c * (c.kod === 'cl' ? 1.4 : c.kod === 'uefa' ? 1.1 : .7)); }
+    const ev = m[0] === 0, r = c.takimlar[ev ? m[1] : m[0]], f = (m[2][0] - m[2][1]) * (ev ? 1 : -1), o = odul(K, c.kod, f > 0 ? 'gal' : f ? '' : 'ber'), b = K.c.takimlar[0]; KY.rekor(K, r.ad, f, c.ad); if (o) KY.isle(K, key, o);
+    if (ev && !T.notr) { K.dolu = kis(KY.doluluk(K, r.guc - b.guc) + (c.kod === 'cl' ? 12 : 0), 15, 100); KY.isle(K, 'bilet', K.gelir * .36 / (K.c.tur.length / 2) * K.dolu / 72 * KY.BILET[K.bilet].c * (c.kod === 'cl' ? 1.4 : c.kod === 'uefa' ? 1.1 : .7) * KY.statC(K)); }
     KY.tarOyna(K, f > 0 ? 1.5 : f ? -1 : 0);
     if (T.eleme && T.ayak !== 1) { const gec = m[m[2][4]] === 0, bek = r.guc > b.guc + 2;
       if (!gec) { K.guven = kis(KY.yuv(K.guven - (bek ? 1 : 4)), 0, 100); KY.tarOyna(K, bek ? -2 : -5, `${c.ad} vedasına üzülüyorlar.`); KY.haber(K, `${c.ad}: ${r.ad} karşısında elendik (${T.tad.toLocaleLowerCase('tr')}).`); }
-      else if (T.eleme === 2) { KY.isle(K, key, odul(K, c.kod, 'sam')); const p = { cl: [18, 9, 20], uefa: [12, 6, 15], yk: [7, 3, 8] }[c.kod]; K.guven = kis(K.guven + p[0], 0, 100); K.itibar = kis(K.itibar + p[1], 5, 99); KY.tarOyna(K, p[2], `${c.ad} zaferini sokaklarda kutluyorlar.`); KY.haber(K, `${c.ad} bizim! Finalde ${r.ad} yenildi.`); if (c.kod === 'cl') K.boy = Math.min(91, K.boy + .5); }
-      else { K.guven = kis(K.guven + (c.kod === 'yk' ? 2 : 4), 0, 100); if (c.kod !== 'yk') K.itibar = kis(K.itibar + 1, 5, 99); KY.tarOyna(K, 4, `${r.ad} elendi, taraftar bayram ediyor.`); } }
+      else if (T.eleme === 2) { KY.isle(K, key, odul(K, c.kod, 'sam')); const p = { cl: [18, 9, 20], uefa: [12, 6, 15], yk: [7, 3, 8] }[c.kod]; K.guven = kis(K.guven + p[0], 0, 100); KY.itb(K, p[1]); KY.tarOyna(K, p[2], `${c.ad} zaferini sokaklarda kutluyorlar.`); KY.haber(K, `${c.ad} bizim! Finalde ${r.ad} yenildi.`); if (c.kod === 'cl') K.boy = Math.min(91, K.boy + .5); }
+      else { K.guven = kis(K.guven + (c.kod === 'yk' ? 2 : 4), 0, 100); if (c.kod !== 'yk') KY.itb(K, 1); KY.tarOyna(K, 4, `${r.ad} elendi, taraftar bayram ediyor.`); } }
   }
-  if (Y && Y.eleme && Y.ayak !== 2 && !c.bitti && [...Y.m.flat(), ...(Y.bay || [])].includes(0)) { const o = odul(K, c.kod, Y.eleme); if (o && c.tur.length > 1) KY.isle(K, key, o); if (T.grup) { K.guven = kis(K.guven + 5, 0, 100); K.itibar = kis(K.itibar + 1, 5, 99); KY.haber(K, `${c.ad} grubundan çıktık. Rakip ${rakip(c, Y)}.`); } }
+  if (Y && Y.eleme && Y.ayak !== 2 && !c.bitti && [...Y.m.flat(), ...(Y.bay || [])].includes(0)) { const o = odul(K, c.kod, Y.eleme); if (o && c.tur.length > 1) KY.isle(K, key, o); if (T.grup) { K.guven = kis(K.guven + 5, 0, 100); KY.itb(K, 1); KY.haber(K, `${c.ad} grubundan çıktık. Rakip ${rakip(c, Y)}.`); } }
   else if (T.grup && !c.bitti && c.tur[c.i].eleme && !ic) { KY.haber(K, `${c.ad} grubundan çıkamadık.`); KY.tarOyna(K, -4, `${c.ad} vedasına üzülüyorlar.`); }
   if (c.bitti) { const s = c.takimlar[c.sampiyon]; if (c.kod === 'yk') K.sonKupa = { l: K.l, y: K.y, u: s.ad }; else if (c.sampiyon === 0) K.avrSam = { l: K.l, y: K.y, u: K.klp }; if (c.sampiyon) KY.haber(K, `${c.ad} şampiyonu ${s.ad} oldu.`); }
 }

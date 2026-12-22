@@ -16,6 +16,7 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 | Kadro seçme | `node araclar/havuz_dene.js` |
 | Taktiklerin etkisi | `node araclar/taktik_dene.js durum 500` |
 | Büyük, küçük takım farkı | `node araclar/taktik_dene.js fark 2000 2013 "Eskişehirspor-Real Madrid"` (galibiyet %1'i geçmemeli) |
+| Gol dağılımı ve gol krallığı | `node araclar/gol_dene.js TR-1999 EN-2017` (maç başına 2,5-2,9 gol, kral çoğunlukla 25-40) |
 | Maç dengesi | `node araclar/denge.js Galatasaray 6` |
 
 `aktif` alım satım yapan, `pasif` hiç dokunmayan menajerdir. Kulüp o yıl ligde yoksa betik hata verir, bu oyun hatası değildir.
@@ -30,7 +31,7 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 ## Tarayıcı
 
 1. `oyun` klasörünü yerel sunucuyla aç, arka planda bir sekme kullan.
-2. Önce `lfs-kar`, `lfs-lig`, `lfs-kupa` ve `lfs-muze` kayıtlarını yedekle. **Bunlar oyuncunun gerçek kayıtlarıdır.** Sonunda geri koy ve aynı olduğunu doğrula.
+2. Önce `lfs-kar`, `lfs-lig`, `lfs-kupa`, `lfs-muze` ve `lfs-bas` kayıtlarını yedekle. **Bunlar oyuncunun gerçek kayıtlarıdır.** Sonunda geri koy ve aynı olduğunu doğrula.
 3. Değişen dosyaları önbelleği atlayarak yükle.
 4. Telefon genişliğinde (375 px) bak: yana taşma olmamalı, konsolda hata çıkmamalı.
 5. Değişen özelliği baştan sona oyna. Kariyerde bir sezonu bitirip sonraki yaza geç.

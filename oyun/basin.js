@@ -39,7 +39,7 @@ function oku(K) { const b = K.bq, q = b && SORU[b.k]; if (!q) return null; const
 const YAZ = [['m', 'takım morali'], ['o', 'oyuncunun morali'], ['t', 'taraftar'], ['g', 'yönetim'], ['i', 'itibarın']];
 function yanit(K, i) {
   const b = K.bq, [, f, son] = SORU[b.k].c[i], t = K.c.takimlar[0], e = YAZ.filter(([a]) => f[a]).map(([a, y]) => `${y} ${f[a] > 0 ? '+' : ''}${f[a]}`);
-  if (f.m) t.d.forEach(d => { if (!d.st) d.m = kis(d.m + f.m, 15, 92); }); if (f.o) KY.moralOyna(K, b.p, f.o); if (f.t) KY.tarOyna(K, f.t); if (f.g) K.guven = kis(K.guven + f.g, 0, 100); if (f.i) K.itibar = kis(K.itibar + f.i, 5, 99);
+  if (f.m) t.d.forEach(d => { if (!d.st) d.m = kis(d.m + f.m, 15, 92); }); if (f.o) KY.moralOyna(K, b.p, f.o); if (f.t) KY.tarOyna(K, f.t); if (f.g) K.guven = kis(K.guven + f.g, 0, 100); if (f.i) KY.itb(K, f.i);
   if (f.gp) { const p = K.P.find(x => x.id === b.p); p.gp = (p.gp || 0) + f.gp; } if (f.v) K.vaat = f.v; if (f.id) K.iddia = 1; if (f.sd) K.sadik = 1; K.bq = null; K.bson = { t: son, e }; return K.bson;
 }
 const D = { SORU, sor, oku, yanit };

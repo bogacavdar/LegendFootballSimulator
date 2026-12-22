@@ -15,7 +15,9 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   /* Kornerde iki takım da ceza sahasına dolar, hücum eden iki kişiyi geride bırakır */
   const KY_ = [[92, 44], [90, 56], [94, 51], [88, 48], [89, 39], [84, 60], [80, 42]], kornerDiz = (R, h, top) => { [h, 1 - h].forEach((t, sv) => { const L = mac.sahadakiler(mac.tk[t]).filter(q => q[1] > 0 && q[0] !== top).map(q => q[0]).sort((p, q) => q.oz[5] - p.oz[5]); L.slice(0, sv ? 8 : 6).forEach((o, n) => { const k = KY_[n] || [83, 50]; if (R[t][o.i]) R[t][o.i] = { x: h ? 100 - k[0] - (sv ? -1.8 : 0) : k[0] + (sv ? 1.8 : 0), y: k[1] + (sv ? 1.5 : 0) }; }); }); };
   const penDiz = (R, h) => { for (const t of [0, 1]) for (const n in R[t]) if (+n !== mac.tk[t].ilk[0]) R[t][n].x = h ? Math.max(R[t][n].x, 19.5) : Math.min(R[t][n].x, 80.5); };
-  const hiz = (S, i, T) => { const a = S[i], R = hedef(a.h, null, a.x, a.y); if (a.tip === 'penalti') penDiz(R, a.h); if (S[0].tip === 'korner' && i < 2) kornerDiz(R, S[0].h, S[0].o); sh.hedefle(R, kosular(S, i, T)); return R; };
+  /* Karşı karşıya kalınan pozisyonda savunmacılar forvetin önünde değil arkasındadır, peşinden koşarlar */
+  const arkada = (R, a) => { const kl = mac.tk[1 - a.h].ilk[0], yn = a.h ? -1 : 1, D = R[1 - a.h]; let n = 0; for (const i in D) if (+i !== kl) { const p = D[i], on = (p.x - a.x) * yn; if (on > -2.5) { p.x = kis(a.x - yn * (3 + n * 1.6), 2, 98); p.y += (p.y >= a.y ? 1 : -1) * 3; n++; } } return R; };
+  const hiz = (S, i, T) => { const a = S[i], R = hedef(a.h, null, a.x, a.y); { const b = S[i].bire ? S[i] : S[i + 1] && S[i + 1].bire ? S[i + 1] : null; if (b) arkada(R, b); } if (a.tip === 'penalti') penDiz(R, a.h); if (S[0].tip === 'korner' && i < 2) kornerDiz(R, S[0].h, S[0].o); sh.hedefle(R, kosular(S, i, T)); return R; };
   /* Topla ilerleme: kaleye doğru, sıradaki topun gideceği yana hafif açılarak */
   const surus = (v, h, sn, hx, hy) => { if (!v) return; const p = sh.yer(v), yon = h ? -1 : 1, kale = h ? p.x : 100 - p.x, kl = v === mac.kaleci(mac.tk[v.t]), m = (kl ? 1.2 : 4.9) * sn; let dx = yon, dy = kis((hy - p.y) * .012, -.45, .45); if (kale < 13) { dx *= .25; dy = kis((50 - p.y) * .03, -.8, .8); } sh.sur(v, p.x + dx * (m + 2), p.y + dy * (m + 2) * 1.4, kl ? 1.6 : 4.9); };
 
@@ -31,7 +33,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     const ay = { gec: .16, kim: al, kay: disari ? .75 : .4, ay: yuk || m > 29 ? 0 : .32, yay: yuk ? 2.6 + m * .03 : m > 29 ? 3.2 : 0, z: kf ? kf[0] : 0, guclu: yuk || m > 24 };
     let gv = 0; const sek = i && (S[i - 1].tip === 'kurtaris' || S[i - 1].tip === 'direk'); el ? await taciAt(v, a.x, a.y, tb, al, kf ? kf[0] : 0) : sek || !v ? sh.ucur(a.x, a.y, tb * 1000, { ...ay, gec: 0 }) : (gv = sh.vur(v, a.x, a.y, tb * 1000, ay)); vuran = null; sh.presYok = false; const top = tb + gv;
     if (kf) { const st = nx.stil; bekle(Math.max(.02, top - kf[1])).then(() => { if (sh.uzaklik(al, a.x, a.y) < 5) { sh.poz(al, st, kf[2]); if (st === 'rovesata') sh.agirCekim(1.3); } }); }
-    await bekle(top); mac.akt = disari ? null : a.o; ui.adim(a); return !!kf;
+    if (a.bire) sh.bire = 1 - a.h; await bekle(top); if (al && !kf) await sh.bekleK(() => !sh.yolda(), 1600); mac.akt = disari ? null : a.o; ui.adim(a); return !!kf;
   }
   /* Rakip topu ayağa basarak alır */
   async function kap(S, i, faul) {
@@ -44,29 +46,38 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   async function sut(S, i, havada) {
     const a = S[i], r = S[i + 1], o = a.o, stil = havada && HAVA[a.stil] ? a.stil : null, yon = a.h ? -1 : 1, kl = mac.kaleci(mac.tk[1 - a.h]); mac.akt = o;
     const fr = !!vuran && a.tip === 'sut' && Math.abs(a.y - 50) + Math.abs((a.h ? 100 - a.x : a.x) - 89.5) > .5; if (vuran) { ui.adim(a); await bekle(.25); const kos = () => sh.sur(o, topX() - yon * .4, topY(), 6); kos(); await bekle(.3); await sh.bekleK(() => { kos(); return sh.topaUzak(o) < 1.05; }, 2000); }
-    else if (!stil) { const u = (a.h ? topX() : 100 - topX()) * 1.05, g = u > 15 ? R_(.35, .6) : .18; surus(o, a.h, g, 50, 50); await bekle(g); ui.adim(a); } else ui.adim(a);
-    vuran = null; const gx = r.gol ? r.x + yon * 1.5 : r.tip === 'aut' ? r.x + yon * 2 : r.x, m = sh.topUzak(gx, r.y), asir = a.stil === 'asirtma', t = kis(m / (asir ? 14 : stil ? 19 : kis(25 + (o.oz[1] - 70) * .22, 21, 32)), asir ? .9 : .28, 1.35), gec = stil ? 0 : .2;
+    else if (!stil) { if (sh.topaUzak(o) > 1.3) { await sh.bekleK(() => { sh.sur(o, topX(), topY(), 8); return sh.topaUzak(o) < 1.2; }, 1800); sh.tasi(o); } const u = (a.h ? topX() : 100 - topX()) * 1.05, g = u > 15 ? R_(.35, .6) : .18; surus(o, a.h, g, 50, 50); await bekle(g); ui.adim(a); } else ui.adim(a);
+    vuran = null; const gx = r.gol ? r.x + yon * 1.5 : r.tip === 'aut' ? r.x + yon * 2 : r.x, m = sh.topUzak(gx, r.y), asir = a.stil === 'asirtma', bosK = a.stil === 'bos', t = kis(m / (asir || bosK ? 14 : stil ? 19 : kis(25 + (o.oz[1] - 70) * .22, 21, 32)), asir ? .9 : .28, 1.35), gec = stil ? 0 : .2;
     const z = r.z ?? .8, celdi = r.tip === 'kurtaris' && !!r.celdi, sek = r.tip === 'kurtaris' && S[i + 2] && S[i + 2].tip === 'pas', tut = r.tip === 'kurtaris' && !celdi && !sek && r.o === kl, as = sh.an();
     /* Kalecinin topla buluşacağı yer: topun yolu üstünde, kalecinin durduğu derinlikte. Kurtarışta top oraya kadar gelir */
-    let hx = gx, hy = r.y, hz = r.tip === 'blok' ? .4 : z, ht = t; const bx = topX(), by = topY(), yay = asir ? 2.4 : fr ? 1.5 : m > 17 && !stil ? .35 : 0, fal = stil || asir ? 0 : fr ? R_(1, 2.2) * (r.y > by ? -1 : 1) * (Math.abs(r.y - by) < 3 ? .5 : 1) : Math.abs(a.y - 50) > 9 || m > 19 ? R_(.3, 1.3) * (Math.random() < .75 ? -1 : 1) * Math.sign((gx - bx) * (r.y - by) || 1) : 0;
-    if (kl && r.tip !== 'blok') {
+    let hx = gx, hy = r.y, hz = r.tip === 'blok' ? .4 : z, ht = t; const bx = topX(), by = topY(), yay = asir ? 2.4 : fr ? 1.5 : m > 17 && !stil ? .35 : 0, fal = stil || asir ? 0 : fr ? R_(1, 2.2) * (r.y > by ? -1 : 1) * (Math.abs(r.y - by) < 3 ? .5 : 1) : Math.random() < ((o.yt && o.yt.f > 85) ? .5 : .2) && (Math.abs(a.y - 50) > 9 || m > 19) ? R_(.4, 1.3) * (Math.random() < .75 ? -1 : 1) * Math.sign((gx - bx) * (r.y - by) || 1) : 0;
+    if (kl && r.tip !== 'blok' && !bosK) {
       const p = sh.yer(kl), ux = (gx - bx) * 1.05, uy = (r.y - by) * .68, w = kis((((p.x - bx) * 1.05) * ux + ((p.y - by) * .68) * uy) / (ux * ux + uy * uy || 1), .35, 1), cx = bx + (gx - bx) * w, cy = by + (r.y - by) * w, cz = Math.max(.12, kis(z, 0, 2.5) * w + yay * 4 * w * (1 - w)), kurt = r.tip === 'kurtaris', uz = Math.hypot((cx - p.x) * 1.05, (cy - p.y) * .68), dis = r.tip === 'aut' ? Math.max(Math.abs(r.y - 50) - 5.4, 0) * .68 + Math.max(0, z - 2.44) : 0;
       if (kurt) { hx = cx; hy = cy; hz = cz; ht = t * w; }
       /* Uzak topa önce yan adımla yaklaşır, son anda uzanır. Çok açıktan giden topu gözüyle izler, bazen yetişemeyeceği topa kıpırdamaz */
-      const top2 = gec + t * w, uzanir = kurt || dis < 1.4 && (r.tip !== 'gol' || uz < 3.4 || Math.random() < .55) && !(asir && r.gol), h2 = Math.min(cz, 2.35), on = kis(uz > 1.6 ? .4 : .3, .12, top2);
+      const top2 = gec + t * w, uzanir = kurt || dis < 1.4 && (r.tip !== 'gol' || uz < 3.4 || Math.random() < .55) && !(asir && r.gol), h2 = Math.min(cz, 2.35), on = kis((uz > 1.6 ? .4 : .3) * (r.gol ? R_(.55, .95) : 1), .12, top2);   // golde kaleci bir an geç kalır
       if (uz > .4 && top2 > .55) bekle(Math.max(.05, top2 - on - .5)).then(() => { const q = sh.yer(kl); sh.sur(kl, q.x, q.y + (cy - q.y) * (uz > 1.6 ? .55 : .3), 3.4); });
       if (uzanir) bekle(Math.max(.02, top2 - on)).then(() => sh.uzan(kl, cx, cy, h2, on, { iyi: kurt, tut, eksik: kurt ? 0 : r.gol ? R_(.35, .8) : .2 }));
     }
     if (r.tip === 'blok' && r.o) sh.sur(r.o, r.x, r.y, 8);
     const dirG = r.gol && r.dr, ay = { gec, z: hz, yay, kay: r.gol ? .03 : r.tip === 'aut' ? .55 : .05, ay: 0, fal, guclu: 1 }; if (dirG) hx = a.h ? 0 : 100; stil ? sh.ucur(hx, hy, ht * 1000, ay) : sh.vur(o, hx, hy, ht * 1000, ay); await bekle(gec + ht);
-    if (dirG) { sh.ucur(gx, 50 + (r.y - 50) * .55, 190, { z: Math.max(.2, z - .4), kay: .03 }); await bekle(.19); } if (r.gol) sh.ag(dirG ? 50 + (r.y - 50) * .55 : r.y); ui.sonuc(r);
-    if (r.gol) { await bekle(.45); await ui.gol(r, as); return; }
+    if (dirG) { sh.ucur(gx, 50 + (r.y - 50) * .55, 190, { z: Math.max(.2, z - .4), kay: .03 }); await bekle(.19); } if (r.gol) sh.ag(dirG ? 50 + (r.y - 50) * .55 : r.y); ui.sonuc(r); sh.bire = -1;
+    if (r.gol) { if (kl) bekle(R_(1.5, 2.8)).then(() => { if (!sh.yerde(kl)) sh.poz(kl, 'uzul', 1.7); }); await bekle(.45); await ui.gol(r, as); return; }
     if (tut) sh.tasi(kl, true);
     else if (celdi) { const yn = Math.sign(r.y - 50) || 1, ustn = hz > 1.8 && Math.abs(r.y - 50) < 4.5; sh.ucur(a.h ? -4 : 104, ustn ? hy + yn * 2 : 50 + yn * R_(9, 17), 620, { yay: ustn ? .5 : .4, z: ustn ? 2.9 : .3, kay: .35 }); }
     else if (sek) sh.ucur(S[i + 2].x, S[i + 2].y, 480, { yay: .5, kay: .3 });
     else if (r.tip === 'direk') { const d = r.don; d ? sh.ucur(d[0], d[1], kis(sh.topUzak(d[0], d[1]) / 17, .4, 1) * 1000, { yay: z > 2.2 ? .9 : .3, kay: .35 }) : sh.ucur(a.h ? -5 : 105, 50 + (r.y - 50) * 1.7, 420, { yay: .4, kay: .4 }); }
     else if (r.tip === 'blok') sh.birak(-yon * R_(3, 7), R_(-7, 7));
     if (S[i + 2]) return bekle(.12); if (r.tip !== 'blok') sh.poz(o, 'uzul', 1.5); const R = hedef(a.h, null, a.h ? 24 : 76, a.y); sh.hedefle(R); await bekle(r.tip === 'blok' ? .7 : 1.25);
+  }
+
+  /* Forvet kaleciyle karşı karşıya: kaleci çıkar, ayaklara kapanır. Çalım tutarsa forvet yanından geçer, tutmazsa top kalecide kalır */
+  async function kaleciyle(S, i) {
+    const q = S[i], f = S[i - 1].o, kl = mac.kaleci(mac.tk[1 - q.h]), yn = q.h ? -1 : 1; sh.hedefle(arkada(hedef(q.h, null, q.x, q.y), S[i - 1])); mac.akt = f; if (!kl) return ui.adim(q);
+    const git_ = () => { const p = sh.yer(kl), b = sh.yer(f); sh.sur(kl, p.x + (b.x - p.x) * .5, p.y + (b.y - p.y) * .6, 5.2); sh.sur(f, b.x + yn * 6, b.y + (p.y - b.y) * .4, 5.6); const d = Math.hypot((p.x - b.x) * 1.05, (p.y - b.y) * .68); return d < 3.7; };
+    await sh.bekleK(git_, 2600); const b = sh.yer(f), p = sh.yer(kl), ys = (q.y - b.y || 1) > 0 ? 1 : -1;
+    if (q.kc) { sh.sur(f, b.x + yn * 2, b.y + ys * 5, 6.6); await bekle(.12); sh.uzan(kl, (b.x + p.x) / 2, b.y - ys * 1.2, .2, .3, { eksik: .5 }); sh.gec(); await bekle(.32); ui.adim(q); sh.sur(f, q.x, q.y, 7); await sh.bekleK(() => sh.uzaklik(f, q.x, q.y) < 1.6, 1700); return; }
+    sh.sur(f, b.x + yn * 2, b.y + ys * 3, 5.4); await bekle(.1); sh.uzan(kl, topX() + yn * .5, topY() + ys * .8, .2, .32, { iyi: true, tut: true }); await bekle(.32); sh.tasi(kl, true); ui.adim(q); mac.akt = kl; sh.poz(f, 'uzul', 1.5); await bekle(1);
   }
 
   /* Önemli an. bas: ilk gösterilecek adım */
@@ -83,11 +94,12 @@ const YONETMEN = (sh, mac, hedef, ui) => {
       else { hiz(S, bas, .6); if (v0 !== a.o) { const m = sh.topaUzak(a.o), tb = kis(m / 14, .25, 1.1); v0 ? sh.vur(v0, a.x, a.y, tb * 1000, { kim: a.o, ay: .3, gec: .15 }) : sh.ucur(a.x, a.y, tb * 1000, { kim: a.o, ay: .3 }); await bekle(tb + (v0 ? .15 : 0)); } mac.akt = a.o; ui.adim(a); } }
     let havada = false; for (let i = bas + 1; i < S.length; i++) { const q = S[i], o = S[i - 1];
       if (q.vurus) { await sut(S, i, havada); havada = false; i++; continue; } havada = false;
-      if (q.tip === 'calim') { hiz(S, i, 1); const T = kis(sh.uzaklik(q.o, q.x, q.y) / 6.6, .5, 2.3); sh.sur(q.o, q.x, q.y, 6.9); await bekle(Math.min(.28, T * .3)); sh.gec(); ui.adim(q); mac.akt = q.o; await sh.bekleK(() => sh.uzaklik(q.o, q.x, q.y) < 1.8, T * 1000); }
+      if (q.kc || q.kk) { await kaleciyle(S, i); continue; }
+      if (q.tip === 'calim') { if (q.bire) sh.bire = 1 - q.h; hiz(S, i, 1); const T = kis(sh.uzaklik(q.o, q.x, q.y) / 6.6, .5, 2.3); sh.sur(q.o, q.x, q.y, 6.9); await bekle(Math.min(.28, T * .3)); sh.gec(); ui.adim(q); mac.akt = q.o; await sh.bekleK(() => sh.uzaklik(q.o, q.x, q.y) < 1.8, T * 1000); }
       else if (q.tip === 'kap' && Math.hypot(q.x - o.x, q.y - o.y) < 1.5) await kap(S, i); else if (q.tip === 'faul') await kap(S, i, 1);
       else if (q.tip === 'kart') { sh.kart(q.o, q.kart); ui.adim(q); await bekle(1.2); }
       else { havada = await pas(S, i); if (q.tip === 'ofsayt' || q.tip === 'tac' || q.tip === 'aut') await bekle(.6); } }
-    sh.presYok = false; vuran = null; const sn = S[S.length - 1], gol = S.some(q => q.gol); olu = gol || ['tac', 'aut', 'faul', 'kart', 'ofsayt'].includes(sn.tip) || !!(mac.bas && YENI[mac.bas.tur === 'aut' ? 'kale' : mac.bas.tur]); gs = { yas: 0, sur: R_(.5, 1.1), sah: 0 };
+    sh.presYok = false; sh.bire = -1; vuran = null; const sn = S[S.length - 1], gol = S.some(q => q.gol); olu = gol || ['tac', 'aut', 'faul', 'kart', 'ofsayt'].includes(sn.tip) || !!(mac.bas && YENI[mac.bas.tur === 'aut' ? 'kale' : mac.bas.tur]); gs = { yas: 0, sur: R_(.5, 1.1), sah: 0 };
   }
 
   /* Oyun durduysa yeniden başlatma: topu kullanacak oyuncu yerine yürür, top oraya konur (taçta eline alır). Oyuncu yerinde değilken vuruş yapılmaz */
@@ -115,7 +127,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     const b = sh.yer(v), yn = v.t ? -1 : 1, D = mac.sahadakiler(mac.tk[1 - v.t]).map(q => sh.yer(q[0])), kl = mac.kaleci(mac.tk[v.t]); let en = null, ep = -1e9;
     for (const [o, k] of mac.sahadakiler(mac.tk[v.t])) { if (o === v || k === 0 && !(bas && (v.t ? 100 - b.x : b.x) < 26)) continue; const p = sh.yer(o), ux = (p.x - b.x) * 1.05, uy = (p.y - b.y) * .68, m = Math.hypot(ux, uy), il = ux * yn; if (m < 5 || m > 38) continue;
       let yol = 9, ac = 9; for (const d of D) { const dx = (d.x - b.x) * 1.05, dy = (d.y - b.y) * .68, w = kis((dx * ux + dy * uy) / m / m, .08, 1), q = Math.hypot(dx - ux * w, dy - uy * w); if (q < yol) yol = q; const r = Math.hypot(dx - ux, dy - uy); if (r < ac) ac = r; }
-      const pu = kis(il, -14, 17) * .55 + Math.min(ac, 7) * 1.1 + Math.min(yol, 3) * 3 - Math.abs(m - 15) * .3 - Math.hypot(p.x - kx, p.y - ky) * .12 - (il < -3 ? (bas ? 2 : 13) : 0) - (o === gs.onceki ? 5 : 0) + (v.oz[2] - 60) * .02 * Math.min(yol, 3) + R_(0, 3.5); if (pu > ep) { ep = pu; en = [o, p, m]; } }
+      const pu = kis(il, -14, 17) * .55 + Math.min(ac, 7) * 1.1 + Math.min(yol, 3) * 3 - Math.abs(m - 15) * .3 - Math.hypot(p.x - kx, p.y - ky) * .12 - (il < -3 ? (bas ? 3 - il * .25 : 16) : 0) - ((v.t ? 100 - p.x : p.x) > 82 ? 9 : 0) - (o === gs.onceki ? 5 : 0) + (v.oz[2] - 60) * .02 * Math.min(yol, 3) + R_(0, 3.5); if (pu > ep) { ep = pu; en = [o, p, m]; } }
     return [en, ep]; };
   /* Önemsiz bölüm: saat hızlı akar ama top ayaktan ayağa gerçek hızda dolaşır. Top takımlar arasında ancak kapılarak el değiştirir */
   async function gecis(h) {
@@ -128,7 +140,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     const t = v.t, bx = topX(), by = topY(), il = t ? 100 - bx : bx, kl = v === mac.kaleci(mac.tk[t]), hx = t === h.t ? (t ? 100 - a.x : a.x) : il + 8, ilH = kis(Math.max(hx, il + 4), 8, 72), kx = kis(t ? 100 - ilH : ilH, 8, 92), ky = kis(by + kis(a.y - by, -16, 16), 8, 92), R = hedef(t, null, kis(bx + (kx - bx) * .6, 8, 92), ky), [ru, rk] = rakipUz(t, bx, by), baskiVar = ru < 2.8;
     gs.yas += DT; gs.sah = (gs.sah || 0) + DT; sh.hedefle(R);
     /* top el değiştirir: ayağa müdahale ya da araya girme */
-    if (!duruk && !kl && (h.t !== t && gs.sah > 2.2 || il > 74 && gs.sah > .8)) { if (rk && ru < 7) { surus(v, t, .7, kx, ky); for (let n = 0; n < 4 && sh.topaUzak(rk) > 1.5; n++) { sh.sur(rk, topX(), topY(), 8.2); await sh.bekleK(() => sh.topaUzak(rk) < 1.5, 280); } if (sh.topaUzak(rk) < 2.4) { sh.poz(rk, 'pas', .35); sh.tasi(rk); gs = { yas: 0, sur: R_(.5, 1), sah: 0 }; return; } }
+    if (!duruk && !kl && (h.t !== t && gs.sah > 2.2 || il > 73 && gs.sah > .35)) { if (rk && ru < 7) { surus(v, t, .7, kx, ky); for (let n = 0; n < 4 && sh.topaUzak(rk) > 1.5; n++) { sh.sur(rk, topX(), topY(), 8.2); await sh.bekleK(() => sh.topaUzak(rk) < 1.5, 280); } if (sh.topaUzak(rk) < 2.4) { sh.poz(rk, 'pas', .35); sh.tasi(rk); gs = { yas: 0, sur: R_(.5, 1), sah: 0 }; return; } }
       const [en] = pasSec(v, kx, ky, false); if (en) { const [, k] = rakipUz(t, en[1].x, en[1].y), p = k && sh.yer(k); if (p) { const x = (p.x + en[1].x) / 2, y = (p.y + en[1].y) / 2, m = Math.hypot((x - bx) * 1.05, (y - by) * .68), tb = kis(m / 15, .4, 1.8); sh.hedefle(R, [[k, x, y, tb + .15]]); sh.vur(v, x, y, tb * 1000, { kim: k, ay: .32, gec: .15, yay: m > 29 ? 3 : 0 }); gs = { yas: 0, sur: R_(.5, 1), sah: 0 }; return bekle(DT); } } }
     if (!duruk && gs.yas < gs.sur * (baskiVar ? .4 : 1)) { surus(v, t, 1.4, kx, ky); return bekle(DT); }
     const [en, pu] = pasSec(v, kx, ky, baskiVar || kl); if (!duruk && (!en || pu < 7 && !baskiVar && gs.yas < 3.2)) { surus(v, t, 1.4, kx, ky); return bekle(DT); }

@@ -12,7 +12,7 @@ const SAHA = (() => {
   function kur(cv, mac, canli) {
     const cx = cv.getContext('2d'), O = new Map(), bek = []; let raf = 0, son = 0, bitti = false, saat = 0, fon = null, tribun = null, perde = null, cos = 0, izle = null, agir = 0, kart = null, bant = [], bantK = 0, tek = null, agS = 0, agY = 0, pres = null, gecilen = null, gecSn = 0, isik = null;
     const top = { x: 52.5, y: 34, z: 0, mod: 'dur', kim: null, don: 0, bek: null, ay: 0, vx: 0, vy: 0 }, HK = { x: 46, y: 30, vx: 0, vy: 0, yon: 0, faz: 0, v: 0, ek: 0, poz: null, hakem: 1 }, kam = { x: 52.5, y: 34, v: 0 };
-    let U3 = null, u3 = 'yok'; const S = { hiz: 1, dur: false, canli, top, presYok: false, konuk: [], ters: false };   // konuk: bu sahnede oynayıp az sonra çıkacak olan (kırmızı kart)
+    let U3 = null, u3 = 'yok'; const S = { hiz: 1, dur: false, canli, top, presYok: false, konuk: [], ters: false, bire: -1 };   // bire: karşı karşıya kalan kalecinin takımı, kaleci çıkıp açıyı kapatır   // konuk: bu sahnede oynayıp az sonra çıkacak olan (kırmızı kart)
     const al = (t, i) => { const k = t * 100 + i; let p = O.get(k); if (!p) O.set(k, p = { t, i, x: 52.5, y: t ? 68 : 0, vx: 0, vy: 0, hx: 52.5, hy: 34, yon: t ? Math.PI : 0, faz: i * 1.7, ek: 0, poz: null }); return p; };
     const saha = () => { const r = []; mac.tk.forEach((T, t) => T.ilk.forEach(i => { if (i >= 0) r.push(al(t, i)); })); for (const o of S.konuk) if (!mac.tk[o.t].ilk.includes(o.i)) r.push(al(o.t, o.i)); return r; };
     const kisi = o => o && al(o.t, o.i);
@@ -26,11 +26,11 @@ const SAHA = (() => {
     S.agirCekim = sn => { agir = sn; };
     /* Top gec saniye sonra (ayak değdiği an) yola çıkar */
     S.ucur = (x, y, ms, { yay = 0, z = 0, z0 = null, kim = null, kay = 0, gec = 0, ay = 0, fal = 0 } = {}) => { if (top.mod === 'tasi' && top.kim) top.son = top.kim.t; top.bek = { gec, a: { fal, hx: x * SX, hy: y * SY, z1: z, zb: z0, yay, sn: ms / 1000, kim: kisi(kim), kay, ay } }; if (gec <= 0) firlat(); };
-    const firlat = () => { const a = top.bek.a; top.bek = null; top.tuttu = false; top.mk = null; Object.assign(top, a, { mod: 'uc', x0: top.x, y0: top.y, z0: a.zb ?? top.z, t: 0 }); };
+    const firlat = () => { const a = top.bek.a; top.bek = null; top.al = null; { const dx = a.hx - top.x, dy = a.hy - top.y, m = Math.hypot(dx, dy) || 1; top.ux = dx / m; top.uy = dy / m; top.um = m; } top.tuttu = false; top.mk = null; Object.assign(top, a, { mod: 'uc', x0: top.x, y0: top.y, z0: a.zb ?? top.z, t: 0 }); };
     /* Oyuncu topa vurur: gövde hedefe döner, bacak savrulur, top temas anında çıkar */
     S.vur = (o, x, y, ms, ay = {}) => { const p = kisi(o), at = p && top.tuttu && top.kim === p && Math.hypot(x * SX - p.x, y * SY - p.y) < 36, gec = at ? .3 : ay.gec ?? .16; if (at) { p.poz = { tip: 'elat', t: 0, sn: .95, yon: 1, vt: .3 }; p.bak = Math.atan2(y * SY - p.y, x * SX - p.x); p.bakSn = .5; } else if (p) { p.poz = { tip: ay.guclu ? 'vur' : 'pas', t: 0, sn: gec + (ay.guclu ? .6 : .42), yon: 1, vt: gec }; p.bak = Math.atan2(y * SY - p.y, x * SX - p.x); p.bakSn = gec + .12; } S.ucur(x, y, ms, at ? { ...ay, gec, z0: 1.9, yay: .7 } : { ...ay, gec }); if (p) top.son = p.t; return gec; };
     S.bak = (o, x, y, sn) => { const p = kisi(o); if (p) { p.bak = Math.atan2(y * SY - p.y, x * SX - p.x); p.bakSn = sn; } };
-    S.tasi = (o, elle) => { const p = kisi(o); if (p) { top.mod = 'tasi'; top.kim = p; top.bek = null; top.tuttu = kalMi(p) && !!elle; } };
+    S.tasi = (o, elle) => { const p = kisi(o); if (p) { top.al = null; top.mod = 'tasi'; top.kim = p; top.bek = null; top.tuttu = kalMi(p) && !!elle; } };
     const kalMi = p => !!p && p.i === mac.tk[p.t].ilk[0];
     S.yerde = o => { const p = kisi(o); return !!(p && p.poz && YERDE[p.poz.tip]); };
     /* Kaleci topun geçeceği noktaya uzanır. h: topun yüksekliği, sn: kaç saniye sonra, eksik: kaç metre yetişemeyecek, iyi: eli topa değecek */
@@ -39,14 +39,15 @@ const SAHA = (() => {
       const tip = a < .5 ? (h < .7 ? 'tutA' : h > 1.95 ? 'tutY' : 'tutG') : a < 1.15 && h > .6 && h < 1.9 ? 'uzan' : h < .75 ? 'dalA' : h < 1.35 ? 'dalO' : 'dalY', E = EL[tip], k = yn * (kis(a - E[0], -.4, 1.55) - eksik), f = kis(on - (tip[0] === 't' ? .4 : .1), -.5, .8);
       p.poz = { tip, t: 0, sn: tip[0] === 't' && !tut ? .6 : E[3], yon: yn, vt: Math.min(E[2], Math.max(.12, sn)), kx: -s * k + c * f, ky: c * k + s * f, kt: 0 }; if (iyi) { top.mk = p; top.mt = sn; } return tip; };
     S.elde = o => { const p = kisi(o); if (p) { top.mod = 'el'; top.kim = p; top.bek = null; } };   // taç: top iki elin arasında
-    S.birak = (vx = 0, vy = 0) => { top.mod = 'kay'; top.vx = vx; top.vy = vy; top.bek = null; };
-    S.koy = (x, y) => Object.assign(top, { x: x * SX, y: y * SY, z: 0, mod: 'dur', kim: null, bek: null, tuttu: false, mk: null });
+    S.birak = (vx = 0, vy = 0) => { top.al = null; top.mod = 'kay'; top.vx = vx; top.vy = vy; top.bek = null; };
+    S.koy = (x, y) => Object.assign(top, { x: x * SX, y: y * SY, z: 0, mod: 'dur', kim: null, bek: null, tuttu: false, mk: null, al: null });
     S.tasiyan = () => top.mod === 'tasi' && top.kim ? mac.tk[top.kim.t].L[top.kim.i] : null;
     S.uzaklik = (o, x, y) => { const p = kisi(o); return p ? Math.hypot(p.x - x * SX, p.y - y * SY) : 0; };
     S.yer = o => { const p = kisi(o); return { x: p.x / SX, y: p.y / SY }; };
     S.topUzak = (x, y) => Math.hypot(top.x - x * SX, top.y - y * SY);
     S.topaUzak = o => { const p = kisi(o); return p ? Math.hypot(p.x - top.x, p.y - top.y) : 0; };
-    S.ucuyor = () => top.mod === 'uc' || !!top.bek;
+    S.ucuyor = () => top.mod === 'uc' || !!top.bek || !!top.al;
+    S.yolda = () => !!top.al;   // pas tam ayağa gelmedi, alacak oyuncu topa koşuyor
     S.gec = () => { if (pres) { gecilen = pres; gecSn = 1.1; pres = null; } };   // çalım yiyen savunmacı bir an geride kalır
     S.kart = (o, renk) => { kart = { p: kisi(o), renk, sn: 1.5 }; };
     S.cosku = (sn, o) => { cos = sn; izle = kisi(o); };
@@ -82,18 +83,19 @@ const SAHA = (() => {
         if (yat) { yuru(p, p.x + Math.cos(p.yon) * 3, p.y + Math.sin(p.yon) * 3, dt, (z.tip === 'ucankafa' || z.tip === 'kayma') && z.t < .45 ? 4.5 : .01, 3, 16); continue; }
         if (p === pres && !p.ek) { const kx = p.t ? 105 : 0, a = Math.atan2(34 - c.y, kx - c.x), d = 1.9; yuru(p, c.x + Math.cos(a) * d + c.vx * .25, c.y + Math.sin(a) * d + c.vy * .25, dt, 7.4, 3, 12); continue; }
         p.kal = false; if (!p.ek && kalMi(p)) {   // kaleci topla kale arasındaki açıyı kapatır, top yaklaştıkça çizgiye çekilir
-          const kx = p.t ? 105 : 0, ux = top.x - kx, uy = top.y - 34, m = Math.hypot(ux, uy); if (m < 46 && top.kim !== p) { p.kal = true; const of = kis((m - 4) * .11, .5, 3.4), gx = kis(kx + ux / m * of, .4, 104.6), gy = 34 + uy / m * of * 1.15, d = Math.hypot(gx - p.x, gy - p.y); yuru(p, gx, gy, dt, d < .12 ? .01 : kis(.4 + d * 1.5, 0, 5.5), 2.6, 9); continue; } }
+          const kx = p.t ? 105 : 0, ux = top.x - kx, uy = top.y - 34, m = Math.hypot(ux, uy); if (m < 46 && top.kim !== p) { p.kal = true; const bi = S.bire === p.t, of = bi ? kis(m * .42, 1, 7.5) : kis((m - 4) * .11, .5, 3.4), gx = kis(kx + ux / m * of, .4, 104.6), gy = 34 + uy / m * of * 1.15, d = Math.hypot(gx - p.x, gy - p.y); yuru(p, gx, gy, dt, d < .12 ? .01 : kis(.4 + d * 1.5, 0, bi ? 6.8 : 5.5), 2.6, 9); continue; } }
         const s = p.i * 1.9 + p.t * 3, w = p.ek ? 0 : 1, gx = p.hx + Math.sin(saat * .5 + s) * 1.2 * w, gy = p.hy + Math.cos(saat * .42 + s * 1.3) * 1.3 * w, d = Math.hypot(gx - p.x, gy - p.y);
         yuru(p, gx, gy, dt, z && z.tip === 'vur' && z.t * z.sn < z.vt + .12 ? 2.2 : p.ek || kis(.7 + d * .62, 0, 7.2), p.ek ? 3.4 : 1.5, p.ek ? 15 : 8.5);
       }
       { const yx = top.x + (top.x > 52 ? -9 : 9), yy = top.y + (top.y > 34 ? -10 : 10), d = Math.hypot(yx - HK.x, yy - HK.y); yuru(HK, yx, yy, dt, kis(d * .55 - .8, 0, 6.8), 1.4, 7); }
       for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) { const p = L[a], q = L[b], dx = q.x - p.x, dy = q.y - p.y; if (dx > 1.3 || dx < -1.3 || dy > 1.3 || dy < -1.3) continue; const d = Math.hypot(dx, dy); if (d < 1.3 && d > .001) { const i = (1.3 - d) / d * .5 * Math.min(1, dt * 8); p.x -= dx * i; p.y -= dy * i; q.x += dx * i; q.y += dy * i; } }
       const ox = top.x, oy = top.y; if (top.bek && (top.bek.gec -= dt) <= 0) firlat();
-      if (top.mod === 'uc') { top.t += dt / Math.max(.05, top.sn); const w = Math.min(1, top.t); if (top.kim) { const hv = top.z1 > 1 ? .1 : 1, e = Math.min(1, dt * (4 + 40 * Math.max(0, w - .5))); top.hx += (top.kim.x + Math.cos(top.kim.yon) * .6 * hv - top.hx) * e; top.hy += (top.kim.y + Math.sin(top.kim.yon) * .6 * hv - top.hy) * e; }
+      if (top.mod === 'uc') { top.t += dt / Math.max(.05, top.sn); const w = Math.min(1, top.t); if (top.kim) { const hv = top.z1 > 1 ? .1 : 1, e = Math.min(1, dt * (4 + 40 * Math.max(0, w - .5))); let tx = top.hx + (top.kim.x + Math.cos(top.kim.yon) * .6 * hv - top.hx) * e, ty = top.hy + (top.kim.y + Math.sin(top.kim.yon) * .6 * hv - top.hy) * e;
+          if (top.z1 <= 1) { const dx = tx - top.x0, dy = ty - top.y0, il = kis(dx * top.ux + dy * top.uy, top.um * .85, top.um * 1.18), yn = kis(dy * top.ux - dx * top.uy, -.022 * top.um, .022 * top.um); tx = top.x0 + top.ux * il - top.uy * yn; ty = top.y0 + top.uy * il + top.ux * yn; } top.hx = tx; top.hy = ty; }   // yerden pas düz gider, oyuncu topa gelir
         const q = w * (1 + top.ay) - top.ay * w * w; top.x = top.x0 + (top.hx - top.x0) * q; top.y = top.y0 + (top.hy - top.y0) * q; if (top.fal) { const m = Math.hypot(top.hx - top.x0, top.hy - top.y0) || 1, f = top.fal * 4 * w * (1 - w) / m; top.x -= (top.hy - top.y0) * f; top.y += (top.hx - top.x0) * f; } top.z = top.z0 + (top.z1 - top.z0) * w + top.yay * 4 * w * (1 - w);
-        if (w >= 1) { if (top.kim && (top.z1 < 1 || kalMi(top.kim))) { top.mod = 'tasi'; top.tuttu = kalMi(top.kim) && top.son != null && top.son !== top.kim.t; } else { top.mod = 'kay'; top.vx = (top.hx - top.x0) / top.sn * top.kay; top.vy = (top.hy - top.y0) / top.sn * top.kay; } } }
+        if (w >= 1) { const uzk = top.kim ? Math.hypot(top.kim.x - top.x, top.kim.y - top.y) : 0; if (top.kim && top.z1 < 1 && uzk > 1.7) { top.mod = 'kay'; top.al = top.kim; top.alS = 0; const v = kis(top.um / top.sn * .3, 1.5, 5); top.vx = top.ux * v; top.vy = top.uy * v; } else if (top.kim && (top.z1 < 1 || kalMi(top.kim))) { top.mod = 'tasi'; top.tuttu = kalMi(top.kim) && top.son != null && top.son !== top.kim.t; } else { top.mod = 'kay'; top.vx = (top.hx - top.x0) / top.sn * top.kay; top.vy = (top.hy - top.y0) / top.sn * top.kay; } } }
       else if (top.mod === 'el') { const p = top.kim, z = p.poz && p.poz.tip === 'tac' ? p.poz.t * p.poz.sn : 0, g = z < .3 ? -.22 * z / .3 : -.22 + .5 * Math.min(1, (z - .3) / .15), h = p.poz && p.poz.tip === 'tac' ? 2.02 : 1.05, e = Math.min(1, dt * 12); top.x = p.x + Math.cos(p.yon) * (h > 2 ? g + .1 : .36); top.y = p.y + Math.sin(p.yon) * (h > 2 ? g + .1 : .36); top.z += (h - top.z) * e; }
-      else if (top.mod === 'kay') { top.x += top.vx * dt; top.y += top.vy * dt; const s = Math.exp(-dt * 1.9); top.vx *= s; top.vy *= s; top.z = Math.max(0, top.z - dt * 5); }
+      else if (top.mod === 'kay') { top.x += top.vx * dt; top.y += top.vy * dt; const s = Math.exp(-dt * 1.9); top.vx *= s; top.vy *= s; top.z = Math.max(0, top.z - dt * 5); if (top.al) { const p = top.al; top.alS += dt; p.hx = top.x + top.vx * .25; p.hy = top.y + top.vy * .25; p.ek = 8; if (Math.hypot(p.x - top.x, p.y - top.y) < 1.15 || top.alS > 2) { top.al = null; top.mod = 'tasi'; top.kim = p; top.tuttu = kalMi(p) && top.son != null && top.son !== p.t; } } }
       else if (top.mod === 'tasi') { const p = top.kim, el = top.tuttu, e = 1 - Math.exp(-dt * 13), u = top.bek ? .55 : .5 + (.5 + .5 * Math.sin(p.faz)) * .17 * (p.v || 0); top.x += (p.x + Math.cos(p.yon) * u - top.x) * e + p.vx * dt * .55; top.y += (p.y + Math.sin(p.yon) * u - top.y) * e + p.vy * dt * .55; top.z += ((el ? 1.15 : 0) - top.z) * Math.min(1, dt * 7); }
       else top.z = Math.max(0, top.z - dt * 5);
       { if (top.mk) { top.mt -= dt; if (top.mt < -.12) top.mk = null; } const tt = top.mod === 'tasi' && top.tuttu; top.el = tt ? top.kim : top.mk; top.eg = tt ? Math.min(1, (top.eg || 0) + dt * 9) : top.mk ? kis(1 - Math.abs(top.mt) / .13, 0, 1) : 0; }

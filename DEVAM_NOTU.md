@@ -11,7 +11,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
-- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.15.0) eklendi.
+- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.16.0) eklendi.
 - 0.12.0: maç sahnesinin yönetmeni `oyun/yonetmen.js` oldu, gol tekrarı ve hakem geldi. Ölçüm: `araclar/sahne_dene.js`. Gerçek eleme grupları `oyun/eleme.js`, üreten `araclar/eleme_verisi.js`.
 - 0.11.0: Astra 0.10.0'a 7,4 verdi (KARARLAR.md). Yardımcı antrenör, yeni merkez ve sade maç ekranı bu yüzden geldi.
 - 0.10.0: gol, para ve itibar dengesi düzeltildi. Tesisler, altyapı, başarımlar ve rekorlar eklendi. Milli sakatlık kulübe yansıyor. Gol ölçümü: `araclar/gol_dene.js`.
@@ -36,6 +36,13 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - three.js dosya adları değiştirilmez: `three.module.js` içeriden `three.core.js` ister.
 - Yüzler: Rocketbox kafaları gövdeye takılır (`kafa03/07/08/13/20`), dokusu `oyun/uc/kafa.webp`, üreten `araclar/futbolcu3b/kafa_doku.py`. Kafa, ten, saç rengi ve sakal `yuzSec` içinde oyuncunun adından seçilir.
 - Sıradaki fikirler: gece maçı, yağmur.
+
+### Oyun aklı ve karşı karşıya (0.16.0)
+
+- Motor: `net` kaleyi yakından gören oyuncu (neredeyse hep vurur), `geriK` geriye pasın cezası, `RK` rakiplerin yeri (boştaki arkadaş daha çok pas alır). Hatalı pas yazısı pas özelliğine bağlı.
+- `bire` işaretli adım karşı karşıya kalmadır. `kc` kaleci geçildi (ardından `stil: 'bos'` şut), `kk` kaleci topu aldı. Sahnede `kaleciyle` oynatır, `arkada` savunmacıları geride bırakır, `sh.bire` kaleciyi çıkarır.
+- Yerden pas düz gider (`top.ux, uy, um`). Alıcı uzaktaysa top yavaşlayıp yuvarlanır, oyuncu koşup alır (`top.al`, `sh.yolda`).
+- Ölçüm: `sahne_dene.js` ceza sahasından dönmeyi ve pas kıvrımını, `karar_dene.js` karşı karşıya sayılarını yazar.
 
 ### Şut ve kaleci (0.15.0)
 

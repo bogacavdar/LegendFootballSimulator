@@ -1,0 +1,257 @@
+# 3B futbolcu: blender -b --python yap.py -- <rocketbox klasörü> <çıktı.glb> <cmu klasörü> [önizleme.png]
+# Gövde MakeHuman/MPFB (CC0), forma-şort-çorap gövdeden türetilir, hareketler Microsoft Rocketbox'tan (MIT) ve CMU kayıtlarından aktarılır.
+# Kafa, uçuş, kayma gibi kaydı olmayan hareketler aşağıda POZ tablosunda elle yazılıdır. uv.x = bölge * 2 + u: oyun renkleri bölgeye göre verir.
+import bpy, sys, math
+from mathutils import Matrix, Vector, Quaternion
+A = sys.argv[sys.argv.index('--') + 1:]; RB, CIK, CMU = A[0], A[1], A[2]; ON = A[3] if len(A) > 3 else None
+bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb')
+from bl_ext.user_default.mpfb.services.humanservice import HumanService
+o = HumanService.create_human(mask_helpers=False, macro_detail_dict={'gender': 1, 'age': .48, 'muscle': .82, 'weight': .42, 'proportions': .8, 'height': .62, 'cupsize': .5, 'firmness': .5, 'race': {'asian': .1, 'caucasian': .8, 'african': .1}})
+rig = HumanService.add_builtin_rig(o, 'game_engine')
+bpy.context.view_layer.objects.active = o
+if o.data.shape_keys:
+    o.shape_key_add(name='son', from_mix=True); son = [v.co.copy() for v in o.data.shape_keys.key_blocks['son'].data]; o.shape_key_clear()
+    for v, c in zip(o.data.vertices, son): v.co = c
+for m in list(o.modifiers):
+    if m.type == 'MASK': o.modifiers.remove(m)
+me = o.data; G = {g.index: g.name for g in o.vertex_groups}; KEM = {b.name for b in rig.data.bones}
+print('KEMIK', sorted(KEM))
+P = {b.name: (rig.matrix_world @ b.head_local, rig.matrix_world @ b.tail_local) for b in rig.data.bones}
+def grup(v): return {G[g.group]: g.weight for g in v.groups if g.weight > .001}
+W = [grup(v) for v in me.vertices]; N = [v.normal.copy() for v in me.vertices]; C = [o.matrix_world @ v.co for v in me.vertices]
+def bas(w):
+    k = [(x, n) for n, x in w.items() if n in KEM]; return max(k)[1] if k else ''
+def oran(n, p): a, b = P[n]; d = b - a; return (p - a).dot(d) / d.length_squared
+def ana(n): return n.rsplit('_', 1)[0]
+MAT = ['ten', 'forma', 'sort', 'corap', 'ayakkabi', 'sac', 'goz']; V, F, FM, VW = [], [], [], []; ix = {}
+def nokta(i, mat, t):
+    k = (i, mat)
+    if k not in ix:
+        ix[k] = len(V); V.append(C[i] + N[i] * t); w = {}
+        for n, x in W[i].items():
+            if n in KEM:
+                y = n
+                if any(q in n for q in ('thumb', 'index', 'middle', 'ring', 'pinky')): y = 'hand_' + n[-1]
+                w[y] = w.get(y, 0) + x
+        VW.append(w)
+    return ix[k]
+bel = P['pelvis'][0].z; AYAK = {'l': set(), 'r': set()}
+for f in me.polygons:
+    vs = list(f.vertices); gr = [W[i] for i in vs]; var = lambda n: all(n in w for w in gr); m = sum((C[i] for i in vs), Vector()) / len(vs); s = {}
+    for w in gr:
+        for n, x in w.items():
+            if n in KEM: s[n] = s.get(n, 0) + x
+    b = max(s, key=s.get) if s else ''; a = ana(b)
+    def ekle(mat, t): F.append([nokta(i, mat, t) for i in vs]); FM.append(MAT.index(mat))
+    if var('body'):
+        ust = b in ('spine_01', 'spine_02', 'spine_03', 'pelvis') or a == 'clavicle' or a == 'breast'
+        if a == 'upperarm' and oran(b, m) < .42 or a == 'thigh' and oran(b, m) < .5 or ust and m.z < P['neck_01'][0].z - .035: continue
+        if a in ('foot', 'ball') or 'toe' in b: AYAK[b[-1]].update(vs)
+        elif a == 'calf' and oran(b, m) > .16: ekle('corap', .006)
+        elif var('scalp'): ekle('sac', .011)
+        else: ekle('ten', 0)
+    elif var('helper-l-eye') or var('helper-r-eye'): ekle('goz', 0)
+    elif var('helper-tights'):
+        kol = a == 'upperarm' and oran(b, m) < .6
+        if (b.startswith('spine') or a == 'clavicle' or a == 'breast' or b == 'neck_01' and m.z < P['neck_01'][0].z or b == 'pelvis' and m.z > bel - .1 or a == 'thigh' and m.z > bel - .1 or kol): ekle('forma', .012 if kol else .009 if a == 'clavicle' else .024 if m.z < bel + .06 else .013)
+        if b == 'pelvis' or a == 'thigh' and oran(b, m) < .62: ekle('sort', .008 + (.022 * max(0, min(1, oran(b, m) / .6)) if a == 'thigh' else 0))
+# ayakkabı: ayağın dış kabuğu (parmak araları kapanır)
+import bmesh
+for s in 'lr':
+    bm = bmesh.new(); L = bm.verts.layers.int.new('i')
+    for i in AYAK[s]:
+        v = bm.verts.new(C[i] + N[i] * .01); v[L] = i
+    h = bmesh.ops.convex_hull(bm, input=bm.verts); bm.normal_update()
+    for f in bm.faces: F.append([nokta(v[L], 'ayakkabi', .01) for v in f.verts]); FM.append(MAT.index('ayakkabi'))
+    bm.free()
+# kumaş kenarları: açık kenar boyunca yumuşatma, tırtık kalmaz
+for ad in ('forma', 'sort', 'corap'):
+    k = MAT.index(ad); say = {}
+    for f, m in zip(F, FM):
+        if m == k:
+            for a, b in zip(f, f[1:] + f[:1]): e = (min(a, b), max(a, b)); say[e] = say.get(e, 0) + 1
+    kom = {}
+    for (a, b), c in say.items():
+        if c == 1: kom.setdefault(a, []).append(b); kom.setdefault(b, []).append(a)
+    for _ in range(14):
+        yeni = {i: V[i] * .4 + sum((V[j] for j in q), Vector()) / len(q) * .6 for i, q in kom.items()}
+        for i, q in yeni.items(): V[i] = q
+    if ad == 'sort' or ad == 'corap' or ad == 'forma':   # etek, paça ve çorap ağzı düz biter
+        for yan in ((1, -1) if ad != 'forma' else (0,)):
+            q = [i for i in kom if (yan == 0 or V[i].x * yan > 0) and (V[i].z < bel + .08 if ad == 'forma' else V[i].z < bel - .12 if ad == 'sort' else V[i].z > .25)]
+            if q: o_ = sum(V[i].z for i in q) / len(q); [setattr(V[i], 'z', V[i].z * .15 + o_ * .85) for i in q]
+n = bpy.data.meshes.new('futbolcu'); n.from_pydata(V, [], F); y = bpy.data.objects.new('futbolcu', n); bpy.context.collection.objects.link(y)
+RENK = {'ten': (.52, .3, .2, 1), 'forma': (.75, .02, .05, 1), 'sort': (.9, .9, .9, 1), 'corap': (.75, .02, .05, 1), 'ayakkabi': (.02, .02, .025, 1), 'sac': (.03, .018, .012, 1), 'goz': (.16, .12, .1, 1)}
+for q in MAT:
+    k = bpy.data.materials.new(q); k.use_nodes = True; bs = [x for x in k.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0]; bs.inputs['Base Color'].default_value = RENK[q]; bs.inputs['Roughness'].default_value = .45 if q in ('ayakkabi', 'sac') else .75; n.materials.append(k)
+for p, k in zip(n.polygons, FM): p.material_index = k; p.use_smooth = True
+zt = P['neck_01'][0].z
+for i, w in enumerate(VW):
+    t = sum(w.values()) or 1
+    for k, x in w.items(): (y.vertex_groups.get(k) or y.vertex_groups.new(name=k)).add([i], x / t, 'REPLACE')
+bpy.data.objects.remove(o); bpy.context.view_layer.objects.active = y; y.select_set(True)
+d = y.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, 5200 / sum(len(p.vertices) - 2 for p in n.polygons)); d.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d')
+n = y.data; uv = n.uv_layers.new(name='UVMap')
+for p in n.polygons:
+    ar = p.normal.y > 0
+    for li in p.loop_indices: v = n.vertices[n.loops[li].vertex_index].co; uv.data[li].uv = (p.material_index * 2 + max(.01, min(.99, (.75 - v.x * .8) if ar else (.25 + v.x * .8))), max(.01, min(.99, (v.z - bel + .1) / (zt - bel + .15))))
+if not ON:
+    n.materials.clear()
+    for p in n.polygons: p.material_index = 0
+ar = y.modifiers.new('iskelet', 'ARMATURE'); ar.object = rig; y.parent = rig
+print('UCGEN', len(y.data.polygons), 'NOKTA', len(y.data.vertices), 'BOY', y.dimensions.z)
+bpy.context.view_layer.objects.active = rig; bpy.ops.object.mode_set(mode='EDIT')
+for b in list(rig.data.edit_bones):
+    if any(q in b.name for q in ('thumb', 'index', 'middle', 'ring', 'pinky')): rig.data.edit_bones.remove(b)
+bpy.ops.object.mode_set(mode='OBJECT')
+# ---- hareket aktarımı: kaynak kemiğin bağlama duruşundan dönüşü hedefe uygulanır
+ES = {'pelvis': 'Pelvis', 'spine_01': 'Spine', 'spine_02': 'Spine1', 'spine_03': 'Spine2', 'neck_01': 'Neck', 'head': 'Head'}
+for s, S in (('l', 'L'), ('r', 'R')): ES.update({f'clavicle_{s}': f'{S} Clavicle', f'upperarm_{s}': f'{S} UpperArm', f'lowerarm_{s}': f'{S} Forearm', f'hand_{s}': f'{S} Hand', f'thigh_{s}': f'{S} Thigh', f'calf_{s}': f'{S} Calf', f'foot_{s}': f'{S} Foot'})
+def ice(p):
+    b = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=p); q = [x for x in bpy.data.objects if x not in b]; return q, [x for x in q if x.type == 'ARMATURE'][0]
+Q, bag = ice(RB + '/Male_Adult_18/Export/Male_Adult_18.fbx'); bpy.context.view_layer.update()
+BR = {t: (bag.matrix_world @ bag.data.bones['Bip01 ' + s].matrix_local).to_quaternion() for t, s in ES.items()}
+bas_ = lambda s: bag.matrix_world @ bag.data.bones['Bip01 ' + s].head_local
+KYN = {'upperarm': ('UpperArm', 'Forearm'), 'lowerarm': ('Forearm', 'Hand'), 'thigh': ('Thigh', 'Calf'), 'calf': ('Calf', 'Foot')}; boyK = bas_('Head').z; bacK = bas_('L Thigh').z
+rw = rig.matrix_world; TR = {t: (rw @ rig.data.bones[t].matrix_local).to_quaternion() for t in ES}; HZ = {}
+for t in ES:
+    q = Quaternion()
+    if ana(t) in KYN:
+        S = t[-1].upper(); k = KYN[ana(t)]; d1 = bas_(f'{S} {k[1]}') - bas_(f'{S} {k[0]}'); b = rig.data.bones[t]; d0 = (rw @ b.tail_local) - (rw @ b.head_local); q = d0.rotation_difference(d1)
+    HZ[t] = q @ TR[t]
+print('YON kaynak ayak', (bag.matrix_world @ bag.data.bones['Bip01 L Toe0'].head_local - bas_('L Foot'))[:] if 'Bip01 L Toe0' in bag.data.bones else '', 'hedef', (P['foot_l'][1] - P['foot_l'][0])[:])
+for x in Q: bpy.data.objects.remove(x)
+sira = [b.name for b in rig.data.bones if b.name in ES]; rig.rotation_mode = 'QUATERNION'; olc = (rw @ rig.data.bones['thigh_l'].head_local).z / bacK
+FPS = 30; Q0 = rw.to_quaternion().inverted(); Z = Vector((0, 0, 1)); AC = {}; BZ = rig.data.bones['pelvis'].matrix_local.translation
+def kur(D, z):   # D: kemik -> dünya dönüşü, z: kalça yüksekliği (m). Kemiklerin iskelet uzayındaki yerini verir
+    W2 = {}
+    for t in sira:
+        b = rig.data.bones[t]; pr = b.parent
+        while pr and pr.name not in W2: pr = pr.parent
+        ust = W2[pr.name] @ pr.matrix_local.inverted() @ b.matrix_local if pr else b.matrix_local.copy(); m = (Q0 @ D[t]).to_matrix().to_4x4(); m.translation = ust.translation
+        if t == 'pelvis': m.translation = Vector((BZ.x, BZ.y, 0)) + rw.inverted() @ Vector((0, 0, z)) - rw.inverted() @ Vector((0, 0, 0))
+        W2[t] = m; W2[t + '*'] = ust
+    return W2
+def yaz(ad, kareler, adim=1, dongu=False):   # kareler: [(D, z)] saniyede 30
+    rig.animation_data_create(); act = bpy.data.actions.new(ad); rig.animation_data.action = act; on = {}; n = len(kareler)
+    for f in sorted({*range(0, n, adim), n - 1}):
+        W2 = kur(*kareler[f])
+        for t in sira:
+            pb = rig.pose.bones[t]; pb.rotation_mode = 'QUATERNION'; lok = W2[t + '*'].inverted() @ W2[t]; q = lok.to_quaternion()
+            if t in on and on[t].dot(q) < 0: q.negate()
+            on[t] = q; pb.rotation_quaternion = q; pb.keyframe_insert('rotation_quaternion', frame=f)
+            if t == 'pelvis': pb.location = lok.translation; pb.keyframe_insert('location', frame=f)
+    tr = rig.animation_data.nla_tracks.new(); tr.name = ad; tr.strips.new(ad, 0, act); tr.mute = True; rig.animation_data.action = None; AC[ad] = act; print('HAREKET', ad, 'kare', n)
+def cevrim(ad, K, hiz=0, **k):   # döngüyü sol ayağın en önde olduğu kareden başlatır: koşular birbirine karışırken adımlar tutar
+    K = K[:-1]; on = []
+    for D, z in K: W2 = kur(D, z); d = (rw @ W2['foot_l'].translation - rw @ W2['pelvis'].translation); on.append(-d.y)
+    i = on.index(max(on)); K = K[i:] + K[:i]; K.append(K[0]); print('DONGU', ad, 'adım boyu m', round(hiz * (len(K) - 1) / FPS, 2)); yaz(ad, K, **k)
+def oku(dosya, bas=None, son=None):   # Rocketbox
+    q, k = ice(RB + '/animations/' + dosya); a = k.animation_data.action; f0, f1 = int(a.frame_range[0]), int(a.frame_range[1]); f0 = bas or f0; f1 = son or f1; yon = None; K = []; yol = []
+    for f in range(f0, f1 + 1):
+        bpy.context.scene.frame_set(f); ke = k.evaluated_get(bpy.context.evaluated_depsgraph_get()); Mt = {t: ke.matrix_world @ ke.pose.bones['Bip01 ' + s].matrix for t, s in ES.items()}
+        if yon is None: d = Mt['thigh_l'].translation - Mt['thigh_r'].translation; yon = Quaternion(Z, -math.atan2(d.y, d.x))
+        K.append(({t: yon @ Mt[t].to_quaternion() @ BR[t].inverted() @ HZ[t] for t in ES}, Mt['pelvis'].translation.z * olc)); yol.append(Mt['pelvis'].translation.copy())
+    for x in q: bpy.data.objects.remove(x)
+    return K, (yol[-1] - yol[0]).to_2d().length * olc * FPS / (f1 - f0)
+CM = {'pelvis': 'hip', 'spine_01': 'abdomen', 'spine_02': 'chest', 'spine_03': 'chest', 'neck_01': 'neck', 'head': 'head'}
+for s in 'lr': CM.update({f'clavicle_{s}': s + 'Collar', f'upperarm_{s}': s + 'Shldr', f'lowerarm_{s}': s + 'ForeArm', f'hand_{s}': s + 'Hand', f'thigh_{s}': s + 'Thigh', f'calf_{s}': s + 'Shin', f'foot_{s}': s + 'Foot'})
+UC = {'upperarm': ('Shldr', 'ForeArm'), 'lowerarm': ('ForeArm', 'Hand'), 'thigh': ('Thigh', 'Shin'), 'calf': ('Shin', 'Foot')}
+def oku_cmu(ad, f0, f1, vurus):   # yüz, vuruş karesinde ayağın gittiği yöne çevrilir
+    b_ = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=f'{CMU}/{ad}.fbx'); q = [x for x in bpy.data.objects if x not in b_]; k = [x for x in q if x.type == 'ARMATURE'][0]; mw = k.matrix_world; B = k.data.bones; BC = {t: (mw @ B[s].matrix_local).to_quaternion() for t, s in CM.items()}; H = {}
+    for t in ES:
+        r = Quaternion(); b = rig.data.bones[t]
+        if ana(t) in UC: s = t[-1]; r = ((rw @ b.tail_local) - (rw @ b.head_local)).rotation_difference(mw @ B[s + UC[ana(t)][1]].head_local - mw @ B[s + UC[ana(t)][0]].head_local)
+        H[t] = r @ TR[t]
+    olc2 = (rw @ rig.data.bones['thigh_l'].head_local).z / ((mw @ B['lThigh'].head_local).z - (mw @ B['lFoot'].head_local).z + 8); sc = bpy.context.scene; ayak = {}
+    def al(f): sc.frame_set(f); ke = k.evaluated_get(bpy.context.evaluated_depsgraph_get()); return {t: ke.matrix_world @ ke.pose.bones[s].matrix for t, s in CM.items()}
+    d = al(vurus + 1)['foot_r'].translation - al(vurus - 1)['foot_r'].translation; yon = Quaternion(Z, -math.pi / 2 - math.atan2(d.y, d.x)); K = []; dip = 9e9
+    for f in range(f0, f1 + 1): dip = min(dip, *[al(f)[a].translation.z for a in ('foot_l', 'foot_r')])
+    for f in range(f0, f1 + 1): Mt = al(f); K.append(({t: yon @ Mt[t].to_quaternion() @ BC[t].inverted() @ H[t] for t in ES}, (Mt['pelvis'].translation.z - dip) * olc2 + .07))
+    for x in q: bpy.data.objects.remove(x)
+    return K
+# ---- elle yazılan hareketler. Açılar derece: (öne eğilme, sola yatma, sola dönme); kol ve bacakta eksi = öne/yukarı kaldırma. 'ust' gövdeyi bütünüyle döndürür, 'z' yerden yükseklik
+AYNA = lambda a: (a[0], -a[1], -a[2])
+def eul(a): X, Y, Zz = [math.radians(v) for v in a]; return Quaternion((0, 0, 1), Zz) @ Quaternion((0, 1, 0), Y) @ Quaternion((1, 0, 0), X)
+KISA = {'bel': 'spine_01', 'sirt': 'spine_03', 'boyun': 'neck_01', 'bas': 'head', 'kolL': 'upperarm_l', 'kolR': 'upperarm_r', 'dirL': 'lowerarm_l', 'dirR': 'lowerarm_r', 'butL': 'thigh_l', 'butR': 'thigh_r', 'dizL': 'calf_l', 'dizR': 'calf_r', 'ayL': 'foot_l', 'ayR': 'foot_r'}
+UST = {'spine_01': 'pelvis', 'spine_02': 'spine_01', 'spine_03': 'spine_02', 'neck_01': 'spine_03', 'head': 'neck_01'}
+for s in 'lr': UST.update({'clavicle_' + s: 'spine_03', 'upperarm_' + s: 'clavicle_' + s, 'lowerarm_' + s: 'upperarm_' + s, 'hand_' + s: 'lowerarm_' + s, 'thigh_' + s: 'pelvis', 'calf_' + s: 'thigh_' + s, 'foot_' + s: 'calf_' + s})
+YARI = {'pelvis': .13, 'spine_03': .12, 'head': .1, 'clavicle_l': .08, 'clavicle_r': .08, 'hand_l': .03, 'hand_r': .03, 'foot_l': .075, 'foot_r': .075, 'calf_l': .06, 'calf_r': .06, 'lowerarm_l': .05, 'lowerarm_r': .05}
+def poz(taban, a):
+    G = {'pelvis': eul(a.get('ust', (0, 0, 0)))}; ek = {KISA[k]: eul(v) for k, v in a.items() if k in KISA}
+    for t in sira:
+        if t != 'pelvis': G[t] = G[UST[t]] @ ek.get(t, Quaternion())
+    D = {t: G[t] @ taban[t] for t in sira}; W2 = kur(D, 1); dip = min((rw @ W2[t].translation).z - YARI.get(t, .3) for t in sira if t in YARI); return D, 1 - dip + a.get('z', 0)
+def elle(ad, taban, anlar, adim=2):   # anlar: [(saniye, duruş)]
+    K = []; n = round(anlar[-1][0] * FPS)
+    for f in range(n + 1):
+        s = f / FPS; i = max(j for j, x in enumerate(anlar) if x[0] <= s + 1e-6); a, b = anlar[i], anlar[min(i + 1, len(anlar) - 1)]; w = 0 if a is b else (s - a[0]) / (b[0] - a[0]); w = w * w * (3 - 2 * w); c = {}
+        for k in {*a[1], *b[1]}:
+            u, v = a[1].get(k, 0 if k == 'z' else (0, 0, 0)), b[1].get(k, 0 if k == 'z' else (0, 0, 0)); c[k] = u + (v - u) * w if k == 'z' else tuple(x + (y_ - x) * w for x, y_ in zip(u, v))
+        K.append(poz(taban, c))
+    yaz(ad, K, adim)
+KS, h1 = oku('m_run_slow_01.fbx'); KO, h2 = oku('m_run_neutral_01.fbx'); KH, h3 = oku('m_run_fast_01.fbx'); YU, h0 = oku('m_walk_neutral_01.fbx'); DU, _ = oku('m_idle_breathe_01.fbx', 1, 90)
+cevrim('yuru', YU, h0, adim=2); cevrim('kosY', KS, h1); cevrim('kosO', KO, h2); cevrim('kosH', KH, h3)
+i = max(range(20, 90), key=lambda i: sum(DU[0][0][t].dot(DU[i][0][t]) ** 2 for t in sira)); T0 = DU[0][0]
+DU = DU + [({t: DU[-1][0][t].slerp(DU[0][0][t], j / 12) if DU[-1][0][t].dot(DU[0][0][t]) > 0 else (-DU[-1][0][t]).slerp(DU[0][0][t], j / 12) for t in ES}, DU[-1][1] + (DU[0][1] - DU[-1][1]) * j / 12) for j in range(1, 13)]
+yaz('dur', DU, 4)
+def kollu(K, a):   # koşarak kollarını açan golcü
+    C_ = []
+    for D, z in K:
+        D = dict(D)
+        for s, y_ in (('l', 1), ('r', -1)): g = eul((-15, -a * y_, 0)); D['upperarm_' + s] = g @ T0['upperarm_' + s]; D['lowerarm_' + s] = g @ T0['lowerarm_' + s]; D['hand_' + s] = g @ T0['hand_' + s]
+        C_.append((D, z))
+    return C_
+cevrim('sevK', kollu(KO, 105), h2)
+yaz('vur', oku_cmu('11_01', 91, 127, 103)); yaz('pas', oku_cmu('10_05', 67, 97, 77))   # vuruş 12. ve 10. karede
+HAZIR = {'bel': (18, 0, 0), 'sirt': (12, 0, 0), 'boyun': (-16, 0, 0), 'butL': (-42, -14, 0), 'butR': (-42, 14, 0), 'dizL': (62, 0, 0), 'dizR': (62, 0, 0), 'ayL': (-20, 0, 0), 'ayR': (-20, 0, 0), 'kolL': (-22, -30, 0), 'kolR': (-22, 30, 0), 'dirL': (-48, 0, 0), 'dirR': (-48, 0, 0)}
+H2 = {**HAZIR, 'butL': (-48, -14, 0), 'butR': (-48, 14, 0), 'dizL': (72, 0, 0), 'dizR': (72, 0, 0), 'ayL': (-24, 0, 0), 'ayR': (-24, 0, 0)}
+elle('kaleci', T0, [(0, HAZIR), (.6, H2), (1.2, HAZIR)], 6); BOS = {}
+elle('kafa', T0, [(0, {'bel': (12, 0, 0), 'butL': (-35, 0, 0), 'butR': (-35, 0, 0), 'dizL': (60, 0, 0), 'dizR': (60, 0, 0), 'ayL': (-25, 0, 0), 'ayR': (-25, 0, 0), 'kolL': (35, -10, 0), 'kolR': (35, 10, 0), 'dirL': (-40, 0, 0), 'dirR': (-40, 0, 0)}),
+    (.2, {'ust': (-6, 0, 0), 'bel': (-14, 0, 0), 'sirt': (-16, 0, 0), 'boyun': (-18, 0, 0), 'butL': (22, 0, 0), 'butR': (-10, 0, 0), 'dizL': (55, 0, 0), 'dizR': (45, 0, 0), 'ayL': (35, 0, 0), 'ayR': (35, 0, 0), 'kolL': (-55, -45, 0), 'kolR': (-55, 45, 0), 'dirL': (-55, 0, 0), 'dirR': (-55, 0, 0), 'z': .5}),
+    (.32, {'ust': (6, 0, 0), 'bel': (20, 0, 0), 'sirt': (16, 0, 0), 'boyun': (22, 0, 0), 'butL': (-18, 0, 0), 'butR': (-26, 0, 0), 'dizL': (40, 0, 0), 'dizR': (35, 0, 0), 'ayL': (35, 0, 0), 'ayR': (35, 0, 0), 'kolL': (25, -45, 0), 'kolR': (25, 45, 0), 'dirL': (-70, 0, 0), 'dirR': (-70, 0, 0), 'z': .55}),
+    (.58, {'bel': (22, 0, 0), 'sirt': (8, 0, 0), 'butL': (-48, 0, 0), 'butR': (-48, 0, 0), 'dizL': (72, 0, 0), 'dizR': (72, 0, 0), 'ayL': (-24, 0, 0), 'ayR': (-24, 0, 0), 'kolL': (-10, -35, 0), 'kolR': (-10, 35, 0), 'dirL': (-40, 0, 0), 'dirR': (-40, 0, 0)}), (.85, BOS)])
+YER_ = {'ust': (88, 0, 0), 'bel': (-8, 0, 0), 'boyun': (-35, 0, 0), 'kolL': (-120, -30, 0), 'kolR': (-120, 30, 0), 'dirL': (-60, 0, 0), 'dirR': (-60, 0, 0), 'dizL': (15, 0, 0), 'dizR': (30, 0, 0), 'ayL': (50, 0, 0), 'ayR': (50, 0, 0)}
+DIZ_ = {'ust': (20, 0, 0), 'bel': (15, 0, 0), 'butL': (-95, 0, 0), 'dizL': (95, 0, 0), 'ayL': (-15, 0, 0), 'butR': (-10, 0, 0), 'dizR': (100, 0, 0), 'ayR': (30, 0, 0), 'kolL': (-30, 0, 0), 'kolR': (-40, 0, 0)}
+elle('ucankafa', T0, [(0, {'ust': (20, 0, 0), 'butL': (-50, 0, 0), 'dizL': (60, 0, 0), 'butR': (15, 0, 0), 'dizR': (20, 0, 0), 'kolL': (-30, 0, 0), 'kolR': (-30, 0, 0)}),
+    (.24, {'ust': (76, 0, 0), 'bel': (-14, 0, 0), 'boyun': (-32, 0, 0), 'kolL': (-60, -65, 0), 'kolR': (-60, 65, 0), 'dirL': (-30, 0, 0), 'dirR': (-30, 0, 0), 'butL': (12, 0, 0), 'butR': (20, 0, 0), 'dizL': (25, 0, 0), 'dizR': (45, 0, 0), 'ayL': (45, 0, 0), 'ayR': (45, 0, 0), 'z': .62}), (.5, YER_), (1.05, YER_), (1.35, DIZ_), (1.6, BOS)])
+elle('vole', T0, [(0, {'butR': (25, 10, 0), 'dizR': (55, 0, 0), 'kolL': (-40, -45, 0), 'kolR': (20, 45, 0)}),
+    (.18, {'ust': (-6, 24, 20), 'butR': (30, 40, 0), 'dizR': (105, 0, 0), 'ayR': (35, 0, 0), 'butL': (-12, 0, 0), 'dizL': (22, 0, 0), 'ayL': (-10, 0, 0), 'kolL': (-50, -70, 0), 'kolR': (15, 70, 0), 'dirL': (-30, 0, 0), 'dirR': (-30, 0, 0)}),
+    (.31, {'ust': (-8, 40, -10), 'sirt': (12, 0, 0), 'butR': (-62, 38, 0), 'dizR': (12, 0, 0), 'ayR': (40, 0, 0), 'butL': (-10, 10, 0), 'dizL': (20, 0, 0), 'kolL': (10, -80, 0), 'kolR': (-30, 80, 0), 'z': .06}),
+    (.52, {'ust': (0, 24, -50), 'sirt': (16, 0, 0), 'butR': (-85, 10, 0), 'dizR': (40, 0, 0), 'ayR': (30, 0, 0), 'dizL': (25, 0, 0), 'butL': (-14, 0, 0), 'kolL': (25, -60, 0), 'kolR': (-55, 40, 0)}), (.8, {'ust': (0, 0, -30), 'butR': (-15, 0, 0), 'dizR': (15, 0, 0)}), (1.1, BOS)])
+SIRT = {'ust': (-84, 0, 0), 'bel': (10, 0, 0), 'boyun': (25, 0, 0), 'kolL': (40, -50, 0), 'kolR': (40, 50, 0), 'butL': (-50, 0, 0), 'dizL': (85, 0, 0), 'butR': (-30, 0, 0), 'dizR': (50, 0, 0)}
+elle('rovesata', T0, [(0, {'ust': (-15, 0, 0), 'butL': (-50, 0, 0), 'dizL': (70, 0, 0), 'kolL': (-70, -40, 0), 'kolR': (-70, 40, 0)}),
+    (.24, {'ust': (-62, 0, 0), 'boyun': (15, 0, 0), 'butL': (-95, 0, 0), 'dizL': (70, 0, 0), 'butR': (0, 0, 0), 'dizR': (60, 0, 0), 'ayR': (30, 0, 0), 'kolL': (20, -75, 0), 'kolR': (20, 75, 0), 'z': .55}),
+    (.42, {'ust': (-98, 0, 0), 'boyun': (22, 0, 0), 'butL': (-35, 0, 0), 'dizL': (75, 0, 0), 'butR': (-92, 0, 0), 'dizR': (6, 0, 0), 'ayR': (35, 0, 0), 'kolL': (35, -80, 0), 'kolR': (35, 80, 0), 'z': .85}),
+    (.62, {'ust': (-96, 0, 0), 'boyun': (28, 0, 0), 'butL': (-60, 0, 0), 'dizL': (70, 0, 0), 'butR': (-70, 0, 0), 'dizR': (40, 0, 0), 'kolL': (55, -45, 0), 'kolR': (55, 45, 0), 'z': .25}), (.78, SIRT), (1.15, SIRT), (1.45, {'ust': (-20, 0, 0), 'bel': (35, 0, 0), 'butL': (-105, 0, 0), 'dizL': (125, 0, 0), 'butR': (-95, 0, 0), 'dizR': (120, 0, 0), 'kolL': (30, -10, 0), 'kolR': (30, 10, 0)}), (1.75, BOS)])
+def dalis(y):   # y = 1: kendi soluna
+    L, R = ('L', 'R') if y > 0 else ('R', 'L'); v = lambda a, b=0, c=0: (a, b * y, c * y)
+    UC = {'ust': v(10, 78), 'bel': v(0, 6), 'kol' + L: v(-160, 0, 0), 'kol' + R: v(-150, 0, 0), 'dir' + L: v(-6), 'dir' + R: v(-12), 'but' + L: v(-14), 'diz' + L: v(35), 'but' + R: v(-60), 'diz' + R: v(70), 'ayL': (30, 0, 0), 'ayR': (30, 0, 0)}
+    return [(0, HAZIR), (.12, {**H2, 'ust': v(8, 26), 'kol' + L: v(-70, -20), 'kol' + R: v(-70)}), (.34, {**UC, 'z': .55}), (.6, {**UC, 'ust': v(14, 90)}), (1, {**UC, 'ust': v(18, 90), 'kol' + L: v(-120), 'kol' + R: v(-100), 'dir' + R: v(-40), 'dir' + L: v(-40)}), (1.3, DIZ_), (1.6, HAZIR)]
+CK = {'bel': (16, 0, 0), 'butL': (-38, 0, 0), 'butR': (-38, 0, 0), 'dizL': (62, 0, 0), 'dizR': (62, 0, 0), 'ayL': (-24, 0, 0), 'ayR': (-24, 0, 0)}; HV = {'bel': (-10, 0, 0), 'boyun': (-14, 0, 0), 'butL': (14, 0, 0), 'butR': (-22, 0, 0), 'dizL': (50, 0, 0), 'dizR': (52, 0, 0), 'ayL': (30, 0, 0), 'ayR': (30, 0, 0), 'z': .38}
+IKI = lambda a, b: {'kolL': (a, -24, 0), 'kolR': (a, 24, 0), 'dirL': (b, 0, 0), 'dirR': (b, 0, 0)}; YUM = lambda a, b: {'kolL': (10, -22, 0), 'dirL': (-85, 0, 0), 'kolR': (a, 14, 0), 'dirR': (b, 0, 0)}
+elle('sevin1', T0, [(0, {**CK, **YUM(-20, -90)}), (.25, {**HV, **YUM(-165, -25)}), (.52, {**CK, **YUM(-70, -110)}), (.78, {**HV, **YUM(-168, -20)}), (1.05, {**CK, **YUM(-60, -110)}), (1.35, {'bel': (-8, 0, 0), 'boyun': (-12, 0, 0), **IKI(-150, -12)}), (1.9, {'bel': (-10, 0, 0), 'boyun': (-16, 0, 0), **IKI(-158, -18)}), (2.4, {'bel': (6, 0, 0), **YUM(-80, -115)}), (2.65, {'bel': (14, 0, 0), **YUM(-40, -100)}), (2.9, {'bel': (4, 0, 0), **YUM(-85, -115)}), (3.4, BOS)])
+elle('sevin2', T0, [(0, {**CK, **IKI(-60, -60)}), (.26, {**HV, **IKI(-160, -15)}), (.54, {**CK, **IKI(-120, -30)}), (.8, {**HV, **IKI(-165, -10)}), (1.08, {**CK, **IKI(-120, -30)}), (1.34, {**HV, **IKI(-160, -15)}), (1.65, {'bel': (4, 0, 0), **IKI(-140, -25)}), (1.95, {'bel': (10, 0, 0), 'kolL': (-75, -20, 20), 'kolR': (-75, 20, -20), 'dirL': (-40, 0, 25), 'dirR': (-40, 0, -25)}), (2.15, {'bel': (8, 0, 0), 'kolL': (-75, -45, 0), 'kolR': (-75, 45, 0), 'dirL': (-40, 0, 0), 'dirR': (-40, 0, 0)}), (2.35, {'bel': (10, 0, 0), 'kolL': (-75, -20, 20), 'kolR': (-75, 20, -20), 'dirL': (-40, 0, 25), 'dirR': (-40, 0, -25)}), (2.55, {'bel': (8, 0, 0), 'kolL': (-75, -45, 0), 'kolR': (-75, 45, 0), 'dirL': (-40, 0, 0), 'dirR': (-40, 0, 0)}), (3, BOS)])
+elle('dalL', T0, dalis(1)); elle('dalR', T0, dalis(-1))
+KA = {'ust': (-58, -14, 0), 'bel': (26, 0, 0), 'boyun': (20, 0, 0), 'butR': (-22, 0, 0), 'dizR': (6, 0, 0), 'ayR': (-10, 0, 0), 'butL': (-62, -20, 0), 'dizL': (115, 0, 0), 'kolL': (55, -40, 0), 'dirL': (-10, 0, 0), 'kolR': (-10, 60, 0)}
+elle('kayma', T0, [(0, {'bel': (15, 0, 0), 'butR': (-30, 0, 0), 'dizR': (40, 0, 0)}), (.2, KA), (.72, KA), (.95, {'ust': (0, 0, 0), 'bel': (20, 0, 0), 'butL': (-60, 0, 0), 'dizL': (125, 0, 0), 'butR': (-95, 0, 0), 'dizR': (90, 0, 0)}), (1.25, BOS)])
+YT = {'ust': (80, 25, 0), 'bel': (15, 0, 0), 'boyun': (-10, 0, 0), 'butL': (-70, 0, 0), 'dizL': (95, 0, 0), 'butR': (-45, 0, 0), 'dizR': (80, 0, 0), 'kolL': (-60, 0, 0), 'dirL': (-50, 0, 0), 'kolR': (-70, 0, 0), 'dirR': (-40, 0, 0)}
+elle('yat', T0, [(0, {'ust': (15, 0, 0), 'butL': (-30, 0, 0), 'dizL': (70, 0, 0)}), (.3, {'ust': (68, 0, 0), 'boyun': (-25, 0, 0), 'kolL': (-95, -15, 0), 'kolR': (-95, 15, 0), 'dirL': (-30, 0, 0), 'dirR': (-30, 0, 0), 'dizL': (50, 0, 0), 'dizR': (30, 0, 0)}), (.6, YT), (1.25, {**YT, 'butL': (-85, 0, 0)}), (1.65, DIZ_), (2, BOS)])
+ELB = {'bel': (14, 0, 0), 'sirt': (10, 0, 0), 'boyun': (18, 0, 0), 'kolL': (-120, -38, 0), 'kolR': (-120, 38, 0), 'dirL': (-120, 25, 0), 'dirR': (-120, -25, 0)}
+elle('uzul', T0, [(0, BOS), (.35, ELB), (1.3, {**ELB, 'bel': (26, 0, 0)}), (1.7, BOS)], 3)
+for t in rig.animation_data.nla_tracks: t.mute = False
+for x in bpy.data.objects: x.select_set(x in (rig, y))
+bpy.ops.export_scene.gltf(filepath=CIK, export_format='GLB', use_selection=True, export_animation_mode='NLA_TRACKS', export_force_sampling=False, export_optimize_animation_size=True, export_morph=False, export_materials='NONE' if not ON else 'EXPORT')
+import os; print('GLB', os.path.getsize(CIK))
+if ON:
+    for t in rig.animation_data.nla_tracks: t.mute = True
+    sc = bpy.context.scene; sc.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in sc.render.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
+    KR = [('kosH', 0), ('kosH', 5), ('kosO', 3), ('kosY', 0), ('yuru', 0), ('dur', 9), ('kaleci', 0), ('vur', 4), ('vur', 12), ('vur', 20), ('pas', 10), ('sevin1', 23), ('sevin1', 50), ('sevin2', 24), ('kafa', 6), ('kafa', 10), ('ucankafa', 7), ('ucankafa', 20), ('vole', 5), ('vole', 9), ('vole', 15), ('rovesata', 7), ('rovesata', 13), ('rovesata', 28), ('dalL', 4), ('dalL', 10), ('dalR', 18), ('kayma', 12), ('yat', 9), ('yat', 26), ('uzul', 18), ('uzul', 30)]; NS = 8
+    for i, (a, f) in enumerate(KR):
+        rig.animation_data.action = AC[a]
+        if hasattr(rig.animation_data, 'action_slot') and AC[a].slots: rig.animation_data.action_slot = AC[a].slots[0]
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); k = bpy.data.meshes.new_from_object(y.evaluated_get(dg)); z = bpy.data.objects.new('k', k); bpy.context.collection.objects.link(z); z.matrix_world = Matrix.Translation(((i % NS) * 2.2, (i // NS) * 5, 0)) @ Matrix.Rotation(-.9, 4, 'Z') @ y.matrix_world
+    y.hide_render = True; bpy.ops.mesh.primitive_plane_add(size=60); g = bpy.data.materials.new('c'); g.use_nodes = True; [x for x in g.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0].inputs['Base Color'].default_value = (.05, .2, .06, 1); bpy.context.object.data.materials.append(g)
+    c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); bpy.context.collection.objects.link(c); c.data.type = 'ORTHO'; c.data.ortho_scale = 18.5; c.location = (7.7, -20, 20.5); c.rotation_euler = (math.radians(56), 0, 0); sc.camera = c
+    l = bpy.data.objects.new('l', bpy.data.lights.new('l', 'SUN')); l.data.energy = 4; l.rotation_euler = (.7, .3, .4); bpy.context.collection.objects.link(l); w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.5, .6, .8, 1)
+    sc.view_settings.view_transform = 'Standard'; sc.render.resolution_x = 1600; sc.render.resolution_y = 1500; sc.render.filepath = ON; bpy.ops.render.render(write_still=True)

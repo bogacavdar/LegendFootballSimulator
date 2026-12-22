@@ -36,4 +36,5 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 4. Telefon genişliğinde (375 px) bak: yana taşma olmamalı, konsolda hata çıkmamalı.
 5. Değişen özelliği baştan sona oyna. Kariyerde bir sezonu bitirip sonraki yaza geç.
 6. Maç görüntüsü değiştiyse önce `node araclar/sahne_dene.js 2` (toplar için sonuna `toplar`), sonra tarayıcıda kafa, gol tekrarı ve görünüm değiştirmeyi izle.
+   Futbolcu ya da hareket değiştiyse `araclar/futbolcu3b/yap.py` ile modeli yeniden üret; sonuna bir png yolu yazınca bütün hareketlerin resmini de çizer.
 7. Eski modlardan birini de aç, bozulmadığını gör. Sekmeyi kapat.

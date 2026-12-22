@@ -42,6 +42,7 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 ## Kaynak ve lisans
 
 - Milli takım eleme grupları: [international_results](https://github.com/martj42/international_results), CC0
+- Üç boyutlu maç: [three.js](https://threejs.org) (MIT), [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) hareketleri (MIT), [CMU hareket kayıtları](http://mocap.cs.cmu.edu), MakeHuman gövdesi (CC0). Ayrıntı `oyun/uc/LISANSLAR.txt`
 - Kimlik, kulüp ve kariyer bilgileri: [Wikidata](https://www.wikidata.org), CC0
 - Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/`, `oyun/havuz/`, `oyun/sezon/` ve `oyun/kart/` klasörleri de CC BY-SA 4.0 ile paylaşılır
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı

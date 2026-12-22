@@ -93,11 +93,14 @@ Giderler: maaşlar, transfer, gözlemci ekibi, tazminat, tesis yatırımı, stat
 ### Yardımcı antrenör
 `oyun/yardimci.js`. `rapor` maç öncesi cümleleri ve tek dokunuşla uygulanan planı verir, `izle` maçta gerçekten olanlardan not çıkarır (kanat, yorgunluk, rakibin anlayışı, değişikliğin etkisi). Motorda taktik etkisi değişirse `araclar/plan_dene.js` ile yeniden ölç, öğüt yalan söylemesin.
 
+### Tarihi nasıl değiştirdin?
+Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büyük iş, değişen şampiyonlar, sana gelen oyuncuların katkısı, ligdeki sürprizler. Verisi olmayan karşılaştırma yazılmaz.
+
 ### Başarımlar ve rekorlar
 `oyun/basari.js`. Başarımlar kariyerler arasında kalır (`lfs-bas`), yenisi için `B` tablosuna satır eklemek yeter. Rekorlar kariyere aittir.
 
 ### Transfer
-- Yazın ve sezon ortasında açıktır.
+- Yaz dönemi ligin ilk 5 haftasında da sürer, ara dönem sezon ortasında bir haftadır.
 - Önce kulüple bedel, sonra oyuncuyla maaş ve süre. Üç ret görüşmeyi bitirir.
 - Oyuncunun isteği: menajer itibarı, takımın gücü, ilk 11 şansı.
 - Kadro 15 ile 32 kişi arasındadır, en az bir kaleci bulunur.

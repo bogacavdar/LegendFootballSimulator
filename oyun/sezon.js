@@ -9,7 +9,7 @@ const SATIS = .6;
 const fiyat = ov => { const p = 25 * Math.exp((ov - 80) * .115); return p < 10 ? Math.max(.1, Math.round(p * 10) / 10) : Math.round(p); };
 const para = v => v.toLocaleString('tr', { maximumFractionDigits: v < 10 ? 1 : 0 }) + ' M €';
 const durum = () => ({ k: 100, m: 55, sk: 0, cz: 0, sr: 0, o: 0, g: 0, a: 0, n: 0 });
-function takim(t) { const L = t.L.map(M.oyuncu), o = M.otoDiz(L); return { anlayis: 0, pas: 1, pres: 1, sert: 1, insan: null, ...t, diz: t.diz || o.diz, ilk: t.ilk || o.ilk, d: t.L.map(durum), guc: M.guc(L, t.ilk || o.ilk, t.diz || o.diz) }; }
+function takim(t) { const L = t.L.map(M.oyuncu), o = M.otoDiz(L); return { anlayis: 0, pas: 1, pres: 1, sert: 1, yon: 0, terc: 0, insan: null, ...t, diz: t.diz || o.diz, ilk: t.ilk || o.ilk, d: t.L.map(durum), guc: M.guc(L, t.ilk || o.ilk, t.diz || o.diz) }; }
 
 /* ---------- fikstür ---------- */
 /* Ligler. kod: [ad, ülke, yerel kupa, { ust: yükselinen lig, tak: tek takvim yılında oynanan yıllar, avr: 0 ise Avrupa kupası yok, eski: [yıl, o yıla kadarki ad] }] */
@@ -65,31 +65,34 @@ function gruptanCik(c) {
 
 /* ---------- maç hazırlığı ---------- */
 /* Oynayabilecekler. Kadro çok azalırsa en hafif sakat iğneyle döner; kaleci hiç kalmazsa kaleci de öyle. */
-function hazir(t) {
-  const u = () => t.L.map((_, i) => i).filter(i => !t.d[i].st && !t.d[i].sk && !t.d[i].cz), kl = i => t.L[i][2].includes('KL');
-  const don = f => { const s = t.L.map((_, i) => i).filter(i => !t.d[i].st && (t.d[i].sk || t.d[i].cz) && f(i)).sort((a, b) => (t.d[a].cz * 20 + t.d[a].sk) - (t.d[b].cz * 20 + t.d[b].sk))[0]; if (s == null) return false; const d = t.d[s]; if (d.sk) d.k = Math.min(d.k, 60); d.sk = d.cz = 0; return true; };
+/* Kart cezası hangi yarışmada görüldüyse orada çekilir. Kariyerde lig ve kupalar aynı oyuncu kaydını paylaşır, kupaların cezası d.kc içinde durur */
+const cezaK = (c, d) => c && c.kar && c.tip === 'kupa' ? (d.kc && d.kc[c.ad]) || { cz: 0, sr: 0 } : d;
+function hazir(t, c) {
+  const u = () => t.L.map((_, i) => i).filter(i => !t.d[i].st && !t.d[i].sk && !cezaK(c, t.d[i]).cz), kl = i => t.L[i][2].includes('KL');
+  const don = f => { const s = t.L.map((_, i) => i).filter(i => !t.d[i].st && (t.d[i].sk || cezaK(c, t.d[i]).cz) && f(i)).sort((a, b) => (cezaK(c, t.d[a]).cz * 20 + t.d[a].sk) - (cezaK(c, t.d[b]).cz * 20 + t.d[b].sk))[0]; if (s == null) return false; const d = t.d[s]; if (d.sk) d.k = Math.min(d.k, 60); d.sk = cezaK(c, d).cz = 0; return true; };
   if (!u().some(kl)) don(kl); while (u().length < Math.min(13, t.d.filter(d => !d.st).length) && don(() => true)); return u();
 }
 function kadro(c, ti, ev) {
-  const t = c.takimlar[ti], id = hazir(t), oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && (c.tip === 'lig' || c.kar && !c.tur[c.i].notr) ? 4 + (t.sey || 0) : 0), 15, 92) }; });
+  const t = c.takimlar[ti], id = hazir(t, c), oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && (c.tip === 'lig' || c.kar && !c.tur[c.i].notr) ? 4 + (t.sey || 0) : 0), 15, 92) }; });
   let diz = t.diz, ilk; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
   if (t.insan == null) { const o = M.otoDiz(yor); diz = o.diz; ilk = o.ilk; }
   else { ilk = t.ilk.map(i => id.indexOf(i)); const S = M.DIZ[diz]; ilk.forEach((i, k) => { if (i >= 0) return; let e = -1, v = -1; yor.forEach((o, j) => { if (ilk.includes(j)) return; const p = o.ov * M.uyum(S[k].m, o); if (p > v) { v = p; e = j; } }); ilk[k] = e; }); }
-  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert };
+  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, mark: -1 };
 }
 /* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil) */
-function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert']) t[a] = K[a]; }
+function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K[a]; }
 
 /* ---------- maç sonucu ---------- */
 function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fikstür satırı
   const g = mac.tk.map(t => t.gol), haber = [], kk = c.kar && c.tip === 'kupa', donme = c.tip === 'lig' ? .85 : kk ? .75 : .7, sinir = c.tip === 'lig' || kk ? 4 : 2;
   KS.forEach((K, n) => { const t = c.takimlar[K.ti], f = g[n] - g[1 - n], z = mac.kazanan < 0 ? 0 : mac.kazanan === n ? 1 : -1;
     if (t.btc) t.para = +(t.para + t.btc * (z > 0 ? (c.tip === 'lig' ? .015 : .03) : z ? 0 : (c.tip === 'lig' ? .005 : .01))).toFixed(1);
-    t.d.forEach(d => { if (d.sk) d.sk--; if (d.cz) d.cz--; });
+    t.d.forEach(d => { const q = cezaK(c, d); if (d.sk) d.sk--; if (q.cz) q.cz--; });
     const oyn = new Set(); mac.tk[n].L.forEach(o => { const d = t.d[o.asil]; if (!o.dk && !o.kirmizi) return; oyn.add(o.asil); if (kk) { d.ko = (d.ko || 0) + 1; d.kg = (d.kg || 0) + o.gol; d.ka = (d.ka || 0) + o.asist; } else { d.o++; d.g += o.gol; d.a += o.asist; d.n += o.not; } d.k = o.kond; d.m = o.mor;
-      if (o.kirmizi) { d.cz = o.sari >= 2 ? 1 : 2; haber.push([K.ti, `${o.ad} kırmızı kart gördü, ${d.cz} maç cezalı.`]); }
-      else if (o.sari) { d.sr += o.sari; if (d.sr >= sinir) { d.sr = 0; d.cz = 1; haber.push([K.ti, `${o.ad} sarı kart sınırını doldurdu, 1 maç cezalı.`]); } }
-      if (o.sakat) { const r = R(); d.sk = r < .5 ? 1 + Math.floor(R() * 2) : r < .85 ? 3 + Math.floor(R() * 3) : 6 + Math.floor(R() * 5); haber.push([K.ti, `${o.ad} sakatlandı, ${d.sk} maç yok.`]); } });
+      if (o.kirmizi || o.sari) { const q = kk ? (d.kc ??= {})[c.ad] ??= { cz: 0, sr: 0 } : d, yr = kk ? ` Cezasını ${c.ad} maçlarında çekecek.` : '';
+        if (o.kirmizi) { q.cz = o.sari >= 2 ? 1 : 2; haber.push([K.ti, `${o.ad} kırmızı kart gördü, ${q.cz} maç cezalı.${yr}`]); }
+        else { q.sr += o.sari; if (q.sr >= sinir) { q.sr = 0; q.cz = 1; haber.push([K.ti, `${o.ad} sarı kart sınırını doldurdu, 1 maç cezalı.${yr}`]); } } }
+      if (o.sakat) { const r = R(); d.sk = r < .5 ? 1 + Math.floor(R() * 2) : r < .85 ? 3 + Math.floor(R() * 3) : 6 + Math.floor(R() * 5); const kal = o.sahada; if (kal) d.sk += 1 + Math.floor(R() * 3); haber.push([K.ti, `${o.ad} sakatlandı, ${d.sk} maç yok.${kal ? ' Sakat sakat oynadığı için iyileşmesi uzadı.' : ''}`]); } });
     t.d.forEach((d, i) => { const fz = t.L[i][5][5], ys = t.L[i][3]; d.k = Math.round(kis(d.k + (100 - d.k) * kis(donme + (fz - 70) * .002 - Math.max(0, ys - 30) * .008, .45, .95), 20, 100));
       d.m = Math.round(kis(55 + (d.m - 55) * (oyn.has(i) ? .6 : .85) + z * (eleme ? 6 : 4) + (Math.abs(f) > 2 ? Math.sign(f) * 3 : 0) - (oyn.has(i) ? 0 : 1), 22, 88)); }); });
   const ters = KS[0].ti !== m[0], y = a => ters ? [a[1], a[0]] : a, p = mac.penalti ? y(mac.penalti.g) : [null, null];

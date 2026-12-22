@@ -166,9 +166,11 @@ Bu kez görüntüye bakmadı, 1999-2000 Fenerbahçe kariyerini 94 komutla oynad�
 
 | Eleştiri | Durum |
 | --- | --- |
-| Canlı maçta yazı ile görüntü uyuşmuyor | Aday, en önemli |
-| Yardımcının öğüdünün taktikte karşılığı yok (hücum yönü, yakın markaj) | Aday |
-| Telefonda oyuncu değiştirmek ve kadroyu okumak zor | Aday |
-| Yaz dönemi tek maçta kapanıyor, ilk 4-5 haftaya yayılmalı | Aday |
-| Tarihi nasıl değiştirdin özeti yok | Aday |
-| Hatalar: kupa cezası ligde çekiliyor, sözleşme bitiş yılı, gol tekrarında kamera, maç ekranı yukarıdan başlamıyor, sakat oyuncu oynamaya devam ediyor, eski yardımcı mesajı ekranda kalıyor | Aday |
+| Canlı maçta yazı ile görüntü uyuşmuyor | Yapıldı (0.19.0) |
+| Yardımcının öğüdünün taktikte karşılığı yok (hücum yönü, yakın markaj) | Yapıldı (0.19.0) |
+| Telefonda oyuncu değiştirmek ve kadroyu okumak zor | Yapıldı (0.19.0) |
+| Yaz dönemi tek maçta kapanıyor, ilk 4-5 haftaya yayılmalı | Yapıldı (0.19.0), ligin ilk 5 haftası |
+| Tarihi nasıl değiştirdin özeti yok | Yapıldı (0.19.0), Kulüp sekmesi |
+| Hatalar: kupa cezası ligde çekiliyor, sözleşme bitiş yılı, gol tekrarında kamera, maç ekranı yukarıdan başlamıyor, sakat oyuncu oynamaya devam ediyor, eski yardımcı mesajı ekranda kalıyor | Yapıldı (0.19.0) |
+| Devre arası ve transfer cevaplarında doğru şık belli | Aday |
+| Ceza sahasında toplar üst üste biniyor | Aday |

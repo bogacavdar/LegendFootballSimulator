@@ -147,3 +147,11 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 .yrp ul{list-style:none;padding:0}.yrp li{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid #223055}.yrp li:first-child{border-top:0}.yrp li button{margin:0;flex:none;max-width:45%}
 .trs{margin-bottom:12px;padding:10px 12px;background:var(--panel2);border-radius:8px}.trs>div{max-width:460px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;margin-top:8px}.trs>div b,.trs>div small{text-align:right}.trs small{color:var(--soluk)}
 @media(max-width:560px){.trf{grid-template-columns:minmax(0,1fr) auto}.trf input{grid-column:1/-1}.trb button{flex:1;padding-inline:6px;font-size:15px}}
+
+/* 0.19: yedek önerisi altta sabit durur, telefonda oyuncu listesi sade */
+.one{position:sticky;bottom:0;z-index:3;margin-top:12px;padding:10px 12px;background:#1b2747;border-top:2px solid var(--vurgu);display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.one p{flex:1 0 calc(100% - 60px);margin:0;align-self:center}.one button{flex:1 1 90px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:8px 10px;text-align:left}.one button span{font-size:13px;color:var(--soluk)}.one .kpk{flex:0 0 auto;align-items:center;justify-content:center;padding:4px 12px}
+.ayr{margin:0 0 12px}.ayr summary{cursor:pointer;padding:6px 0;color:var(--soluk)}.ayr .ayar{margin-top:6px}.tmb{display:none}
+@media(max-width:860px){.tmb{display:block;width:100%;margin:8px 0}.kay.gzl{display:none}.gt{display:none}.kay .tbl{font-size:14px}.kay .tbl td,.kay .tbl th{padding-left:4px;padding-right:4px}}
+.trz{margin-bottom:18px;padding:2px 14px 12px;border-left:3px solid var(--vurgu);background:#1b274766}.trz .hbr{margin:0}
+.yrd button{margin-left:6px;padding:5px 10px;border-color:var(--vurgu);color:var(--vurgu)}
+@media(max-width:560px){.kay .tbl td:nth-child(2){max-width:128px;overflow:hidden;text-overflow:ellipsis}}

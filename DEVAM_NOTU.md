@@ -30,6 +30,14 @@ Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de, Boğaç hepsini onayladı
 
 Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef Astra'dan 9/10. Ses sonraya bırakıldı.
 
+### Maç yazısı, yeni taktikler (0.19.0)
+
+- Ekrandaki skor, şut ve olaylar `fot()` ile hücum gösterildikten sonra güncellenir; motor bir hücum ileridedir. `gecis` yalnızca dakikayı verir, yazı göndermez.
+- Taktik alanları: `yon` (-1 sol, 1 sağ, 2 merkez), `terc` (1 orta, 2 ara pası), `mark` (rakip oyuncunun sırası, maça özel, saklanmaz). Etkileri oyuncuların yeteneğine bağlı, `araclar/ogut_dene.js bek|yildiz|tercih 3000 yuksek` ile ölçülür. Ölçüm: en iyi hücumcusu 10 güç önde olan rakibe markaj +0,05 puan, zayıf beke yüklenmek +0,02, güçlü beke yüklenmek -0,08; orta ve ara pası ortalamada başa baş, kafacısı ya da pasörü iyi olana yarar.
+- Yardımcı notu `{ m, ad, yap }` olabilir, düğme maçı durdurmadan taktiği değiştirir.
+- Kupa cezası `d.kc[kupa adı]` içinde, lig cezası `d.cz`. Okumak için `cezaK(c, d)`.
+- Yaz dönemi `YAZH` hafta. Yeni sözleşme `soz = K.y + yıl - 1`, uzatma bu sezonun üstüne eklenir.
+
 ### Üç boyutlu canlı görünüm (0.13.0)
 
 - `oyun/uc/sahne3b.js` çizer, hareket hâlâ `oyun/saha.js` ve `oyun/yonetmen.js`'te. Dosyalar yalnızca canlı görünüm açılınca iner (yaklaşık 1,7 MB). Açılamazsa saha.js'teki eski çizim sürer.

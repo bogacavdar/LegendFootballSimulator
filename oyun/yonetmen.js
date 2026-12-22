@@ -139,7 +139,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   async function gecis(h) {
     const S = h.adim, a = S[S.length - 1], b = S[0], DT = .32; mac.akt = null; sh.konuk = [b.o];
     if (olu) { if (YENI[b.tip]) await basla(S); else { olu = false; if (!sh.tasiyan() && !sh.ucuyor() && (topX() < 0 || topX() > 100 || topY() < 0 || topY() > 100)) await sh.kes(() => { sh.yerlestir(hedef(b.h, null, b.x, b.y)); sh.koy(b.x, b.y); sh.tasi(b.o); }, mac.tk[b.h].renk, mac.dakikaYazi(b.sn) + "'"); } }
-    ui.adim(a); if (sh.ucuyor()) { const k = sh.top.kim; sh.hedefle(hedef(k ? k.t : h.t, null, kis(sh.top.hx / 1.05, 8, 92), kis(sh.top.hy / .68, 6, 94)), k ? [[mac.tk[k.t].L[k.i], sh.top.hx / 1.05, sh.top.hy / .68, .6]] : []); gs.yas = 0; return bekle(DT); }
+    ui.adim({ sn: a.sn }); if (sh.ucuyor()) { const k = sh.top.kim; sh.hedefle(hedef(k ? k.t : h.t, null, kis(sh.top.hx / 1.05, 8, 92), kis(sh.top.hy / .68, 6, 94)), k ? [[mac.tk[k.t].L[k.i], sh.top.hx / 1.05, sh.top.hy / .68, .6]] : []); gs.yas = 0; return bekle(DT); }
     let v = vuran || sh.tasiyan(); const duruk = !!vuran, elde = sh.top.mod === 'el';
     if (!v) { let e = null, m = 1e9; for (const t of [0, 1]) for (const [o] of mac.sahadakiler(mac.tk[t])) { const d = sh.topaUzak(o); if (d < m) { m = d; e = o; } } sh.presYok = false; if (e) { sh.sur(e, topX(), topY(), 7.6); await sh.bekleK(() => { sh.sur(e, topX(), topY(), 7.6); return sh.topaUzak(e) < 1.3; }, 2500); sh.tasi(e); gs = { yas: 0, sur: R_(.4, 1), sah: 0 }; } return; }
     if (sh.yerde(v)) { sh.hedefle(hedef(v.t, null, kis(topX(), 20, 80), 50)); gs = { yas: 0, sur: R_(.6, 1.2), sah: 0 }; return bekle(DT); }
@@ -159,6 +159,6 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   const taciAt = async (v, x, y, tb, o, z = 0) => { sh.bak(v, x, y, .9); await bekle(.22); sh.poz(v, 'tac', 1.05); await bekle(.45); sh.ucur(x, y, tb * 1000, { kim: o, yay: .5 + tb * .5, z }); };
   /* kip 0: kısa özet (goller ve büyük fırsatlar, yaklaşık 4 dakika), 1: geniş özet, 2: tüm maç.
      Kısa özette önemsiz hücumların yarısı oynatılmaz, saat ilerler; top oyunda kalır */
-  let say = 0; const oynat = (h, kip = 0) => { if (kip === 2) return an(h, true); if (h.onem >= (kip ? 1 : 2)) { say = 0; return an(h); } if (!kip && !olu && say++ % 2) return null; return gecis(h); };
+  let say = 0; const oynat = (h, kip = 0) => { if (kip === 2) return an(h, true); if (h.onem >= (kip ? 1 : 2) || h.onem && olu && ['korner', 'serbest'].includes(h.adim[0].tip) && h.adim.some(a => a.vurus)) { say = 0; return an(h); } if (!kip && !olu && say++ % 2) return null; return gecis(h); };
   return { an, gecis, oynat };
 };

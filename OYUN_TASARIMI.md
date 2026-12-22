@@ -94,7 +94,7 @@ Giderler: maaşlar, transfer, gözlemci ekibi, tazminat, tesis yatırımı, stat
 `oyun/yardimci.js`. `rapor` maç öncesi cümleleri ve tek dokunuşla uygulanan planı verir, `izle` maçta gerçekten olanlardan not çıkarır (kanat, yorgunluk, rakibin anlayışı, değişikliğin etkisi). Motorda taktik etkisi değişirse `araclar/plan_dene.js` ile yeniden ölç, öğüt yalan söylemesin.
 
 ### Tarihi nasıl değiştirdin?
-Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büyük iş, değişen şampiyonlar, sana gelen oyuncuların katkısı, ligdeki sürprizler. Verisi olmayan karşılaştırma yazılmaz.
+Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büyük iş, değişen şampiyonlar, sana gelen oyuncuların katkısı, ligdeki sürprizler. Verisi olmayan karşılaştırma yazılmaz. Kazandığın kupalar, gerçekte kalmışken sattığın ya da gerçekte gitmişken tuttuğun oyuncular, senin elinde güçlenenler ve altyapıdan çıkan yıldız da yazılır. Aynı özet sezon sonunda da çıkar.
 
 ### Başarımlar ve rekorlar
 `oyun/basari.js`. Başarımlar kariyerler arasında kalır (`lfs-bas`), yenisi için `B` tablosuna satır eklemek yeter. Rekorlar kariyere aittir.
@@ -119,7 +119,7 @@ Bir oyuncu gerçek gücünün en çok 4 üstüne çıkar. 30 yaşından sonra bu
 Geleceğin yıldızını, hemen oynayacak birini ya da ucuz fırsatı arar. Tahmin, oyuncunun gerçek kariyerindeki sonraki 6 yıla dayanır. Büyük ekip daha sık rapor verir ve daha az yanılır.
 
 ### Taraftar
-Ruh hali sonuçlara, yıldız alım satımına ve bilet fiyatına göre değişir. Doluluğu, iç saha moralini ve yönetimin güvenini etkiler.
+Ruh hali sonuçlara, yıldız alım satımına ve bilet fiyatına göre değişir. Doluluğu, iç saha moralini ve yönetimin güvenini etkiler. Genel hava ile son maça tepki ayrı gösterilir: derbi, farklı skor ve kupa vedası tepkiyi belirler.
 
 ### Yönetim
 Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da takım küme düşerse görevden alınırsın ve başka kulüplerden teklif gelir. İtibar, gelecek teklifleri ve oyuncuların isteğini belirler.

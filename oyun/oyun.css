@@ -155,3 +155,10 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 .trz{margin-bottom:18px;padding:2px 14px 12px;border-left:3px solid var(--vurgu);background:#1b274766}.trz .hbr{margin:0}
 .yrd button{margin-left:6px;padding:5px 10px;border-color:var(--vurgu);color:var(--vurgu)}
 @media(max-width:560px){.kay .tbl td:nth-child(2){max-width:128px;overflow:hidden;text-overflow:ellipsis}}
+/* 0.20: telefonda düğmeler ve sekmeler ekranın altında sabit, kadro sahası daha uzun */
+.tcs{margin-bottom:16px;padding:10px 12px;border-left:3px solid var(--vurgu);background:var(--panel2);text-align:left}.tcs h3{font-size:16px;margin-bottom:4px}.tcs p{padding:4px 0;line-height:1.35}.kbar .cub{margin-top:5px}
+@media(max-width:560px){.saha{aspect-ratio:68/100}.oy b{width:32px;height:32px}
+.mkk{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--zemin);border-top:1px solid var(--cizgi);display:flex;flex-wrap:wrap;gap:6px}.macg .mkk .kum{margin:0;flex-wrap:nowrap;gap:6px}.macg .mkk .kum .ana{flex:1 1 auto;padding-inline:12px}.mkk .mkm{flex:1}.mkk .mkm button{padding:8px 6px;font-size:15px;white-space:nowrap}.mkk .mkm #dg{flex:0 0 40px}.mkk #dgr{order:-1;flex:1 0 100%}
+.sar:has(.mkk),.sar:has(.alt_){padding-bottom:84px}
+.sek.alt_{position:fixed;left:0;right:0;bottom:0;z-index:4;margin:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:var(--zemin);border-top:1px solid var(--cizgi);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:0}.sek.alt_ button{flex:1 0 auto;padding:6px 4px;font-size:13px;min-height:46px;border-bottom-color:transparent}.sek.alt_ .acik{border-bottom-color:var(--vurgu)}#ic{scroll-margin-top:12px}
+.son .tbl{font-size:14px}.son .tbl :is(td,th){padding-inline:3px}.son .tbl :is(td,th):is(:nth-child(1),:nth-child(5)){display:none}.son .tbl td:nth-child(2){white-space:normal}}

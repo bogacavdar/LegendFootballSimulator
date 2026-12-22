@@ -181,9 +181,16 @@ Fenerbahçe 1999-2000, yaklaşık 85 komut. Puan 7,6 (0.18.0'da 7,2). Fikir 9,5,
 
 | Eleştiri | Durum |
 | --- | --- |
-| İstatistik sekmesi üstteki şut sayısıyla uyuşmuyor (kodda doğrulandı: sekme motorun önden giden sayısını okuyor; dönen top iki şut sayılıyorsa ikisi birden yazılıyor) | Aday, ilk iş |
-| Şut hazırlığı, ayak top teması, kaleci tepkisi, son vuruşta kamera | Aday |
-| Taktik kararının sonucu görünmüyor (kanat, orta, markaj sayıları yardımcıdan gelsin) | Aday |
-| Telefonda kaleciye dokununca stoper seçiliyor, maç düğmeleri yer değiştiriyor, kariyer sekmeleri aşağıda | Aday |
-| Ağır derbi yenilgisinden sonra taraftar "Sakin" yazıyor; tarih özeti senin yaptıklarını öne çıkarmalı | Aday |
-| Gözlemci yazın "8 hafta sonra" diyor ama 2 haftada geliyor | Aday |
+| İstatistik sekmesi üstteki şut sayısıyla uyuşmuyor (kodda doğrulandı: sekme motorun önden giden sayısını okuyor; dönen top iki şut sayılıyorsa ikisi birden yazılıyor) | Yapıldı (0.20.0) |
+| Şut hazırlığı, ayak top teması, kaleci tepkisi, son vuruşta kamera | Yapıldı (0.20.0) |
+| Taktik kararının sonucu görünmüyor (kanat, orta, markaj sayıları yardımcıdan gelsin) | Yapıldı (0.20.0) |
+| Telefonda kaleciye dokununca stoper seçiliyor, maç düğmeleri yer değiştiriyor, kariyer sekmeleri aşağıda | Yapıldı (0.20.0) |
+| Ağır derbi yenilgisinden sonra taraftar "Sakin" yazıyor; tarih özeti senin yaptıklarını öne çıkarmalı | Yapıldı (0.20.0) |
+| Gözlemci yazın "8 hafta sonra" diyor ama 2 haftada geliyor | Yapıldı (0.20.0) |
+
+## 0.20.0 kararları (23.12.2026)
+
+- Taraftarın genel havası ile son maça tepkisi ayrıdır. Derbi, fark ve kupa vedası tepkiyi belirler, bir ila üç hafta sürer. Derbiler `kariyer.js` içindeki `DERBI` listesindedir.
+- "Orta aç" gerçekten orta açtırır (maç başına yaklaşık 4), ama puan ortalamasını değiştirmez.
+- Penaltıda kaleci hep bir köşe seçer, bazen yanlış köşeyi.
+- Telefonda maç düğmeleri ve kariyer sekmeleri ekranın altında sabittir.

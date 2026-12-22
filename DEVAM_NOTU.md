@@ -26,11 +26,18 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-0.19.0 Astra puanı 7,6. Sıradaki aday işler KARARLAR.md sonunda, ilk iş İstatistik sekmesinin görüntüyle eşlenmesi.
+0.20.0 yayında: Astra'nın 7,6 verdiği turdaki beş iş yapıldı. Sıradaki adım: Boğaç onaylarsa Astra yeniden oynar. Kalan adaylar: devre arasında doğru şıkkın belli olması, ceza sahasında üst üste binen toplar, gece ve yağmur, ses.
 
 Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de, Boğaç hepsini onayladı. Yapıldı: şut sayısı, maç süresi, topun görünürlüğü (0.17.0), transfer ekranı, yardımcı öğütleri, sezon içi tarih karşılaştırması (0.18.0). Kalan küçük notlar: açılış ekranında üst üste binen adlar, taktik ekranında kaleci forması. Gerçek telefonda akıcılık denenmedi.
 
 Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef Astra'dan 9/10. Ses sonraya bırakıldı.
+
+### Sayılar, taktik sonucu, taraftar tepkisi (0.20.0)
+
+- `mac.iz` açıkken motorun her adımı o anki istatistiği taşır; ekran yalnızca bunu okur (`ilerlet`, `fot`, `yazi` içinde `yanA`). Sekmeler motorun canlı sayısını doğrudan okumamalı.
+- Taktik sayaçları takımın `tac` alanında, cümleleri `YARDIMCI.sonuc` içinde.
+- `K.tep = {v, s, kal}`: son maç tepkisi, -3 ile 3 arası. `K.tar` genel havadır.
+- `tarihOzet` sattığın, tuttuğun, geliştirdiğin oyuncuları ve kazandığın kupaları gerçek kadrolarla karşılaştırır; sezon sonunda da görünür.
 
 ### Maç yazısı, yeni taktikler (0.19.0)
 

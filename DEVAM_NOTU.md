@@ -26,7 +26,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de. Sırayla: şut sayısı ve maç süresi, topun görünürlüğü, transfer ekranı, somut yardımcı öğütleri, sezon içi tarih karşılaştırması. Boğaç'ın onayı beklenir.
+Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de, Boğaç hepsini onayladı. Yapıldı: şut sayısı, maç süresi, topun görünürlüğü (0.17.0). Sırada: transfer ekranı, somut yardımcı öğütleri, sezon içi tarih karşılaştırması.
 
 Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef Astra'dan 9/10. Ses sonraya bırakıldı.
 
@@ -38,6 +38,14 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - three.js dosya adları değiştirilmez: `three.module.js` içeriden `three.core.js` ister.
 - Yüzler: Rocketbox kafaları gövdeye takılır (`kafa03/07/08/13/20`), dokusu `oyun/uc/kafa.webp`, üreten `araclar/futbolcu3b/kafa_doku.py`. Kafa, ten, saç rengi ve sakal `yuzSec` içinde oyuncunun adından seçilir.
 - Sıradaki fikirler: gece maçı, yağmur.
+
+### Top ve hareket (0.17.0)
+
+- Şut ayarları tek yerde: motor.js `SAV` (`on`, `cs` savunma; `xg`, `kt` kurtarış, `dr` direk, `blk` blok).
+- `yonetmen.js` `oynat(h, kip)`: 0 kısa özet (`onem >= 2`, önemsiz hücumların yarısı atlanır), 1 geniş, 2 tüm maç. Seçim `lfs-ozet` kaydında.
+- Sahipsiz topa `topla` ile oyuncu koşar. `sh.tasi` uzaktaki topu ayağa çekmez. Duran topta `sh.yeniTop`.
+- `sahne_dene.js` "hayali itme", "mıknatıs" ve "kaleyi görünce" satırları bu hataları sayar; ilk ikisi maç başına 1'in altında kalmalı.
+- Canlı görünümde gövde yatması, baş izlemesi ve yan adım `sahne3b.js` `Oyuncu.kur` içinde.
 
 ### Oyun aklı ve karşı karşıya (0.16.0)
 

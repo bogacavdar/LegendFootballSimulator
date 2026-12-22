@@ -107,14 +107,14 @@ Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0,
 
 ## Astra değerlendirmesi (22.12.2026, sürüm 0.16.0)
 
-Puan 7,8 (0.10.0'da 7,4). Fikir 9,5, uzun süre oynatma 8,5, derinlik 8,2, menajerlik hissi 7,9, maç izleme 7,2, arayüz 6,3. Eski puan Astra'ya söylenmedi. Hedef 9. Aşağıdakiler öneridir, henüz yapılmadı.
+Puan 7,8 (0.10.0'da 7,4). Fikir 9,5, uzun süre oynatma 8,5, derinlik 8,2, menajerlik hissi 7,9, maç izleme 7,2, arayüz 6,3. Eski puan Astra'ya söylenmedi. Hedef 9. Boğaç 23.12.2026'da sırayla yapılmasını onayladı.
 
 | Eleştiri | Durum |
 | --- | --- |
 | Küçük takımın devi yenmesi %1'in altında | Boğaç'ın kararı, değişmez. Yalnızca uç farklar için |
-| Şut (35), isabet (14,5) ve direk (1,6) fazla. Hedef 23-28 şut, 8-11 isabet, 0,4-0,7 direk | Aday. Direk sayısı Boğaç'ın isteğiyle artmıştı, düşürmeden önce sorulur |
-| Önemli anlar 7-8 dakika uzun, 3-4 dakika varsayılan olmalı | Aday |
-| Top zor seçiliyor, canlı görünümde oyuncular telefonda küçük | Aday |
+| Şut (35), isabet (14,5) ve direk (1,6) fazla. Hedef 23-28 şut, 8-11 isabet, 0,4-0,7 direk | 0.17.0: 27 şut, 10 isabet, 0,6 direk |
+| Önemli anlar 7-8 dakika uzun, 3-4 dakika varsayılan olmalı | 0.17.0: kısa özet varsayılan, geniş özet ve tüm maç seçilebilir |
+| Top zor seçiliyor, canlı görünümde oyuncular telefonda küçük | 0.17.0: büyük top ve iz, yakın kamera |
 | Transfer ekranı kalabalık (5,6), oyuncu listesi öne geçmeli | Aday |
 | Yardımcının öğütleri genel, rakibe ve maça özel olmalı | Aday |
 | Gerçek tarih karşılaştırması yalnızca sezon sonunda, sezon boyunca da görünmeli | Aday |
@@ -141,6 +141,10 @@ Puan 7,8 (0.10.0'da 7,4). Fikir 9,5, uzun süre oynatma 8,5, derinlik 8,2, menaj
 | 22.12.2026 | Boğaç: uzaktan ve çapraz şutlar kötü, çok taç oluyor, direkten dönen yok, kaleci yapay. Şutun yeri oyuncunun yeteneğine bağlandı, direk maç başına yaklaşık 1,4 oldu, taç 52'den 28'e indi |
 | 22.12.2026 | Taç sayısı gerçekten (yaklaşık 40) bilerek az tutulur, maç akıcı kalsın |
 | 22.12.2026 | Boğaç: kaleyi gören vurmalı, boşta arkadaş varsa pas vermeli, geriye ancak sıkışınca dönmeli. Her top falsolu gitmez, pas hatası olur, forvet kaleciyi çalımlayabilir ama her şut gol olmaz |
+| 23.12.2026 | Boğaç: direk arada olmalı, gerçekteki kadar. Yaklaşık iki maçta bir |
+| 23.12.2026 | Boğaç: top kimse dokunmadan hareket edemez. Yalnızca oyuncu, direk ya da kaleci yönünü değiştirir; oyun durunca yeni top gelir |
+| 23.12.2026 | Boğaç: kaleyle karşı karşıya kalan oyuncu şutunu çeker, geri dönmez |
+| 23.12.2026 | Boğaç: koşular ve görüntü yapay durmamalı. Gövde ivmeye yatar, baş topu izler, yavaşken yan adım ve geri geri yürüme vardır |
 | 22.12.2026 | "Resmi değildir" notu şimdilik eklenmez. Satış, reklam ya da mağaza gündeme gelirse isim hakları yayından önce yeniden konuşulur |
 
 ## Çalışma biçimi

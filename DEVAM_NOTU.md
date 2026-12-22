@@ -6,6 +6,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 - Kariyerin 1. adımı bitti ve yüklendi: transfer, sözleşme, sponsor, ödüller, antrenman, gözlemci, taraftar, yönetim hedefi, kovulma ve yeni iş.
 - Taktik dengesi ayarlandı: geride hücum, önde savunma işe yarıyor. Ölçüm `araclar/taktik_dene.js`.
+- Kadro seçmeden bütçe kaldırıldı, istenen yılın gerçek kadrosuyla oynama eklendi. Eski bütçeli kayıtlar çalışmaya devam eder (`t.btc`).
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Gerçek telefonda deneme yapılmadı.
 

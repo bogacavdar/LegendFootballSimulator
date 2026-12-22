@@ -12,7 +12,7 @@ const renkc = v => v >= 70 ? 'var(--iyi)' : v >= 50 ? 'var(--orta)' : 'var(--kot
 const moral = v => v >= 74 ? 'Harika' : v >= 60 ? 'İyi' : v >= 47 ? 'Normal' : v >= 34 ? 'Düşük' : 'Çok kötü';
 const MVA = { KL: 'KL', STP: 'STP', BEK: 'BEK', DOS: 'DOS', OS: 'OS', OOS: 'OOS', KNT: 'KNT', SF: 'SF' };
 const SEC = { anlayis: ['Anlayış', [[-2, 'Çok savunmacı (gol zor gelir)'], [-1, 'Savunmacı'], [0, 'Dengeli'], [1, 'Hücumcu'], [2, 'Her şey hücuma (arkan açılır)']]], pas: ['Paslaşma', [[0, 'Kısa'], [1, 'Karışık'], [2, 'Uzun']]], pres: ['Pres', [[0, 'Geride bekle'], [1, 'Normal'], [2, 'Yüksek (yorar)']]], sert: ['Müdahale', [[0, 'Temiz'], [1, 'Normal'], [2, 'Sert (kart riski)']]] };
-const D = { sec: [null, null], turnuva: ['2002-dunya-kupasi', '1986-dunya-kupasi'], uzatma: false, butce: true };
+const D = { sec: [null, null], turnuva: ['2002-dunya-kupasi', '1986-dunya-kupasi'], uzatma: false };
 
 /* ---------- 1. takım seçimi ---------- */
 function secim() {

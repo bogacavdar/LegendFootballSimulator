@@ -51,7 +51,7 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 
 Kupa ve lig: gruplar + eleme turları ya da tam / yarım sezon. Rakiplerin maçları da aynı motorla oynanır; yorgunluk, moral, kart cezası ve sakatlık maçtan maça taşınır, ilerleme tarayıcıda saklanır. Kurallar `oyun/sezon.js`, ekranlar `oyun/kupa.js`, ekransız deneme `node araclar/sezon_dene.js`.
 
-Bütçe ve uyum: her adayın gücüne göre bir fiyatı vardır, takımın bütçesi kendi havuzundan hesaplanır. O takımda birlikte oynamış futbolcular sahada yan yana gelince özellikleri artar (en çok %10). Denge ölçümü: `node araclar/denge.js Galatasaray 6`.
+Takım kurma: kulüp ya da milli takım seçilir. Ya her bölge için şansına çıkan 5 futbolcudan biri seçilir (bütçe yok) ya da o takımın istenen bir yılının gerçek kadrosuyla oynanır. Birlikte oynanmış yıllar uyum verir: o takımda birlikte oynamış futbolcular sahada yan yana gelince özellikleri artar (en çok %10). Denge ölçümü: `node araclar/denge.js Galatasaray 6`.
 
 Kariyer: yıl ve kulüp seçilir, sezonlar arka arkaya oynanır. Oyuncunun dokunmadığı her şey gerçek tarihe göre akar. Transfer, sözleşme, sponsor, antrenman, gözlemci ekibi, taraftar, yönetim hedefi ve kovulma vardır; bütçe kulübün son 10 yılına, ligin o dönemki zenginliğine ve yılın fiyatlarına bağlıdır. Kurallar `oyun/kariyer.js`, ekranlar `oyun/kariyer_ekran.js`, yıl yıl oyuncu puanları `oyun/kart/`. Ekransız deneme: `node araclar/kariyer_dene.js TR 1999 Galatasaray 5 aktif`.
 

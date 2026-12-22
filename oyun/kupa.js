@@ -7,7 +7,7 @@ const yazKayit = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); k
 const kaydet = c => c.kar ? karKaydet() : yazKayit(KYT[c.tip], c);
 const tad = (c, i) => { const t = c.takimlar[i]; return `${e(t.ad)}${t.yil ? ` <span class="soluk">${t.yil}</span>` : ''}`; };
 const insanlar = c => c.takimlar.map((_, i) => i).filter(i => c.takimlar[i].insan != null);
-const AY = { iki: false, kad: 'sec', rakip: 'ayni', lig: '', cift: true, butce: true, tb: [], ligt: 'yil', sl: 'TR', sy: 1999 };
+const AY = { iki: false, kad: 'sec', rakip: 'ayni', lig: '', cift: true, tb: [], ligt: 'yil', sl: 'TR', sy: 1999 };
 
 /* ---------- ana ekrandaki bölüm ---------- */
 function sezonGiris() {
@@ -26,11 +26,10 @@ function sezonKur(tip) {
   const eski = oku(KYT[tip]), gercek = tip === 'kupa' && AY.kad === 'gercek', yil = tip === 'lig' && AY.ligt === 'yil';
   kok.innerHTML = `<div class="sar gir"><p class="soluk">${tip === 'kupa' ? 'Yeni kupa' : 'Yeni lig'}</p><h1>Nasıl olsun?</h1><div class="pn">
   ${sc('iki', 'Kim oynuyor?', [[false, 'Tek başıma'], [true, 'Arkadaşımla', 'İkiniz de aynı turnuvadasınız, aynı ekranda sırayla oynarsınız.']])}
-  ${tip === 'kupa' ? sc('kad', 'Takımın', [['sec', 'Kendin kur', 'Her bölge için 5 adaydan birini seçersin.'], ['gercek', 'Gerçek turnuva kadrosu', '2002 Türkiye, 1986 Arjantin... O turnuvadaki kadronun tamamı.']]) : ''}
+  ${tip === 'kupa' ? sc('kad', 'Takımın', [['sec', 'Kulüp ya da milli takım', 'Şansına çıkan 5 futbolcudan seçerek kurarsın ya da bir yılın kadrosunu alırsın.'], ['gercek', 'Gerçek turnuva kadrosu', '2002 Türkiye, 1986 Arjantin... O turnuvadaki kadronun tamamı.']]) : ''}
   ${gercek ? sc('rakip', 'Rakipler', [['ayni', 'O turnuvanın takımları', 'Turnuvayı yeniden oynarsın. Gruplar kurayla belirlenir.'], ['tum', 'Bütün zamanlar', 'Dünya Kupası ve Avrupa Şampiyonası tarihinden 31 kadro.']]) : ''}
-  ${tip === 'lig' ? sc('ligt', 'Kadrolar', [['yil', 'Gerçek sezon', 'Ligi ve yılı sen seçersin. Takımlar o sezonki gerçek kadrolarıyla oynar.'], ['sec', 'Kendin kur', 'Bütün yıllardan 5 adaydan birini seçerek kurarsın, rakipler de öyle.']]) : ''}
+  ${tip === 'lig' ? sc('ligt', 'Kadrolar', [['yil', 'Gerçek sezon', 'Ligi ve yılı sen seçersin. Takımlar o sezonki gerçek kadrolarıyla oynar.'], ['sec', 'Bütün zamanlar', 'Şansına çıkan 5 futbolcudan seçerek kurarsın ya da bir yılın kadrosunu alırsın. Rakipler de seninki gibi kurulur.']]) : ''}
   ${yil ? `<div class="scm"><b>Hangi sezon?</b><div class="arb"><select id="sl" aria-label="Lig">${Object.keys(LIGLER).map(l => `<option value="${l}" ${l === AY.sl ? 'selected' : ''}>${LIG[l]} Ligi</option>`).join('')}</select><select id="sy" aria-label="Sezon">${Object.keys(LIGLER[AY.sl]).reverse().map(y => `<option value="${y}" ${+y === AY.sy ? 'selected' : ''}>${szn(+y)}</option>`).join('')}</select></div></div>` : ''}
-  ${gercek || yil ? '' : sc('butce', 'Bütçe', [[true, 'Bütçeli', 'Her oyuncunun fiyatı var. Maç kazandıkça para gelir, oyuncu satabilirsin.'], [false, 'Sınırsız', 'İstediğin adayı bedava alırsın.']])}
   ${tip === 'lig' ? (yil ? '' : `<label class="scm">Hangi lig?<select id="lg"><option value="">Kulübümün kendi ligi</option>${Object.entries(LIG).map(([a, b]) => `<option value="${a}" ${AY.lig === a ? 'selected' : ''}>${b}</option>`).join('')}<option value="X" ${AY.lig === 'X' ? 'selected' : ''}>Dünya karması</option></select><small class="soluk">Milli takım seçersen Milletler Ligi'nde oynarsın.</small></label>`) + sc('cift', 'Sezon', [[true, 'Tam sezon', 'Herkesle iki kez oynarsın, yaklaşık 34-38 maç.'], [false, 'Yarım sezon', 'Herkesle bir kez oynarsın, yaklaşık 17-19 maç.']]) : ''}
   </div>${eski && !eski.bitti ? `<p class="uyari">Devam eden ${tip === 'kupa' ? 'kupan' : 'ligin'} var. Yenisi başlayınca silinir.</p>` : ''}<div class="kum"><button id="g">Geri</button><button class="ana" id="il">Takımını seç</button></div></div>`;
   kok.querySelectorAll('input[type=radio]').forEach(b => b.onchange = () => { AY[b.name] = b.value === 'true' ? true : b.value === 'false' ? false : b.value; if (b.name === 'kad' || b.name === 'ligt') sezonKur(tip); });
@@ -69,7 +68,7 @@ function gercekSec(n) {
   $('.liste').onclick = v => { const b = v.target.closest('button'); if (!b) return; AY.tb[n] = { s, u: b.dataset.u }; if (AY.iki && !n) gercekSec(1); else kurulum('kupa', null, null); };
 }
 const gercekTakim = (s, u, insan) => { const ad = DIZIN.find(d => d[0] === s)[1]; return SZ.takim({ ad: u, alt: ad, yil: AY.rakip === 'ayni' && AY.kad === 'gercek' ? '' : ad.slice(0, 4), renk: forma(u)[0], L: KD[s][u].map(o => [...o.slice(0, 7), 0, '']), insan }); };
-const secilmis = (o, insan) => SZ.takim({ ad: o.t[1], alt: 'Bilgisayar', renk: forma(o.t[1])[0], L: o.k.map(({ no, a }) => [a.r[0], no, a.r[1], a.y - a.r[2], a.ov, a.oz, `${o.t[1]} ${a.y}`, 0, a.y, a.yl]), insan, ...(insan ? { btc: o.btc, para: o.para, t: o.t, diz: o.diz, ilk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } : {}) });
+const secilmis = (o, insan) => o.hazir ? SZ.takim({ ad: o.t[1], yil: o.tur === 'm' ? String(o.hazir.y) : szn(o.hazir.y), alt: 'Bilgisayar', renk: forma(o.t[1])[0], L: o.hazir.L, insan, ...(insan ? { t: o.t } : {}) }) : SZ.takim({ ad: o.t[1], alt: 'Bilgisayar', renk: forma(o.t[1])[0], L: o.k.map(({ no, a }) => [a.r[0], no, a.r[1], a.y - a.r[2], a.ov, a.oz, `${o.t[1]} ${a.y}`, 0, a.y, a.yl]), insan, ...(insan ? { t: o.t, diz: o.diz, ilk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } : {}) });
 /* Rakipleri yükler, kadrolarını kurdurur, turnuvayı başlatır */
 async function kurulum(tip, T, alinan) {
   kok.innerHTML = `<div class="sar gir"><h1>Rakipler hazırlanıyor</h1><div class="pn"><p id="dr1" aria-live="polite">Kadrolar kuruluyor.</p><div class="ilr"><i></i></div></div></div>`;
@@ -78,8 +77,12 @@ async function kurulum(tip, T, alinan) {
   try {
     let tk = [], ad, N, c;
     if (T) tk = T.map((o, i) => secilmis(o, isim(i)));
-    const klp = async (aday, n) => { let i = 0, son = 0; aday = aday.filter(t => !T.some(o => o.t[0] === t[0])); while (i < n && son < aday.length) { const g = aday.slice(son, son + Math.min(5, n - i)); son += g.length; const s = await Promise.allSettled(g.map(t => havuzYukle(t[0])));
-      for (let j = 0; j < g.length; j++) { if (s[j].status === 'rejected') continue; const o = { t: g[j], k: [], diz: rs(Object.keys(M.DIZ)) }; if (AY.butce) butceKur(o); for (let k = 0; k < 16; k++) yzAl(o, k, alinan); delete HV[g[j][0]]; if (o.k.length < 15) continue; tk.push(secilmis(o, null)); say(++i, n); } await new Promise(r => setTimeout(r)); } if (i < n) throw 0; };
+    const klp = async (aday, n) => { let i = 0, son = 0; aday = aday.filter(t => !T.some(o => o.t[0] === t[0]));
+      // yılın kadrosuyla oynanıyorsa rakipler de rastgele bir yılın gerçek kadrosudur (iki yıldan güçlüsü)
+      if (T.some(o => o.hazir)) { const tur = T[0].tur, S = []; for (const t of aday) { const Y = takimYil(tur, t); if (Y.length && S.length < n) S.push([t, [rs(Y), rs(Y)].sort((a, b) => b.g - a.g)[0]]); } if (S.length < n) for (const t of TAKIM[tur]) if (S.length < n && !S.some(s => s[0][0] === t[0]) && !T.some(o => o.t[0] === t[0])) { const Y = takimYil(tur, t); if (Y.length) S.push([t, rs(Y)]); }
+        for (let j = 0; j < S.length; j += 6) { const h = await Promise.all(S.slice(j, j + 6).map(([t, x]) => yilKadro(t, x))); h.forEach((k, m) => { tk.push(secilmis({ t: S[j + m][0], tur, hazir: k }, null)); say(++i, n); }); } if (i < n) throw 0; return; }
+      while (i < n && son < aday.length) { const g = aday.slice(son, son + Math.min(5, n - i)); son += g.length; const s = await Promise.allSettled(g.map(t => havuzYukle(t[0])));
+      for (let j = 0; j < g.length; j++) { if (s[j].status === 'rejected') continue; const o = { t: g[j], k: [], diz: rs(Object.keys(M.DIZ)) }; for (let k = 0; k < 16; k++) yzAl(o, k, alinan); delete HV[g[j][0]]; if (o.k.length < 15) continue; tk.push(secilmis(o, null)); say(++i, n); } await new Promise(r => setTimeout(r)); } if (i < n) throw 0; };
     const tarih = async (n, yasak) => { const H = DIZIN.filter(d => /Dünya|Avrupa/.test(d[1])), ulke = {}; H.forEach(d => Object.entries(d[2]).forEach(([u, g]) => { if (g >= 74 && !yasak.includes(u)) (ulke[u] ??= []).push([d[0], g]); }));
       const U = SZ.karistir(Object.keys(ulke)).map(u => [u, rs(ulke[u])]).sort((a, b) => b[1][1] + Math.random() * 14 - a[1][1] - Math.random() * 14).slice(0, n); let i = 0; await Promise.all(U.map(async ([u, [s]]) => { await yukle(s); say(++i, n); })); U.forEach(([u, [s]]) => tk.push(gercekTakim(s, u, null))); };
     if (tip === 'lig') {

@@ -31,7 +31,8 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Kadro seçme: kulüp ya da milli takım, sonra diziliş. Her bölge için o bölgede oynamış 5 kişiden biri seçilir. Yedekler de öyle |
 | 22.12.2026 | Rakip bilgisayar ya da aynı ekranda arkadaş. Oyuncu o takımdaki rastgele bir yılıyla gelir |
 | 22.12.2026 | Kupa ve lig eklendi |
-| 22.12.2026 | Bütçe ve oyuncu uyumu (birlikte oynamış olanlar) eklendi |
+| 22.12.2026 | Bütçe ve oyuncu uyumu (birlikte oynamış olanlar) eklendi. Bütçe aynı gün kadro seçmeden kaldırıldı, uyum kaldı |
+| 22.12.2026 | Rastgele takım kurmada bütçe yoktur: şansına çıkan 5 futbolcudan istediğini alırsın. Ya da takımın istediğin bir yılının gerçek kadrosuyla oynarsın. Bütçe yalnızca kariyerdedir |
 | 22.12.2026 | Ligde yıl seçilir, o sezonun gerçek kadrolarıyla oynanır |
 
 ## Kariyer

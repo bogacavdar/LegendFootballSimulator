@@ -16,7 +16,16 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 - **Kariyer:** yıl ve kulüp seç, sezonlar boyunca yönet.
 - **Kupa:** gruplar ve eleme turları.
 - **Lig:** gerçek bir sezonun takımlarıyla ya da seçilmiş kadrolarla.
-- **Tek maç:** gerçek milli takım kadroları ya da kadro seçme.
+- **Tek maç:** gerçek milli takım kadroları ya da kendi takımın.
+
+### Takım kurma (tek maç, kupa, lig)
+
+Kulüp ya da milli takım seçilir, sonra iki yol vardır:
+
+- **Şansına çıkanlardan seç:** her bölge için 5 futbolcu çıkar, biri alınır (11 + 5 yedek). Bütçe ve fiyat yoktur.
+- **Bir yılın kadrosuyla oyna:** o takımın seçilen sezonunun (kulüp) ya da turnuvasının (milli takım) gerçek kadrosu gelir.
+
+Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır: tek maçta yakın güçte bir rakip, kupa ve ligde her takımın rastgele bir yılı. Yıl seçimi altı ligde sezonu olan 300 kadar kulüpte ve turnuva kadrosu olan 127 milli takımda vardır, ötekilerde yalnızca şans yolu çıkar. Kural: `oyun/secme.js`.
 
 ## Maç
 

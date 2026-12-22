@@ -159,3 +159,16 @@ Puan 7,8 (0.10.0'da 7,4). Fikir 9,5, uzun süre oynatma 8,5, derinlik 8,2, menaj
 - Serbest kadro: Maradona ile Messi'nin aynı takımda oynaması
 - Rakip teknik direktörlerin kişiliği, maç anlatımı, ses
 - Kadro kodu paylaşma ve günün kadrosu
+
+## Astra oynayarak değerlendirdi (23.12.2026, sürüm 0.18.0)
+
+Bu kez görüntüye bakmadı, 1999-2000 Fenerbahçe kariyerini 94 komutla oynadı. Puan 7,2. Fikir 9,3, derinlik 6,8, menajerlik 7,8, arayüz 7,0, maç izleme 6,2, uzun ömür 7,1. Önceki 7,8 yalnızca görüntü ve açıklamaya dayandığı için iki puan doğrudan kıyaslanmaz.
+
+| Eleştiri | Durum |
+| --- | --- |
+| Canlı maçta yazı ile görüntü uyuşmuyor | Aday, en önemli |
+| Yardımcının öğüdünün taktikte karşılığı yok (hücum yönü, yakın markaj) | Aday |
+| Telefonda oyuncu değiştirmek ve kadroyu okumak zor | Aday |
+| Yaz dönemi tek maçta kapanıyor, ilk 4-5 haftaya yayılmalı | Aday |
+| Tarihi nasıl değiştirdin özeti yok | Aday |
+| Hatalar: kupa cezası ligde çekiliyor, sözleşme bitiş yılı, gol tekrarında kamera, maç ekranı yukarıdan başlamıyor, sakat oyuncu oynamaya devam ediyor, eski yardımcı mesajı ekranda kalıyor | Aday |

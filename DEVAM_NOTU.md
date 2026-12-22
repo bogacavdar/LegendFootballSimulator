@@ -26,7 +26,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de, Boğaç hepsini onayladı. Yapıldı: şut sayısı, maç süresi, topun görünürlüğü (0.17.0). Sırada: transfer ekranı, somut yardımcı öğütleri, sezon içi tarih karşılaştırması.
+Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de, Boğaç hepsini onayladı. Yapıldı: şut sayısı, maç süresi, topun görünürlüğü (0.17.0), transfer ekranı, yardımcı öğütleri, sezon içi tarih karşılaştırması (0.18.0). Kalan küçük notlar: açılış ekranında üst üste binen adlar, taktik ekranında kaleci forması. Gerçek telefonda akıcılık denenmedi.
 
 Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef Astra'dan 9/10. Ses sonraya bırakıldı.
 
@@ -38,6 +38,11 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - three.js dosya adları değiştirilmez: `three.module.js` içeriden `three.core.js` ister.
 - Yüzler: Rocketbox kafaları gövdeye takılır (`kafa03/07/08/13/20`), dokusu `oyun/uc/kafa.webp`, üreten `araclar/futbolcu3b/kafa_doku.py`. Kafa, ten, saç rengi ve sakal `yuzSec` içinde oyuncunun adından seçilir.
 - Sıradaki fikirler: gece maçı, yağmur.
+
+### Yardımcı antrenör (0.18.0)
+
+- `rapor(A, B, bil)` `{ S: [{ m, ad, yap }] }` döndürür, `yap(T)` taktiği değiştirir. `bil` rakibin lig durumudur (kupa.js `ligDurum`).
+- Yeni taktik öğüdünü eklemeden önce `araclar/ogut_dene.js` ile ölç. Hava üstünlüğünde uzun pas maç başına +0,26 puan. Hız farkında düşük pres ve zayıf pasöre yüksek pres fark yaratmadı. Sert oyun zararlı.
 
 ### Top ve hareket (0.17.0)
 

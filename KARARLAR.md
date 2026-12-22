@@ -115,9 +115,9 @@ Puan 7,8 (0.10.0'da 7,4). Fikir 9,5, uzun süre oynatma 8,5, derinlik 8,2, menaj
 | Şut (35), isabet (14,5) ve direk (1,6) fazla. Hedef 23-28 şut, 8-11 isabet, 0,4-0,7 direk | 0.17.0: 27 şut, 10 isabet, 0,6 direk |
 | Önemli anlar 7-8 dakika uzun, 3-4 dakika varsayılan olmalı | 0.17.0: kısa özet varsayılan, geniş özet ve tüm maç seçilebilir |
 | Top zor seçiliyor, canlı görünümde oyuncular telefonda küçük | 0.17.0: büyük top ve iz, yakın kamera |
-| Transfer ekranı kalabalık (5,6), oyuncu listesi öne geçmeli | Aday |
-| Yardımcının öğütleri genel, rakibe ve maça özel olmalı | Aday |
-| Gerçek tarih karşılaştırması yalnızca sezon sonunda, sezon boyunca da görünmeli | Aday |
+| Transfer ekranı kalabalık (5,6), oyuncu listesi öne geçmeli | 0.18.0: üç bölüm, liste önde, süzgeçler kapalı açılır |
+| Yardımcının öğütleri genel, rakibe ve maça özel olmalı | 0.18.0: rakibe özel cümleler, uygulanabilir düğmeler. Yalnızca ölçülmüş taktik önerilir |
+| Gerçek tarih karşılaştırması yalnızca sezon sonunda, sezon boyunca da görünmeli | 0.18.0: puan durumunun üstünde ve Gerçekte sütununda |
 
 ## Maç görünümü
 

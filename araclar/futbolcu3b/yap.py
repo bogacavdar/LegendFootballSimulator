@@ -1,9 +1,10 @@
-# 3B futbolcu: blender -b --python yap.py -- <rocketbox klasörü> <çıktı.glb> <cmu klasörü> [önizleme.png]
+# 3B futbolcu: blender -b --python yap.py -- <rocketbox klasörü> <çıktı.glb> <cmu klasörü> <rocketbox figürleri klasörü> [önizleme.png]
 # Gövde MakeHuman/MPFB (CC0), forma-şort-çorap gövdeden türetilir, hareketler Microsoft Rocketbox'tan (MIT) ve CMU kayıtlarından aktarılır.
-# Kafa, uçuş, kayma gibi kaydı olmayan hareketler aşağıda POZ tablosunda elle yazılıdır. uv.x = bölge * 2 + u: oyun renkleri bölgeye göre verir.
-import bpy, sys, math
+# Kafalar da Rocketbox'tandır (beş yüz ve saç kesimi, dokusu kafa_doku.py ile kafa.webp); gövdenin kendi kafası kullanılmaz.
+# Kafa vuruşu, uçuş, kayma gibi kaydı olmayan hareketler aşağıda POZ tablosunda elle yazılıdır. uv.x = bölge * 2 + u: oyun renkleri bölgeye göre verir.
+import bpy, sys, math, os
 from mathutils import Matrix, Vector, Quaternion
-A = sys.argv[sys.argv.index('--') + 1:]; RB, CIK, CMU = A[0], A[1], A[2]; ON = A[3] if len(A) > 3 else None
+A = sys.argv[sys.argv.index('--') + 1:]; RB, CIK, CMU, FG = A[:4]; ON = A[4] if len(A) > 4 else None
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb')
 from bl_ext.user_default.mpfb.services.humanservice import HumanService
 o = HumanService.create_human(mask_helpers=False, macro_detail_dict={'gender': 1, 'age': .48, 'muscle': .82, 'weight': .42, 'proportions': .8, 'height': .62, 'cupsize': .5, 'firmness': .5, 'race': {'asian': .1, 'caucasian': .8, 'african': .1}})
@@ -48,9 +49,8 @@ for f in me.polygons:
         if a == 'upperarm' and oran(b, m) < .42 or a == 'thigh' and oran(b, m) < .5 or ust and m.z < P['neck_01'][0].z - .035: continue
         if a in ('foot', 'ball') or 'toe' in b: AYAK[b[-1]].update(vs)
         elif a == 'calf' and oran(b, m) > .16: ekle('corap', .006)
-        elif var('scalp'): ekle('sac', .011)
+        elif b == 'head' or b == 'neck_01' and oran(b, m) > .62: continue
         else: ekle('ten', 0)
-    elif var('helper-l-eye') or var('helper-r-eye'): ekle('goz', 0)
     elif var('helper-tights'):
         kol = a == 'upperarm' and oran(b, m) < .6
         if (b.startswith('spine') or a == 'clavicle' or a == 'breast' or b == 'neck_01' and m.z < P['neck_01'][0].z or b == 'pelvis' and m.z > bel - .1 or a == 'thigh' and m.z > bel - .1 or kol): ekle('forma', .012 if kol else .009 if a == 'clavicle' else .024 if m.z < bel + .06 else .013)
@@ -90,7 +90,7 @@ for i, w in enumerate(VW):
     t = sum(w.values()) or 1
     for k, x in w.items(): (y.vertex_groups.get(k) or y.vertex_groups.new(name=k)).add([i], x / t, 'REPLACE')
 bpy.data.objects.remove(o); bpy.context.view_layer.objects.active = y; y.select_set(True)
-d = y.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, 5200 / sum(len(p.vertices) - 2 for p in n.polygons)); d.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d')
+d = y.modifiers.new('d', 'DECIMATE'); d.ratio = min(1, 4300 / sum(len(p.vertices) - 2 for p in n.polygons)); d.use_collapse_triangulate = True; bpy.ops.object.modifier_apply(modifier='d')
 n = y.data; uv = n.uv_layers.new(name='UVMap')
 for p in n.polygons:
     ar = p.normal.y > 0
@@ -121,6 +121,31 @@ for t in ES:
     HZ[t] = q @ TR[t]
 print('YON kaynak ayak', (bag.matrix_world @ bag.data.bones['Bip01 L Toe0'].head_local - bas_('L Foot'))[:] if 'Bip01 L Toe0' in bag.data.bones else '', 'hedef', (P['foot_l'][1] - P['foot_l'][0])[:])
 for x in Q: bpy.data.objects.remove(x)
+# ---- kafalar: Rocketbox kafası baş kemiğine göre yerleştirilir, uv atlastaki karesine taşınır
+KFY = {'07': (0, 0), '08': (1, 0), '20': (2, 0), '13': (0, 1), '03': (1, 1)}; KAFA = []
+for a_, (tx, ty) in KFY.items():
+    q, k = ice(f'{FG}/Male_Adult_{a_}/Export/Male_Adult_{a_}.fbx'); bpy.context.view_layer.update(); x = [x for x in q if x.type == 'MESH'][0]; hb = k.matrix_world @ k.data.bones['Bip01 Head'].head_local
+    m = x.data.copy(); m.transform(x.matrix_world); MN = [q_.name for q_ in m.materials]; bm = bmesh.new(); bm.from_mesh(m); ul = bm.loops.layers.uv.active; sil = []
+    for f in bm.faces:
+        ad = MN[f.material_index]; uv_ = [l[ul].uv.copy() for l in f.loops]; o_ = sum(uv_, Vector((0, 0))) / len(uv_)
+        if 'body' in ad or 'head' in ad and o_.x < .2 and o_.y < .42: sil.append(f); continue   # gövde ve ağız içi atılır
+        for l in f.loops:
+            u, v = l[ul].uv; l[ul].uv = ((tx + u) / 3, 1 - (ty + 1 - v) / 2) if 'head' in ad else ((2 + (.5 if a_ == '08' else 0) + u * .5) / 3, 1 - (1 + 1 - v) / 2)
+    bmesh.ops.delete(bm, geom=sil, context='FACES'); tepe = max(v.co.z for f in bm.faces if 'head' in MN[f.material_index] for v in f.verts); oc = .222 / (tepe - hb.z); hd_ = P['head'][0]
+    for v in bm.verts: v.co = hd_ + (v.co - hb) * oc
+    bm.edges.ensure_lookup_table(); kn_ = {v for e in bm.edges if e.is_boundary for v in e.verts if v.co.z < P['neck_01'][0].z + .05}; or_ = sum((v.co for v in kn_), Vector()) / max(1, len(kn_))
+    for v in kn_: v.co.z -= .055; v.co.x += (v.co.x - or_.x) * -.02; v.co.y += (v.co.y - or_.y) * -.02   # boyun yakanın içine girer
+    bmesh.ops.triangulate(bm, faces=bm.faces); nm = bpy.data.meshes.new('kafa' + a_); bm.to_mesh(nm); bm.free(); nm.materials.clear(); y2 = bpy.data.objects.new('kafa' + a_, nm); bpy.context.collection.objects.link(y2)
+    for x in q: bpy.data.objects.remove(x)
+    n0 = len(nm.polygons); bpy.context.view_layer.objects.active = y2; mo = y2.modifiers.new('d', 'DECIMATE'); mo.ratio = min(1, 1500 / n0); bpy.ops.object.modifier_apply(modifier='d'); nm = y2.data; nz, hz_ = P['neck_01'][0].z, P['head'][0].z
+    for p in nm.polygons: p.use_smooth = True
+    for v in nm.vertices:
+        t = max(0, min(1, (v.co.z - nz) / (hz_ + .015 - nz))); al_ = max(0, min(1, (nz + .02 - v.co.z) / .07)); w = {'head': t * t * (3 - 2 * t), 'spine_03': al_ * .8}; w['neck_01'] = max(0, 1 - sum(w.values()))
+        for g_, x_ in w.items():
+            if x_ > .001: (y2.vertex_groups.get(g_) or y2.vertex_groups.new(name=g_)).add([v.index], x_, 'REPLACE')
+    print('KAFA', a_, 'üçgen', n0, len(nm.polygons), 'ölçek', round(oc, 3), 'alt z', round(min(v.co.z for v in nm.vertices), 3), 'boyun', round(nz, 3), 'baş', round(hz_, 3)); mo = y2.modifiers.new('iskelet', 'ARMATURE'); mo.object = rig; y2.parent = rig; KAFA.append(y2)
+    if ON:
+        mt = bpy.data.materials.new('kafa'); mt.use_nodes = True; bs = [x for x in mt.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0]; ti = mt.node_tree.nodes.new('ShaderNodeTexImage'); ti.image = bpy.data.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../oyun/uc/kafa.webp')); mt.node_tree.links.new(ti.outputs[0], bs.inputs['Base Color']); mt.node_tree.links.new(ti.outputs[1], bs.inputs['Alpha']); nm.materials.append(mt)
 sira = [b.name for b in rig.data.bones if b.name in ES]; rig.rotation_mode = 'QUATERNION'; olc = (rw @ rig.data.bones['thigh_l'].head_local).z / bacK
 FPS = 30; Q0 = rw.to_quaternion().inverted(); Z = Vector((0, 0, 1)); AC = {}; BZ = rig.data.bones['pelvis'].matrix_local.translation
 def kur(D, z):   # D: kemik -> dünya dönüşü, z: kalça yüksekliği (m). Kemiklerin iskelet uzayındaki yerini verir
@@ -237,21 +262,25 @@ KA = {'ust': (-58, -14, 0), 'bel': (26, 0, 0), 'boyun': (20, 0, 0), 'butR': (-22
 elle('kayma', T0, [(0, {'bel': (15, 0, 0), 'butR': (-30, 0, 0), 'dizR': (40, 0, 0)}), (.2, KA), (.72, KA), (.95, {'ust': (0, 0, 0), 'bel': (20, 0, 0), 'butL': (-60, 0, 0), 'dizL': (125, 0, 0), 'butR': (-95, 0, 0), 'dizR': (90, 0, 0)}), (1.25, BOS)])
 YT = {'ust': (80, 25, 0), 'bel': (15, 0, 0), 'boyun': (-10, 0, 0), 'butL': (-70, 0, 0), 'dizL': (95, 0, 0), 'butR': (-45, 0, 0), 'dizR': (80, 0, 0), 'kolL': (-60, 0, 0), 'dirL': (-50, 0, 0), 'kolR': (-70, 0, 0), 'dirR': (-40, 0, 0)}
 elle('yat', T0, [(0, {'ust': (15, 0, 0), 'butL': (-30, 0, 0), 'dizL': (70, 0, 0)}), (.3, {'ust': (68, 0, 0), 'boyun': (-25, 0, 0), 'kolL': (-95, -15, 0), 'kolR': (-95, 15, 0), 'dirL': (-30, 0, 0), 'dirR': (-30, 0, 0), 'dizL': (50, 0, 0), 'dizR': (30, 0, 0)}), (.6, YT), (1.25, {**YT, 'butL': (-85, 0, 0)}), (1.65, DIZ_), (2, BOS)])
+TA = lambda k, d_, b, z=0: {'bel': (b, 0, 0), 'sirt': (b * .7, 0, 0), 'boyun': (-b * .4, 0, 0), 'kolL': (k, 10, 0), 'kolR': (k, -10, 0), 'dirL': (d_, 0, 0), 'dirR': (d_, 0, 0), 'butL': (-22, 0, 0), 'butR': (16, 0, 0), 'dizL': (14, 0, 0), 'dizR': (20 + z, 0, 0), 'ayR': (12, 0, 0)}
+elle('tac', T0, [(0, TA(-165, -35, 0)), (.28, TA(-172, -88, -16)), (.45, TA(-150, -12, 12)), (.62, TA(-95, -8, 24, 15)), (1.05, BOS)])   # taç atışı
 ELB = {'bel': (14, 0, 0), 'sirt': (10, 0, 0), 'boyun': (18, 0, 0), 'kolL': (-120, -38, 0), 'kolR': (-120, 38, 0), 'dirL': (-120, 25, 0), 'dirR': (-120, -25, 0)}
 elle('uzul', T0, [(0, BOS), (.35, ELB), (1.3, {**ELB, 'bel': (26, 0, 0)}), (1.7, BOS)], 3)
 for t in rig.animation_data.nla_tracks: t.mute = False
-for x in bpy.data.objects: x.select_set(x in (rig, y))
+for x in bpy.data.objects: x.select_set(x in (rig, y, *KAFA))
 bpy.ops.export_scene.gltf(filepath=CIK, export_format='GLB', use_selection=True, export_animation_mode='NLA_TRACKS', export_force_sampling=False, export_optimize_animation_size=True, export_morph=False, export_materials='NONE' if not ON else 'EXPORT')
 import os; print('GLB', os.path.getsize(CIK))
 if ON:
     for t in rig.animation_data.nla_tracks: t.mute = True
     sc = bpy.context.scene; sc.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in sc.render.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
-    KR = [('kosH', 0), ('kosH', 5), ('kosO', 3), ('kosY', 0), ('yuru', 0), ('dur', 9), ('kaleci', 0), ('vur', 4), ('vur', 12), ('vur', 20), ('pas', 10), ('sevin1', 23), ('sevin1', 50), ('sevin2', 24), ('kafa', 6), ('kafa', 10), ('ucankafa', 7), ('ucankafa', 20), ('vole', 5), ('vole', 9), ('vole', 15), ('rovesata', 7), ('rovesata', 13), ('rovesata', 28), ('dalL', 4), ('dalL', 10), ('dalR', 18), ('kayma', 12), ('yat', 9), ('yat', 26), ('uzul', 18), ('uzul', 30)]; NS = 8
+    KR = [('kosH', 0), ('kosH', 5), ('kosO', 3), ('kosY', 0), ('yuru', 0), ('dur', 9), ('kaleci', 0), ('vur', 4), ('vur', 12), ('vur', 20), ('pas', 10), ('sevin1', 23), ('sevin1', 50), ('sevin2', 24), ('kafa', 6), ('kafa', 10), ('ucankafa', 7), ('ucankafa', 20), ('vole', 5), ('vole', 9), ('vole', 15), ('rovesata', 7), ('rovesata', 13), ('rovesata', 28), ('dalL', 4), ('dalL', 10), ('dalR', 18), ('kayma', 12), ('yat', 9), ('yat', 26), ('uzul', 18), ('tac', 0), ('tac', 8), ('tac', 13)]; NS = 8
     for i, (a, f) in enumerate(KR):
         rig.animation_data.action = AC[a]
         if hasattr(rig.animation_data, 'action_slot') and AC[a].slots: rig.animation_data.action_slot = AC[a].slots[0]
-        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get(); k = bpy.data.meshes.new_from_object(y.evaluated_get(dg)); z = bpy.data.objects.new('k', k); bpy.context.collection.objects.link(z); z.matrix_world = Matrix.Translation(((i % NS) * 2.2, (i // NS) * 5, 0)) @ Matrix.Rotation(-.9, 4, 'Z') @ y.matrix_world
-    y.hide_render = True; bpy.ops.mesh.primitive_plane_add(size=60); g = bpy.data.materials.new('c'); g.use_nodes = True; [x for x in g.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0].inputs['Base Color'].default_value = (.05, .2, .06, 1); bpy.context.object.data.materials.append(g)
+        sc.frame_set(f); dg = bpy.context.evaluated_depsgraph_get()
+        for y_ in (y, KAFA[i % 5]): k = bpy.data.meshes.new_from_object(y_.evaluated_get(dg)); z = bpy.data.objects.new('k', k); bpy.context.collection.objects.link(z); z.matrix_world = Matrix.Translation(((i % NS) * 2.2, (i // NS) * 5, 0)) @ Matrix.Rotation(-.9, 4, 'Z') @ y.matrix_world
+    for x in (y, *KAFA): x.hide_render = True
+    bpy.ops.mesh.primitive_plane_add(size=60); g = bpy.data.materials.new('c'); g.use_nodes = True; [x for x in g.node_tree.nodes if x.type == 'BSDF_PRINCIPLED'][0].inputs['Base Color'].default_value = (.05, .2, .06, 1); bpy.context.object.data.materials.append(g)
     c = bpy.data.objects.new('c', bpy.data.cameras.new('c')); bpy.context.collection.objects.link(c); c.data.type = 'ORTHO'; c.data.ortho_scale = 18.5; c.location = (7.7, -20, 20.5); c.rotation_euler = (math.radians(56), 0, 0); sc.camera = c
     l = bpy.data.objects.new('l', bpy.data.lights.new('l', 'SUN')); l.data.energy = 4; l.rotation_euler = (.7, .3, .4); bpy.context.collection.objects.link(l); w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.5, .6, .8, 1)
     sc.view_settings.view_transform = 'Standard'; sc.render.resolution_x = 1600; sc.render.resolution_y = 1500; sc.render.filepath = ON; bpy.ops.render.render(write_still=True)

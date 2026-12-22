@@ -11,9 +11,9 @@ const SAHA = (() => {
   function kur(cv, mac, canli) {
     const cx = cv.getContext('2d'), O = new Map(), bek = []; let raf = 0, son = 0, bitti = false, saat = 0, fon = null, tribun = null, perde = null, cos = 0, izle = null, agir = 0, kart = null, bant = [], bantK = 0, tek = null, agS = 0, agY = 0, pres = null, gecilen = null, gecSn = 0, isik = null;
     const top = { x: 52.5, y: 34, z: 0, mod: 'dur', kim: null, don: 0, bek: null, ay: 0, vx: 0, vy: 0 }, HK = { x: 46, y: 30, vx: 0, vy: 0, yon: 0, faz: 0, v: 0, ek: 0, poz: null, hakem: 1 }, kam = { x: 52.5, y: 34, v: 0 };
-    let U3 = null, u3 = 'yok'; const S = { hiz: 1, dur: false, canli, top, presYok: false };
+    let U3 = null, u3 = 'yok'; const S = { hiz: 1, dur: false, canli, top, presYok: false, konuk: [] };   // konuk: bu sahnede oynayıp az sonra çıkacak olan (kırmızı kart)
     const al = (t, i) => { const k = t * 100 + i; let p = O.get(k); if (!p) O.set(k, p = { t, i, x: 52.5, y: t ? 68 : 0, vx: 0, vy: 0, hx: 52.5, hy: 34, yon: t ? Math.PI : 0, faz: i * 1.7, ek: 0, poz: null }); return p; };
-    const saha = () => { const r = []; mac.tk.forEach((T, t) => T.ilk.forEach(i => { if (i >= 0) r.push(al(t, i)); })); return r; };
+    const saha = () => { const r = []; mac.tk.forEach((T, t) => T.ilk.forEach(i => { if (i >= 0) r.push(al(t, i)); })); for (const o of S.konuk) if (!mac.tk[o.t].ilk.includes(o.i)) r.push(al(o.t, o.i)); return r; };
     const kisi = o => o && al(o.t, o.i);
 
     /* ---- komutlar ---- */
@@ -21,14 +21,16 @@ const SAHA = (() => {
     S.hedefle = (R, kosu = []) => { for (const t of [0, 1]) for (const i in R[t]) { const p = al(t, +i); p.hx = R[t][i].x * SX; p.hy = R[t][i].y * SY; p.ek = 0; } for (const [o, x, y, sn] of kosu) { const p = kisi(o); if (!p) continue; p.hx = x * SX; p.hy = y * SY; p.ek = kis(Math.hypot(p.hx - p.x, p.hy - p.y) / Math.max(.25, sn - .3), 2.2, 9.2); } };
     S.sur = (o, x, y, hiz) => { const p = kisi(o); if (p) { p.hx = kis(x, .8, 99.2) * SX; p.hy = kis(y, 1, 99) * SY; p.ek = hiz; } };
     S.yerlestir = R => { S.hedefle(R); for (const p of O.values()) { p.x = p.hx; p.y = p.hy; p.vx = p.vy = 0; p.poz = null; } pres = gecilen = null; };
-    S.poz = (o, tip, sn = .45, yon = 1) => { const p = kisi(o); if (!p) return; p.poz = { tip, t: 0, sn: tip === 'pas' ? Math.max(sn, .6) : sn, yon, vt: tip === 'pas' ? .14 : undefined }; const g = Math.atan2(34 - p.y, (p.t ? 0 : 105) - p.x); if (tip === 'rovesata') p.yon = g + Math.PI; else if (tip === 'vole' || tip === 'ucankafa' || tip === 'kafa') p.yon = g; };
+    S.poz = (o, tip, sn = .45, yon = 1) => { const p = kisi(o); if (!p) return; p.poz = { tip, t: 0, sn: tip === 'pas' ? Math.max(sn, .6) : sn, yon, vt: tip === 'pas' ? .14 : tip === 'tac' ? .45 : undefined }; const g = Math.atan2(34 - p.y, (p.t ? 0 : 105) - p.x); if (tip === 'rovesata') p.yon = g + Math.PI; else if (tip === 'vole' || tip === 'ucankafa' || tip === 'kafa') p.yon = g; };
     S.agirCekim = sn => { agir = sn; };
     /* Top gec saniye sonra (ayak değdiği an) yola çıkar */
     S.ucur = (x, y, ms, { yay = 0, z = 0, z0 = null, kim = null, kay = 0, gec = 0, ay = 0 } = {}) => { top.bek = { gec, a: { hx: x * SX, hy: y * SY, z1: z, zb: z0, yay, sn: ms / 1000, kim: kisi(kim), kay, ay } }; if (gec <= 0) firlat(); };
     const firlat = () => { const a = top.bek.a; top.bek = null; Object.assign(top, a, { mod: 'uc', x0: top.x, y0: top.y, z0: a.zb ?? top.z, t: 0 }); };
     /* Oyuncu topa vurur: gövde hedefe döner, bacak savrulur, top temas anında çıkar */
     S.vur = (o, x, y, ms, ay = {}) => { const p = kisi(o), gec = ay.gec ?? .16; if (p) { p.poz = { tip: ay.guclu ? 'vur' : 'pas', t: 0, sn: gec + (ay.guclu ? .6 : .42), yon: 1, vt: gec }; p.bak = Math.atan2(y * SY - p.y, x * SX - p.x); p.bakSn = gec + .12; } S.ucur(x, y, ms, { ...ay, gec }); };
+    S.bak = (o, x, y, sn) => { const p = kisi(o); if (p) { p.bak = Math.atan2(y * SY - p.y, x * SX - p.x); p.bakSn = sn; } };
     S.tasi = o => { const p = kisi(o); if (p) { top.mod = 'tasi'; top.kim = p; top.bek = null; } };
+    S.elde = o => { const p = kisi(o); if (p) { top.mod = 'el'; top.kim = p; top.bek = null; } };   // taç: top iki elin arasında
     S.birak = (vx = 0, vy = 0) => { top.mod = 'kay'; top.vx = vx; top.vy = vy; top.bek = null; };
     S.koy = (x, y) => Object.assign(top, { x: x * SX, y: y * SY, z: 0, mod: 'dur', kim: null, bek: null });
     S.tasiyan = () => top.mod === 'tasi' && top.kim ? mac.tk[top.kim.t].L[top.kim.i] : null;
@@ -79,6 +81,7 @@ const SAHA = (() => {
       if (top.mod === 'uc') { top.t += dt / Math.max(.05, top.sn); const w = Math.min(1, top.t); if (top.kim) { const hv = top.z1 > 1 ? .1 : 1, e = Math.min(1, dt * (4 + 40 * Math.max(0, w - .5))); top.hx += (top.kim.x + Math.cos(top.kim.yon) * .6 * hv - top.hx) * e; top.hy += (top.kim.y + Math.sin(top.kim.yon) * .6 * hv - top.hy) * e; }
         const q = w * (1 + top.ay) - top.ay * w * w; top.x = top.x0 + (top.hx - top.x0) * q; top.y = top.y0 + (top.hy - top.y0) * q; top.z = top.z0 + (top.z1 - top.z0) * w + top.yay * 4 * w * (1 - w);
         if (w >= 1) { if (top.kim && top.z1 < 1) top.mod = 'tasi'; else { top.mod = 'kay'; top.vx = (top.hx - top.x0) / top.sn * top.kay; top.vy = (top.hy - top.y0) / top.sn * top.kay; } } }
+      else if (top.mod === 'el') { const p = top.kim, z = p.poz && p.poz.tip === 'tac' ? p.poz.t * p.poz.sn : 0, g = z < .3 ? -.22 * z / .3 : -.22 + .5 * Math.min(1, (z - .3) / .15), h = p.poz && p.poz.tip === 'tac' ? 2.02 : 1.05, e = Math.min(1, dt * 12); top.x = p.x + Math.cos(p.yon) * (h > 2 ? g + .1 : .36); top.y = p.y + Math.sin(p.yon) * (h > 2 ? g + .1 : .36); top.z += (h - top.z) * e; }
       else if (top.mod === 'kay') { top.x += top.vx * dt; top.y += top.vy * dt; const s = Math.exp(-dt * 1.9); top.vx *= s; top.vy *= s; top.z = Math.max(0, top.z - dt * 5); }
       else if (top.mod === 'tasi') { const p = top.kim, el = p.i === mac.tk[p.t].ilk[0] && p.v < 3 && !top.bek && !S.presYok, e = 1 - Math.exp(-dt * 13), u = top.bek ? .55 : .5 + (.5 + .5 * Math.sin(p.faz)) * .17 * (p.v || 0); top.x += (p.x + Math.cos(p.yon) * u - top.x) * e + p.vx * dt * .55; top.y += (p.y + Math.sin(p.yon) * u - top.y) * e + p.vy * dt * .55; top.z += ((el ? 1 : 0) - top.z) * Math.min(1, dt * 7); }
       else top.z = Math.max(0, top.z - dt * 5);
@@ -142,9 +145,9 @@ const SAHA = (() => {
       perdeCiz(w, h);
     };
     /* Üç boyutlu görünüm: futbolcular ayrı tuvale çizilir, yazılar ve geçiş bandı bu tuvalde üstte durur */
-    const uAc = () => { if (u3 !== 'yok' || typeof document === 'undefined' || !cv.parentElement) return; u3 = 'bekle'; const sr = r => ustyazi(r) === '#fff' ? '#f4f4f2' : '#1b2233'; import('./uc/sahne3b.js').then(m => m.ac({ renk: mac.tk.map(T => T.renk), kaleci: KL, sort: mac.tk.map(T => sr(T.renk)) })).then(u => { if (bitti) return u.kapat(); const k = document.createElement('div'); k.className = 's3'; cv.before(k); k.append(u.tuval, cv); u.tuval.hidden = !S.canli; U3 = u; u3 = 'hazir'; }).catch(h => { console.warn('Üç boyut açılamadı, çizime dönülüyor.', h); u3 = 'hata'; }); };
+    const uAc = () => { if (u3 !== 'yok' || typeof document === 'undefined' || !cv.parentElement) return; u3 = 'bekle'; const sr = r => ustyazi(r) === '#fff' ? '#f4f4f2' : '#1b2233'; import('./uc/sahne3b.js').then(m => m.ac({ renk: mac.tk.map(T => T.renk), kaleci: KL, sort: mac.tk.map(T => sr(T.renk)), koyu: mac.tk.map(T => /^(Nijerya|Senegal|Kamerun|Gana|Fildişi|Güney Afrika|Togo|Angola|Mali|Burkina|Zambiya|Zaire|Kongo|Demokratik Kongo|Gine|Benin|Kenya|Uganda|Tanzanya|Zimbabve|Mozambik|Namibya|Botsvana|Malavi|Liberya|Sierra Leone|Gabon|Etiyopya|Sudan|Nijer|Gambiya|Ruanda|Burundi|Ekvator Ginesi|Yeşil Burun|Cabo Verde|Jamaika|Haiti|Trinidad)/.test(T.ad)) })).then(u => { if (bitti) return u.kapat(); const k = document.createElement('div'); k.className = 's3'; cv.before(k); k.append(u.tuval, cv); u.tuval.hidden = !S.canli; U3 = u; u3 = 'hazir'; }).catch(h => { console.warn('Üç boyut açılamadı, çizime dönülüyor.', h); u3 = 'hata'; }); };
     const ucCiz = (dt, g) => {
-      const [w, h] = boyut(); U3.boyut(w, h); cx.clearRect(0, 0, w, h); const L = saha().map(p => { const T = mac.tk[p.t], kl = p.i === T.ilk[0]; return [p, { no: T.L[p.i].no, kl, hazir: kl && Math.abs(top.x - p.x) < 34 }]; });
+      const [w, h] = boyut(); U3.boyut(w, h); cx.clearRect(0, 0, w, h); const L = saha().map(p => { const T = mac.tk[p.t], kl = p.i === T.ilk[0]; return [p, { no: T.L[p.i].no, ad: T.L[p.i].ad, yas: T.L[p.i].yas || 25, kl, hazir: kl && Math.abs(top.x - p.x) < 34 }]; });
       U3.ciz({ L, hakem: HK, top, izle: cos && izle || null, tek: tek ? tek.yon : 0, ag: agS, agY, cos }, dt, g);
       for (const [p] of L) { const o = mac.tk[p.t].L[p.i]; if (mac.akt === o && !tek) { const a = U3.ekran(p.x, p.y, 0), b = U3.ekran(p.x, p.y, 2.15); if (a[2]) { cx.fillStyle = '#ffd84d'; cx.beginPath(); cx.moveTo(b[0], b[1] + 5); cx.lineTo(b[0] - 5, b[1] - 3); cx.lineTo(b[0] + 5, b[1] - 3); cx.fill(); if (a[1] < h) ad(o.kisa, a[0], a[1] + 11, w); } } if (kart && kart.p === p) { const b = U3.ekran(p.x, p.y, 2.5), n = Math.max(12, w / 60); kartCiz(b[0] - n * .4, b[1] - n * 1.2, n); } }
       if (tek) tekrarYazi(w, h); perdeCiz(w, h);

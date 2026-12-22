@@ -1,4 +1,4 @@
-Microsoft Rocketbox (hareketler: koşu, yürüyüş, duruş)
+Microsoft Rocketbox (hareketler: koşu, yürüyüş, duruş; kafalar ve yüz dokuları: futbolcu.glb, kafa.webp)
 https://github.com/microsoft/Microsoft-Rocketbox
 
 MIT License

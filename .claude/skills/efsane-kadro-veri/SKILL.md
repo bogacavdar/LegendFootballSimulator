@@ -1,0 +1,28 @@
+---
+name: efsane-kadro-veri
+description: Legend Football Simulator'ın futbolcu verisini, lig kadrolarını ya da yıllık puanlarını yeniden hazırlarken veya yeni lig ve kulüp eklerken kullan.
+---
+
+# Veriyi yeniden hazırla
+
+Depo kökünde çalışır. Windows'ta önce `PYTHONIOENCODING=utf-8` ayarla.
+
+| Adım | Betik | Sonuç |
+| --- | --- | --- |
+| 1 | `araclar/viki_indir.py` ya da `araclar/dump_suz.py` | Ham Vikipedi sayfaları, kaldığı yerden sürer |
+| 2 | `araclar/viki_ayikla.py`, `araclar/viki_ayikla2.py` | Ayıklanmış kariyer bilgileri |
+| 3 | `araclar/hesapla.py` | `veri/` altındaki yıllık puanlar |
+| 4 | `araclar/lig_sezon.py` | `veri/ligler.json`, sezonların takımları ve sıraları |
+| 5 | `araclar/havuz_verisi.py` | `oyun/havuz/`, `oyun/sezon/`, `oyun/kart/` (yaklaşık 2 dakika) |
+| 6 | `araclar/oyun_verisi.py` | `oyun/kadro/`, turnuva kadroları |
+
+Yalnızca değişen adımdan sonrasını çalıştır. 1. ve 2. adım büyük ham dosyalara dayanır, bunlar depoda yoktur.
+
+## Kurallar
+
+- Büyük indirmeden önce boyutu söyle ve onay al.
+- Vikipedi'ye istekleri 50'lik gruplarla ve aralıklı gönder, 429 gelirse bekle. İsteklere kişisel bilgi koyma.
+- Puan düzeltmesi `ayar/` klasörüne elle yazılır, formülü ezer.
+- Hazır oyun puanı (EA/FIFA) kullanma. Kaynağı ve lisansı `README.md` içinde tut.
+
+Sonunda: `node araclar/yil_dene.js TR-1999` ve `node araclar/havuz_dene.js`.

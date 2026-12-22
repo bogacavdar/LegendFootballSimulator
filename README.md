@@ -17,6 +17,13 @@ Futbolun ilk günlerinden 2026'ya, yıl yıl puanlanmış futbolcular.
 - `ayar/`: yıldızların elle girilen puanları. Aynı oyuncu için formülü ezer
 - `araclar/`: veriyi indiren ve hesaplayan betikler
 
+## Belgeler
+
+- [KARARLAR.md](KARARLAR.md): alınan kararlar
+- [OYUN_TASARIMI.md](OYUN_TASARIMI.md): oyun nasıl çalışıyor
+- [DEVAM_NOTU.md](DEVAM_NOTU.md): nerede kaldık, sırada ne var
+- [CLAUDE.md](CLAUDE.md) ve `.claude/skills/`: Claude Code için çalışma notları
+
 ## Oyuncu kartı
 
 - `ad`, `dog` (doğum yılı), `uyruk`, `mevki`, varsa `boy`, `lig` ve `turnuva`
@@ -38,7 +45,7 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 - Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/`, `oyun/havuz/`, `oyun/sezon/` ve `oyun/kart/` klasörleri de CC BY-SA 4.0 ile paylaşılır
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı
 
-## Oyun (ilk sürüm)
+## Oyun
 
 **[Tarayıcıda oyna](https://bogacavdar.github.io/LegendFootballSimulator/)** ya da `oyun/index.html` dosyasını aç. CM tarzı menajerlik: 1975'ten bugüne 83 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. 
 

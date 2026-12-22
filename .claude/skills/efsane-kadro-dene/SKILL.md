@@ -1,0 +1,35 @@
+---
+name: efsane-kadro-dene
+description: Legend Football Simulator'da bir değişiklikten sonra oyunu denemek için kullan. Ekransız kariyer, lig, kupa ve denge denemeleri ile tarayıcı kontrolünü anlatır.
+---
+
+# Oyunu dene
+
+Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı anda çalıştır.
+
+| Ne değişti | Komut |
+| --- | --- |
+| Kariyer kuralları | `node araclar/kariyer_dene.js TR 2000 Galatasaray 5 aktif` ve küçük bir kulüple `TR 2010 Eskişehirspor 5 pasif` |
+| Bütçe | `node araclar/kariyer_dene.js` (kulüpleri karşılaştırır) |
+| Kupa, lig | `node araclar/sezon_dene.js 5` |
+| Gerçek sezon kadroları | `node araclar/yil_dene.js TR-1999` |
+| Kadro seçme | `node araclar/havuz_dene.js` |
+| Maç dengesi | `node araclar/denge.js Galatasaray 6` |
+
+`aktif` alım satım yapan, `pasif` hiç dokunmayan menajerdir. Kulüp o yıl ligde yoksa betik hata verir, bu oyun hatası değildir.
+
+## Neye bakılır
+
+- Kasa sürekli büyümemeli ya da eksiye düşmemeli.
+- Güven, itibar ve taraftar hep 0 ya da 100'de kalmamalı.
+- Büyük kulüp üstte, küçük kulüp altta olmalı ama sürpriz de çıkmalı.
+- Kariyer kaydı yaklaşık 100 KB'ı geçmemeli.
+
+## Tarayıcı
+
+1. `oyun` klasörünü yerel sunucuyla aç, arka planda bir sekme kullan.
+2. Önce `lfs-kar`, `lfs-lig`, `lfs-kupa` ve `lfs-muze` kayıtlarını yedekle. **Bunlar oyuncunun gerçek kayıtlarıdır.** Sonunda geri koy ve aynı olduğunu doğrula.
+3. Değişen dosyaları önbelleği atlayarak yükle.
+4. Telefon genişliğinde (375 px) bak: yana taşma olmamalı, konsolda hata çıkmamalı.
+5. Değişen özelliği baştan sona oyna. Kariyerde bir sezonu bitirip sonraki yaza geç.
+6. Eski modlardan birini de aç, bozulmadığını gör. Sekmeyi kapat.

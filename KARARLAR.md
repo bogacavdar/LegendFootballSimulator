@@ -1,0 +1,58 @@
+# Kararlar
+
+Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, değişen kararın yanına yenisi yazılır. "Öneri" yazanlar onaylanmadı.
+
+## Oyunun kendisi
+
+| Tarih | Karar | Neden |
+| --- | --- | --- |
+| 21.12.2026 | Futbolcular yıl yıl puanlanır. Aynı oyuncunun gençliği, zirvesi ve sonu ayrı güçtedir | Messi'nin bugünü 70 ise zirvesi 99 olmalı |
+| 21.12.2026 | Farklı dönemlerin oyuncuları karşılaşabilir | Maradona ile Messi karşı karşıya oynayabilmeli |
+| 21.12.2026 | Sahada oyuncu yönetilen bir futbol oyunu değil, simülasyon | FIFA gibi olmayacak |
+| 22.12.2026 | Oynayan her zaman teknik direktördür. Maç basitçe, toplarla izlenir | Championship Manager dönemi örnek alındı |
+| 22.12.2026 | Yorgunluk ve moral sonucu etkiler | Oyuncu değişikliği anlamlı olsun |
+| 22.12.2026 | **Oyun basit kalır.** Öteki menajerlik oyunları gibi karışık olmaz, ama menajer olduğun hissedilir | Yeni özellik yeni sekme değil, tek dokunuşluk seçim olarak eklenir |
+
+## Veri
+
+| Tarih | Karar |
+| --- | --- |
+| 21.12.2026 | Türkiye liginde oynamış herkes olmalı. 5 büyük lig + Türkiye ile başlandı |
+| 21.12.2026 | Her oyuncuda uyruk, mevki, özellikler, hangi yıl hangi kulüp ve milli takım bulunur |
+| 21.12.2026 | Bir turnuva seçilince o kadronun tamamı görünür (örnek: 2002 Dünya Kupası, Türkiye) |
+| 22.12.2026 | Oyuncu sayısında sınır yok, ulaşılabilen herkes alınır |
+| 22.12.2026 | Oyunda 1975 öncesi yoktur. Eski yıllar yalnızca `veri/` klasöründe durur |
+| 21.12.2026 | Kaynak Wikidata ve Vikipedi. EA/FIFA gibi hazır oyun puanları kullanılmaz |
+
+## Oyun modları
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Kadro seçme: kulüp ya da milli takım, sonra diziliş. Her bölge için o bölgede oynamış 5 kişiden biri seçilir. Yedekler de öyle |
+| 22.12.2026 | Rakip bilgisayar ya da aynı ekranda arkadaş. Oyuncu o takımdaki rastgele bir yılıyla gelir |
+| 22.12.2026 | Kupa ve lig eklendi |
+| 22.12.2026 | Bütçe ve oyuncu uyumu (birlikte oynamış olanlar) eklendi |
+| 22.12.2026 | Ligde yıl seçilir, o sezonun gerçek kadrolarıyla oynanır |
+
+## Kariyer
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Asıl mod kariyer: transfer, şampiyonluk, Avrupa kupaları, gerçek bir menajerlik deneyimi |
+| 22.12.2026 | **Biz müdahale etmedikçe gerçek tarih işler.** Bu, oyuncunun kendi kulübü için de geçerlidir |
+| 22.12.2026 | Bütçeler gerçekteki gibi uçurum farklıdır (Real Madrid ile Eskişehirspor) |
+| 22.12.2026 | Yalnızca transferden kazanılmaz. Sponsor, şampiyonluk ve Avrupa kupası ödülleri bütçeyi etkiler |
+| 22.12.2026 | Antrenman, gözlemci (scout) ekibi ve taraftar olur |
+| 22.12.2026 | Sıra: 1 kariyer ve transfer, 2 Avrupa kupaları ve yerel kupa, 3 iş teklifi, milli takım, mutsuz oyuncu, basın |
+
+## Çalışma biçimi
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Biten ve denenen her geliştirme GitHub'a yüklenir, belgeler aynı yüklemede güncellenir |
+
+## Onaylanmamış öneriler
+
+- Serbest kadro: Maradona ile Messi'nin aynı takımda oynaması
+- Rakip teknik direktörlerin kişiliği, maç anlatımı, ses
+- Kadro kodu paylaşma ve günün kadrosu

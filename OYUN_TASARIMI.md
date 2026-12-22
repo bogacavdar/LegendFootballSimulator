@@ -1,0 +1,85 @@
+# Oyun tasarımı
+
+Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradaki iş `DEVAM_NOTU.md` dosyasında.
+
+**Tek cümle:** 1975'ten bugüne gerçek futbolcularla, basit ama menajer olduğunu hissettiren bir teknik direktörlük oyunu.
+
+**İlkeler**
+
+1. Oyuncu teknik direktördür, topa dokunmaz.
+2. Basit kalır: tek dokunuşluk seçim, açık Türkçe, az sekme.
+3. Gerçek tarih işler, yalnızca oyuncunun dokunduğu değişir.
+4. Telefonda da rahat oynanır.
+
+## Modlar
+
+- **Kariyer:** yıl ve kulüp seç, sezonlar boyunca yönet.
+- **Kupa:** gruplar ve eleme turları.
+- **Lig:** gerçek bir sezonun takımlarıyla ya da seçilmiş kadrolarla.
+- **Tek maç:** gerçek milli takım kadroları ya da kadro seçme.
+
+## Maç
+
+- Maç toplarla izlenir. Diziliş, anlayış, pas, pres ve sertlik ayarlanır, maç içinde değişiklik yapılır.
+- Etkin güç = özellik × mevki uyumu × kondisyon × moral × günün formu × oyuncu uyumu.
+- Kondisyon, moral, kart cezası ve sakatlık maçtan maça taşınır.
+- Kural: `oyun/motor.js` (maç), `oyun/sezon.js` (kupa, lig, maçlar arası durum).
+
+## Kariyer
+
+### Zaman
+Altı lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa), 1975-76'dan 2025-26'ya. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
+
+### Para
+Tutarlar içeride 2020 fiyatıyla tutulur, ekranda o yılın fiyatına çevrilir.
+
+| Gelir | Neye bağlı |
+| --- | --- |
+| Yönetim bütçesi | Kulübün son 10 yılı, ligin o dönemki zenginliği, zengin sahip dönemleri, yönetimin güveni |
+| Sponsor | Her yaz üç tekliften biri: garantili, galibiyet primli, kupa primli |
+| Yayın ve ürün | Kulübün yıllık geliri |
+| Bilet | Doluluk ve bilet fiyatı |
+| Lig ödülü | Sıra, şampiyonlukta ek prim |
+| Oyuncu satışı | Pazarlık |
+
+Giderler: maaşlar, transfer, gözlemci ekibi, tazminat. Yaz başında kasada biriken paranın bir kısmını yönetim geri alır.
+
+### Transfer
+- Yazın ve sezon ortasında açıktır.
+- Önce kulüple bedel, sonra oyuncuyla maaş ve süre. Üç ret görüşmeyi bitirir.
+- Oyuncunun isteği: menajer itibarı, takımın gücü, ilk 11 şansı.
+- Kadro 15 ile 32 kişi arasındadır, en az bir kaleci bulunur.
+
+### Antrenman
+| Seçenek | Etki |
+| --- | --- |
+| Dengeli | Yavaş gelişme |
+| Dinlenme | Kondisyon ve moral yükselir, gelişme durur |
+| Yoğun | Hızlı gelişme, yorgunluk |
+| Gençlere özel | 22 yaş ve altı hızla gelişir |
+
+Bir oyuncu gerçek gücünün en çok 4 üstüne çıkar. 30 yaşından sonra bu fark her yıl azalır.
+
+### Gözlemci ekibi
+Geleceğin yıldızını, hemen oynayacak birini ya da ucuz fırsatı arar. Tahmin, oyuncunun gerçek kariyerindeki sonraki 6 yıla dayanır. Büyük ekip daha sık rapor verir ve daha az yanılır.
+
+### Taraftar
+Ruh hali sonuçlara, yıldız alım satımına ve bilet fiyatına göre değişir. Doluluğu, iç saha moralini ve yönetimin güvenini etkiler.
+
+### Yönetim
+Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da takım küme düşerse görevden alınırsın ve başka kulüplerden teklif gelir. İtibar, gelecek teklifleri ve oyuncuların isteğini belirler.
+
+## Dosyalar
+
+| Dosya | İş |
+| --- | --- |
+| `oyun/motor.js` | Maç motoru, ekrandan bağımsız |
+| `oyun/sezon.js` | Fikstür, puan durumu, eleme, maçlar arası durum |
+| `oyun/kariyer.js` | Kariyer kuralları, ekrandan bağımsız |
+| `oyun/kariyer_ekran.js` | Kariyer ekranları |
+| `oyun/kupa.js` | Kupa ve lig ekranları, ortak merkez ekranı, kayıt |
+| `oyun/secme.js` | Ana ekran ve kadro seçme |
+| `oyun/oyun.js` | Maç ekranı ve ortak yardımcılar |
+| `oyun/kadro/`, `havuz/`, `sezon/`, `kart/` | Hazırlanmış oyuncu verisi |
+
+Kayıtlar tarayıcıda durur: `lfs-kar` kariyer, `lfs-lig` lig, `lfs-kupa` kupa, `lfs-muze` müze.

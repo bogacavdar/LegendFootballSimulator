@@ -1,0 +1,17 @@
+---
+name: efsane-kadro-yayinla
+description: Legend Football Simulator'da biten bir geliştirmeyi GitHub'a yüklemek ve canlı siteyi kontrol etmek için kullan. Belgeleri de aynı yüklemede günceller.
+---
+
+# Yayınla
+
+1. `efsane-kadro-dene` skill'indeki ilgili denemeleri yap. Hata varsa yükleme.
+2. Belgeleri güncelle:
+   - `DEVAM_NOTU.md`: nerede kaldık, sıradaki iş, bilinen sınırlar
+   - `KARARLAR.md`: yeni karar varsa tarihiyle
+   - `OYUN_TASARIMI.md`: oyunun çalışması değiştiyse
+   - `README.md`: dosya ya da mod eklendiyse
+3. `git status` ile değişenlere bak. Beklenmeyen dosya, kişisel bilgi, anahtar ya da yerel yol olmasın. Depo herkese açık.
+4. Türkçe, kısa bir mesajla commit et ve `main` dalına gönder. Büyük veri değiştiyse gönderme birkaç dakika sürer, arka planda çalıştır. Zorla gönderme yapma.
+5. Site birkaç dakika içinde güncellenir. https://bogacavdar.github.io/LegendFootballSimulator/ adresini aç, yeni özelliği gör ve konsolda hata olmadığını kontrol et.
+6. Neyin yüklendiğini ve neyin denenmediğini söyle.

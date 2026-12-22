@@ -105,6 +105,20 @@ Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0,
 | Küçük takımın devi yenmesi %1 | Değişmedi. Bu yalnızca uç farklar için Boğaç'ın kararı, orta farkta oran zaten %7-17 |
 | Görsel kimlik (arma, döneme göre görünüm, gazete manşeti) | Yapılmadı, sıradaki aday |
 
+## Astra değerlendirmesi (22.12.2026, sürüm 0.16.0)
+
+Puan 7,8 (0.10.0'da 7,4). Fikir 9,5, uzun süre oynatma 8,5, derinlik 8,2, menajerlik hissi 7,9, maç izleme 7,2, arayüz 6,3. Eski puan Astra'ya söylenmedi. Hedef 9. Aşağıdakiler öneridir, henüz yapılmadı.
+
+| Eleştiri | Durum |
+| --- | --- |
+| Küçük takımın devi yenmesi %1'in altında | Boğaç'ın kararı, değişmez. Yalnızca uç farklar için |
+| Şut (35), isabet (14,5) ve direk (1,6) fazla. Hedef 23-28 şut, 8-11 isabet, 0,4-0,7 direk | Aday. Direk sayısı Boğaç'ın isteğiyle artmıştı, düşürmeden önce sorulur |
+| Önemli anlar 7-8 dakika uzun, 3-4 dakika varsayılan olmalı | Aday |
+| Top zor seçiliyor, canlı görünümde oyuncular telefonda küçük | Aday |
+| Transfer ekranı kalabalık (5,6), oyuncu listesi öne geçmeli | Aday |
+| Yardımcının öğütleri genel, rakibe ve maça özel olmalı | Aday |
+| Gerçek tarih karşılaştırması yalnızca sezon sonunda, sezon boyunca da görünmeli | Aday |
+
 ## Maç görünümü
 
 | Tarih | Karar |

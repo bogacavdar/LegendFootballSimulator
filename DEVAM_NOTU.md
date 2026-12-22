@@ -26,6 +26,8 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de. Sırayla: şut sayısı ve maç süresi, topun görünürlüğü, transfer ekranı, somut yardımcı öğütleri, sezon içi tarih karşılaştırması. Boğaç'ın onayı beklenir.
+
 Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef Astra'dan 9/10. Ses sonraya bırakıldı.
 
 ### Üç boyutlu canlı görünüm (0.13.0)

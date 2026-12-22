@@ -29,33 +29,33 @@ function sezonKur(tip) {
   ${tip === 'kupa' ? sc('kad', 'Takımın', [['sec', 'Kulüp ya da milli takım', 'Şansına çıkan 5 futbolcudan seçerek kurarsın ya da bir yılın kadrosunu alırsın.'], ['gercek', 'Gerçek turnuva kadrosu', '2002 Türkiye, 1986 Arjantin... O turnuvadaki kadronun tamamı.']]) : ''}
   ${gercek ? sc('rakip', 'Rakipler', [['ayni', 'O turnuvanın takımları', 'Turnuvayı yeniden oynarsın. Gruplar kurayla belirlenir.'], ['tum', 'Bütün zamanlar', 'Dünya Kupası ve Avrupa Şampiyonası tarihinden 31 kadro.']]) : ''}
   ${tip === 'lig' ? sc('ligt', 'Kadrolar', [['yil', 'Gerçek sezon', 'Ligi ve yılı sen seçersin. Takımlar o sezonki gerçek kadrolarıyla oynar.'], ['sec', 'Bütün zamanlar', 'Şansına çıkan 5 futbolcudan seçerek kurarsın ya da bir yılın kadrosunu alırsın. Rakipler de seninki gibi kurulur.']]) : ''}
-  ${yil ? `<div class="scm"><b>Hangi sezon?</b><div class="arb"><select id="sl" aria-label="Lig">${Object.keys(LIGLER).map(l => `<option value="${l}" ${l === AY.sl ? 'selected' : ''}>${LIG[l]} Ligi</option>`).join('')}</select><select id="sy" aria-label="Sezon">${Object.keys(LIGLER[AY.sl]).reverse().map(y => `<option value="${y}" ${+y === AY.sy ? 'selected' : ''}>${szn(+y)}</option>`).join('')}</select></div></div>` : ''}
-  ${tip === 'lig' ? (yil ? '' : `<label class="scm">Hangi lig?<select id="lg"><option value="">Kulübümün kendi ligi</option>${Object.entries(LIG).map(([a, b]) => `<option value="${a}" ${AY.lig === a ? 'selected' : ''}>${b}</option>`).join('')}<option value="X" ${AY.lig === 'X' ? 'selected' : ''}>Dünya karması</option></select><small class="soluk">Milli takım seçersen Milletler Ligi'nde oynarsın.</small></label>`) + sc('cift', 'Sezon', [[true, 'Tam sezon', 'Herkesle iki kez oynarsın, yaklaşık 34-38 maç.'], [false, 'Yarım sezon', 'Herkesle bir kez oynarsın, yaklaşık 17-19 maç.']]) : ''}
+  ${yil ? `<div class="scm"><b>Hangi sezon?</b><div class="arb"><select id="sl" aria-label="Lig">${ligSecenek(AY.sl)}</select><select id="sy" aria-label="Sezon">${sezonSecenek(AY.sl, AY.sy)}</select></div></div>` : ''}
+  ${tip === 'lig' ? (yil ? '' : `<label class="scm">Hangi lig?<select id="lg"><option value="">Kulübümün kendi ligi</option>${Object.entries(BLIG).map(([a, b]) => `<option value="${a}" ${AY.lig === a ? 'selected' : ''}>${b}</option>`).join('')}<option value="X" ${AY.lig === 'X' ? 'selected' : ''}>Dünya karması</option></select><small class="soluk">Milli takım seçersen Milletler Ligi'nde oynarsın.</small></label>`) + sc('cift', 'Sezon', [[true, 'Tam sezon', 'Herkesle iki kez oynarsın, yaklaşık 34-38 maç.'], [false, 'Yarım sezon', 'Herkesle bir kez oynarsın, yaklaşık 17-19 maç.']]) : ''}
   </div>${eski && !eski.bitti ? `<p class="uyari">Devam eden ${tip === 'kupa' ? 'kupan' : 'ligin'} var. Yenisi başlayınca silinir.</p>` : ''}<div class="kum"><button id="g">Geri</button><button class="ana" id="il">Takımını seç</button></div></div>`;
   kok.querySelectorAll('input[type=radio]').forEach(b => b.onchange = () => { AY[b.name] = b.value === 'true' ? true : b.value === 'false' ? false : b.value; if (b.name === 'kad' || b.name === 'ligt') sezonKur(tip); });
-  if (yil) { $('#sl').onchange = v => AY.sl = v.target.value; $('#sy').onchange = v => AY.sy = +v.target.value; }
+  if (yil) { $('#sl').onchange = v => { AY.sl = v.target.value; AY.sy = yakinYil(AY.sl, AY.sy); $('#sy').innerHTML = sezonSecenek(AY.sl, AY.sy); }; $('#sy').onchange = v => AY.sy = +v.target.value; }
   if ($('#lg')) $('#lg').onchange = v => AY.lig = v.target.value;
   $('#g').onclick = giris; $('#il').onclick = () => { D.iki = AY.iki; if (yil) { AY.tb = []; yilTakim(0); } else if (gercek) { AY.tb = []; gercekSec(0); } else { D.secme = true; Z.o = [{ n: 0, ad: AY.iki ? '1. oyuncu' : 'Sen' }, ...(AY.iki ? [{ n: 1, ad: '2. oyuncu' }] : [])]; Z.geri = () => sezonKur(tip); Z.bitir = (T, al) => kurulum(tip, T, al); takimSec(0); } };
 }
 /* ---------- gerçek lig sezonu ---------- */
-const szn = y => `${y}-${y === 1999 ? 2000 : String((y + 1) % 100).padStart(2, "0")}`, LY = {};
+const szn = SEZON.sezonAd, LY = {};
 window.LIGYIL = (k, d) => LY[k] = d;
 const ligYukle = k => LY[k] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = `sezon/${k}.js`; x.onload = ok; x.onerror = no; document.head.append(x); });
 function yilTakim(n, not = '') {
   const S = LIGLER[AY.sl][AY.sy], var_ = Object.keys(S.t).length;
-  kok.innerHTML = `<div class="sar gir"><p class="soluk">${AY.iki ? `${n + 1}. oyuncu, ` : ''}${LIG[AY.sl]} Ligi ${szn(AY.sy)}</p><h1>Takımını seç</h1>${not ? `<p class="uyari">${e(not)}</p>` : ''}<div class="pn"><div class="liste uzn">${Object.entries(S.t).filter(([u]) => !(n && AY.tb[0] === u)).sort((a, b) => a[1][1] - b[1][1]).map(([u, [g, r]]) => `<button data-u="${e(u)}"><span>${e(u)} <small class="soluk">gerçekte ${r}.</small></span><span class="soluk">gücü ${g}</span></button>`).join('')}</div>${var_ < S.n ? `<p class="kck soluk" style="margin-top:8px">O sezonun ${S.n} takımından ${var_} tanesinin kadrosu bulunabildi. Lig bu takımlarla oynanır.</p>` : ''}</div><p class="uyari" role="alert"></p><div class="kum"><button id="g">Geri</button></div></div>`;
+  kok.innerHTML = `<div class="sar gir"><p class="soluk">${AY.iki ? `${n + 1}. oyuncu, ` : ''}${SZ.ligAd(AY.sl, AY.sy)} ${szn(AY.sy, AY.sl)}</p><h1>Takımını seç</h1>${not ? `<p class="uyari">${e(not)}</p>` : ''}<div class="pn"><div class="liste uzn">${Object.entries(S.t).filter(([u]) => !(n && AY.tb[0] === u)).sort((a, b) => a[1][1] - b[1][1]).map(([u, [g, r]]) => `<button data-u="${e(u)}"><span>${e(u)} <small class="soluk">gerçekte ${r}.</small></span><span class="soluk">gücü ${g}</span></button>`).join('')}</div>${var_ < S.n ? `<p class="kck soluk" style="margin-top:8px">O sezonun ${S.n} takımından ${var_} tanesinin kadrosu bulunabildi. Lig bu takımlarla oynanır.</p>` : ''}</div><p class="uyari" role="alert"></p><div class="kum"><button id="g">Geri</button></div></div>`;
   $('#g').onclick = () => n ? yilTakim(0) : sezonKur('lig');
   $('.liste').onclick = v => { const b = v.target.closest('button'); if (!b) return; AY.tb[n] = b.dataset.u; if (AY.iki && !n) yilTakim(1); else yilKur().catch(() => { const u = kok.querySelector('.uyari[role]'); if (u) u.textContent = 'Kadrolar yüklenemedi. Bağlantını kontrol edip yeniden dokun.'; }); };
 }
 async function yilKur() {
   const k = `${AY.sl}-${AY.sy}`; await ligYukle(k); const S = LIGLER[AY.sl][AY.sy], ad = [...AY.tb, ...Object.keys(S.t).filter(u => !AY.tb.includes(u))];
-  const c = SZ.ligKur(`${LIG[AY.sl]} Ligi ${szn(AY.sy)}`, ad.map((u, i) => SZ.takim({ ad: u, alt: `Gerçekte ${S.t[u][1]}.`, ger: S.t[u][1], renk: forma(u)[0], L: LY[k][u].map(o => [...o.slice(0, 6), u, 0, o[6]]), insan: i < AY.tb.length ? (AY.iki ? `${i + 1}. oyuncu` : 'Senin takımın') : null })), AY.cift);
+  const c = SZ.ligKur(`${SZ.ligAd(AY.sl, AY.sy)} ${szn(AY.sy, AY.sl)}`, ad.map((u, i) => SZ.takim({ ad: u, alt: `Gerçekte ${S.t[u][1]}.`, ger: S.t[u][1], renk: forma(u)[0], L: LY[k][u].map(o => [...o.slice(0, 6), u, 0, o[6]]), insan: i < AY.tb.length ? (AY.iki ? `${i + 1}. oyuncu` : 'Senin takımın') : null })), AY.cift && SZ.tekrar(ad.length));
   c.yil = { l: AY.sl, y: AY.sy }; kaydet(c); merkez(c);
 }
 /* Aynı takımla bir sonraki gerçek sezon; takım ligde yoksa yeni takım seçtirir */
 function sonrakiYil(c) {
-  const I = insanlar(c).map(i => c.takimlar[i].ad), y = c.yil.y + 1; Object.assign(AY, { sl: c.yil.l, sy: y, iki: I.length > 1, cift: c.cift, ligt: 'yil', tb: [] }); D.iki = AY.iki;
-  const yok = I.filter(u => !LIGLER[AY.sl][y].t[u]); if (yok.length) return yilTakim(0, `${yok.join(' ve ')} ${szn(y)} sezonunda bu ligde yok. Yeni takımını seç.`);
+  const I = insanlar(c).map(i => c.takimlar[i].ad), y = c.yil.y + 1; Object.assign(AY, { sl: c.yil.l, sy: y, iki: I.length > 1, cift: !!c.cift && c.cift !== 1, ligt: 'yil', tb: [] }); D.iki = AY.iki;
+  const yok = I.filter(u => !LIGLER[AY.sl][y].t[u]); if (yok.length) return yilTakim(0, `${yok.join(' ve ')} ${szn(y, AY.sl)} sezonunda bu ligde yok. Yeni takımını seç.`);
   AY.tb = I; yilKur().catch(() => yilTakim(0, 'Kadrolar yüklenemedi. Bağlantını kontrol edip yeniden dene.'));
 }
 

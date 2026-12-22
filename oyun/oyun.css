@@ -103,3 +103,25 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 .mali{list-style:none;padding:0}.mali li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #223055}.mali li:last-child{border-top:2px solid var(--soluk)}.mali b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .scn{margin:6px 0 8px}#ic .scn button{min-height:40px}
 .rvn{background:var(--panel);text-align:center;font-size:14px;padding:4px 10px;color:var(--vurgu)}.kpk+.kpk{border-top:1px solid var(--cizgi);margin-top:18px;padding-top:16px}.kpb{font-size:20px;margin:0 0 4px}.kpk details{margin-top:10px}
+/* açılış */
+.acl{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;background:#08140f}
+.acy{grid-area:1/1;z-index:2;padding:32px 0 32px clamp(20px,6vw,96px)}
+.acy h1,.mrk{font-family:Bahnschrift,"DIN Condensed","AvenirNextCondensed-Heavy","Roboto Condensed",sans-serif-condensed,"Arial Narrow",Arial,sans-serif;font-stretch:condensed;font-weight:700;text-transform:uppercase;letter-spacing:0}
+.acy h1{font-size:clamp(60px,9.6vw,156px);line-height:.86}.acy h1 span{display:block}.acy h1 span:first-child{color:var(--vurgu)}
+.acy p{margin:22px 0 26px;font-size:18px;max-width:34ch;color:#cfdccf}.acy .kum button{padding:12px 26px;font-size:19px;min-height:56px;text-align:left}.acy .kum button:not(.ana){background:#0b1c15;border-color:#4c6a58}.acy small{display:block;font-size:14px;font-weight:400}
+.acs{position:absolute;inset:0 0 0 41%;perspective:1100px;perspective-origin:50% 20%;-webkit-mask:linear-gradient(90deg,#0000 0,#000 22%);mask:linear-gradient(90deg,#0000 0,#000 22%)}
+.acz{position:absolute;left:50%;top:43%;height:104vh;aspect-ratio:68/88;transform:translate(-50%,-50%) rotateX(46deg);transform-style:preserve-3d}
+.acc{position:absolute;inset:-30% -60%;background:radial-gradient(ellipse 50% 50% at 50% 50%,#0000 45%,#08140f 100%),repeating-linear-gradient(0deg,#2f7a48 0 8%,#2b7143 8% 16%)}
+.acc i{position:absolute;border:3px solid #ffffff59}.acc .yuv{left:27.3%;right:27.3%;top:18%;bottom:18%}.acc .orta{left:44%;right:44%;top:50%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%}.acc .cz1,.acc .cz3{left:36%;right:36%;height:10%}.acc .cz1{bottom:18%}.acc .cz3{top:18%}.acc .cz2{left:27.3%;right:27.3%;top:50%;border-width:3px 0 0}
+.aco{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:translateZ(34px) rotateX(-46deg);transition:left 1.5s cubic-bezier(.3,.1,.2,1),top 1.5s cubic-bezier(.3,.1,.2,1)}
+.aco b,.aco span{position:absolute;left:0;transform:translateX(-50%);white-space:nowrap}
+.aco b{bottom:0;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;border:2px solid #0007;font-size:21px;transition:background .6s,color .6s}.aco span{top:3px;font-size:18px;font-weight:700;text-shadow:0 1px 3px #000,0 0 8px #000a;transition:opacity .35s}
+.gec .aco span,.gec .act{opacity:0}
+.act{position:absolute;right:clamp(16px,3vw,44px);bottom:24px;z-index:2;text-align:right;transition:opacity .35s;text-shadow:0 1px 4px #000}.act b,.act span{display:block}.act b{font-size:28px;line-height:1.1}
+.mrk{background:none;border:0;padding:0;font-size:24px;line-height:1;min-height:40px}.mrk i{font-style:normal;color:var(--vurgu)}
+@media(max-width:860px){.acl{grid-template-columns:minmax(0,1fr);align-items:end}.acy{padding:0 20px 28px}.acy h1{font-size:clamp(50px,17.5vw,104px)}.acy p{margin:14px 0 18px;font-size:17px}.acy .kum button{flex:1 1 auto;text-align:center}
+.acs{inset:0 0 30%;-webkit-mask:linear-gradient(0deg,#0000 4%,#000 34%);mask:linear-gradient(0deg,#0000 4%,#000 34%)}.acz{height:auto;width:112vw;max-width:620px;top:45%}.aco b{width:32px;height:32px;font-size:15px}.aco span{font-size:13px}
+.act{top:14px;bottom:auto;left:20px;right:20px;text-align:left}.act b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.aco,.aco b,.aco span,.act{transition:none}}
+.mrk{display:block;white-space:nowrap;text-align:left;margin-bottom:10px}.liste button>span:last-child{white-space:nowrap}
+@media(max-width:860px){.kyt .acs{inset:0 0 38%}.kyt .acz{width:98vw;top:46%}.kyt .acy p{display:none}.kyt .acy .kum{margin-top:18px}}

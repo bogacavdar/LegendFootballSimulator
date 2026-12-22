@@ -11,6 +11,11 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 3. Gerçek tarih işler, yalnızca oyuncunun dokunduğu değişir.
 4. Telefonda da rahat oynanır.
 
+
+## Açılış ekranı
+
+Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjantin...), 7-8 saniyede bir takım değişir. Üstünde oyunun adı ve "Başla" vardır; kariyer kaydı varsa "Kariyerine devam et" öne geçer. Kod `oyun/acilis.js`, takım listesi `EFSANE`.
+
 ## Modlar
 
 - **Kariyer:** yıl ve kulüp seç, sezonlar boyunca yönet.
@@ -25,7 +30,7 @@ Kulüp ya da milli takım seçilir, sonra iki yol vardır:
 - **Şansına çıkanlardan seç:** her bölge için 5 futbolcu çıkar, biri alınır (11 + 5 yedek). Bütçe ve fiyat yoktur.
 - **Bir yılın kadrosuyla oyna:** o takımın seçilen sezonunun (kulüp) ya da turnuvasının (milli takım) gerçek kadrosu gelir.
 
-Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır: tek maçta yakın güçte bir rakip, kupa ve ligde her takımın rastgele bir yılı. Yıl seçimi altı ligde sezonu olan 300 kadar kulüpte ve turnuva kadrosu olan 127 milli takımda vardır, ötekilerde yalnızca şans yolu çıkar. Kural: `oyun/secme.js`.
+Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır: tek maçta yakın güçte bir rakip, kupa ve ligde her takımın rastgele bir yılı. Yıl seçimi oynanabilir liglerde sezonu olan 300 kadar kulüpte ve turnuva kadrosu olan 127 milli takımda vardır, ötekilerde yalnızca şans yolu çıkar. Kural: `oyun/secme.js`.
 
 ## Maç
 
@@ -39,7 +44,7 @@ Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır:
 ## Kariyer
 
 ### Zaman
-Altı lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa), 1975-76'dan 2025-26'ya. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
+Altı büyük lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa) 1975-76'dan 2025-26'ya, 21 lig daha kadro verisinin yettiği ilk yıldan 2025'e kadar oynanır (liste `oyun/sezon.js` içindeki `LIGA`). Takvim yılında oynanan liglerde (İsveç, Norveç, Brezilya...) sezon tek yılla yazılır. Küçük liglerde takımlar 3-4 kez karşılaşır. Almanya'da 3. Lig ve 2. Lig'in ilk ikisi yükselir. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
 
 ### Kupalar
 - Geçen sezonun lig sırası Avrupa biletini belirler. Oyuncunun liginde oynanan sezon, öteki liglerde gerçek sıra geçerlidir. Yerel kupayı kazanan da Avrupa'ya gider.

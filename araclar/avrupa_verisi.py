@@ -7,7 +7,7 @@ exec(M[:M.index("print(); D={'k':[],'m':[]}")])                      # oyuncular
 exec(M[M.index("NO={'KL'"):M.index("for l,ys in LG.items():")])       # NO ve kadro()
 # havuzdaki ad: oyundaki ad (ulke havuzdan gelir)
 L='''Ajax|PSV Eindhoven|Feyenoord|AZ Alkmaar|Twente|Utrecht|Vitesse|Groningen|Heerenveen
-Porto|Benfica|Sporting Lizbon|Braga|Vitória Sport Clube=Vitória Guimarães|Boavista
+Porto|Benfica|Sporting Lizbon|Braga|Vitória S.C.=Vitória Guimarães|Vitória F.C.=Vitória Setúbal|Boavista
 Rangers|Celtic|Aberdeen|Dundee United|Heart of Midlothian=Hearts|Hibernian
 Anderlecht|Club Brugge|Standard Liège=Standart Liège|Genk|Gent|Royal Antwerp=Antwerp|KV Mechelen=Mechelen|Royale Union Saint-Gilloise=Union Saint-Gilloise
 Brøndby|Copenhagen=Kopenhag|Aarhus Gymnastikforening=Aarhus|Odense Boldklub=Odense|Aalborg=Aalborg|Midtjylland
@@ -34,10 +34,10 @@ Dinamo Tbilisi=Dinamo Tiflis|BATE Borisov|Dinamo Minsk|Qarabağ=Karabağ|Sheriff
 Helsingin Jalkapalloklubi=HJK Helsinki|Shamrock Rovers|Skonto|Žalgiris'''
 import re
 IST={}
-for x in re.split(r'[|\n]',L): a,_,b=x.partition('='); IST[a]=b or a
+for x in re.split(r'[|\n]',L): a,_,b=x.partition('='); IST[a]=IST[b or a]=b or a
 hv=collections.defaultdict(list)
 for q in P:
-    if q in KU and (kisa(T[q]['ad']) in IST or T[q]['ad'] in IST): hv[IST.get(kisa(T[q]['ad'])) or IST[T[q]['ad']]].append(q)
+    if q in KU and (kisa(T[q]['ad']) in IST or T[q]['ad'] in IST): hv[IST.get(T[q]['ad']) or IST[kisa(T[q]['ad'])]].append(q)
 S={a:max(q,key=lambda t:len(P[t])) for a,q in hv.items()}; print('\nyok',sorted(set(IST.values())-set(S)))
 DOGU={'BFC Dynamo','Carl Zeiss Jena','Magdeburg','Lokomotive Leipzig','Dynamo Dresden'}; UL={'Birleşik Krallık':'İskoçya'}
 C=B.parent/'oyun/avrupa'; C.mkdir(exist_ok=True); bayt=0
@@ -51,7 +51,7 @@ for y in range(1975,2026):
         if min(sum(m in a[2][1] for a in A) for m in ('STP','SF'))<1: continue
         for u,v,r,p,_ in A:
             no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(2,99) if n not in dolu); dolu.add(no)
-            K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'',r[2],int(p[1:]),0])
+            K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'',r[2],pid(p),0])
         ul='Doğu Almanya' if ad in DOGU else UL.get(T[q].get('ulke'),T[q].get('ulke') or ''); D.append((ad,ul,round(sum(sorted((k[4] for k in K_),reverse=True)[:11])/11),K_))
     D.sort(key=lambda d:-d[2]); n=collections.Counter(); R={}
     for ad,ul,g,k in D:

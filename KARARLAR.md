@@ -47,6 +47,9 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Kariyere Şampiyonlar Ligi, UEFA Kupası ve yerel kupa eklendi. Ödülleri kasaya girer, itibarı, taraftarı ve sponsoru etkiler |
 | 22.12.2026 | Kupalar döneme uyar: 1992 öncesi gruplar yoktur, 2021'e kadar deplasman golü geçerlidir, İngiliz kulüpleri 1985-1990 arasında cezalıdır (Claude'un uygulama seçimi) |
 | 22.12.2026 | Veri hedefi bütün dünyadır: alt ligler (örnek Almanya 3. Ligi) ve İsviçre, İsveç, Yunanistan gibi ülkeler dahil akla gelen her takım ve futbolcu |
+| 22.12.2026 | 21 lig daha oynanabilir: Hollanda, Portekiz, Belçika, İskoçya, Yunanistan, İsviçre, Avusturya, İsveç, Norveç, Danimarka, Polonya, Çekya, Romanya, Sırbistan, Hırvatistan, Rusya, Ukrayna, Brezilya, Suudi Arabistan, Almanya 2. ve 3. Lig |
+| 22.12.2026 | Almanya'da alt ligde ilk iki takım bir üst lige çıkar. Düşen takımın teknik direktörü yine işini kaybeder (Claude'un uygulama seçimi) |
+| 22.12.2026 | Oyun, adını taşıyan tasarlanmış bir açılış ekranıyla başlar. Doğrudan menüye girilmez |
 | 22.12.2026 | Sıra: 1 kariyer ve transfer, 2 Avrupa kupaları ve yerel kupa, 3 iş teklifi, milli takım, mutsuz oyuncu, basın |
 
 ## Maç dengesi

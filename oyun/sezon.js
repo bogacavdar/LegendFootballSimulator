@@ -12,10 +12,23 @@ const durum = () => ({ k: 100, m: 55, sk: 0, cz: 0, sr: 0, o: 0, g: 0, a: 0, n: 
 function takim(t) { const L = t.L.map(M.oyuncu), o = M.otoDiz(L); return { anlayis: 0, pas: 1, pres: 1, sert: 1, insan: null, ...t, diz: t.diz || o.diz, ilk: t.ilk || o.ilk, d: t.L.map(durum), guc: M.guc(L, t.ilk || o.ilk, t.diz || o.diz) }; }
 
 /* ---------- fikstür ---------- */
+/* Ligler. kod: [ad, ülke, yerel kupa, { ust: yükselinen lig, tak: tek takvim yılında oynanan yıllar, avr: 0 ise Avrupa kupası yok, eski: [yıl, o yıla kadarki ad] }] */
+const LIGA = {
+  TR: ['Türkiye', 'Türkiye', 'Türkiye Kupası'], EN: ['İngiltere', 'İngiltere', 'FA Cup'], ES: ['İspanya', 'İspanya', 'Kral Kupası'], IT: ['İtalya', 'İtalya', 'İtalya Kupası'], DE: ['Almanya', 'Almanya', 'Almanya Kupası'], FR: ['Fransa', 'Fransa', 'Fransa Kupası'],
+  D2: ['Almanya 2.', 'Almanya', 'Almanya Kupası', { ust: 'DE', avr: 0 }], D3: ['Almanya 3.', 'Almanya', 'Almanya Kupası', { ust: 'D2', avr: 0 }],
+  NL: ['Hollanda', 'Hollanda', 'Hollanda Kupası'], PT: ['Portekiz', 'Portekiz', 'Portekiz Kupası'], BE: ['Belçika', 'Belçika', 'Belçika Kupası'], SC: ['İskoçya', 'İskoçya', 'İskoçya Kupası'], GR: ['Yunanistan', 'Yunanistan', 'Yunanistan Kupası'], CH: ['İsviçre', 'İsviçre', 'İsviçre Kupası'], AT: ['Avusturya', 'Avusturya', 'Avusturya Kupası'],
+  SE: ['İsveç', 'İsveç', 'İsveç Kupası', { tak: 9999 }], NO: ['Norveç', 'Norveç', 'Norveç Kupası', { tak: 9999 }], DK: ['Danimarka', 'Danimarka', 'Danimarka Kupası', { tak: 1991 }], PL: ['Polonya', 'Polonya', 'Polonya Kupası'], CZ: ['Çekya', 'Çekya', 'Çekya Kupası', { eski: [1993, 'Çekoslovakya'] }], RO: ['Romanya', 'Romanya', 'Romanya Kupası'],
+  RS: ['Sırbistan', 'Sırbistan', 'Sırbistan Kupası', { eski: [2006, 'Yugoslavya'] }], HR: ['Hırvatistan', 'Hırvatistan', 'Hırvatistan Kupası'], RU: ['Rusya', 'Rusya', 'Rusya Kupası', { tak: 2011, eski: [1992, 'Sovyetler Birliği'] }], UA: ['Ukrayna', 'Ukrayna', 'Ukrayna Kupası'],
+  BR: ['Brezilya', 'Brezilya', 'Brezilya Kupası', { tak: 9999, avr: 0 }], SA: ['Suudi Arabistan', 'Suudi Arabistan', 'Kral Kupası', { avr: 0 }] };
+const ligOz = l => LIGA[l][3] || {}, BUYUK = ['TR', 'EN', 'ES', 'IT', 'DE', 'FR'];
+const ligAd = (l, y) => { const o = ligOz(l).eski; return (o && y < o[0] ? o[1] : LIGA[l][0]) + ' Ligi'; };
+const sezonAd = (y, l) => l && y < (ligOz(l).tak || 0) ? String(y) : `${y}-${y === 1999 ? 2000 : String((y + 1) % 100).padStart(2, '0')}`;
+const tekrar = n => n <= 10 ? 4 : n <= 13 ? 3 : 2;   // küçük ligler gerçekte de aynı rakiple 3-4 kez oynar
+/* cift: false tek devre, true iki devre, sayı ise o kadar devre */
 function fikstur(ids, cift) {
   const a = ids.slice(); if (a.length % 2) a.push(-1); const n = a.length, T = [];
   for (let h = 0; h < n - 1; h++) { const m = []; for (let i = 0; i < n / 2; i++) { const x = a[i], y = a[n - 1 - i]; if (x >= 0 && y >= 0) m.push((i ? i % 2 : h % 2) ? [y, x, null] : [x, y, null]); } T.push(m); a.splice(1, 0, a.pop()); }
-  return cift ? T.concat(T.map(m => m.map(([x, y]) => [y, x, null]))) : T;
+  const R = []; for (let k = 0; k < (cift === true ? 2 : cift || 1); k++) R.push(...T.map(m => m.map(([x, y]) => k % 2 ? [y, x, null] : [x, y, null]))); return R;
 }
 /* sonuç: [gol, gol, penaltı, penaltı, kazanan (0/1/-1), uzatma mı] */
 function tablo(ids, maclar) {
@@ -113,6 +126,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { LIGA, BUYUK, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

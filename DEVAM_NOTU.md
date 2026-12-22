@@ -11,12 +11,12 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Gerçek telefonda deneme yapılmadı.
 
-## Sıradaki iş: dünya verisinin kalan açığı
+## Dünya verisi
 
-Oyundaki kulüp sayısı 2.771'den 5.540'a çıktı (147 ek ülke; Almanya 3. Ligi ve altı, İsviçre, İsveç, Yunanistan dahil). Sınır: her bölgede en az 3, toplam en az 30 futbolcu (`araclar/havuz_verisi.py`).
-
-1. Bu ülkelerin sezon tabloları yok, bu yüzden ligleri oynanamıyor. `araclar/lig_sezon.py` yalnızca altı ligi okuyor
-2. Sınırın altındaki küçük kulüplerin eksik oyuncuları
+- 21 yeni lig oynanıyor (lig modu ve kariyer). `araclar/lig_sezon.py` 27 ligi okur, `araclar/havuz_verisi.py` kadroları kurar.
+- Yeni liglerde takımların en az %70'inin kadrosu olan ve 2025'e kadar kesintisiz giden yıllar alınır. Yunanistan ve Norveç 1977, İsviçre 1979, Romanya 1980, Danimarka 1986, Suudi Arabistan 2002'den başlar.
+- Polonya 2001 ve 2. Bundesliga 1991 sezonlarında bir sonraki yılın takım listesi kullanılır (o yıl iki grup vardı).
+- Kalan açık: sınırın altındaki küçük kulüplerin eksik oyuncuları, öbür ülkelerin ve İngiltere, İspanya, İtalya, Fransa, Türkiye'nin alt ligleri.
 
 ## Sonraki adım
 
@@ -29,9 +29,9 @@ Oyundaki kulüp sayısı 2.771'den 5.540'a çıktı (147 ek ülke; Almanya 3. Li
 - Bazı takım-sezonların kadrosu eksik (5.823'ün 35'i), onlar listelenmez.
 - Golcüler gerçekten biraz fazla atıyor (sezonda 40 gol civarı).
 - Telefonda gözlemci ekibinin ücret yazısı açılır listede kesik görünüyor, listeyi açınca tam okunuyor.
-- Gerçekte altı lig dışına giden oyuncuda kulüp adı yerine "başka bir lige" yazar.
+- Gerçekte oynanabilir ligler dışına giden oyuncuda kulüp adı yerine "başka bir lige" yazar.
 
-- Avrupa kupalarında altı lig dışındaki katılımcılar gerçek liste değil, güce göre seçiliyor. Kupa Galipleri Kupası ve Konferans Ligi yok.
+- Avrupa kupalarında altı büyük lig ve oyuncunun ligi dışındaki katılımcılar gerçek liste değil, güce göre seçiliyor. Kupa Galipleri Kupası ve Konferans Ligi yok.
 
 ## Deneme
 

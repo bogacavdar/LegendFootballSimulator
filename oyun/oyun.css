@@ -48,5 +48,6 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 .kon{display:grid;gap:8px;margin:14px 0}.kon button{text-align:left}.kon small{display:block;color:var(--soluk)}
 .sonuc{text-align:center;padding:18px 0}.sonuc b{font-size:clamp(44px,9vw,84px);line-height:1;color:var(--vurgu);font-variant-numeric:tabular-nums}
 .oran{display:flex;height:34px;border-radius:4px;overflow:hidden;margin:10px 0}.oran span{display:grid;place-items:center;color:#fff;font-weight:700;min-width:0;overflow:hidden;text-shadow:0 1px 2px #000}
+@media(max-width:860px){.iki.son{grid-template-columns:minmax(0,1fr)}.son .pn{overflow-x:auto}}
 @media(max-width:860px){.takt,.macg{grid-template-columns:1fr}.saha{max-width:440px;width:100%;margin:auto}}
 @media(max-width:560px){.iki{grid-template-columns:1fr}.liste{height:230px}.pn{padding:12px}.sectk{min-height:0}.gz{display:none}.skor .t{padding:8px 10px}.skor .o{padding:6px 8px}}

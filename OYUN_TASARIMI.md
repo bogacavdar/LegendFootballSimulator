@@ -16,6 +16,11 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 
 Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjantin...), 7-8 saniyede bir takım değişir. Üstünde oyunun adı ve "Başla" vardır; kariyer kaydı varsa "Kariyerine devam et" öne geçer. Kod `oyun/acilis.js`, takım listesi `EFSANE`.
 
+
+## Maç görünümü
+
+`oyun/saha.js` tek döngüyle hareketi ve çizimi yapar, `oyun/oyun.js` içindeki `oynat` motorun adımlarını sahneye çevirir. Toplar varsayılandır. Canlıda yayın kamerası topu izler, golde golcüye döner; önemli anlar arasında saat akarken oyuncular oynamayı sürdürür. Havadan vuruşların zamanlaması `HAVA`, hareketleri `adam` fonksiyonundadır. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.
+
 ## Modlar
 
 - **Kariyer:** yıl ve kulüp seç, sezonlar boyunca yönet.

@@ -225,16 +225,18 @@ class Mac {
       if (ceza) { onem = 2; dur('penalti', t); } else dur('serbest', t, { x: px, y: py });
     };
     /* şut: u = kaleye uzaklık (m) */
-    const sut = (o, tip) => {
+    /* stil yalnızca anlatım ve görüntü içindir, gol olasılığını değiştirmez */
+    const sut = (o, tip, stil) => {
       const kafa = tip === 'kafa', dx = (100 - x) * 1.05, dy = (y - 50) * .68, u = Math.hypot(dx, dy), aci = kis(Math.atan2(7.3 * dx, dx * dx + dy * dy - 13) * (dx * dx + dy * dy < 13 ? -1 : 1), .05, 1.6);
       const [d, m, kl] = yakin(x, y); let xg = tip === 'penalti' ? .77 : tip === 'frikik' ? .065 : (.31 * Math.exp(-u / 8.6) + .008) * kis(.45 + aci * 1.05, .4, 1.15) * (bire ? 1.65 : 1) * (kafa ? .62 : 1) * (m < 2.5 ? .74 : m < 4.5 ? .88 : 1) * (1.12 - kl * .06) * (1 + eksikD * .12); if (tip !== 'penalti' && tip !== 'frikik') xg *= this.taktik(A, D); xg = kis(xg, .004, .8);
+      if (tip === 'ayak' && !stil && bire && u > 8 && this.r() < .22) stil = 'asirtma';
       const K = this.kaleci(D), k = K ? this.kalGuc(K) : 20, v = kafa ? this.ef(o, 5) * .6 + this.ef(o, 1) * .4 : this.ef(o, 1);
       const pg = tip === 'penalti' ? kis(.77 + (v - 74) * .004 - (k - 74) * .005, .45, .95) : kis(xg * Math.exp((v - 80) * .017 - (k - 80) * .02), .003, .9);
       A.ist.sut++; A.ist.xg += xg; onem = Math.max(onem, xg > .07 || tip === 'penalti' ? 2 : 1); this.sn += 3; if (sonPas && sonPas !== o) this.puan(sonPas, .08);
-      if (tip !== 'penalti') adim('sut', o, x, y, tip === 'frikik' ? `${o.kisa} frikiği kaleye gönderiyor...` : kafa ? this.sec([`${o.kisa} yükseliyor, kafa vuruşu!`, `${o.kisa} kafayı vurdu!`]) : bire ? `${o.kisa} kaleciyle karşı karşıya...` : u > 22 ? this.sec([`${o.kisa} uzaktan deniyor!`, `${o.kisa} çok uzaktan vurdu!`]) : this.sec([`${o.kisa} vuruyor!`, `${o.kisa} şutunu çekti!`, `Şut! ${o.kisa}!`]), { vurus: true });
+      if (tip !== 'penalti') adim('sut', o, x, y, tip === 'frikik' ? `${o.kisa} frikiği kaleye gönderiyor...` : stil === 'rovesata' ? this.sec([`${o.kisa} röveşata deniyor!`, `${o.kisa} sırtını döndü, RÖVEŞATA!`]) : stil === 'vole' ? this.sec([`${o.kisa} gelişine vurdu, vole!`, `${ek(o.kisa, 'den')} yarım vole!`]) : stil === 'ucankafa' ? `${o.kisa} balıklama daldı, uçan kafa!` : stil === 'asirtma' ? `${o.kisa} kalecinin üstünden aşırtıyor...` : kafa ? this.sec([`${o.kisa} yükseliyor, kafa vuruşu!`, `${o.kisa} kafayı vurdu!`]) : bire ? `${o.kisa} kaleciyle karşı karşıya...` : u > 22 ? this.sec([`${o.kisa} uzaktan deniyor!`, `${o.kisa} çok uzaktan vurdu!`]) : this.sec([`${o.kisa} vuruyor!`, `${o.kisa} şutunu çekti!`, `Şut! ${o.kisa}!`]), { vurus: true, stil });
       else adim('sut', o, 89.5, 50, `${o.kisa} topun başında. Geriliyor ve vuruyor...`, { vurus: true });
       const r = this.r(), ks = K ? K.kisa : 'Kaleci';
-      if (r < pg) { A.ist.isabet++; return gol(o, tip, tip === 'penalti' ? `GOOOL! ${o.ad} penaltıdan affetmiyor!` : tip === 'frikik' ? `GOOOL! ${ek(o.ad, 'den')} muhteşem bir frikik!` : kafa ? this.sec([`GOOOL! ${o.ad} kafayla ağları havalandırıyor!`, `GOOOL! ${ek(o.ad, 'in')} kafası içeride!`]) : u > 23 ? `GOOOL! ${ek(o.ad, 'den')} inanılmaz bir uzaktan şut!` : bire ? `GOOOL! ${o.ad} kaleciyi avlıyor!` : this.sec([`GOOOL! ${o.ad}!`, `GOOOL! ${o.ad} topu köşeye bıraktı!`, `GOOOL! ${o.ad} ağları sarstı!`])); }
+      if (r < pg) { A.ist.isabet++; return gol(o, tip, tip === 'penalti' ? `GOOOL! ${o.ad} penaltıdan affetmiyor!` : tip === 'frikik' ? `GOOOL! ${ek(o.ad, 'den')} muhteşem bir frikik!` : stil === 'rovesata' ? `GOOOL! ${ek(o.ad, 'den')} röveşata! Stat yıkılıyor!` : stil === 'vole' ? `GOOOL! ${ek(o.ad, 'den')} müthiş bir vole!` : stil === 'ucankafa' ? `GOOOL! ${ek(o.ad, 'den')} uçan kafa!` : stil === 'asirtma' ? `GOOOL! ${o.ad} kalecinin üstünden aşırttı!` : kafa ? this.sec([`GOOOL! ${o.ad} kafayla ağları havalandırıyor!`, `GOOOL! ${ek(o.ad, 'in')} kafası içeride!`]) : u > 23 ? `GOOOL! ${ek(o.ad, 'den')} inanılmaz bir uzaktan şut!` : bire ? `GOOOL! ${o.ad} kaleciyi avlıyor!` : this.sec([`GOOOL! ${o.ad}!`, `GOOOL! ${o.ad} topu köşeye bıraktı!`, `GOOOL! ${o.ad} ağları sarstı!`])); }
       const z = (r - pg) / (1 - pg), kurtar = tip === 'penalti' ? .7 : .3 + xg * .35;
       o.mor = kis(o.mor - (xg > .25 ? 3 : .6), 8, 97); this.puan(o, xg > .3 ? -.12 : .01);
       if (z < kurtar) { A.ist.isabet++; D.ist.kurt++; if (K) { this.puan(K, .1 + xg * .55); K.mor = kis(K.mor + 1.5 + xg * 6, 0, 97); this.mor(D, xg > .3 ? 1.5 : 0, K, 0); }
@@ -248,7 +250,7 @@ class Mac {
     const orta = (o, dt) => {
       const g = this.enIyi(A, (q, s) => q === o ? -99 : this.ef(q, 5) * .32 + (dt && s.m === 'STP' ? 20 : 0) + (s.x > 60 ? 12 : 0) + (s.m === 'BEK' ? -10 : 0) + this.r() * 46), [d] = yakin(91, 50), K = this.kaleci(D);
       this.sn += 3; const p = kis(.19 + (this.ef(o, 2) - 74) * .006 + (this.ef(g, 5) - (d ? this.ef(d, 5) * .55 + this.ef(d, 4) * .45 : 60)) * .006 - (K ? (this.ef(K, 4, 'KL') - 74) * .003 : -.1), .08, .65); A.ist.pas++;
-      if (this.r() < p) { A.ist.pasOk++; x = 90 + this.r() * 5; y = 50 + this.n() * 7; adim('orta', g, x, y, this.sec([`${o.kisa} ortaladı...`, `${ek(o.kisa, 'den')} orta, ${g.kisa} bekliyor...`])); sonPas = o; bire = false; return sut(g, this.r() < .74 ? 'kafa' : 'ayak'); }
+      if (this.r() < p) { A.ist.pasOk++; x = 90 + this.r() * 5; y = 50 + this.n() * 7; adim('orta', g, x, y, this.sec([`${o.kisa} ortaladı...`, `${ek(o.kisa, 'den')} orta, ${g.kisa} bekliyor...`])); sonPas = o; bire = false; const kf = this.r() < .74, q = this.r(); return sut(g, kf ? 'kafa' : 'ayak', kf ? (q < .2 ? 'ucankafa' : 'kafa') : q < .3 ? 'rovesata' : 'vole'); }
       if (K && this.r() < .38) { adim('orta', K, 95, 50, `${K.kisa} çıktı, ortayı aldı.`); this.puan(K, .03); return ver(K, 95, 50); }
       if (d) this.puan(d, .035); adim('orta', d || g, 90, 50, d ? `${d.kisa} uzaklaştırıyor.` : 'Top uzaklaştırıldı.'); this.r() < .2 ? dur('korner', t) : d ? ver(d, 84, 50 + this.n() * 14) : dur('aut', 1 - t);
     };

@@ -59,6 +59,15 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Doğru taktik işe yarar: geride kalınca hücuma dönmek, öne geçince ya da beraberlik yetince savunmaya çekilmek başarı şansını artırır |
 | 22.12.2026 | Kulübün büyüklüğü yine belirleyicidir. Eskişehirspor, Real Madrid'i ne yaparsa yapsın en çok %1 ihtimalle yener |
 
+## Maç görünümü
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Maç iki türlü izlenir: toplar (varsayılan) ve canlı (koşan futbolcular). Canlı görünümü isteyen açar, seçim hatırlanır |
+| 22.12.2026 | Canlı görünümde röveşata, vole, kafa, uçan kafa ve aşırtma vardır. Bunlar anlatım ve görüntüdür, gol olasılığını değiştirmez |
+| 22.12.2026 | Maç sırasında saha hiç durmaz: oyuncular bekleme anlarında da hareket eder |
+| 22.12.2026 | "Resmi değildir" notu şimdilik eklenmez. Satış, reklam ya da mağaza gündeme gelirse isim hakları yayından önce yeniden konuşulur |
+
 ## Çalışma biçimi
 
 | Tarih | Karar |

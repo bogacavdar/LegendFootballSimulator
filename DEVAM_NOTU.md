@@ -9,6 +9,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Kadro seçmeden bütçe kaldırıldı, istenen yılın gerçek kadrosuyla oynama eklendi. Eski bütçeli kayıtlar çalışmaya devam eder (`t.btc`).
 - Şampiyonlar Ligi, UEFA Kupası ve yerel kupa kariyere eklendi (`oyun/kupalar.js`, `oyun/avrupa/`). Eski kariyer kayıtlarında kupalar bir sonraki sezon başlar.
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
+- Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Gerçek telefonda deneme yapılmadı.
 
 ## Dünya verisi

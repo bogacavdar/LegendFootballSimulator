@@ -125,3 +125,4 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 @media(prefers-reduced-motion:reduce){.aco,.aco b,.aco span,.act{transition:none}}
 .mrk{display:block;white-space:nowrap;text-align:left;margin-bottom:10px}.liste button>span:last-child{white-space:nowrap}
 @media(max-width:860px){.kyt .acs{inset:0 0 38%}.kyt .acz{width:98vw;top:46%}.kyt .acy p{display:none}.kyt .acy .kum{margin-top:18px}}
+canvas.canli{aspect-ratio:105/62}@media(max-width:620px){canvas.canli{aspect-ratio:10/9}}

@@ -26,7 +26,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-0.20.0 yayında: Astra'nın 7,6 verdiği turdaki beş iş yapıldı. Sıradaki adım: Boğaç onaylarsa Astra yeniden oynar. Kalan adaylar: devre arasında doğru şıkkın belli olması, ceza sahasında üst üste binen toplar, gece ve yağmur, ses.
+0.20.0 yayında: Astra'nın 7,6 verdiği turdaki beş iş yapıldı. Astra yeniden oynadı: 7,3. İlk iş dev takımların aşırı baskınlığı, liste KARARLAR.md sonunda. Kalan adaylar: devre arasında doğru şıkkın belli olması, ceza sahasında üst üste binen toplar, gece ve yağmur, ses.
 
 Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de, Boğaç hepsini onayladı. Yapıldı: şut sayısı, maç süresi, topun görünürlüğü (0.17.0), transfer ekranı, yardımcı öğütleri, sezon içi tarih karşılaştırması (0.18.0). Kalan küçük notlar: açılış ekranında üst üste binen adlar, taktik ekranında kaleci forması. Gerçek telefonda akıcılık denenmedi.
 

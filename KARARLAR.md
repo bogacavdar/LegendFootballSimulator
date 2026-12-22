@@ -194,3 +194,22 @@ Fenerbahçe 1999-2000, yaklaşık 85 komut. Puan 7,6 (0.18.0'da 7,2). Fikir 9,5,
 - "Orta aç" gerçekten orta açtırır (maç başına yaklaşık 4), ama puan ortalamasını değiştirmez.
 - Penaltıda kaleci hep bir köşe seçer, bazen yanlış köşeyi.
 - Telefonda maç düğmeleri ve kariyer sekmeleri ekranın altında sabittir.
+
+## Astra üçüncü kez oynadı (23.12.2026, sürüm 0.20.0)
+
+Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, maç izleme 6,2, uzun ömür 6,5. Bu kez bütün bir sezonu Galatasaray ile oynadı. Sayılar, taktik raporu, telefon düzeni, tarih özeti ve sezon sonu özetini başarılı buldu.
+
+Ölçüm (sezon ortalaması, 7-8 sezon): Galatasaray 1999 92,6 puan, +108 averaj; Barcelona 2010 107,3 puan, +169 averaj (gerçekte 96 puan, +74); Manchester United 2010 63,6 puan, +27; Göztepe 1999 37,3 puan, -15. Orta ve küçük takımlar makul, dev takımlar aşırı baskın.
+
+| Bulgu | Durum |
+| --- | --- |
+| Dev takımla sezon çok kolay, farklı skor çok (ölçümle doğrulandı) | Aday, ilk iş. %1 kuralı korunmalı |
+| Şut sayısı vuruştan yaklaşık 0,3 saniye önce artıyor (kodda doğrulandı) | Aday |
+| Kalecinin topa dokunuşu seçilmiyor, bazen kale kadraja girmiyor; şut anında kısa yavaşlatma | Aday |
+| Yardımcı maçtan önce yorgun yıldız için "dinlendir ya da oynat" sorsun, taktik sayısını tek cümleyle yorumlasın | Aday |
+| Sezon sonu kişisel manşetle açılsın; "Tarih aynı aktı" başlığı altındaki değişikliklerle çelişiyor | Aday |
+| Telefonda kadro listesi dört bilgiye insin | Aday |
+| Aynı oyuncu veride iki kulüpte olunca (Mehmet Gönülaçar, 2000) "sen tuttun" yazıyor (doğrulandı) | Aday |
+| Derbi galibiyeti önceki farklı galibiyetin tepkisini değiştirmiyor (doğrulandı) | Aday |
+| Topla oynama yüzdesi sekmede bir puan geriden geliyor (doğrulandı) | Aday |
+| Hızlı sonuçta sakat oyuncu oyunda bırakılıyor, metin bunu menajere yazıyor | Aday |

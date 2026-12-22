@@ -38,6 +38,6 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 
 ## Oyun (ilk sürüm)
 
-`oyun/index.html` dosyasını tarayıcıda aç. CM tarzı menajerlik: 1976'dan bugüne 82 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. Yorgunluk, moral ve günün formu oyuncunun etkin gücünü değiştirir.
+**[Tarayıcıda oyna](https://bogacavdar.github.io/LegendFootballSimulator/)** ya da `oyun/index.html` dosyasını aç. CM tarzı menajerlik: 1976'dan bugüne 82 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. Yorgunluk, moral ve günün formu oyuncunun etkin gücünü değiştirir.
 
 - `oyun/motor.js`: maç motoru (ekrandan bağımsız) · `oyun/oyun.js`: ekranlar · `araclar/oyun_verisi.py`: kadroları oyuna hazırlar

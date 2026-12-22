@@ -10,8 +10,10 @@ slug=lambda s:re.sub(r'[^a-z0-9]+','-',''.join(c for c in unicodedata.normalize(
 # Kaynakta yanlis ya da eksik mevkiler
 DUZ={'Bülent Korkmaz':['STP'],'Ümit Davala':['KNT','BEK'],'Fatih Akyel':['BEK','STP'],'Hasan Şaş':['KNT','OOS'],'Ergün Penbe':['BEK','OS','KNT']}
 dizin=[]; atlanan=0
+for f in C.glob('*.js'): f.unlink()
 for t,u in sorted(T.items(),reverse=True):
     y=int(t[:4])
+    if y<1975: continue
     D={}
     for ul,l in u.items():
         kart=[]

@@ -1,0 +1,90 @@
+"""1975'ten bugune 6 ligin her sezonundaki takimlar ve gercek siralama, en.wikipedia sezon sayfalarindan (CC BY-SA 4.0) -> veri/ligler.json
+{ 'TR': { '1999': [[Q-kimlik, sayfa adi], ...] } }  (yil: sezonun basladigi yil). Indirilenler veri/lig_ham/ altinda kalir, yeniden cekilmez."""
+import urllib.error,json,gzip,re,html,time,pathlib,urllib.request,urllib.parse,sys
+K=pathlib.Path(__file__).resolve().parent.parent; K=K if (K/'veri/toplu').exists() else K.parent; H=K/'veri/lig_ham'; H.mkdir(parents=True,exist_ok=True)
+UA={'User-Agent':'FootballDataCheck/0.1 (generic client)','Accept-Encoding':'gzip'}
+def api(**k):
+    u='https://en.wikipedia.org/w/api.php?'+urllib.parse.urlencode(dict(k,format='json',formatversion=2,maxlag=5))
+    for n in range(8):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60) as r: b=r.read(); d=json.loads(gzip.decompress(b) if r.headers.get('Content-Encoding')=='gzip' else b)
+            if d.get('error',{}).get('code')=='maxlag': time.sleep(5); continue
+            return d
+        except urllib.error.HTTPError as e: w=int(e.headers.get('Retry-After') or 5)+1; print('bekle',e.code,w,flush=True); time.sleep(w)
+        except OSError as e: time.sleep(3+4*n)
+    raise SystemExit('api yanit vermiyor')
+s=lambda y:f'{y}–{(y+1)%100:02}' if y!=1999 else '1999–2000'
+AD={'TR':lambda y:[f'{s(y)} Süper Lig',f'{s(y)} 1.Lig',f'{s(y)} Turkish First Football League',f'{s(y)} Turkish 1.Lig'],
+ 'EN':lambda y:[f'{s(y)} Football League First Division' if y<1992 else f'{s(y)} FA Premier League',f'{s(y)} Premier League',f'{s(y)} Football League'][:2 if y>=1992 else 1]+([f'{s(y)} Football League'] if y<1992 else []),
+ 'ES':lambda y:[f'{s(y)} La Liga'],'IT':lambda y:[f'{s(y)} Serie A'],'DE':lambda y:[f'{s(y)} Bundesliga'],
+ 'FR':lambda y:[f'{s(y)} Ligue 1',f'{s(y)} French Division 1',f'{s(y)} Division 1',f'{s(y)} French Division 1 season']}
+def sayfalar(ad):
+    """Vikimetin, 50'ser 50'ser; diskte saklanir. {istenen ad: metin}"""
+    f=H/'metin.json.gz'; M=json.loads(gzip.decompress(f.read_bytes())) if f.exists() else {}
+    e=[a for a in dict.fromkeys(ad) if a not in M]
+    for i in range(0,len(e),50):
+        g=e[i:i+50]; X={}; y={}; k={}
+        while 1:
+            d=api(action='query',titles='|'.join(g),redirects=1,prop='revisions',rvprop='content',rvslots='main',**k)
+            for z in ('normalized','redirects'):
+                for r in d['query'].get(z,[]): y[r['from']]=r['to']
+            for p in d['query'].get('pages',[]):
+                if p.get('revisions'): X[p['title']]=p['revisions'][0]['slots']['main']['content']
+            k=d.get('continue')
+            if not k: break
+            time.sleep(1)
+        for a in g:
+            t=a
+            while t in y: t=y[t]
+            M[a]=X.get(t,'')
+        f.write_bytes(gzip.compress(json.dumps(M,ensure_ascii=False).encode())); print(i+len(g),'/',len(e),flush=True); time.sleep(1)
+    return M
+BAG=re.compile(r'\[\[([^\]\|#]+)(?:#[^\]\|]*)?(?:\|([^\]]*))?\]\]')
+def baglar(q):
+    for a,b in BAG.findall(q):
+        a=a.replace('_',' ').strip()
+        if a and ':' not in a and not re.match(r'\d{4}',a) and not re.search(r'\b(Cup|League|Liga|Serie|Division|Bundesliga|promotion|relegation)\b',a): yield a[0].upper()+a[1:]
+def tablo(x,ham=False):
+    """Puan durumundaki takimlar, sirasiyla"""
+    if not ham and (v:=tablo(x,True)): return v
+    x=re.sub(r'<!--[^\n]*?-->' if ham else r'<!--.*?-->|<ref[^>]*/>|<ref[^>/]*>.*?</ref>','',x,flags=re.S); A=[]
+    for m in re.finditer(r'\{\{\s*#invoke:\s*[Ss]ports table',x):   # yeni bicim
+        d=0; i=m.start()
+        for q in re.finditer(r'\{\{|\}\}',x[i:]):
+            d+=1 if q[0]=='{{' else -1
+            if not d: break
+        b=x[i:i+q.end()]; ad={k:next(baglar(v),None) for k,v in re.findall(r'\|\s*name_(\w+)\s*=\s*([^\n]*)',b)}
+        sr=[k for _,k in sorted((int(n),k) for n,k in re.findall(r'\|\s*team(\d+)\s*=\s*(\w+)',b))]
+        if not sr:
+            o=re.search(r'\|\s*team_order\s*=\s*([^|\n]+)',b); sr=[k.strip() for k in o[1].split(',')] if o else []
+        A.append([ad[k] for k in sr if ad.get(k)])
+    for b in re.findall(r'(?:\{\{\s*[Ff]b cl\d? team.*?\}\}\s*)+',x,re.S): A.append([n for q in re.split(r'\{\{\s*[Ff]b cl\d? team',b) for n in list(baglar(q))[:1]])
+    for b in re.findall(r'\{\|.*?\n\|\}',x,re.S):   # duz tablo
+        if not re.search(r'\b(Pts|Points|P(?:oin)?ts)\b',b[:1500]) or not re.search(r'\b(W|Won|Wins)\b',b[:1500]): continue
+        A.append(list(dict.fromkeys(n for q in re.split(r'\n\|-',b)[1:] for n in list(baglar(q))[:1])))
+    A=[list(dict.fromkeys(a)) for a in A]; return next((a for a in A if 15<=len(a)<=24),[])
+SABLON=re.compile(r'\{\{\s*(?:Template:)?(\d{4}[–-]\d{2,4} [^{}|\n]*?table[^{}|\n]*?)\s*(?:\|[^{}]*)?\}\}',re.I)
+if __name__=='__main__':
+    I=[(l,y) for l in AD for y in range(1975,2026)]
+    M=sayfalar([t for l,y in I for t in AD[l](y)])
+    ek2=['Template:'+m for l,y in I for t in AD[l](y) for m in SABLON.findall(M[t])]; M=sayfalar(list(M)+ek2); S={}
+    for l,y in I:
+        S[l,y]=[]
+        for t in AD[l](y):
+            v=tablo(M[t]) or next((w for m in SABLON.findall(M[t]) if (w:=tablo(M['Template:'+m]))),[])
+            if v: S[l,y]=v; break
+    A=sorted({n for v in S.values() for n in v}); Q={}
+    for i in range(0,len(A),50):
+        d=api(action='query',titles='|'.join(A[i:i+50]),redirects=1,prop='pageprops',ppprop='wikibase_item')['query']; y={}; time.sleep(1.5)
+        for z in ('normalized','redirects'):
+            for r in d.get(z,[]): y[r['from']]=r['to']
+        B={p['title']:p.get('pageprops',{}).get('wikibase_item') for p in d['pages']}
+        for n in A[i:i+50]:
+            t=n
+            while t in y: t=y[t]
+            Q[n]=B.get(t)
+    R={}
+    for (l,y),v in S.items(): R.setdefault(l,{})[str(y)]=[[Q[n],n] for n in v]
+    (K/'veri/ligler.json').write_text(json.dumps(R,ensure_ascii=False),'utf-8')
+    for l in R: print(l,'eksik',[y for y,v in R[l].items() if not v],'sayi',sorted({len(v) for v in R[l].values()}),'sampiyonlar',[v[0][1][:14] for v in R[l].values() if v][::6])
+    print('kimliksiz',[n for n in A if not Q[n]])

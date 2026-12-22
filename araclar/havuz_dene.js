@@ -1,6 +1,6 @@
 // Her takımda, her bölge için 5 farklı aday çıkıyor mu? (iki takım aynı havuzdan seçerken bile)
 const fs=require('fs'),vm=require('vm'),K=__dirname+'/../oyun/';const c={console,Math};c.window=c;c.document={querySelector:()=>null};vm.createContext(c);
-vm.runInContext(fs.readFileSync(K+'motor.js','utf8')+';var MOTOR=globalThis.MOTOR||window.MOTOR;const M=MOTOR;const FORMA={};',c);vm.runInContext(fs.readFileSync(K+'havuz/dizin.js','utf8'),c);
+vm.runInContext(fs.readFileSync(K+'motor.js','utf8')+';var MOTOR=globalThis.MOTOR||window.MOTOR;const M=MOTOR;const FORMA={};',c);vm.runInContext(fs.readFileSync(K+'sezon.js','utf8')+';var SEZON=globalThis.SEZON||window.SEZON',c);vm.runInContext(fs.readFileSync(K+'havuz/dizin.js','utf8'),c);
 vm.runInContext(fs.readFileSync(K+'secme.js','utf8').replace(/\ngiris\(\);\s*$/,''),c);
 c.oku=q=>fs.readFileSync(K+`havuz/${q}.js`,'utf8');
 console.log(vm.runInContext(`(()=>{let az=0,yakin=0,top=0,ornek=[],D=Object.keys(M.DIZ);for(const t of [...TAKIM.k,...TAKIM.m]){(0,eval)(oku(t[0]));for(const d of [D[(t[5])%8],'4-3-3']){const al=new Set();for(let k=0;k<16;k++)for(let kim=0;kim<2;kim++){const mv=k<11?[M.DIZ[d][k].m]:YEDEK[k-11][1],a=adaylar({t},mv,al);top++;if(new Set(a.map(x=>kimlik(x.r))).size<5){az++;ornek.push(t[1]+' '+mv)}if(a.some(x=>!x.r[1].some(m=>mv.includes(m))))yakin++;if(a.some(x=>!(x.ov>11&&x.ov<100)||x.oz.length!==6))throw 1;if(a[0])al.add(kimlik(a[0].r))}}delete HV[t[0]]}return {secim:top,besten_az:az,yakin_mevki_iceren:yakin,ornek:ornek.slice(0,12)}})()`,c));

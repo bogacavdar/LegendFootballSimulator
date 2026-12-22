@@ -23,6 +23,14 @@ const uyum = (m, o) => { let e = 0; for (const a of o.mv) { const v = m === 'KL'
 const kis = (v, a, b) => v < a ? a : v > b ? b : v;
 const YOR = { KL:.22, STP:.82, BEK:1.12, DOS:1.02, OS:1.1, OOS:1.02, KNT:1.14, SF:1 };
 
+/* Oyuncu uyumu. Bağ: aynı takımda birlikte geçen yıllar (yl). 2+ yıl 1, tek yıl .6, en çok 2 yıl arayla .3.
+   Yılları bilinmeyenler gerçek turnuva kadrolarıdır, hepsi eşit ve orta düzeyde uyumludur. */
+const bag = (a, b) => { if (!a || !b) return 0; if (!a.yl || !b.yl) return .3; let n = 0, y = 99; for (const p of a.yl) for (const q of b.yl) { const f = Math.abs(p - q); if (!f) n++; if (f < y) y = f; } return n > 1 ? 1 : n ? .6 : y <= 2 ? .3 : 0; };
+const KOM = {}; /* dizilişte yan yana oynayanlar: her görev için en yakın üç görev */
+const komsu = d => KOM[d] || (KOM[d] = (() => { const S = DIZ[d], P = new Set(); S.forEach((a, i) => S.map((b, j) => [Math.hypot(a.x - b.x, (a.y - b.y) * .65), j]).filter(x => x[1] !== i).sort((x, y) => x[0] - y[0]).slice(0, 3).forEach(([, j]) => P.add(Math.min(i, j) * 11 + Math.max(i, j)))); return [...P].map(v => [Math.floor(v / 11), v % 11]); })());
+function kimya(L, ilk, diz) { const t = Array(11).fill(0), n = Array(11).fill(0), B = []; for (const [a, b] of komsu(diz)) { const v = bag(L[ilk[a]], L[ilk[b]]); B.push([a, b, v]); t[a] += v; t[b] += v; n[a]++; n[b]++; } const k = t.map((v, i) => Math.round(v / n[i] * 100)); return { k, B, ort: Math.round(k.reduce((a, v) => a + v, 0) / 11) }; }
+const KIMYA = .001; /* uyum 100 iken bütün özelliklere +%10 */
+
 /* Verilen oyuncuları dizilişe en iyi yerleştirir. sabit=true: hepsi zaten sahada, yalnızca yer değiştirir. */
 function yerlestir(L, idx, diz) {
   const S = DIZ[diz], p = (i, k) => i < 0 ? 0 : L[i].ov * uyum(S[k].m, L[i]);
@@ -38,7 +46,7 @@ function yerlestir(L, idx, diz) {
 }
 const guc = (L, ilk, diz) => { let t = 0; ilk.forEach((i, k) => { if (i >= 0) t += L[i].ov * uyum(DIZ[diz][k].m, L[i]); }); return t / 11; };
 function otoDiz(L) { let e = null; for (const d in DIZ) { const r = yerlestir(L, L.map((_, i) => i), d), v = guc(L, r, d) + (d === '4-4-2' ? .25 : d[0] === '4' ? .15 : 0); if (!e || v > e.v) e = { diz: d, ilk: r, v }; } return e; }
-function oyuncu(a) { const w = a[0].split(' '); return { ad: a[0], kisa: a[0].length <= 15 ? a[0] : w[w.length - 1].length < 4 && w.length > 1 ? w.slice(-2).join(' ') : w[w.length - 1], no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7] }; }
+function oyuncu(a) { const w = a[0].split(' '); return { ad: a[0], kisa: a[0].length <= 15 ? a[0] : w[w.length - 1].length < 4 && w.length > 1 ? w.slice(-2).join(' ') : w[w.length - 1], no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], yl: a[9] }; }
 
 /* Türkçe ekler: ek('Hagi','de') -> Hagi'de */
 function ek(ad, t) {
@@ -65,12 +73,13 @@ class Mac {
     const o = T.diz && T.ilk ? T : otoDiz(L);
     const R = { ad: T.ad, renk: T.renk, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yz: T.yz !== false, deg: 0, gol: 0,
       ist: { sut: 0, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 } };
-    R.ilk.forEach(i => { if (i >= 0) L[i].sahada = true; });
+    R.ilk.forEach(i => { if (i >= 0) L[i].sahada = true; }); this.kimyaKur(R);
     return R;
   }
+  kimyaKur(T) { const k = kimya(T.L, T.ilk, T.diz); T.uyum = k.ort; T.ilk.forEach((i, n) => { if (i >= 0) T.L[i].uy = k.k[n]; }); }
   slot(o) { const T = this.tk[o.t]; return DIZ[T.diz][T.ilk.indexOf(o.i)] || DIZ[T.diz][5]; }
   /* Etkin özellik: mevki uyumu x yorgunluk x moral x günün formu */
-  ef(o, k, m) { const y = 100 - o.kond; return o.oz[k] * uyum(m || this.slot(o).m, o) * (1 - y * (k === 0 || k === 5 ? .0044 : .0028)) * (1 + (o.mor - 50) * .0014) * (1 + o.form); }
+  ef(o, k, m) { const y = 100 - o.kond; return o.oz[k] * uyum(m || this.slot(o).m, o) * (1 - y * (k === 0 || k === 5 ? .0044 : .0028)) * (1 + (o.mor - 50) * .0014) * (1 + o.form) * (1 + (o.uy || 0) * KIMYA); }
   konum(T, k, bx, by, hucum) {
     const S = DIZ[T.diz][k];
     if (S.m === 'KL') return { x: 3 + (hucum ? kis((bx - 35) * .16, 0, 11) : kis((bx - 60) * .1, 0, 5)), y: 50 + (by - 50) * .12 };
@@ -115,7 +124,7 @@ class Mac {
   degistir(T, k, yeni) {
     const c = T.ilk[k] >= 0 ? T.L[T.ilk[k]] : null, g = T.L[yeni]; if (c) { c.sahada = false; c.cikti = true; }
     T.ilk[k] = yeni; g.sahada = true; g.girdi = this.dakikaYazi(); g.mor = kis(g.mor + 8, 0, 95); T.deg++;
-    this.ekSn += 25; this.kayit('degisiklik', g, `${T.ad}: ${c ? c.ad + ' çıkıyor, ' : ''}${g.ad} oyunda.`, { cikan: c });
+    this.kimyaKur(T); this.ekSn += 25; this.kayit('degisiklik', g, `${T.ad}: ${c ? c.ad + ' çıkıyor, ' : ''}${g.ad} oyunda.`, { cikan: c });
     if (this.tas === c) this.tas = g;
   }
   /* Teknik direktörün kararı. ilk: slot -> oyuncu. Hata varsa metin döner. */
@@ -127,7 +136,7 @@ class Mac {
     const cikan = [...eski].filter(i => !yeni.includes(i)); T.diz = y.diz; T.ilk = y.ilk.slice();
     giren.forEach((i, a) => { const k = T.ilk.indexOf(i); T.ilk[k] = cikan[a] ?? -1; this.degistir(T, k, i); });
     for (const a of ['anlayis', 'pas', 'pres', 'sert']) T[a] = y[a];
-    return null;
+    this.kimyaKur(T); return null;
   }
   /* Devre arası konuşması: etkisi skora ve oyuncunun ruh haline göre değişir */
   konusma(n, tur) {
@@ -200,7 +209,7 @@ class Mac {
       const sr = [.7, 1, 1.55][D.sert]; if (this.r() < .002 * sr + (bire ? .08 : 0)) kart = 'k'; else if (this.r() < (.155 + (ceza ? .12 : 0) + (px > 65 ? .05 : 0)) * sr * (d.sari ? .38 : 1)) kart = 's';
       adim('faul', d, px, py, ceza ? `${d.kisa}, ${ek(o.kisa, 'i')} ceza sahasında düşürdü!` : this.sec([`${d.kisa} faul yaptı.`, `${o.kisa} yerde, faul.`, `Hakem ${ek(d.kisa, 'in')} müdahalesini faul sayıyor.`]));
       if (kart === 's') { d.sari++; D.ist.sari++; d.mor -= 3; if (d.sari === 2) kart = 'k2'; else { onem = Math.max(onem, 1); this.kayit('sari', d, `${d.ad} sarı kart gördü.`); adim('kart', d, px, py, `Sarı kart: ${d.kisa}.`, { kart: 's' }); } }
-      if (kart[0] === 'k') { d.kirmizi = true; d.sahada = false; D.ist.kirmizi++; D.ilk[D.ilk.indexOf(d.i)] = -1; this.puan(d, -1.4); this.mor(D, -4, null, 0); this.mor(A, 3, null, 0); onem = 2; this.ekSn += 40;
+      if (kart[0] === 'k') { d.kirmizi = true; d.sahada = false; D.ist.kirmizi++; D.ilk[D.ilk.indexOf(d.i)] = -1; this.kimyaKur(D); this.puan(d, -1.4); this.mor(D, -4, null, 0); this.mor(A, 3, null, 0); onem = 2; this.ekSn += 40;
         const mt = kart === 'k2' ? `${d.ad} ikinci sarıdan oyun dışı!` : `KIRMIZI KART! ${d.ad} oyundan atıldı!`; this.kayit('kirmizi', d, mt); adim('kart', d, px, py, mt, { kart: 'k' });
         if (D.ilk[0] < 0) { const y = D.yz && D.deg < this.hak ? D.L.find(q => q.mv[0] === 'KL' && !q.sahada && !q.cikti && !q.kirmizi) : null; const cik = this.enIyi(D, (q, s) => s.x - q.ov); 
           if (y && cik) { const kk = D.ilk.indexOf(cik.i); this.degistir(D, kk, y.i); D.ilk[0] = y.i; D.ilk[kk] = -1; } else if (cik) { D.ilk[D.ilk.indexOf(cik.i)] = -1; D.ilk[0] = cik.i; } } }
@@ -210,7 +219,7 @@ class Mac {
     /* şut: u = kaleye uzaklık (m) */
     const sut = (o, tip) => {
       const kafa = tip === 'kafa', dx = (100 - x) * 1.05, dy = (y - 50) * .68, u = Math.hypot(dx, dy), aci = kis(Math.atan2(7.3 * dx, dx * dx + dy * dy - 13) * (dx * dx + dy * dy < 13 ? -1 : 1), .05, 1.6);
-      const [d, m, kl] = yakin(x, y); let xg = tip === 'penalti' ? .77 : tip === 'frikik' ? .065 : (.28 * Math.exp(-u / 8.6) + .008) * kis(.45 + aci * 1.05, .4, 1.15) * (bire ? 1.65 : 1) * (kafa ? .62 : 1) * (m < 2.5 ? .74 : m < 4.5 ? .88 : 1) * (1.12 - kl * .06) * (1 + eksikD * .12); xg = kis(xg, .01, .8);
+      const [d, m, kl] = yakin(x, y); let xg = tip === 'penalti' ? .77 : tip === 'frikik' ? .065 : (.31 * Math.exp(-u / 8.6) + .008) * kis(.45 + aci * 1.05, .4, 1.15) * (bire ? 1.65 : 1) * (kafa ? .62 : 1) * (m < 2.5 ? .74 : m < 4.5 ? .88 : 1) * (1.12 - kl * .06) * (1 + eksikD * .12); xg = kis(xg, .01, .8);
       const K = this.kaleci(D), k = K ? this.kalGuc(K) : 20, v = kafa ? this.ef(o, 5) * .6 + this.ef(o, 1) * .4 : this.ef(o, 1);
       const pg = tip === 'penalti' ? kis(.77 + (v - 74) * .004 - (k - 74) * .005, .45, .95) : kis(xg * Math.exp((v - 80) * .017 - (k - 80) * .02), .003, .9);
       A.ist.sut++; A.ist.xg += xg; onem = Math.max(onem, xg > .07 || tip === 'penalti' ? 2 : 1); this.sn += 3; if (sonPas && sonPas !== o) this.puan(sonPas, .08);
@@ -229,7 +238,7 @@ class Mac {
       adim('aut', o, 100, 50 + (this.r() < .5 ? -1 : 1) * (7 + this.r() * 12), xg > .3 ? this.sec([`${o.kisa} inanılmaz bir gol kaçırdı!`, 'Olacak iş değil! Top dışarıda!']) : this.sec(['Top auta gidiyor.', 'Üstten dışarı.', `${ek(o.kisa, 'in')} vuruşu dışarıda.`])); this.sn += 14; dur('aut', 1 - t);
     };
     const orta = (o, dt) => {
-      const g = this.enIyi(A, (q, s) => q === o ? -99 : this.ef(q, 5) * .5 + (dt && s.m === 'STP' ? 14 : 0) + (s.x > 60 ? 12 : 0) + (s.m === 'BEK' ? -15 : 0) + this.r() * 26), [d] = yakin(91, 50), K = this.kaleci(D);
+      const g = this.enIyi(A, (q, s) => q === o ? -99 : this.ef(q, 5) * .32 + (dt && s.m === 'STP' ? 20 : 0) + (s.x > 60 ? 12 : 0) + (s.m === 'BEK' ? -10 : 0) + this.r() * 46), [d] = yakin(91, 50), K = this.kaleci(D);
       this.sn += 3; const p = kis(.19 + (this.ef(o, 2) - 74) * .006 + (this.ef(g, 5) - (d ? this.ef(d, 5) * .55 + this.ef(d, 4) * .45 : 60)) * .006 - (K ? (this.ef(K, 4, 'KL') - 74) * .003 : -.1), .08, .65); A.ist.pas++;
       if (this.r() < p) { A.ist.pasOk++; x = 90 + this.r() * 5; y = 50 + this.n() * 7; adim('orta', g, x, y, this.sec([`${o.kisa} ortaladı...`, `${ek(o.kisa, 'den')} orta, ${g.kisa} bekliyor...`])); sonPas = o; bire = false; return sut(g, this.r() < .74 ? 'kafa' : 'ayak'); }
       if (K && this.r() < .38) { adim('orta', K, 95, 50, `${K.kisa} çıktı, ortayı aldı.`); this.puan(K, .03); return ver(K, 95, 50); }
@@ -250,7 +259,7 @@ class Mac {
     for (let n = 0; !bitti && n < 60; n++) {
       this.sn += 2.1 + this.r() * 2.3 - (A.anlayis > 0 ? .25 : 0) + (A.anlayis < 0 ? .4 : 0);
       const m = this.slot(c).m, u = Math.hypot((100 - x) * 1.05, (y - 50) * .68), [d, md] = yakin(x, y), baski = kis(1.15 - md / 9, 0, 1) * (1 + (D.pres - 1) * .22);
-      if (m !== 'KL' && u < 33) { let p = u < 9 ? .66 : u < 14 ? .32 : u < 19 ? .15 : u < 25 ? .075 : .035; if (bire) p = Math.max(p, .62); p *= ({ SF: 1.2, OOS: 1.12, KNT: 1, OS: .95, DOS: .75, BEK: .55, STP: .7 })[m] * kis(1 + (c.oz[1] - 74) * .014, .5, 1.4) * .74 * (1 + eksikD * .15); if (this.r() < p) { sut(c, 'ayak'); break; } }
+      if (m !== 'KL' && u < 33) { let p = u < 9 ? .66 : u < 14 ? .32 : u < 19 ? .15 : u < 25 ? .075 : .035; if (bire) p = Math.max(p, .62); p *= ({ SF: .88, OOS: 1.3, KNT: 1.32, OS: 1.3, DOS: 1, BEK: .7, STP: .9 })[m] * kis(1 + (c.oz[1] - 74) * .007, .6, 1.25) * 1.18 * (1 + eksikD * .15); if (this.r() < p) { sut(c, 'ayak'); break; } }
       if (m !== 'KL' && x > 76 && Math.abs(y - 50) > 24 && this.r() < .27 + (A.pas - 1) * .08) { orta(c); break; }
       if (d && this.r() < .0125 * (1 + baski * 2) * [.75, 1, 1.4][D.sert]) { faul(d, c, x, y); break; }
       // çalım
@@ -264,7 +273,7 @@ class Mac {
       const tercih = [13, 18, 27][A.pas], ist = (m === 'KL' ? .006 : .013) + A.anlayis * .002 + (A.pas - 1) * .0012; let e = null, tw = 0; const C = [];
       for (const [o, k] of this.sahadakiler(A)) if (o !== c && !(k === 0 && x > 45)) {
         const q = this.konum(A, k, x, y, true); q.x = kis(q.x + this.n() * 5, 4, 96); q.y = kis(q.y + this.n() * 6, 3, 97); const l = Math.hypot((q.x - x) * 1.05, (q.y - y) * .68); if (l < 4) continue;
-        const w = Math.exp(-(((l - tercih) / 15) ** 2)) * Math.exp((q.x - x) * ist) * (k === 0 ? .3 : 1) * (q.x > 74 && q.x - x > 7 && Math.abs(q.y - 50) < 27 ? .42 : 1) + 1e-6; tw += w; C.push([o, q, l, w]); }
+        const w = Math.exp(-(((l - tercih) / 15) ** 2)) * Math.exp((q.x - x) * ist) * (k === 0 ? .3 : 1) * (q.x > 70 && this.slot(o).m === 'SF' ? .66 : 1) * (q.x > 74 && q.x - x > 7 && Math.abs(q.y - 50) < 27 ? .42 : 1) + 1e-6; tw += w; C.push([o, q, l, w]); }
       let z = this.r() * tw; for (const a of C) { e = a; if ((z -= a[3]) <= 0) break; } if (!e) { dur('aut', 1 - t); break; }
       let [o, q, l] = e; const ara = q.x > 74 && q.x - x > 7 && Math.abs(q.y - 50) < 27, [rd, rm, rk] = yakin(q.x, q.y); A.ist.pas++;
       const p = kis(.945 - l * .0035 - Math.max(0, l - 20) * .0085 + (A.pas === 0 ? .012 : 0) - baski * .08 - (q.x > 62 ? .078 + rk * .038 : rk * .012) - (q.x > 80 ? .05 : 0) - (ara ? .16 : 0) + D.anlayis * (q.x > 55 ? .034 : .008) + (this.ef(c, 2) - 74) * .0048 - (rd ? (this.ef(rd, 4) - 70) * (rm < 6 ? .0026 : .001) : 0) + (this.ef(o, 3) - 72) * .001 - (D.pres - 1) * .016 - (eksikA - eksikD) * .045, .22, .985);
@@ -282,6 +291,6 @@ class Mac {
 }
 /* Ekransız hızlı maç */
 function hizli(ev, dep, ay) { const m = new Mac(ev, dep, ay); let k = 0; while (!m.bitti && k++ < 5000) m.ilerle(); return m; }
-const D = { DIZ, UY, uyum, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
+const D = { DIZ, UY, uyum, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
 if (typeof module !== 'undefined') module.exports = D; else g.MOTOR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2,7 +2,7 @@
 Satir: [ad, mevkiler, dogum, tahmin(0/1), agirlik, [[yil, ov, 6 ozellik], ...]]  (yalnizca o takimda oldugu yillar)"""
 import json,gzip,pathlib,re,collections
 K=pathlib.Path(__file__).resolve().parent.parent; V=K/'veri'; C=K/'oyun/havuz'; C.mkdir(parents=True,exist_ok=True)
-T=json.loads((V/'takimlar.json').read_text('utf-8')); BU=2026
+T=json.loads((V/'takimlar.json').read_text('utf-8')); BU=2026; ILK=1975   # oyunda bu yildan oncesi yok
 from importlib import util
 DUZ={'Bülent Korkmaz':['STP'],'Ümit Davala':['KNT','BEK'],'Fatih Akyel':['BEK','STP'],'Hasan Şaş':['KNT','OOS'],'Ergün Penbe':['BEK','OS','KNT']}
 B2=re.compile(r"(?:^|\s)(B|C|II|III|A2|U-?\d\d|Castilla|Atl[eè]tic|Reserves?|Amateure?|Under|Olympic|[Ww]om[ae]n.*|Youth|Primavera|Promesas|Academy|Futsal)\b\.?\s*(team)?$|\bB national|A2 national|women|[Rr]eserve|Academy|[Uu]nder-|Α2|regional")
@@ -15,6 +15,7 @@ def kisa(a):
     s=re.sub(r'\b(Club de F[úu]tbol|Football Club|Futbol Club|F[úu]tbol Club|Futbol Kulübü|Spor Kulübü|Calcio)\b','',a)
     s=re.sub(r'(^|\s)(?:[A-ZÇŞİ]\.){2,}(?=\s|$)|(^|\s)(FC|CF|SK|AFC|AC|AS|SSC|SS|US|UC|RC|CD|UD|SD|SC|OGC|FK|BK|IF|JK|1907|1899|1909)(?=\s|$)',' ',s)
     s=' '.join(s.split()).strip(' ,-'); return s if len(s)>3 else a
+ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
 P=collections.defaultdict(dict); sad=collections.defaultdict(lambda:collections.Counter())
 def mil_ad(t):
     a=re.sub(r"\s*(men's )?national (association )?(football|soccer) team.*",'',T[t]['ad']); return MIL.get(a) or (T[t].get('ulke') if T[t].get('ulke')!='Birleşik Krallık' else a) or a
@@ -35,13 +36,14 @@ for f in sorted((V/'oyuncular').glob('*.gz')):
             t,b,s,mac,_=d
             if t not in KU and t not in MA or not b or mac==0: continue
             if not s: s=BU if b>=2021 else b+(1 if t in KU else 3)
+            if t in KU: ARA[t].setdefault(p,[]).append([b,s,25 if mac is None else mac])
             g=G[AT.get(MA[t],t) if t in MA else t]; g[0]+=mac if mac is not None else 25
             # yaz transferi: birden cok yil varsa son yil da sayilir
             g[1]|=set(range(b,s+1))
         for ul,y in turn.get(p,()):
             if ul in AT: g=G[AT[ul]]; g[1].add(y); g[0]=max(g[0],10)
         for t,(mac,ys) in G.items():
-            v=[[y]+c['yil'][str(y)] for y in sorted(ys) if str(y) in c['yil'] and 16<=y-c['dog']<=42]
+            v=[[y]+c['yil'][str(y)] for y in sorted(ys) if str(y) in c['yil'] and 16<=y-c['dog']<=42 and y>=ILK]
             if v: P[t][p]=[c['ad'],DUZ.get(c['ad'],c['mevki']),c['dog'],int(bool(c.get('mevki_tahmin'))),round(.3+min(mac,100)/60,1),v]
     print('.',end='',flush=True)
 print(); D={'k':[],'m':[]}; bayt=0; ad_=collections.Counter()
@@ -63,3 +65,48 @@ print('kulup',len(D['k']),'milli',len(D['m']),f'{bayt/1e6:.1f} MB')
 print('MILLI',[(a[1],a[4],a[5]) for a in D['m']])
 print('CIFT',[a for a,n in collections.Counter((x[1],x[2]) for v in D.values() for x in v).items() if n>1][:40])
 for l in('TR','EN','ES','IT','DE','FR',''): print(l,len([1 for a in D['k'] if a[3]==l]),[f'{a[1]} {a[4]}' for a in D['k'] if a[3]==l][:42])
+
+# ---------- lig sezonlari: o sezonun takimlari, o sezonki kadrolariyla -> oyun/sezon/<lig>-<yil>.js
+LG=json.loads((V/'ligler.json').read_text('utf-8')); S=K/'oyun/sezon'; S.mkdir(exist_ok=True); dz={}; rap=collections.Counter(); az=[]; yok=collections.Counter()
+for f in S.glob('*.js'): f.unlink()
+NO={'KL':[1,12,23],'STP':[4,5,6,3],'BEK':[2,3,22],'DOS':[6,14,16],'OS':[8,5,20],'OOS':[10,21,20],'KNT':[7,11,17],'SF':[9,10,18,19]}
+def kadro(t,y):
+    """[ (oyuncu satiri, yakin yil mi) ]: once sezonun iki yilinda da orada olanlar, yetmezse yalniz birinde olanlar, sonra en yakin yillar"""
+    def d(p):
+        e=99
+        for b,s_,mac in ARA[t][p]:
+            if b<=y<s_: e=0
+            else: e=min(e,1 if y in(b,s_) or y+1==b or b==s_==y+1 else 2+min(abs(b-y),abs(s_-y-1)))
+        return e
+    A=[]
+    for p,r in P[t].items():
+        u=d(p)
+        if u>9: continue
+        v=min(r[5],key=lambda v:(abs(v[0]-(y+1)),v[0]))
+        if abs(v[0]-y)>8 or not 16<=y+1-r[2]<=43: continue
+        A.append((u,v,r,p,min(60,sum(m for _,_,m in ARA[t][p]))))
+    A.sort(key=lambda a:(a[0],-(a[1][1]+a[4]/10))); L=[a for a in A if a[0]==0]; L.sort(key=lambda a:-(a[1][1]+a[4]/10)); L=L[:26]
+    kl=lambda:sum('KL' in a[2][1] for a in L)
+    for a in A:
+        if a[0]==0 and a not in L and 'KL' in a[2][1] and kl()<2: L.append(a)
+    for a in A:
+        if a[0]>0 and (len(L)<(18 if a[0]<=5 else 15) or 'KL' in a[2][1] and kl()<2): L.append(a)
+    return L
+for l,ys in LG.items():
+    dz[l]={}
+    for y,tk in ys.items():
+        y=int(y); D={}; G={}
+        for i,(q,ad) in enumerate(tk):
+            if q not in P: yok[ad,q]+=1; continue
+            L=kadro(q,y)
+            if len(L)<14 or not any('KL' in a[2][1] for a in L): az.append((l,y,ad,len(L))); continue
+            dolu=set(); K_=[]
+            for u,v,r,p,_ in sorted(L,key=lambda a:-(a[1][1]+a[4]/10)):
+                no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(2,99) if n not in dolu); dolu.add(no)
+                K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'' if u<2 else str(v[0])]); rap['oyuncu']+=1; rap['yakin']+=u>1
+            n=kisa(T[q]['ad']); n=n if n not in D else T[q]['ad']; D[n]=K_; G[n]=[round(sum(sorted((k[4] for k in K_),reverse=True)[:11])/11),i+1]
+        rap['takim']+=len(tk); rap['var']+=len(D); dz[l][y]={'n':len(tk),'t':G}
+        (S/f'{l}-{y}.js').write_text(f'LIGYIL("{l}-{y}",'+json.dumps(D,ensure_ascii=False,separators=(',',':'))+')','utf-8')
+(S/'dizin.js').write_text('LIGLER='+json.dumps(dz,ensure_ascii=False,separators=(',',':')),'utf-8')
+print('SEZON',dict(rap),'MB',round(sum(f.stat().st_size for f in S.glob('*.js'))/1e6,1)); print('az',len(az),az[:40]); print('havuzda yok',yok.most_common(40))
+for l in dz: print(l,' '.join(f"{y%100:02}:{len(g)}/{len(LG[l][str(y)])}" for y,g in ((y,g["t"]) for y,g in dz[l].items())))

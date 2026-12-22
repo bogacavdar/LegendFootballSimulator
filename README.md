@@ -35,14 +35,18 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 ## Kaynak ve lisans
 
 - Kimlik, kulüp ve kariyer bilgileri: [Wikidata](https://www.wikidata.org), CC0
-- Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/` ve `oyun/havuz/` klasörleri de CC BY-SA 4.0 ile paylaşılır
+- Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/`, `oyun/havuz/` ve `oyun/sezon/` klasörleri de CC BY-SA 4.0 ile paylaşılır
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı
 
 ## Oyun (ilk sürüm)
 
-**[Tarayıcıda oyna](https://bogacavdar.github.io/LegendFootballSimulator/)** ya da `oyun/index.html` dosyasını aç. CM tarzı menajerlik: 1930'dan bugüne 97 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. 
+**[Tarayıcıda oyna](https://bogacavdar.github.io/LegendFootballSimulator/)** ya da `oyun/index.html` dosyasını aç. CM tarzı menajerlik: 1975'ten bugüne 83 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. 
 
 Kupa ve lig: gruplar + eleme turları ya da tam / yarım sezon. Rakiplerin maçları da aynı motorla oynanır; yorgunluk, moral, kart cezası ve sakatlık maçtan maça taşınır, ilerleme tarayıcıda saklanır. Kurallar `oyun/sezon.js`, ekranlar `oyun/kupa.js`, ekransız deneme `node araclar/sezon_dene.js`.
+
+Bütçe ve uyum: her adayın gücüne göre bir fiyatı vardır, takımın bütçesi kendi havuzundan hesaplanır. O takımda birlikte oynamış futbolcular sahada yan yana gelince özellikleri artar (en çok %10). Denge ölçümü: `node araclar/denge.js Galatasaray 6`.
+
+Gerçek sezon: Türkiye, İngiltere, İspanya, İtalya, Almanya ve Fransa ligleri, 1975-76'dan 2025-26'ya, o sezonun takımları ve kadrolarıyla. Sezon listeleri `araclar/lig_sezon.py` ile `veri/ligler.json` dosyasına alınır, kadroları `araclar/havuz_verisi.py` hazırlar. Kontrol: `node araclar/yil_dene.js TR-1999`. Oyunda 1975 öncesi yoktur; `veri/` klasöründe eski yıllar durur.
 
 Kadro seçme modu: kulüp ya da milli takım, sonra diziliş seçilir; her bölge için o takımda o bölgede oynamış 5 futbolcudan biri alınır (11 + 5 yedek). Bilgisayara ya da aynı ekranda arkadaşına karşı. Havuzlar: `araclar/havuz_verisi.py`. 
 

@@ -1,6 +1,6 @@
 # Legend Football Simulator: futbolcu verisi
 
-1976'dan 2026'ya, yıl yıl puanlanmış futbolcular. Şimdilik yalnızca veri var, oyun henüz yok.
+1976'dan 2026'ya, yıl yıl puanlanmış futbolcular.
 
 | | |
 | --- | --- |
@@ -35,3 +35,9 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 - Oyuncu, kulüp ve kariyer bilgileri: [Wikidata](https://www.wikidata.org), CC0
 - Turnuva kadroları ve lig listeleri: İngilizce ve Türkçe [Vikipedi](https://en.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı
+
+## Oyun (ilk sürüm)
+
+`oyun/index.html` dosyasını tarayıcıda aç. CM tarzı menajerlik: 1976'dan bugüne 82 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. Yorgunluk, moral ve günün formu oyuncunun etkin gücünü değiştirir.
+
+- `oyun/motor.js`: maç motoru (ekrandan bağımsız) · `oyun/oyun.js`: ekranlar · `araclar/oyun_verisi.py`: kadroları oyuna hazırlar

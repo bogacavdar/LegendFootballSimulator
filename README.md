@@ -35,7 +35,7 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 ## Kaynak ve lisans
 
 - Kimlik, kulüp ve kariyer bilgileri: [Wikidata](https://www.wikidata.org), CC0
-- Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/`, `oyun/havuz/` ve `oyun/sezon/` klasörleri de CC BY-SA 4.0 ile paylaşılır
+- Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/`, `oyun/havuz/`, `oyun/sezon/` ve `oyun/kart/` klasörleri de CC BY-SA 4.0 ile paylaşılır
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı
 
 ## Oyun (ilk sürüm)
@@ -45,6 +45,8 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 Kupa ve lig: gruplar + eleme turları ya da tam / yarım sezon. Rakiplerin maçları da aynı motorla oynanır; yorgunluk, moral, kart cezası ve sakatlık maçtan maça taşınır, ilerleme tarayıcıda saklanır. Kurallar `oyun/sezon.js`, ekranlar `oyun/kupa.js`, ekransız deneme `node araclar/sezon_dene.js`.
 
 Bütçe ve uyum: her adayın gücüne göre bir fiyatı vardır, takımın bütçesi kendi havuzundan hesaplanır. O takımda birlikte oynamış futbolcular sahada yan yana gelince özellikleri artar (en çok %10). Denge ölçümü: `node araclar/denge.js Galatasaray 6`.
+
+Kariyer: yıl ve kulüp seçilir, sezonlar arka arkaya oynanır. Oyuncunun dokunmadığı her şey gerçek tarihe göre akar. Transfer, sözleşme, sponsor, antrenman, gözlemci ekibi, taraftar, yönetim hedefi ve kovulma vardır; bütçe kulübün son 10 yılına, ligin o dönemki zenginliğine ve yılın fiyatlarına bağlıdır. Kurallar `oyun/kariyer.js`, ekranlar `oyun/kariyer_ekran.js`, yıl yıl oyuncu puanları `oyun/kart/`. Ekransız deneme: `node araclar/kariyer_dene.js TR 1999 Galatasaray 5 aktif`.
 
 Gerçek sezon: Türkiye, İngiltere, İspanya, İtalya, Almanya ve Fransa ligleri, 1975-76'dan 2025-26'ya, o sezonun takımları ve kadrolarıyla. Sezon listeleri `araclar/lig_sezon.py` ile `veri/ligler.json` dosyasına alınır, kadroları `araclar/havuz_verisi.py` hazırlar. Kontrol: `node araclar/yil_dene.js TR-1999`. Oyunda 1975 öncesi yoktur; `veri/` klasöründe eski yıllar durur.
 

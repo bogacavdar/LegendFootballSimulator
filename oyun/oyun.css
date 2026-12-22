@@ -89,3 +89,16 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 .btc{margin-left:auto;text-align:right}.btc b{display:block;font-size:26px;line-height:1.1;color:var(--vurgu);font-variant-numeric:tabular-nums}.btc span{font-size:14px}
 .kim .fyt{display:block;color:var(--yazi);font-weight:700}.kim .ark{display:block;color:var(--iyi)}.stb{min-height:32px;padding:3px 10px;white-space:nowrap}
 @media(max-width:560px){.btc{margin-left:0;text-align:left;order:3;width:100%}}
+/* kariyer */
+.karg{border:1px solid var(--vurgu);margin-bottom:16px}
+.kbar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 20px;margin-bottom:16px}.kbar small{display:block;color:var(--soluk)}.kbar b{font-size:18px;line-height:1.2}.kbar p{grid-column:1/-1;color:var(--vurgu)}
+#ic h3,.dar h3{font-size:17px;margin:16px 0 6px}#ic h3:first-child,.uc h3{margin-top:0}
+.tkl,.pzr,.hbr,.pln{list-style:none;padding:0}.tkl li{padding:10px 0;border-top:1px solid #223055}.tkl .kum{margin-top:8px}.hbr li{padding:6px 0;border-top:1px solid #223055}
+.pzr li{border-top:1px solid #223055}.pzr button{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:0;padding:9px 4px}.pzr button:hover{background:var(--panel2)}.pzr .ov,.pln .ov{font-size:22px;color:var(--vurgu);font-variant-numeric:tabular-nums}.pzr .kim b{font-size:17px}.pzr .fy{text-align:right}.pzr .fy b,.pzr .fy small{display:block}
+.uzk{display:flex;gap:8px;align-items:center;min-height:32px}.uzk input,.pln input{accent-color:var(--vurgu);width:18px;height:18px}
+.pln li{border-top:1px solid #223055}.pln label{display:grid;grid-template-columns:22px 34px minmax(0,1fr);gap:10px;align-items:center;padding:8px 0;cursor:pointer}.pln label:not(:has(:checked)) span{opacity:.6}
+.dar .oz{margin-top:10px}.ayar input{margin-top:3px;color:var(--yazi)}
+@media(max-width:560px){.kbar{grid-template-columns:1fr 1fr}.dar .kum button{flex:1 1 45%}}
+.spn{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.spn button{text-align:left;padding:12px 14px}.spn button:hover{border-color:var(--vurgu)}.spn b,.spn span{display:block}.spn span{color:var(--soluk)}
+.mali{list-style:none;padding:0}.mali li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid #223055}.mali li:last-child{border-top:2px solid var(--soluk)}.mali b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scn{margin:6px 0 8px}#ic .scn button{min-height:40px}

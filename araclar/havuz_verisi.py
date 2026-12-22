@@ -16,6 +16,7 @@ def kisa(a):
     s=re.sub(r'(^|\s)(?:[A-ZÇŞİ]\.){2,}(?=\s|$)|(^|\s)(FC|CF|SK|AFC|AC|AS|SSC|SS|US|UC|RC|CD|UD|SD|SC|OGC|FK|BK|IF|JK|1907|1899|1909)(?=\s|$)',' ',s)
     s=' '.join(s.split()).strip(' ,-'); return s if len(s)>3 else a
 ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
+KART={}; ILKK={}   # oyuncu -> yil yil puanlar, ilk kulubu (kariyer modu)
 P=collections.defaultdict(dict); sad=collections.defaultdict(lambda:collections.Counter())
 def mil_ad(t):
     a=re.sub(r"\s*(men's )?national (association )?(football|soccer) team.*",'',T[t]['ad']); return MIL.get(a) or (T[t].get('ulke') if T[t].get('ulke')!='Birleşik Krallık' else a) or a
@@ -42,6 +43,8 @@ for f in sorted((V/'oyuncular').glob('*.gz')):
             g[1]|=set(range(b,s+1))
         for ul,y in turn.get(p,()):
             if ul in AT: g=G[AT[ul]]; g[1].add(y); g[0]=max(g[0],10)
+        ks=sorted((d[1],d[0]) for d in c['kulup'] if d[1] and d[0] in KU); ILKK[p]=ks[0][1] if ks else None
+        KART[p]=[int(min(c['yil'],key=int)),[c['yil'][y] for y in sorted(c['yil'],key=int)],sorted(map(int,c['yil']))] if c['yil'] else None
         for t,(mac,ys) in G.items():
             v=[[y]+c['yil'][str(y)] for y in sorted(ys) if str(y) in c['yil'] and 16<=y-c['dog']<=42 and y>=ILK]
             if v: P[t][p]=[c['ad'],DUZ.get(c['ad'],c['mevki']),c['dog'],int(bool(c.get('mevki_tahmin'))),round(.3+min(mac,100)/60,1),v]
@@ -67,7 +70,7 @@ print('CIFT',[a for a,n in collections.Counter((x[1],x[2]) for v in D.values() f
 for l in('TR','EN','ES','IT','DE','FR',''): print(l,len([1 for a in D['k'] if a[3]==l]),[f'{a[1]} {a[4]}' for a in D['k'] if a[3]==l][:42])
 
 # ---------- lig sezonlari: o sezonun takimlari, o sezonki kadrolariyla -> oyun/sezon/<lig>-<yil>.js
-LG=json.loads((V/'ligler.json').read_text('utf-8')); S=K/'oyun/sezon'; S.mkdir(exist_ok=True); dz={}; rap=collections.Counter(); az=[]; yok=collections.Counter()
+LG=json.loads((V/'ligler.json').read_text('utf-8')); S=K/'oyun/sezon'; S.mkdir(exist_ok=True); dz={}; KUL=set(); rap=collections.Counter(); az=[]; yok=collections.Counter()
 for f in S.glob('*.js'): f.unlink()
 NO={'KL':[1,12,23],'STP':[4,5,6,3],'BEK':[2,3,22],'DOS':[6,14,16],'OS':[8,5,20],'OOS':[10,21,20],'KNT':[7,11,17],'SF':[9,10,18,19]}
 def kadro(t,y):
@@ -103,10 +106,22 @@ for l,ys in LG.items():
             dolu=set(); K_=[]
             for u,v,r,p,_ in sorted(L,key=lambda a:-(a[1][1]+a[4]/10)):
                 no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(2,99) if n not in dolu); dolu.add(no)
-                K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'' if u<2 else str(v[0])]); rap['oyuncu']+=1; rap['yakin']+=u>1
+                K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'' if u<2 else str(v[0]),r[2],int(p[1:]),int(ILKK.get(p)==q)]); KUL.add(p); rap['oyuncu']+=1; rap['yakin']+=u>1
             n=kisa(T[q]['ad']); n=n if n not in D else T[q]['ad']; D[n]=K_; G[n]=[round(sum(sorted((k[4] for k in K_),reverse=True)[:11])/11),i+1]
         rap['takim']+=len(tk); rap['var']+=len(D); dz[l][y]={'n':len(tk),'t':G}
         (S/f'{l}-{y}.js').write_text(f'LIGYIL("{l}-{y}",'+json.dumps(D,ensure_ascii=False,separators=(',',':'))+')','utf-8')
 (S/'dizin.js').write_text('LIGLER='+json.dumps(dz,ensure_ascii=False,separators=(',',':')),'utf-8')
 print('SEZON',dict(rap),'MB',round(sum(f.stat().st_size for f in S.glob('*.js'))/1e6,1)); print('az',len(az),az[:40]); print('havuzda yok',yok.most_common(40))
 for l in dz: print(l,' '.join(f"{y%100:02}:{len(g)}/{len(LG[l][str(y)])}" for y,g in ((y,g["t"]) for y,g in dz[l].items())))
+# ---------- kariyer modu: lig sezonlarinda gecen herkesin butun yillari -> oyun/kart/<kimlik % 256>.js
+KD=K/'oyun/kart'; KD.mkdir(exist_ok=True); B=collections.defaultdict(dict); bosluk=0
+for f in KD.glob('*.js'): f.unlink()
+for p in KUL:
+    b,v,ys=KART[p]; n=[]
+    for y in range(b,ys[-1]+1):   # bosluk varsa bir onceki yil tekrarlanir
+        if y in ys: son=v[ys.index(y)]
+        else: bosluk+=1
+        n.append(son)
+    a=max(b,ILK-1); B[int(p[1:])%256][int(p[1:])]=[a]+n[a-b:]
+for k,o in B.items(): (KD/f'{k}.js').write_text(f'KART({k},'+json.dumps(o,separators=(',',':'))+')','utf-8')
+print('KART',len(KUL),'bosluk',bosluk,'MB',round(sum(f.stat().st_size for f in KD.glob('*.js'))/1e6,1))

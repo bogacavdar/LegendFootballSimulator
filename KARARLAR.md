@@ -119,6 +119,7 @@ Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0,
 | 22.12.2026 | Üç boyut açılamayan cihazda eski çizim kendiliğinden devreye girer. Yavaş cihazda önce çözünürlük, sonra gölge kalitesi düşer |
 | 22.12.2026 | Futbolcuların ten ve saç rengi gerçek kişiyi göstermez, dar bir aralıkta rastgele dağılır |
 | 22.12.2026 | Boğaç: her oyuncu gerçek futbolcu gibi düşünüp yeteneğine göre karar vermeli. Baki Mercimek Ronaldinho gibi çalım atamaz, sıradan oyuncu Juninho gibi frikik kullanamaz, iyi kafacı daha çok kafa golü atar |
+| 22.12.2026 | Boğaç: zayıf oyuncunun hiçbir becerisi sıfır olmaz, nadiren başarır. Baki Mercimek sezonda birkaç adam geçer |
 | 22.12.2026 | Frikik, çalım ve kafa ustaları listede ayrıca işaretlidir, çünkü veride bu beceriler ayrı yazmaz. Geri kalan herkes kendi özelliklerinden hesaplanır |
 | 22.12.2026 | Taç, frikik, korner ve kale vuruşunda topu kullanan oyuncu yerine gelmeden vuruş yapılmaz. Rakip kurallardaki kadar açılır, yakın frikikte baraj kurulur |
 | 22.12.2026 | Yüzler Rocketbox kafalarından gelir. Aynı oyuncu her maçta aynı yüzle çıkar ama yüz gerçek kişiye benzemez |

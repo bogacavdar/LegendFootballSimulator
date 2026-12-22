@@ -295,8 +295,8 @@ class Mac {
       if (m !== 'KL' && x > 76 && Math.abs(y - 50) > 24 && this.r() < .27 + (A.pas - 1) * .08) { orta(c); break; }
       if (d && this.r() < .0125 * (1 + baski * 2) * [.75, 1, 1.4][D.sert]) { faul(d, c, x, y); break; }
       // çalım
-      if (m !== 'KL' && x > 30 && this.r() < kis(SAV.cal + (this.us(c, 'c', 3) - 71) * .0052 + (x > 60 ? .03 : 0) - (m === 'STP' ? .05 : 0), .005, .24)) {
-        const p = 1 / (1 + Math.exp(-((this.us(c, 'c', 3) * 1.25 + this.ef(c, 0) * .25) - (this.ef(d, 4) + this.ef(d, 0) * .5)) / 14 - .1));
+      if (m !== 'KL' && x > (m === 'STP' || m === 'BEK' ? 13 : 30) && this.r() < kis(SAV.cal + (this.us(c, 'c', 3) - 71) * .0052 + (x > 60 ? .03 : 0) - (m === 'STP' ? .03 : 0) - (x < 30 ? .02 : 0), .016, .24)) {
+        const p = Math.max(.22, 1 / (1 + Math.exp(-((this.us(c, 'c', 3) * 1.25 + this.ef(c, 0) * .25) - (this.ef(d, 4) + this.ef(d, 0) * .5)) / 14 - .1)));
         if (this.r() < p) { const g = 6 + this.r() * 9; x = kis(x + g, 0, 95); y = kis(y + (50 - y) * (x > 75 ? .3 : .05) + this.n() * 5, 3, 97); this.puan(c, .04); this.puan(d, -.03); adim('calim', c, x, y, x > 66 ? this.sec([`${c.kisa}, ${ek(d.kisa, 'i')} geçti!`, `${c.kisa} çalımı attı, ilerliyor.`]) : `${c.kisa} adamını geçti.`); if (x > 80 && this.r() < .3) bire = true; continue; }
         if (this.r() < .26 * [.8, 1, 1.3][D.sert]) { faul(d, c, x, y); break; }
         this.puan(c, -.025); this.puan(d, .05); adim('kap', d, x, y, x > 66 ? `${d.kisa} topu temiz aldı.` : `${d.kisa} topu kaptı.`); ver(d, x, y); break;

@@ -11,7 +11,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
-- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.14.0) eklendi.
+- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.14.1) eklendi.
 - 0.12.0: maç sahnesinin yönetmeni `oyun/yonetmen.js` oldu, gol tekrarı ve hakem geldi. Ölçüm: `araclar/sahne_dene.js`. Gerçek eleme grupları `oyun/eleme.js`, üreten `araclar/eleme_verisi.js`.
 - 0.11.0: Astra 0.10.0'a 7,4 verdi (KARARLAR.md). Yardımcı antrenör, yeni merkez ve sade maç ekranı bu yüzden geldi.
 - 0.10.0: gol, para ve itibar dengesi düzeltildi. Tesisler, altyapı, başarımlar ve rekorlar eklendi. Milli sakatlık kulübe yansıyor. Gol ölçümü: `araclar/gol_dene.js`.

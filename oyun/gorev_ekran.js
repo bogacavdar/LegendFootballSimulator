@@ -9,7 +9,11 @@ async function milSezon() {
     K.mt.c = null; K.mt.as = 'bos'; K.mt.tr = null; await havuzYukle(K.mt.q); MILLI.sezonAc(K, HV[K.mt.q]); await milEleme();
   } catch (h) { console.error(h); if (K.mt) { K.mt.c = null; K.mt.as = 'bos'; K.mt.tr = null; } }
 }
-async function milEleme() { const K = KR; if (!K.mt || K.mt.as !== 'eleme') return; const R = []; for (const G of MILLI.elemeAday(K)) for (const u of G) { const L = await milHavuz(u, K.y + 1); if (L) { R.push([u, L]); break; } } if (R.length < 2) { K.mt.as = 'hazir'; return; } MILLI.elemeKur(K, R, karForma); }
+async function milEleme() {
+  const K = KR; if (!K.mt || K.mt.as !== 'eleme') return; const gr = MILLI.gercekGrup(K), al = async u => { const L = await milHavuz(u, K.y + 1).catch(() => null); return L && [u, L]; };
+  if (gr) { const R = (await Promise.all(gr.u.map(al))).filter(Boolean); if (R.length > 1) return MILLI.elemeKur(K, R, karForma, gr); }
+  const R = []; for (const G of MILLI.elemeAday(K)) for (const u of G) { const r = await al(u); if (r) { R.push(r); break; } } if (R.length < 2) { K.mt.as = 'hazir'; return; } MILLI.elemeKur(K, R, karForma);
+}
 const milKabul = u => dene(async () => { await havuzYukle(MILLI.kod(u)); MILLI.goreve(KR, u, HV[MILLI.kod(u)]); await milEleme(); sekme = 'kmil'; karKaydet(); merkez(KR.c); }, 'Federasyonla imzalanıyor');
 const milTurnuva = () => dene(async () => { const s = KR.mt.tr.s; await yukle(s); if (KR.mt.as === 'hazir') MILLI.turnuvaKur(KR, KD[s], karForma); sekme = 'kmil'; karKaydet(); merkez(KR.c); }, 'Turnuvaya gidiliyor');
 const milBekliyor = K => !!K.mt && K.mt.as === 'hazir';
@@ -38,7 +42,7 @@ let milSec = null;
 function karMilli(k) {
   const m = KR.mt, gec = (KR.mil || []).length ? `<h3>Milli takım geçmişin</h3><ul class="hbr">${KR.mil.map(x => `<li><b>${e(x.ad)}</b> ${e(x.u)}: ${x.s === 'Şampiyon' ? '<b>şampiyon</b>' : e(x.s.toLocaleLowerCase('tr'))}</li>`).join('')}</ul>` : '';
   if (!m) { k.innerHTML = `<p class="soluk">Şu anda bir milli takımın yok. Turnuva olan sezonların başında teklif gelebilir.</p>${gec}`; return; }
-  const c = m.c, T = c && c.takimlar[0], ac = MILLI.acik(m), t0 = m.as === 'bos' ? 'Bu sezon turnuva yok. Kadronu şimdiden kurabilirsin.' : m.as === 'eleme' ? `${m.tr.ad} için ${m.gec === 1 ? 'grup birincisi' : 'ilk iki'} olman gerekiyor.` : m.as === 'hazir' ? `${m.tr.ad} biletin hazır. Turnuva lig bitince başlıyor.` : m.as === 'turnuva' ? `${m.tr.ad} sürüyor.` : `${m.tr.ad}: ${(KR.mil[0] || {}).s}.`;
+  const c = m.c, T = c && c.takimlar[0], ac = MILLI.acik(m), t0 = m.as === 'bos' ? 'Bu sezon turnuva yok. Kadronu şimdiden kurabilirsin.' : m.as === 'eleme' ? `${m.tr.ad} için ${m.gec === 1 ? 'grup birincisi olman' : `ilk ${['iki', 'üç', 'dört', 'beş', 'altı'][m.gec - 2] || m.gec} içinde bitirmen`} gerekiyor.${m.gg ? ' Bu, o yılın gerçek eleme grubu.' : ''}` : m.as === 'hazir' ? `${m.tr.ad} biletin hazır. Turnuva lig bitince başlıyor.` : m.as === 'turnuva' ? `${m.tr.ad} sürüyor.` : `${m.tr.ad}: ${(KR.mil[0] || {}).s}.`;
   if (!milSec || milSec.m !== m.u + KR.y || !ac) milSec = { m: m.u + KR.y, s: new Set(m.sec) };
   const drm = i => { if (!T) return ''; const r = m.H[i], j = T.L.findIndex((o, n) => o[0] === r[0] && !T.d[n].st), d = T.d[j]; return !d ? '' : d.sk ? `, <span class="kt">sakat, ${d.sk} maç</span>` : d.cz ? `, <span class="kt">cezalı</span>` : ''; };
   const E = c ? c.tur.filter(t => t.eleme) : [], gr = c && c.gruplar.find(x => x.includes(0));

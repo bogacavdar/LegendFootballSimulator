@@ -47,6 +47,7 @@ function goreve(K, u, H) { K.mt = { u, q: kod(u), bas: K.y, guven: 60, as: 'bos'
 function sezonAc(K, H) {
   const m = K.mt, T = K.y + 1, eski = m.el ? m.sec.map(i => m.H[i][0] + m.H[i][2]) : []; m.c = null; m.mor = []; m.tr = turnuva(m.u, T); m.H = havuzYil(H, T).slice(0, 70); if (!yeter(m.H)) { KY.haber(K, `${m.u} Milli Takımı dağıldı, görevin sona erdi.`); K.mt = null; return; }
   const e = m.H.map((r, i) => eski.includes(r[0] + r[2]) ? i : -1).filter(i => i >= 0); m.el = e.length > 10 ? m.el : 0; m.sec = oto(m.H, m.el ? e : []); m.as = !m.tr ? 'bos' : dogrudan(m.u, m.tr) ? 'hazir' : 'eleme';
+  if (m.as === 'eleme' && ((g.ELEME || {})[m.tr.s] || { d: [] }).d.includes(m.u)) { m.as = 'hazir'; KY.haber(K, `${m.u}, ${m.tr.ad} turnuvasına eleme oynamadan katılıyor.`); }
 }
 const takimYap = (u, L, y, forma, insan) => S.takim({ ad: u, alt: 'Milli takım', renk: forma(u), L: satirlar(L, y), ...(insan ? { insan: 'Milli takımın' } : {}) });
 const kendi = (K, forma) => { const m = K.mt, t = takimYap(m.u, m.sec.map(i => m.H[i]), K.y + 1, forma, 1); const o = m.c && m.c.takimlar[0]; if (o) for (const x of ['anlayis', 'pas', 'pres', 'sert']) t[x] = o[x]; return t; };
@@ -54,11 +55,14 @@ const kendi = (K, forma) => { const m = K.mt, t = takimYap(m.u, m.sec.map(i => m
 /* ---------- elemeler ---------- */
 /* Rakip adayları: güçlü, orta, zayıf sırayla; ekran bunları yükleyip o yıl kadrosu olanları alır */
 function elemeAday(K) { const u = K.mt.u, T = K.y + 1, A = KON[konf[u]].split(',').filter(x => x !== u && kod(x)).map(x => [x, donemGuc(x, T)]).sort((a, b) => b[1] - a[1]), n = A.length / 3; return [0, 1, 2].map(i => S.karistir(A.slice(Math.floor(i * n), Math.floor((i + 1) * n))).map(a => a[0])); }
-/* R: [[ülke, havuzYil satırları]] üç rakip */
-function elemeKur(K, R, forma) {
+/* Gerçekte oynadığı eleme grubu: { u rakipler, n turnuvaya giden sayısı, cift iki maçlı mı }. Veride yoksa null, o zaman grup kurayla kurulur */
+function gercekGrup(K) { const m = K.mt, E = (g.ELEME || {})[m.tr.s], G = E && E.g.filter(x => x[0].includes(m.u)).pop(); return G ? { u: G[0].filter(x => x !== m.u && kod(x)), n: G[1], cift: G[2] > 1 && G[0].length < 7 } : null; }
+/* R: [[ülke, havuzYil satırları]] rakipler; gr: gercekGrup */
+function elemeKur(K, R, forma, gr) {
   const m = K.mt, tk = [kendi(K, forma), ...R.map(([u, L]) => takimYap(u, oto(L).map(i => L[i]), K.y + 1, forma))], N = K.c.tur.length, dolu = new Set((K.kup || []).flatMap(c => c.h));
-  m.gec = m.tr.n <= 8 ? 1 : 2; m.bek = tk.filter(t => t.guc > tk[0].guc).length + 1; const ids = tk.map((_, i) => i);
-  m.c = { v: 1, tip: 'kupa', kar: 1, kod: 'mt', eleme: 1, ad: `${m.tr.ad} elemeleri`, takimlar: tk, gruplar: [ids], K: 0, i: 0, odul: {}, son: {}, bitti: false, tur: S.fikstur(S.karistir(ids), true).map((x, i) => ({ ad: `${i + 1}. maç günü`, grup: 1, m: x })), h: KP.yay([.12, .2, .38, .5, .66, .8], N, dolu) };
+  m.gec = gr ? kis(gr.n, 1, tk.length - 1) : m.tr.n <= 8 ? 1 : 2; m.gg = gr ? 1 : 0; m.bek = tk.filter(t => t.guc > tk[0].guc).length + 1; const ids = tk.map((_, i) => i);
+  m.c = { v: 1, tip: 'kupa', kar: 1, kod: 'mt', eleme: 1, ad: `${m.tr.ad} elemeleri`, takimlar: tk, gruplar: [ids], K: 0, i: 0, odul: {}, son: {}, bitti: false, tur: S.fikstur(S.karistir(ids), !gr || gr.cift).map((x, i) => ({ ad: `${i + 1}. maç günü`, grup: 1, m: x })) };
+  const T_ = m.c.tur.length; m.c.h = KP.yay(T_ === 6 ? [.12, .2, .38, .5, .66, .8] : m.c.tur.map((_, i) => .08 + .76 * i / Math.max(1, T_ - 1)), N, dolu);
 }
 /* ---------- turnuva ---------- */
 /* KD: turnuva dosyası { ülke: [satır] } */
@@ -108,6 +112,6 @@ function kadroKur(K, sec) {
 }
 const acik = m => !(m.as === 'turnuva' && m.c && (m.c.i > 0 || m.c.tur[0].m.some(x => x[2])));   // turnuva başlayınca kadro kilitlenir
 const birak = K => { const m = K.mt; KY.haber(K, `${m.u} Milli Takımı görevini bıraktın.`); if (m.as === 'eleme' || m.as === 'turnuva' || m.as === 'hazir') itb(K, -3); K.mt = null; };
-const D = { esitle, konf, kod, turnuva, donemGuc, havuzYil, yeter, oto, adaylar, goreve, sezonAc, elemeAday, elemeKur, turnuvaKur, hedefYaz, kapat, kapanis, bitirEleme, kadroKur, acik, birak };
+const D = { esitle, konf, kod, turnuva, donemGuc, gercekGrup, havuzYil, yeter, oto, adaylar, goreve, sezonAc, elemeAday, elemeKur, turnuvaKur, hedefYaz, kapat, kapanis, bitirEleme, kadroKur, acik, birak };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.MILLI = D;
 })(typeof window !== 'undefined' ? window : globalThis);

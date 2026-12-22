@@ -174,3 +174,16 @@ Bu kez görüntüye bakmadı, 1999-2000 Fenerbahçe kariyerini 94 komutla oynad�
 | Hatalar: kupa cezası ligde çekiliyor, sözleşme bitiş yılı, gol tekrarında kamera, maç ekranı yukarıdan başlamıyor, sakat oyuncu oynamaya devam ediyor, eski yardımcı mesajı ekranda kalıyor | Yapıldı (0.19.0) |
 | Devre arası ve transfer cevaplarında doğru şık belli | Aday |
 | Ceza sahasında toplar üst üste biniyor | Aday |
+
+## Astra ikinci kez oynadı (23.12.2026, sürüm 0.19.0)
+
+Fenerbahçe 1999-2000, yaklaşık 85 komut. Puan 7,6 (0.18.0'da 7,2). Fikir 9,5, derinlik 7,5, menajerlik 8,6, arayüz 7,1, maç izleme 6,7, uzun ömür 7,7. Önerisi: yeni özellik ekleme, maçın güvenilirliğine ve telefon rahatlığına odaklan.
+
+| Eleştiri | Durum |
+| --- | --- |
+| İstatistik sekmesi üstteki şut sayısıyla uyuşmuyor (kodda doğrulandı: sekme motorun önden giden sayısını okuyor; dönen top iki şut sayılıyorsa ikisi birden yazılıyor) | Aday, ilk iş |
+| Şut hazırlığı, ayak top teması, kaleci tepkisi, son vuruşta kamera | Aday |
+| Taktik kararının sonucu görünmüyor (kanat, orta, markaj sayıları yardımcıdan gelsin) | Aday |
+| Telefonda kaleciye dokununca stoper seçiliyor, maç düğmeleri yer değiştiriyor, kariyer sekmeleri aşağıda | Aday |
+| Ağır derbi yenilgisinden sonra taraftar "Sakin" yazıyor; tarih özeti senin yaptıklarını öne çıkarmalı | Aday |
+| Gözlemci yazın "8 hafta sonra" diyor ama 2 haftada geliyor | Aday |

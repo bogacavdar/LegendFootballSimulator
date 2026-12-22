@@ -26,6 +26,8 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.19.0 Astra puanı 7,6. Sıradaki aday işler KARARLAR.md sonunda, ilk iş İstatistik sekmesinin görüntüyle eşlenmesi.
+
 Astra 0.16.0'a 7,8 verdi, eleştiriler KARARLAR.md'de, Boğaç hepsini onayladı. Yapıldı: şut sayısı, maç süresi, topun görünürlüğü (0.17.0), transfer ekranı, yardımcı öğütleri, sezon içi tarih karşılaştırması (0.18.0). Kalan küçük notlar: açılış ekranında üst üste binen adlar, taktik ekranında kaleci forması. Gerçek telefonda akıcılık denenmedi.
 
 Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef Astra'dan 9/10. Ses sonraya bırakıldı.

@@ -91,6 +91,20 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Tesis üç tanedir ve sezonda tek iş yapılır, oyun basit kalsın |
 | 22.12.2026 | Milli maçtaki sakatlık ve yorgunluk kulübe, kulüpteki de milli takıma yansır |
 
+## Astra değerlendirmesi (22.12.2026, sürüm 0.10.0)
+
+Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0, maç izleme 6,8, arayüz 6,1. Hedef 9.
+
+| Eleştiri | Ne yapıldı |
+| --- | --- |
+| Taktiğin etkisi anlatılmıyor | 0.11.0: yardımcı antrenör. Öğütler ölçüme dayanır, rastgele laf yok |
+| Merkezde maç geride kalıyor | 0.11.0: kulüp, lig sırası ve sıradaki maç en üstte, gündem altında |
+| Maç ekranı kalabalık | 0.11.0: tek hız düğmesi, az kullanılanlar üç noktada |
+| Adlar kesiliyor, güç değişimi okunmuyor | 0.11.0: soyadı ve tablo |
+| Tarih değiştirme hissi zayıf | 0.11.0: sezon sonunda gerçek tarih ve senin tarihin |
+| Küçük takımın devi yenmesi %1 | Değişmedi. Bu yalnızca uç farklar için Boğaç'ın kararı, orta farkta oran zaten %7-17 |
+| Görsel kimlik (arma, döneme göre görünüm, gazete manşeti) | Yapılmadı, sıradaki aday |
+
 ## Maç görünümü
 
 | Tarih | Karar |

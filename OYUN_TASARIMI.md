@@ -90,6 +90,9 @@ Giderler: maaşlar, transfer, gözlemci ekibi, tazminat, tesis yatırımı, stat
 - `K.ts`: stat (bilet geliri), altyapı (gençlerin kalitesi), antrenman tesisi (gelişme hızı). Her biri 0-5 seviye, başlangıç kulübün büyüklüğüne bağlı.
 - Her yaz `gencler` 2-3 genç üretir. Adlar `oyun/ad.js` (üreten: `araclar/ad_verisi.js`), kimlik eksi sayıdır. `pot` gizli tavandır, ekranda hocanın tahmini `th` görünür. `buyu` ile büyürler, oynayan daha hızlı.
 
+### Yardımcı antrenör
+`oyun/yardimci.js`. `rapor` maç öncesi cümleleri ve tek dokunuşla uygulanan planı verir, `izle` maçta gerçekten olanlardan not çıkarır (kanat, yorgunluk, rakibin anlayışı, değişikliğin etkisi). Motorda taktik etkisi değişirse `araclar/plan_dene.js` ile yeniden ölç, öğüt yalan söylemesin.
+
 ### Başarımlar ve rekorlar
 `oyun/basari.js`. Başarımlar kariyerler arasında kalır (`lfs-bas`), yenisi için `B` tablosuna satır eklemek yeter. Rekorlar kariyere aittir.
 

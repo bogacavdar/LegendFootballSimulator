@@ -48,6 +48,8 @@ function yerlestir(L, idx, diz) {
 }
 const guc = (L, ilk, diz) => { let t = 0; ilk.forEach((i, k) => { if (i >= 0) t += L[i].ov * uyum(DIZ[diz][k].m, L[i]); }); return t / 11; };
 function otoDiz(L) { let e = null; for (const d in DIZ) { const r = yerlestir(L, L.map((_, i) => i), d), v = guc(L, r, d) + (d === '4-4-2' ? .25 : d[0] === '4' ? .15 : 0); if (!e || v > e.v) e = { diz: d, ilk: r, v }; } return e; }
+/* Sahada yazılan ad: soyadı, "van", "de" gibi eklerle birlikte */
+const soy = ad => { const w = ad.split(' '); let n = w.length - 1; if (n > 0 && /^(jr\.?|junior|júnior|ii|iii)$/i.test(w[n])) n--; while (n > 1 && /^(van|der|den|de|da|do|dos|di|del|della|el|al|von|le|la|ter|ten|mac|bin)$/i.test(w[n - 1])) n--; return n > 0 ? w.slice(n).join(' ') : ad; };
 function oyuncu(a) { const w = a[0].split(' '); return { ad: a[0], kisa: a[0].length <= 15 ? a[0] : w[w.length - 1].length < 4 && w.length > 1 ? w.slice(-2).join(' ') : w[w.length - 1], no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], yl: a[9] }; }
 
 /* Türkçe ekler: ek('Hagi','de') -> Hagi'de */
@@ -304,6 +306,6 @@ class Mac {
 }
 /* Ekransız hızlı maç */
 function hizli(ev, dep, ay) { const m = new Mac(ev, dep, ay); let k = 0; while (!m.bitti && k++ < 5000) m.ilerle(); return m; }
-const D = { DIZ, UY, uyum, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
+const D = { soy, DIZ, UY, uyum, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
 if (typeof module !== 'undefined') module.exports = D; else g.MOTOR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -14,6 +14,7 @@ Depo kökünde çalışır. Windows'ta önce `PYTHONIOENCODING=utf-8` ayarla.
 | 3 | `araclar/hesapla.py` | `veri/` altındaki yıllık puanlar |
 | 4 | `araclar/lig_sezon.py` | `veri/ligler.json`, sezonların takımları ve sıraları |
 | 5 | `araclar/havuz_verisi.py` | `oyun/havuz/`, `oyun/sezon/`, `oyun/kart/` (yaklaşık 2 dakika) |
+| 6 | `araclar/avrupa_verisi.py` | `oyun/avrupa/` (kariyerdeki yabancı kupa rakipleri, yaklaşık 1 dakika) |
 | 6 | `araclar/oyun_verisi.py` | `oyun/kadro/`, turnuva kadroları |
 
 Yalnızca değişen adımdan sonrasını çalıştır. 1. ve 2. adım büyük ham dosyalara dayanır, bunlar depoda yoktur.

@@ -52,9 +52,9 @@ for f in sorted((V/'oyuncular').glob('*.gz')):
 print(); D={'k':[],'m':[]}; bayt=0; ad_=collections.Counter()
 for f in C.glob('*.js'): f.unlink()
 for t,o in P.items():
-    h=collections.Counter(m for r in o.values() for m in r[1]); k=t in KU; e=(5 if T[t].get('lig') else 8) if k else 5
+    h=collections.Counter(m for r in o.values() for m in r[1]); k=t in KU; e=3   # her bolgede en az 3 oyuncu: 16 kisilik kadro cikabilsin
     if min(h['KL'],h['STP'],h['BEK'],h['SF'],(h['DOS']+h['OS'])/2,h['OOS']+h['KNT'])<e: continue
-    if k and not T[t].get('lig') and len(o)<110: continue
+    if k and not T[t].get('lig') and len(o)<30: continue
     g=round(sum(sorted((max(a[1] for a in r[5]) for r in o.values()),reverse=True)[:16])/16)
     D['k' if k else 'm'].append([t,kisa(T[t]['ad']) if k else MA[t],T[t].get('ulke') or '' if k else '',T[t].get('lig') or '' if k else '',g,len(o)])
     s=f'HAVUZ("{t}",'+json.dumps(sorted(o.values(),key=lambda r:r[0]),ensure_ascii=False,separators=(',',':'))+')'; (C/f'{t}.js').write_text(s,'utf-8'); bayt+=len(s.encode())

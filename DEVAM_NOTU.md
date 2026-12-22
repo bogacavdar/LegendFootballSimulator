@@ -10,6 +10,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Şampiyonlar Ligi, UEFA Kupası ve yerel kupa kariyere eklendi (`oyun/kupalar.js`, `oyun/avrupa/`). Eski kariyer kayıtlarında kupalar bir sonraki sezon başlar.
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
+- Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
 - Gerçek telefonda deneme yapılmadı.
 
 ## Dünya verisi
@@ -21,12 +22,14 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-Çalışırken gelen iş teklifleri, milli takım, mutsuz oyuncular, basın.
+Mutsuz oyuncular: yedek kalanın şikâyeti, söz verme, ayrılmak isteme. Şu an yalnızca engellenen transferde mutsuz oluyorlar.
 
 ## Bilinen sınırlar
 
 - Büyük kulüpte harcamadan oynanırsa kasada çok para birikiyor.
 - Büyük kulüple oynamak kolay, küçük kulüple zor.
+- Milli takım rakipleri ve eleme grupları gerçek kura değil. Milli maçtaki sakatlık kulübe yansımıyor.
+- İyi giden kariyerde itibar birkaç sezonda tavana çıkıyor.
 - Bazı takım-sezonların kadrosu eksik (5.823'ün 35'i), onlar listelenmez.
 - Golcüler gerçekten biraz fazla atıyor (sezonda 40 gol civarı).
 - Telefonda gözlemci ekibinin ücret yazısı açılır listede kesik görünüyor, listeyi açınca tam okunuyor.

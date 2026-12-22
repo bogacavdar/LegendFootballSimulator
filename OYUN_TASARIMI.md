@@ -17,6 +17,13 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjantin...), 7-8 saniyede bir takım değişir. Üstünde oyunun adı ve "Başla" vardır; kariyer kaydı varsa "Kariyerine devam et" öne geçer. Kod `oyun/acilis.js`, takım listesi `EFSANE`.
 
 
+## İş teklifi, milli takım, basın
+
+- İş teklifi: `isIlan` ve `isYanit` (`oyun/kariyer.js`). Gelecek sezonun kulüplerinden, bütçesi seninkine yakın ya da büyük ve itibarının yettiği olanlar.
+- Milli takım: `oyun/milli.js`, durum `K.mt`. Sırası: bos, eleme, hazir, turnuva, bitti. Yarışlar `kod: 'mt'` olan bir kupadır, `KUPALAR.sira` takvime koyar. Oyuncular `oyun/havuz/`, turnuva rakipleri `oyun/kadro/` dosyalarından gelir. Eleme grubu 4 takımdır, ilk iki geçer (turnuva 8 takım ya da azsa birinci). Copa América elemesizdir.
+- Basın: `oyun/basin.js`, bütün sorular `SORU` tablosunda. Koşul, üç cevap ve etkileri aynı satırda durur, yeni soru eklemek için tabloya satır eklemek yeter.
+- Ekranlar `oyun/gorev_ekran.js`.
+
 ## Maç görünümü
 
 `oyun/saha.js` tek döngüyle hareketi ve çizimi yapar, `oyun/oyun.js` içindeki `oynat` motorun adımlarını sahneye çevirir. Toplar varsayılandır. Canlıda yayın kamerası topu izler, golde golcüye döner; önemli anlar arasında saat akarken oyuncular oynamayı sürdürür. Havadan vuruşların zamanlaması `HAVA`, hareketleri `adam` fonksiyonundadır. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.

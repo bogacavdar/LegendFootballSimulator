@@ -1,0 +1,55 @@
+'use strict';
+/* Basın toplantısı, iş teklifleri ve milli takım ekranları. Kurallar basin.js, kariyer.js ve milli.js'te. */
+/* ---------- milli takım hazırlığı ---------- */
+const milHavuz = async (u, y) => { const q = MILLI.kod(u); await havuzYukle(q); const L = MILLI.havuzYil(HV[q], y); return MILLI.yeter(L) ? L : null; };
+/* Sezon açılırken: teklif gelir ya da görevdeki takımın elemeleri kurulur. Yüklenemezse o sezon milli maç olmaz, kariyer durmaz */
+async function milSezon() {
+  const K = KR; K.mtT = []; try {
+    if (!K.mt) { for (const u of MILLI.adaylar(K)) if (K.mtT.length < 3 && await milHavuz(u, K.y + 1)) K.mtT.push(u); return; }
+    K.mt.c = null; K.mt.as = 'bos'; K.mt.tr = null; await havuzYukle(K.mt.q); MILLI.sezonAc(K, HV[K.mt.q]); await milEleme();
+  } catch (h) { console.error(h); if (K.mt) { K.mt.c = null; K.mt.as = 'bos'; K.mt.tr = null; } }
+}
+async function milEleme() { const K = KR; if (!K.mt || K.mt.as !== 'eleme') return; const R = []; for (const G of MILLI.elemeAday(K)) for (const u of G) { const L = await milHavuz(u, K.y + 1); if (L) { R.push([u, L]); break; } } if (R.length < 2) { K.mt.as = 'hazir'; return; } MILLI.elemeKur(K, R, karForma); }
+const milKabul = u => dene(async () => { await havuzYukle(MILLI.kod(u)); MILLI.goreve(KR, u, HV[MILLI.kod(u)]); await milEleme(); sekme = 'kmil'; karKaydet(); merkez(KR.c); }, 'Federasyonla imzalanıyor');
+const milTurnuva = () => dene(async () => { const s = KR.mt.tr.s; await yukle(s); if (KR.mt.as === 'hazir') MILLI.turnuvaKur(KR, KD[s], karForma); sekme = 'kmil'; karKaydet(); merkez(KR.c); }, 'Turnuvaya gidiliyor');
+const milBekliyor = K => !!K.mt && K.mt.as === 'hazir';
+
+/* ---------- merkezdeki kutular ---------- */
+function gorevUst() {
+  /* aynı anda tek konu: önce iş teklifi, sonra milli takım, sonra basın */
+  const K = KR, t = K.c.bitti ? null : K.isT[0], M_ = !t && !K.mt && K.c.i === 0 && K.mtT && K.mtT.length ? K.mtT : null, q = t || M_ ? null : BASIN.oku(K);
+  return `${K.bson ? `<div class="pn bsn"><p><b>${e(K.bson.t)}</b>${K.bson.e.length ? ` <span class="soluk">${K.bson.e.map(e).join(', ')}</span>` : ''}</p></div>` : ''}${q ? `<div class="pn bsn"><p class="soluk">Basın toplantısı</p><h2>${e(q.s)}</h2><div class="cvp">${q.c.map((x, i) => `<button data-bs="${i}">${e(x)}</button>`).join('')}</div><p class="kck soluk">Cevap vermek zorunda değilsin. Sıradaki maçı oynarsan soru kapanır.</p></div>` : ''}
+  ${t ? `<div class="pn bsn"><p class="soluk">İş teklifi</p><h2>${e(t.u)} seni istiyor</h2><p>${SZ.ligAd(t.l, K.y)}, gücü ${t.s}. Transfer bütçesi ${KY.para(t.b, K.y + 1)}. Sezon sonunda göreve başlarsın.</p><div class="cvp"><button data-it="red">Reddet, burada mutluyum</button><button data-it="koz">Teklifi göster, yönetimden bütçe iste</button><button data-it="soz">Kabul et, yazın geleceğim</button></div></div>` : ''}
+  ${M_ ? `<div class="pn bsn"><p class="soluk">Milli takım teklifi</p><h2>Kulübünle birlikte yürütebilirsin</h2><p>${KR.y + 1} yazında turnuva var. Kadroyu sen seçersin, milli maçlar lig haftalarının arasına girer.</p><div class="cvp">${M_.map(u => `<button data-mk="${e(u)}">${e(u)} <span class="soluk">${MILLI.turnuva(u, KR.y + 1).ad}</span></button>`).join('')}<button data-mk="">Şimdilik istemiyorum</button></div></div>` : ''}`;
+}
+function gorevBagla() {
+  kok.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { BASIN.yanit(KR, +b.dataset.bs); yenile_(); });
+  kok.querySelectorAll('[data-it]').forEach(b => b.onclick = () => { const r = KY.isYanit(KR, b.dataset.it); KR.bson = { t: r.m, e: [] }; yenile_(); });
+  kok.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { if (b.dataset.mk) return milKabul(b.dataset.mk); KR.mtT = []; yenile_(); });
+}
+const milKutu = () => `<div class="samp"><p>${e(KR.mt.u)} Milli Takımı</p><h2>${e(KR.mt.tr.ad)}</h2><p>Lig bitti, sıra turnuvada. Kadronu Milli takım sekmesinden son kez değiştirebilirsin.</p></div><div class="kum"><button class="ana" id="mtg">Turnuvaya git</button></div>`;
+
+/* ---------- milli takım sekmesi ---------- */
+let milSec = null;
+function karMilli(k) {
+  const m = KR.mt, gec = (KR.mil || []).length ? `<h3>Milli takım geçmişin</h3><ul class="hbr">${KR.mil.map(x => `<li><b>${e(x.ad)}</b> ${e(x.u)}: ${x.s === 'Şampiyon' ? '<b>şampiyon</b>' : e(x.s.toLocaleLowerCase('tr'))}</li>`).join('')}</ul>` : '';
+  if (!m) { k.innerHTML = `<p class="soluk">Şu anda bir milli takımın yok. Turnuva olan sezonların başında teklif gelebilir.</p>${gec}`; return; }
+  const c = m.c, T = c && c.takimlar[0], ac = MILLI.acik(m), t0 = m.as === 'bos' ? 'Bu sezon turnuva yok. Kadronu şimdiden kurabilirsin.' : m.as === 'eleme' ? `${m.tr.ad} için ${m.gec === 1 ? 'grup birincisi' : 'ilk iki'} olman gerekiyor.` : m.as === 'hazir' ? `${m.tr.ad} biletin hazır. Turnuva lig bitince başlıyor.` : m.as === 'turnuva' ? `${m.tr.ad} sürüyor.` : `${m.tr.ad}: ${(KR.mil[0] || {}).s}.`;
+  if (!milSec || milSec.m !== m.u + KR.y || !ac) milSec = { m: m.u + KR.y, s: new Set(m.sec) };
+  const drm = i => { if (!T) return ''; const r = m.H[i], j = T.L.findIndex((o, n) => o[0] === r[0] && !T.d[n].st), d = T.d[j]; return !d ? '' : d.sk ? `, <span class="kt">sakat, ${d.sk} maç</span>` : d.cz ? `, <span class="kt">cezalı</span>` : ''; };
+  const E = c ? c.tur.filter(t => t.eleme) : [], gr = c && c.gruplar.find(x => x.includes(0));
+  k.innerHTML = `<h3>${e(m.u)} Milli Takımı</h3><p>${t0} ${MILLI.hedefYaz(m) && m.as !== 'bitti' ? `Federasyonun beklentisi: <b>${MILLI.hedefYaz(m)}</b>.` : ''}</p><p>Federasyon: ${cubuk(m.guven)} ${m.bitis ? 'Görevine son verdi' : guvenYaz(m.guven)}</p>
+  ${gr ? `<div class="ikili" style="margin-top:10px"><div><h3>${c.eleme ? 'Eleme grubun' : 'Grubun'}</h3>${puanTablo(c, gr, SZ.grupMac(c), c.eleme ? m.gec : 2)}</div><div><h3>Maçların</h3><ul class="mc">${c.tur.filter(t => t.grup).map(t => KUPALAR.benim(c, t)).filter(Boolean).map(x => macSatir(c, x)).join('')}</ul></div></div>` : ''}${E.length ? `<div class="agac" style="margin-top:10px">${E.map(t => `<div><h3>${t.ad}</h3><ul class="mc">${t.m.map(x => macSatir(c, x)).join('')}</ul></div>`).reverse().join('')}</div>` : ''}
+  ${gec}<h3>Kadro</h3><p class="kck soluk">${ac ? '18 ile 26 arasında oyuncu çağır. Kendi kulübünden çağırdığın oyuncunun morali yükselir.' : 'Turnuva başladığı için kadro kilitli.'}</p>${ac ? '<div class="kum mtk"><button class="ana" id="mks">Kadroyu kaydet</button><button id="mko">En iyileri seç</button><b id="mkn"></b></div><p class="uyari" role="alert" id="mku"></p>' : ''}<div class="ikili">${BOLGE.map(([ad, mv]) => { const L = m.H.map((r, i) => [r, i]).filter(([r, i]) => mv.includes(r[1][0]) && (ac || m.sec.includes(i))); return L.length ? `<div><h3>${ad}</h3><ul class="pln">${L.map(([r, i]) => `<li><label>${ac ? `<input type="checkbox" data-mi="${i}" ${milSec.s.has(i) ? 'checked' : ''}>` : ''}<b class="ov">${r[3]}</b><span><b>${e(r[0])}</b> <span class="soluk">${r[1].join('/')}, ${KR.y + 1 - r[2]} yaş${KR.P.some(p => p.ad === r[0]) ? ', senin oyuncun' : ''}</span>${drm(i)}</span></label></li>`).join('')}</ul></div>` : ''; }).join('')}</div><div class="kum"><button id="mbr">Milli takımı bırak</button></div>`;
+  const say = () => { const n = $('#mkn'); if (n) { n.textContent = `${milSec.s.size} oyuncu`; n.className = milSec.s.size < 18 || milSec.s.size > 26 ? 'kt' : ''; } }; say();
+  k.querySelectorAll('[data-mi]').forEach(b => b.onchange = () => { milSec.s[b.checked ? 'add' : 'delete'](+b.dataset.mi); say(); });
+  if ($('#mks')) { $('#mks').onclick = () => { const r = MILLI.kadroKur(KR, [...milSec.s]); if (r.hata) { $('#mku').textContent = r.hata; return; } milSec = null; yenile_(); mesaj('Kadro açıklandı', r.cg.length ? `${e(r.cg.join(', '))} milli takıma çağrıldığı için çok mutlu.` : 'Kadron kaydedildi. İlk 11\'i milli maça hazırlanırken kurarsın.'); }; $('#mko').onclick = () => { milSec.s = new Set(MILLI.oto(m.H)); k.querySelectorAll('[data-mi]').forEach(b => b.checked = milSec.s.has(+b.dataset.mi)); say(); }; }
+  $('#mbr').onclick = v => { if (!v.target.dataset.em) { v.target.dataset.em = 1; v.target.textContent = 'Emin misin? Geri alınamaz'; return; } MILLI.birak(KR); milSec = null; yenile_(); };
+}
+
+/* ---------- sezon sonu ekleri ---------- */
+/* Bu sezonun milli takım sonucu; görevi biten bırakılır */
+function milSonu() { const x = (KR.mil || [])[0], b = KR.mt && KR.mt.bitis ? KR.mt.u : ''; MILLI.kapanis(KR); if (b) karKaydet(); return `${x && x.y === KR.y + 1 ? `<p>${e(x.u)}, ${e(x.ad)}: ${x.s === 'Şampiyon' ? '<b>şampiyon oldun</b>' : e(x.s.toLocaleLowerCase('tr'))}.</p>` : ''}${b ? `<p class="uyari">${e(b)} federasyonu görevine son verdi.</p>` : ''}`; }
+const isKutu = () => KR.kov || !KR.isT.length || KR.y >= KY.SON ? '' : `<div class="pn"><h2>Seni isteyen kulüpler</h2><p>Gidersen kadron ve kasan burada kalır.${KR.sadik ? ' Basına "buradayım" demiştin, gidersen itibarın düşer.' : ''}${KR.soz ? ` ${e(KR.soz.u)} takımına söz verdin, gitmezsen itibarın düşer.` : ''}</p><div class="liste" style="height:auto">${KR.isT.map((t, i) => `<button data-ig="${i}"><span>${e(t.u)} <small class="soluk">${SZ.ligAd(t.l, KR.y + 1)}, gücü ${t.s}${t.soz ? ', söz verdin' : ''}</small></span><span class="soluk">${KY.para(t.b, KR.y + 1)}</span></button>`).join('')}</div></div>`;
+const isKutuBagla = () => kok.querySelectorAll('[data-ig]').forEach(b => b.onclick = () => { const t = KR.isT[+b.dataset.ig]; if (!b.dataset.em) { b.dataset.em = 1; b.firstElementChild.innerHTML = `<b>${e(t.u)} takımına geçiyorsun. Onaylamak için yeniden dokun</b>`; return; } dene(async () => { const y = KR.y + 1, V = await yilYukle(y), av = await avrupaYukle(y); await isGec(t, V, av, y); }, 'Yeni kulübüne gidiyorsun'); });
+async function isGec(t, V, av, y) { KV = V; KY.isAl(KR, V, t.l, t.u, gercekSira(y), karForma); await kupaKurul(y, av); KR.asama = null; sekme = 'kkul'; karKaydet(); merkez(KR.c); }

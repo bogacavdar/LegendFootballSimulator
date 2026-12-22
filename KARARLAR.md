@@ -59,6 +59,17 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Doğru taktik işe yarar: geride kalınca hücuma dönmek, öne geçince ya da beraberlik yetince savunmaya çekilmek başarı şansını artırır |
 | 22.12.2026 | Kulübün büyüklüğü yine belirleyicidir. Eskişehirspor, Real Madrid'i ne yaparsa yapsın en çok %1 ihtimalle yener |
 
+## İş teklifi, milli takım, basın
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Çalışırken de iş teklifi gelir: hedefi tutturana devre arasında, sezon sonunda daha çok. Geçiş yalnızca yazın olur |
+| 22.12.2026 | Devre arasındaki teklif reddedilir, yönetimden bütçe koparmak için kullanılır ya da yazın geçmek üzere kabul edilir. Sözünden dönmek itibar kaybettirir |
+| 22.12.2026 | Milli takım kulüple birlikte yürür. Kadroyu oyuncu seçer. Dokunmazsa turnuvaya gerçek kadro gider |
+| 22.12.2026 | Elemeler lig haftalarının arasında, turnuva lig bitince oynanır. Gerçekte katılmamış ülke elemeyi geçerse kendi kıtasından en zayıf takımın yerine girer |
+| 22.12.2026 | Basın soruları olaya bağlıdır, rastgele gelmez. Cevap vermek zorunlu değildir, etkisi cevaptan sonra yazılır |
+| 22.12.2026 | Kariyer ekranında aynı anda tek konu gösterilir: sponsor, iş teklifi, milli takım, basın sırasıyla |
+
 ## Maç görünümü
 
 | Tarih | Karar |

@@ -11,7 +11,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
-- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.14.1) eklendi.
+- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.14.2) eklendi.
 - 0.12.0: maç sahnesinin yönetmeni `oyun/yonetmen.js` oldu, gol tekrarı ve hakem geldi. Ölçüm: `araclar/sahne_dene.js`. Gerçek eleme grupları `oyun/eleme.js`, üreten `araclar/eleme_verisi.js`.
 - 0.11.0: Astra 0.10.0'a 7,4 verdi (KARARLAR.md). Yardımcı antrenör, yeni merkez ve sade maç ekranı bu yüzden geldi.
 - 0.10.0: gol, para ve itibar dengesi düzeltildi. Tesisler, altyapı, başarımlar ve rekorlar eklendi. Milli sakatlık kulübe yansıyor. Gol ölçümü: `araclar/gol_dene.js`.
@@ -36,6 +36,10 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - three.js dosya adları değiştirilmez: `three.module.js` içeriden `three.core.js` ister.
 - Yüzler: Rocketbox kafaları gövdeye takılır (`kafa03/07/08/13/20`), dokusu `oyun/uc/kafa.webp`, üreten `araclar/futbolcu3b/kafa_doku.py`. Kafa, ten, saç rengi ve sakal `yuzSec` içinde oyuncunun adından seçilir.
 - Sıradaki fikirler: kalecinin topu tutuşu, gece maçı, yağmur.
+
+### Kale değişimi (0.14.2)
+
+- `S.ters` ve `S.degis` (`oyun/saha.js`). Motor ve yönetmen hep ev sahibini soldan sağa oynatır, ikinci devrede saha yalnızca çizilirken yarım tur döner. Yeni çizim kodu `ciz` içinden çağrılmalı.
 
 ### Oyuncu kararları (0.14.0)
 

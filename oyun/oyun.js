@@ -123,7 +123,7 @@ function macEkrani() {
     while (true) {
       if (istek.size && !atla) for (const n of [...istek]) { istek.delete(n); $(`[data-tk="${n}"]`).textContent = tkAd(n); await taktik('', n); }
       const h = mac.ilerle(); if (!h) break;
-      if (h.devre) { metin = h.metin; mac.akt = null; yazi(); yan(); if (h.devre === 'son') break; gosDk = mac.dakikaYazi(); if (atla) continue; for (const n of ins) if (h.devre === 1) await devre(n); else await taktik('Uzatma öncesi: taktik ve değişiklik', n); sh.yerlestir(dizil()); sh.koy(50, 50); continue; }
+      if (h.devre) { metin = h.metin; mac.akt = null; yazi(); yan(); if (h.devre === 'son') break; gosDk = mac.dakikaYazi(); if (atla) { sh.degis(); continue; } for (const n of ins) if (h.devre === 1) await devre(n); else await taktik('Uzatma öncesi: taktik ve değişiklik', n); sh.yerlestir(dizil()); sh.koy(50, 50); sh.degis(); continue; }
       if (atla) { for (const n of ins) for (const o of mac.sahadakiler(mac.tk[n])) if (o[0].sakat) mac.yzDegistir(mac.tk[n], o[0]); continue; }
       try { await oynat(h); } catch (x) { console.error(x); } goster = mac.tk.map(t => t.gol); yardim(h); const n = performance.now(); if (n - sonCiz > 1500 || h.olay.length) { sonCiz = n; yan(); }
       if (h.sakat && ins.includes(h.sakat.t) && mac.tk[h.sakat.t].deg < mac.hak) await taktik(`${h.sakat.ad} sakatlandı`, h.sakat.t);

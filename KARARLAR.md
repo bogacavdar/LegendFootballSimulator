@@ -123,6 +123,7 @@ Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0,
 | 22.12.2026 | Frikik, çalım ve kafa ustaları listede ayrıca işaretlidir, çünkü veride bu beceriler ayrı yazmaz. Geri kalan herkes kendi özelliklerinden hesaplanır |
 | 22.12.2026 | Taç, frikik, korner ve kale vuruşunda topu kullanan oyuncu yerine gelmeden vuruş yapılmaz. Rakip kurallardaki kadar açılır, yakın frikikte baraj kurulur |
 | 22.12.2026 | Yüzler Rocketbox kafalarından gelir. Aynı oyuncu her maçta aynı yüzle çıkar ama yüz gerçek kişiye benzemez |
+| 22.12.2026 | Takımlar her devre başında kale değiştirir, uzatmalarda da |
 | 22.12.2026 | "Resmi değildir" notu şimdilik eklenmez. Satış, reklam ya da mağaza gündeme gelirse isim hakları yayından önce yeniden konuşulur |
 
 ## Çalışma biçimi

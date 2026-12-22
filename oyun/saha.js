@@ -11,7 +11,7 @@ const SAHA = (() => {
   function kur(cv, mac, canli) {
     const cx = cv.getContext('2d'), O = new Map(), bek = []; let raf = 0, son = 0, bitti = false, saat = 0, fon = null, tribun = null, perde = null, cos = 0, izle = null, agir = 0, kart = null, bant = [], bantK = 0, tek = null, agS = 0, agY = 0, pres = null, gecilen = null, gecSn = 0, isik = null;
     const top = { x: 52.5, y: 34, z: 0, mod: 'dur', kim: null, don: 0, bek: null, ay: 0, vx: 0, vy: 0 }, HK = { x: 46, y: 30, vx: 0, vy: 0, yon: 0, faz: 0, v: 0, ek: 0, poz: null, hakem: 1 }, kam = { x: 52.5, y: 34, v: 0 };
-    let U3 = null, u3 = 'yok'; const S = { hiz: 1, dur: false, canli, top, presYok: false, konuk: [] };   // konuk: bu sahnede oynayıp az sonra çıkacak olan (kırmızı kart)
+    let U3 = null, u3 = 'yok'; const S = { hiz: 1, dur: false, canli, top, presYok: false, konuk: [], ters: false };   // konuk: bu sahnede oynayıp az sonra çıkacak olan (kırmızı kart)
     const al = (t, i) => { const k = t * 100 + i; let p = O.get(k); if (!p) O.set(k, p = { t, i, x: 52.5, y: t ? 68 : 0, vx: 0, vy: 0, hx: 52.5, hy: 34, yon: t ? Math.PI : 0, faz: i * 1.7, ek: 0, poz: null }); return p; };
     const saha = () => { const r = []; mac.tk.forEach((T, t) => T.ilk.forEach(i => { if (i >= 0) r.push(al(t, i)); })); for (const o of S.konuk) if (!mac.tk[o.t].ilk.includes(o.i)) r.push(al(o.t, o.i)); return r; };
     const kisi = o => o && al(o.t, o.i);
@@ -47,10 +47,10 @@ const SAHA = (() => {
     S.bekleK = (kosul, ms) => new Promise(ok => { if (!bitti) bek.push({ k: ms, kosul, ok }); });
     /* Yayın geçişi: takım renginde bant ekranı süpürür, sahne bandın arkasında değişir */
     S.kes = (is, renk, yazi = '') => new Promise(ok => { if (!bitti) { if (perde) perde.is && perde.is(); perde = { t: 0, sn: .62, is, renk: renk || '#ffd84d', yazi, ok }; } });
-    S.isit = sn => { for (let t = 0; t < sn; t += .03) adimla(.03); kam.x = top.x; kam.y = top.y; };
+    S.isit = sn => { for (let t = 0; t < sn; t += .03) adimla(.03); kamKoy(top.x, top.y); };
     S.an = () => saat;
     /* Golün tekrarı: kaydedilen son saniyeler yakından ve ağır çekimde oynar */
-    S.tekrar = (a, b) => new Promise(ok => { const B = bant.filter(k => k.s >= a && k.s <= b); if (bitti || B.length < 10) return ok(); cos = 0; tek = { B, s: B[0].s, ok, yon: B[B.length - 1].top[0] > 52.5 ? 1 : -1 }; kam.x = B[0].top[0]; kam.y = B[0].top[1]; });
+    S.tekrar = (a, b) => new Promise(ok => { const B = bant.filter(k => k.s >= a && k.s <= b); if (bitti || B.length < 10) return ok(); cos = 0; tek = { B, s: B[0].s, ok, yon: B[B.length - 1].top[0] > 52.5 ? 1 : -1 }; kamKoy(B[0].top[0], B[0].top[1]); });
     S.tekrarGec = () => { if (tek) tek.s = 1e9; };
     S.bitir = () => { bitti = true; if (U3) { U3.kapat(); U3 = null; } cancelAnimationFrame(raf); };
 
@@ -93,6 +93,12 @@ const SAHA = (() => {
       const T = tek; T.s += dt * .5; const B = T.B, n = B.findIndex(k => k.s > T.s); if (n < 0) { tek = null; T.ok(); return; } const a = B[Math.max(0, n - 1)], b = B[n], w = a === b ? 0 : (T.s - a.s) / (b.s - a.s), ar = (p, q) => p + (q - p) * w;
       b.L.forEach((q, i) => { const o = a.L[i] && a.L[i][0] === q[0] ? a.L[i] : q, p = q[0]; p.x = ar(o[1], q[1]); p.y = ar(o[2], q[2]); p.yon = q[3]; p.faz = ar(o[4], q[4]); p.v = q[5]; p.poz = q[6] && { ...q[6], t: o[6] && o[6].tip === q[6].tip && o[6].t < q[6].t ? ar(o[6].t, q[6].t) : q[6].t }; }); top.x = ar(a.top[0], b.top[0]); top.y = ar(a.top[1], b.top[1]); top.z = ar(a.top[2], b.top[2]); top.don = b.top[3]; agS = b.ag; top.mod = 'dur'; top.hizx = top.hizy = 0;
     };
+
+    /* Devrelerde kaleler değişir (S.ters). Hareket hep aynı yöne hesaplanır, yalnızca çizilirken bütün saha yarım tur döner */
+    const kamKoy = (x, y) => { kam.x = S.ters ? 105 - x : x; kam.y = S.ters ? 68 - y : y; };
+    const cevir = () => { for (const p of [...O.values(), HK]) { p.x = 105 - p.x; p.y = 68 - p.y; p.yon += p.yon > 0 ? -Math.PI : Math.PI; } top.x = 105 - top.x; top.y = 68 - top.y; top.hizx = -(top.hizx || 0); top.hizy = -(top.hizy || 0); agY = 68 - agY; if (tek) tek.yon = -tek.yon; };
+    const ciz = is => { if (!S.ters) return is(); cevir(); try { is(); } finally { cevir(); } };
+    S.degis = () => { S.ters = !S.ters; kamKoy(top.x, top.y); };
 
     /* ---- çizim: toplar ---- */
     const boyut = () => { const w = cv.clientWidth, h = cv.clientHeight, r = Math.min(devicePixelRatio || 1, 2); if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); fon = null; } cx.setTransform(r, 0, 0, r, 0, 0); return [w, h, r]; };
@@ -178,9 +184,9 @@ const SAHA = (() => {
     /* ---- döngü ---- */
     const kare = z => { if (bitti) return; raf = requestAnimationFrame(kare); const g = Math.min(Math.max(0, z - son), 60) / 1000; son = z; if (S.canli && u3 === 'yok') uAc(); if (S.canli && u3 === 'bekle') return hazirlik(); const dt = S.dur ? 0 : g * S.hiz * (agir > 0 && S.canli ? .45 : 1); if (!S.dur) agir -= g * S.hiz;
       if (perde && !S.dur) { const p = perde; p.t += g * Math.max(1, S.hiz * .7) / p.sn; if (p.t >= .5 && p.is) { try { p.is(); } catch (h) { console.error(h); } p.is = null; p.ok(); } if (p.t >= 1) perde = null; }
-      try { if (tek) { if (dt) tekrarAdim(g * Math.min(S.hiz, 2)); } else for (let n = 0, d = dt; d > 0 && n < 12; n++) { const a = Math.min(d, .03); adimla(a); d -= a; } S.canli ? (U3 ? ucCiz(tek ? dt * .5 : dt, g) : canliCiz(dt)) : toplar(); } catch (h) { console.error(h); }
+      try { if (tek) { if (dt) tekrarAdim(g * Math.min(S.hiz, 2)); } else for (let n = 0, d = dt; d > 0 && n < 12; n++) { const a = Math.min(d, .03); adimla(a); d -= a; } ciz(() => S.canli ? (U3 ? ucCiz(tek ? dt * .5 : dt, g) : canliCiz(dt)) : toplar()); } catch (h) { console.error(h); }
       if (dt) for (let i = bek.length - 1; i >= 0; i--) if ((bek[i].k -= dt * 1000) <= 0 || bek[i].kosul && bek[i].kosul()) bek.splice(i, 1)[0].ok(); };
-    S.gorunum = c => { S.canli = c; fon = null; if (U3) { U3.tuval.hidden = !c; cx.clearRect(0, 0, 9999, 9999); } kam.x = top.x; kam.y = top.y; if (tek) S.tekrarGec(); }; S.O = O;
+    S.gorunum = c => { S.canli = c; fon = null; if (U3) { U3.tuval.hidden = !c; cx.clearRect(0, 0, 9999, 9999); } kamKoy(top.x, top.y); if (tek) S.tekrarGec(); }; S.O = O;
     S.basla = () => { son = performance.now(); raf = requestAnimationFrame(kare); };
     return S;
   }

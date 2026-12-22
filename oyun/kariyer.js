@@ -104,7 +104,7 @@ const satabilir = (K, id) => { const k = K.P.filter(p => p.id !== id); return k.
 function teklifUret(K, V, tek) {
   const W = dunya(K, V), A = []; for (const l in W) for (const u in W[l]) if (u !== K.klp) A.push([u, l, guc11(W[l][u]), W[l][u].map(o => o[4]).sort((a, b) => b - a)[13] || 50]);
   const sr = K.P.slice().sort((a, b) => b.ov - a.ov);
-  for (const p of tek ? [tek] : sr) { if (K.teklif.some(t => t.id === p.id)) continue; const yas = yasi(p.dog, K.y), dg = deger(p.ov, yas), n = sr.indexOf(p); let ol = p.lis ? .85 : n < 4 ? .22 : n < 12 ? .1 : .05; if (yas > 31) ol *= .5; if (!tek && Math.random() > ol) continue;
+  for (const p of tek ? [tek] : sr) { if (K.teklif.some(t => t.id === p.id)) continue; const yas = yasi(p.dog, K.y), dg = deger(p.ov, yas), n = sr.indexOf(p); let ol = p.lis ? .85 : n < 4 ? .22 : n < 12 ? .1 : .05; if (p.mut) ol = Math.max(ol, .6); if (yas > 31) ol *= .5; if (!tek && Math.random() > ol) continue;
     const U = A.filter(a => p.ov >= a[3] - 1 && p.ov <= a[2] + 7 && a[2] >= (p.lis ? 0 : guc11(K.P.map(x => satir(x, K.y))) - 4)); if (!U.length) continue; const k = tek ? 1 + Math.floor(Math.random() * 2) : 1;
     for (let i = 0; i < k; i++) { const a = U[Math.floor(Math.random() * U.length)]; if (K.teklif.some(t => t.id === p.id && t.klp === a[0])) continue; K.teklif.push({ id: p.id, klp: a[0], l: a[1], b: yuv(dg * (p.lis ? .7 + Math.random() * .3 : .95 + Math.random() * .4) * (p.soz <= K.y + 1 ? .7 : 1)), sv: a[2] }); } }
 }
@@ -120,7 +120,7 @@ function birak(K, id) { const p = K.P.find(x => x.id === id), b = yuv(p.maas * M
 const tazminat = (K, p) => yuv(p.maas * Math.max(0, p.soz - K.y) * .5);
 /* Sözleşme yenileme */
 const yeniMaas = (K, p) => yuv(Math.max(p.maas * .9, maasT(p.ov) * (p.mut ? 1.35 : 1.08)));
-function yenile(K, p, oran, yil) { const f = p.ov - guc11(K.P.map(x => satir(x, K.y))), s = 70 - Math.max(0, f - 6) * 5 - (p.mut ? 25 : 0) + (oran - 1) * 80 + (K.itibar - 50) * .2; if (s < 50) { p.yred = (p.yred || 0) + 1; return { red: 1 }; } p.maas = yuv(yeniMaas(K, p) * oran); p.soz = K.y + yil; p.mut = 0; p.yred = 0; if (p.ger) p.ger = 1; return { ok: 1 }; }
+function yenile(K, p, oran, yil) { const f = p.ov - guc11(K.P.map(x => satir(x, K.y))), s = 70 - Math.max(0, f - 6) * 5 - (p.mut ? 25 : 0) + (oran - 1) * 80 + (K.itibar - 50) * .2; if (s < 50) { p.yred = (p.yred || 0) + 1; return { red: 1 }; } p.maas = yuv(yeniMaas(K, p) * oran); p.soz = K.y + yil; p.mz = 0; p.kir = 0; p.mut = 0; p.yred = 0; if (p.ger) p.ger = 1; return { ok: 1 }; }
 
 /* ---- gelirler ---- */
 /* Kasaya giren çıkan her şey deftere yazılır */
@@ -175,7 +175,7 @@ function ligBasla(K, V, forma) {
   const ad = S.ligAd(K.l, K.y) + ' ' + sezonAd(K.y, K.l), G = (K.gercek || {})[K.l] || {}; t0.ger = G[K.klp];
   K.c = S.ligKur(ad, [t0, ...A.map(u => S.takim({ ad: u, alt: G[u] ? `Gerçekte ${G[u]}.` : '', ger: G[u], renk: forma(u), L: W[K.l][u].map(lg) }))], S.tekrar(A.length + 1)); K.c.kar = 1;
   const g = K.c.takimlar.map(t => t.guc), sr = g.filter(x => x > g[0]).length + 1, n = g.length, sira2 = g.slice(1).sort((a, b) => b - a)[0]; K.bekl = sr; K.hedef = hedefBul(sr, n, g[0] - sira2); K.guven = kis(Math.round(55 + (K.guven - 55) * .5), 40, 75);
-  K.sp = null; K.kup = []; K.avr = null; K.dene = {}; K.teklif = []; K.har = K.gir = 0; K.haber = []; K.sat = null; tamamla(K); tarOyna(K, (55 - K.tar) * .4, 'Yeni sezonu merakla bekliyorlar.'); K.gz.L = []; K.gz.gor = []; K.gz.hz = 1; K.isT = []; K.soz = null; K.sadik = 0; K.vaat = 0; K.iddia = 0; K.koz = 0; K.bs = []; K.bh = 0; K.bson = null; K.bq = { k: 'acilis' }; teklifUret(K, V);
+  K.sp = null; K.kup = []; K.avr = null; K.dene = {}; K.teklif = []; K.har = K.gir = 0; K.haber = []; K.sat = null; tamamla(K); tarOyna(K, (55 - K.tar) * .4, 'Yeni sezonu merakla bekliyorlar.'); K.gz.L = []; K.gz.gor = []; K.gz.hz = 1; K.isT = []; K.soz = null; K.sadik = 0; K.vaat = 0; K.iddia = 0; K.koz = 0; K.bs = []; K.bh = 0; K.bson = null; K.bq = { k: 'acilis' }; if (globalThis.DERT) globalThis.DERT.yeniSezon(K); teklifUret(K, V);
 }
 const tamamla = K => { K.ant ??= 'den'; K.gz ??= { sv: 1, tip: 'genc', mv: '', L: [], gor: [], hz: 1, kal: 0 }; K.tar ??= 55; K.bilet ??= 1; K.tsoz ??= ''; K.kup ??= []; K.isT ??= []; K.bs ??= []; return K; };
 const sezonAd = S.sezonAd;

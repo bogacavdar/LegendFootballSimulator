@@ -11,6 +11,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
+- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.9.0) eklendi.
 - Gerçek telefonda deneme yapılmadı.
 
 ## Dünya verisi
@@ -22,7 +23,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-Mutsuz oyuncular: yedek kalanın şikâyeti, söz verme, ayrılmak isteme. Şu an yalnızca engellenen transferde mutsuz oluyorlar.
+Kariyer yol haritasının adımları bitti. Sıradaki iş konuşulacak. Adaylar aşağıdaki sınırlarda.
 
 ## Bilinen sınırlar
 

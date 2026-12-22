@@ -70,6 +70,15 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Basın soruları olaya bağlıdır, rastgele gelmez. Cevap vermek zorunlu değildir, etkisi cevaptan sonra yazılır |
 | 22.12.2026 | Kariyer ekranında aynı anda tek konu gösterilir: sponsor, iş teklifi, milli takım, basın sırasıyla |
 
+## Mutsuz oyuncular ve sürüm
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Oyuncu yalnızca haklıysa şikâyet eder: mevkisinde kendinden zayıf biri oynuyorsa, gücüne göre az kazanıyorsa ya da takımına göre çok iyiyse. Aynı anda tek oyuncu konuşur, arada en az üç hafta geçer |
+| 22.12.2026 | Forma sözü altı haftada üç maçtır, sakatlıkta süre uzar. Tutulmayan söz oyuncuyu küstürür, takımın moralini de düşürür |
+| 22.12.2026 | Mutsuz oyuncu sekiz maç oynayınca ya da yeni sözleşme alınca barışır |
+| 22.12.2026 | Oyunun sürüm numarası açılış ekranında ve ana menüde yazar, dokununca yenilikler açılır. Her yüklemede artar |
+
 ## Maç görünümü
 
 | Tarih | Karar |

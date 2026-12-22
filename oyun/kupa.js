@@ -140,7 +140,7 @@ function merkez(c) {
   if (c.kar) karUstBagla(); ic(); document.querySelectorAll('.sek button').forEach(b => b.onclick = () => { sekme = b.dataset.s; ic(); }); $('#an').onclick = giris; const bg = (q, f) => { const b = $(q); if (b) b.onclick = f; };
   kok.querySelectorAll('[data-o]').forEach(b => b.onclick = () => macaGit(a, bek[+b.dataset.o]));
   kok.querySelectorAll('[data-hz]').forEach(b => b.onclick = () => { SZ.simule(a, bek[+b.dataset.hz]); turKapat(a); merkez(c); });
-  bg('#bes', async () => { $('#bes').textContent = 'Oynanıyor'; kok.querySelectorAll('button').forEach(b => b.disabled = true); for (let h = 0; h < 5 && !c.bitti && !I.some(i => c.odul[i] > 0) && !(c.kar && (KR.kov || h && (KARIYER.donem(KR) || KUPALAR.sira(KR)))); h++) { SZ.insanMac(c).forEach(m => SZ.simule(c, m)); turKapat(c); await new Promise(r => setTimeout(r)); } merkez(c); });
+  bg('#bes', async () => { $('#bes').textContent = 'Oynanıyor'; kok.querySelectorAll('button').forEach(b => b.disabled = true); for (let h = 0; h < 5 && !c.bitti && !I.some(i => c.odul[i] > 0) && !(c.kar && (KR.kov || KR.dert || h && (KARIYER.donem(KR) || KUPALAR.sira(KR)))); h++) { SZ.insanMac(c).forEach(m => SZ.simule(c, m)); turKapat(c); await new Promise(r => setTimeout(r)); } merkez(c); });
   bg('#tur1', () => { turKapat(c); merkez(c); }); bg('#hep', () => { while (!c.bitti) turKapat(c); merkez(c); });
   bg('#ys', () => { const y = SZ.yeniSezon(c); kaydet(y); merkez(y); }); bg('#yk', () => sezonKur('kupa')); bg('#sy1', () => sonrakiYil(c)); bg('#yl', () => sezonKur('lig')); bg('#kss', () => karSonu()); bg('#mtg', milTurnuva);
   if (od != null) odulCiz(c, od);

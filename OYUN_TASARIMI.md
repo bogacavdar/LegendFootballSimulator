@@ -24,6 +24,12 @@ Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjanti
 - Basın: `oyun/basin.js`, bütün sorular `SORU` tablosunda. Koşul, üç cevap ve etkileri aynı satırda durur, yeni soru eklemek için tabloya satır eklemek yeter.
 - Ekranlar `oyun/gorev_ekran.js`.
 
+## Mutsuz oyuncular ve sürüm
+
+- `oyun/dert.js`, durum `K.dert`. Üç konu var: `sure` (oynamıyor), `maas` (az kazanıyor), `git` (ayrılmak istiyor). Her lig haftasından sonra `DERT.hafta` çalışır. Oyuncudaki alanlar dosyanın başında yazılı.
+- İki kez kırılan oyuncu mutsuz olur (`p.mut`): morali her hafta düşer, yazın kulüplerden daha kolay teklif alır.
+- Sürüm `oyun/surum.js` içindeki `SURUM` listesinin ilk satırıdır.
+
 ## Maç görünümü
 
 `oyun/saha.js` tek döngüyle hareketi ve çizimi yapar, `oyun/oyun.js` içindeki `oynat` motorun adımlarını sahneye çevirir. Toplar varsayılandır. Canlıda yayın kamerası topu izler, golde golcüye döner; önemli anlar arasında saat akarken oyuncular oynamayı sürdürür. Havadan vuruşların zamanlaması `HAVA`, hareketleri `adam` fonksiyonundadır. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.

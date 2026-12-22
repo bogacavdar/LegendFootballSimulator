@@ -1,0 +1,17 @@
+'use strict';
+/* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
+const SURUM = [
+  ['0.9.0', '22.12.2026', ['Mutsuz oyuncular: oynamayan, az kazanan ya da gitmek isteyen oyuncu seninle konuşur', 'Verdiğin forma ve zam sözleri takip edilir', 'Sürüm numarası ve yenilikler listesi']],
+  ['0.8.0', '22.12.2026', ['Çalışırken gelen iş teklifleri', 'Milli takım görevi: elemeler ve turnuvalar', 'Basın toplantıları']],
+  ['0.7.0', '22.12.2026', ['Maç sırasındaki donmalar giderildi', 'Canlı izle: koşan futbolcular, röveşata, vole, kafa']],
+  ['0.6.0', '22.12.2026', ['21 yeni lig', 'Almanya alt liglerinden yükselme', 'Açılış ekranı']],
+  ['0.5.0', '22.12.2026', ['Kariyerde Şampiyonlar Ligi, UEFA Kupası ve yerel kupa', '5540 kulüp']],
+  ['0.4.0', '22.12.2026', ['Kariyer modu: transfer, sözleşme, sponsor, antrenman, gözlemci, taraftar', 'Taktik dengesi']],
+  ['0.3.0', '22.12.2026', ['Kupa ve lig modu', "1975'ten bugüne gerçek sezon seçimi"]],
+  ['0.2.0', '22.12.2026', ['Kadro seçme: her bölge için 5 futbolcudan biri']],
+  ['0.1.0', '22.12.2026', ['İlk oynanabilir sürüm: tek maç']],
+];
+const surumDugme = () => `<button class="srm" id="srm">Sürüm ${SURUM[0][0]}<span> Yenilikler</span></button>`;
+function surumBagla(geri) {
+  $('#srm').onclick = () => { kok.innerHTML = `<div class="sar gir"><div class="ust"><h1>Yenilikler</h1><button id="g">Geri</button></div>${SURUM.map(([n, t, L], i) => `<div class="pn"><h2>Sürüm ${n}${i ? '' : ' <span class="soluk">şu anki</span>'}</h2><p class="kck soluk">${t}</p><ul class="srl">${L.map(x => `<li>${e(x)}</li>`).join('')}</ul></div>`).join('')}</div>`; $('#g').onclick = geri; scrollTo(0, 0); };
+}

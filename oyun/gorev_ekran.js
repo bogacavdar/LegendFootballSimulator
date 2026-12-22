@@ -16,13 +16,15 @@ const milBekliyor = K => !!K.mt && K.mt.as === 'hazir';
 
 /* ---------- merkezdeki kutular ---------- */
 function gorevUst() {
-  /* aynı anda tek konu: önce iş teklifi, sonra milli takım, sonra basın */
-  const K = KR, t = K.c.bitti ? null : K.isT[0], M_ = !t && !K.mt && K.c.i === 0 && K.mtT && K.mtT.length ? K.mtT : null, q = t || M_ ? null : BASIN.oku(K);
+  /* aynı anda tek konu: önce iş teklifi, sonra milli takım, sonra dertli oyuncu, sonra basın */
+  const K = KR, t = K.c.bitti ? null : K.isT[0], M_ = !t && !K.mt && K.c.i === 0 && K.mtT && K.mtT.length ? K.mtT : null, dr = t || M_ || K.c.bitti ? null : DERT.oku(K), q = t || M_ || dr ? null : BASIN.oku(K);
   return `${K.bson ? `<div class="pn bsn"><p><b>${e(K.bson.t)}</b>${K.bson.e.length ? ` <span class="soluk">${K.bson.e.map(e).join(', ')}</span>` : ''}</p></div>` : ''}${q ? `<div class="pn bsn"><p class="soluk">Basın toplantısı</p><h2>${e(q.s)}</h2><div class="cvp">${q.c.map((x, i) => `<button data-bs="${i}">${e(x)}</button>`).join('')}</div><p class="kck soluk">Cevap vermek zorunda değilsin. Sıradaki maçı oynarsan soru kapanır.</p></div>` : ''}
   ${t ? `<div class="pn bsn"><p class="soluk">İş teklifi</p><h2>${e(t.u)} seni istiyor</h2><p>${SZ.ligAd(t.l, K.y)}, gücü ${t.s}. Transfer bütçesi ${KY.para(t.b, K.y + 1)}. Sezon sonunda göreve başlarsın.</p><div class="cvp"><button data-it="red">Reddet, burada mutluyum</button><button data-it="koz">Teklifi göster, yönetimden bütçe iste</button><button data-it="soz">Kabul et, yazın geleceğim</button></div></div>` : ''}
+  ${dr ? `<div class="pn bsn"><p class="soluk">${e(dr.p.ad)} seninle konuşmak istiyor</p><h2>${e(dr.s)}</h2><p class="kck soluk">${dr.p.mv.map(m => MAD[m]).join(', ')}, gücü ${dr.p.ov}.</p><div class="cvp">${dr.c.map((x, i) => `<button data-dr="${i}">${e(x)}</button>`).join('')}</div><p class="kck soluk">${dr.not} Üç hafta cevap vermezsen kırılır.</p></div>` : ''}
   ${M_ ? `<div class="pn bsn"><p class="soluk">Milli takım teklifi</p><h2>Kulübünle birlikte yürütebilirsin</h2><p>${KR.y + 1} yazında turnuva var. Kadroyu sen seçersin, milli maçlar lig haftalarının arasına girer.</p><div class="cvp">${M_.map(u => `<button data-mk="${e(u)}">${e(u)} <span class="soluk">${MILLI.turnuva(u, KR.y + 1).ad}</span></button>`).join('')}<button data-mk="">Şimdilik istemiyorum</button></div></div>` : ''}`;
 }
 function gorevBagla() {
+  kok.querySelectorAll('[data-dr]').forEach(b => b.onclick = () => { KR.bson = DERT.yanit(KR, +b.dataset.dr); yenile_(); });
   kok.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { BASIN.yanit(KR, +b.dataset.bs); yenile_(); });
   kok.querySelectorAll('[data-it]').forEach(b => b.onclick = () => { const r = KY.isYanit(KR, b.dataset.it); KR.bson = { t: r.m, e: [] }; yenile_(); });
   kok.querySelectorAll('[data-mk]').forEach(b => b.onclick = () => { if (b.dataset.mk) return milKabul(b.dataset.mk); KR.mtT = []; yenile_(); });

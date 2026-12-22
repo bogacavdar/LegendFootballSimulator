@@ -45,11 +45,19 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | 22.12.2026 | Antrenman, gözlemci (scout) ekibi ve taraftar olur |
 | 22.12.2026 | Sıra: 1 kariyer ve transfer, 2 Avrupa kupaları ve yerel kupa, 3 iş teklifi, milli takım, mutsuz oyuncu, basın |
 
+## Maç dengesi
+
+| Tarih | Karar |
+| --- | --- |
+| 22.12.2026 | Doğru taktik işe yarar: geride kalınca hücuma dönmek, öne geçince ya da beraberlik yetince savunmaya çekilmek başarı şansını artırır |
+| 22.12.2026 | Kulübün büyüklüğü yine belirleyicidir. Eskişehirspor, Real Madrid'i ne yaparsa yapsın en çok %1 ihtimalle yener |
+
 ## Çalışma biçimi
 
 | Tarih | Karar |
 | --- | --- |
 | 22.12.2026 | Biten ve denenen her geliştirme GitHub'a yüklenir, belgeler aynı yüklemede güncellenir |
+| 22.12.2026 | Site her güncellendiğinde haber verilir ve linki sohbete yazılır |
 
 ## Onaylanmamış öneriler
 

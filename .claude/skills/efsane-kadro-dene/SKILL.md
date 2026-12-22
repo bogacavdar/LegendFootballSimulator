@@ -14,6 +14,8 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 | Kupa, lig | `node araclar/sezon_dene.js 5` |
 | Gerçek sezon kadroları | `node araclar/yil_dene.js TR-1999` |
 | Kadro seçme | `node araclar/havuz_dene.js` |
+| Taktiklerin etkisi | `node araclar/taktik_dene.js durum 500` |
+| Büyük, küçük takım farkı | `node araclar/taktik_dene.js fark 2000 2013 "Eskişehirspor-Real Madrid"` (galibiyet %1'i geçmemeli) |
 | Maç dengesi | `node araclar/denge.js Galatasaray 6` |
 
 `aktif` alım satım yapan, `pasif` hiç dokunmayan menajerdir. Kulüp o yıl ligde yoksa betik hata verir, bu oyun hatası değildir.

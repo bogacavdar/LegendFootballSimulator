@@ -22,6 +22,8 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 
 - Maç toplarla izlenir. Diziliş, anlayış, pas, pres ve sertlik ayarlanır, maç içinde değişiklik yapılır.
 - Etkin güç = özellik × mevki uyumu × kondisyon × moral × günün formu × oyuncu uyumu.
+- Taktik riski dengeler: hücum daha çok gol attırır ama arkada boşluk bırakır, savunma iki tarafın da golünü azaltır. Geriye düşünce hücuma dönmek, öne geçince savunmaya çekilmek kazandırır.
+- Güç farkı büyüdükçe taktiğin etkisi azalır. Rakip takımların hocaları da aynı kurallarla oynar, çok güçlü rakibe karşı baştan savunmacı çıkar.
 - Kondisyon, moral, kart cezası ve sakatlık maçtan maça taşınır.
 - Kural: `oyun/motor.js` (maç), `oyun/sezon.js` (kupa, lig, maçlar arası durum).
 

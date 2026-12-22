@@ -14,4 +14,5 @@ description: Legend Football Simulator'da biten bir geliştirmeyi GitHub'a yükl
 3. `git status` ile değişenlere bak. Beklenmeyen dosya, kişisel bilgi, anahtar ya da yerel yol olmasın. Depo herkese açık.
 4. Türkçe, kısa bir mesajla commit et ve `main` dalına gönder. Büyük veri değiştiyse gönderme birkaç dakika sürer, arka planda çalıştır. Zorla gönderme yapma.
 5. Site birkaç dakika içinde güncellenir. https://bogacavdar.github.io/LegendFootballSimulator/ adresini aç, yeni özelliği gör ve konsolda hata olmadığını kontrol et.
-6. Neyin yüklendiğini ve neyin denenmediğini söyle.
+6. Site güncellenince kullanıcıya her seferinde haber ver ve sitenin linkini mesaja yaz.
+7. Neyin yüklendiğini ve neyin denenmediğini söyle.

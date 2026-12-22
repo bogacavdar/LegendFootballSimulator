@@ -11,7 +11,7 @@ const ustyazi = h => { const [r, g, b] = rgb(h); return r * .3 + g * .59 + b * .
 const renkc = v => v >= 70 ? 'var(--iyi)' : v >= 50 ? 'var(--orta)' : 'var(--kotu)', cubuk = v => `<span class="cub" title="${Math.round(v)}"><i style="width:${v}%;background:${renkc(v)}"></i></span>`;
 const moral = v => v >= 74 ? 'Harika' : v >= 60 ? 'İyi' : v >= 47 ? 'Normal' : v >= 34 ? 'Düşük' : 'Çok kötü';
 const MVA = { KL: 'KL', STP: 'STP', BEK: 'BEK', DOS: 'DOS', OS: 'OS', OOS: 'OOS', KNT: 'KNT', SF: 'SF' };
-const SEC = { anlayis: ['Anlayış', [[-2, 'Çok savunmacı'], [-1, 'Savunmacı'], [0, 'Dengeli'], [1, 'Hücumcu'], [2, 'Her şey hücuma']]], pas: ['Paslaşma', [[0, 'Kısa'], [1, 'Karışık'], [2, 'Uzun']]], pres: ['Pres', [[0, 'Geride bekle'], [1, 'Normal'], [2, 'Yüksek (yorar)']]], sert: ['Müdahale', [[0, 'Temiz'], [1, 'Normal'], [2, 'Sert (kart riski)']]] };
+const SEC = { anlayis: ['Anlayış', [[-2, 'Çok savunmacı (gol zor gelir)'], [-1, 'Savunmacı'], [0, 'Dengeli'], [1, 'Hücumcu'], [2, 'Her şey hücuma (arkan açılır)']]], pas: ['Paslaşma', [[0, 'Kısa'], [1, 'Karışık'], [2, 'Uzun']]], pres: ['Pres', [[0, 'Geride bekle'], [1, 'Normal'], [2, 'Yüksek (yorar)']]], sert: ['Müdahale', [[0, 'Temiz'], [1, 'Normal'], [2, 'Sert (kart riski)']]] };
 const D = { sec: [null, null], turnuva: ['2002-dunya-kupasi', '1986-dunya-kupasi'], uzatma: false, butce: true };
 
 /* ---------- 1. takım seçimi ---------- */

@@ -61,7 +61,7 @@ class Mac {
   n() { return Math.sqrt(-2 * Math.log(1 - this.r())) * Math.cos(6.28318 * this.r()); }
   sec(a) { return a[Math.floor(this.r() * a.length)]; }
   takim(T, n) {
-    const L = T.oyuncular.map((o, i) => ({ ...o, i, t: n, kond: 100, mor: kis(55 + this.n() * 5, 40, 70), form: kis(this.n() * .028, -.07, .07), not: 6.4, gol: 0, asist: 0, sari: 0, kirmizi: false, sakat: false, sahada: false, cikti: false, girdi: null, dk: 0 }));
+    const L = T.oyuncular.map((o, i) => ({ ...o, i, t: n, kond: o.kond0 ?? 100, mor: kis((o.mor0 ?? 55) + this.n() * 5, o.mor0 == null ? 40 : 15, o.mor0 == null ? 70 : 92), form: kis(this.n() * .028, -.07, .07), not: 6.4, gol: 0, asist: 0, sari: 0, kirmizi: false, sakat: false, sahada: false, cikti: false, girdi: null, dk: 0 }));
     const o = T.diz && T.ilk ? T : otoDiz(L);
     const R = { ad: T.ad, renk: T.renk, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yz: T.yz !== false, deg: 0, gol: 0,
       ist: { sut: 0, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 } };

@@ -42,6 +42,8 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 
 **[Tarayıcıda oyna](https://bogacavdar.github.io/LegendFootballSimulator/)** ya da `oyun/index.html` dosyasını aç. CM tarzı menajerlik: 1930'dan bugüne 97 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. 
 
+Kupa ve lig: gruplar + eleme turları ya da tam / yarım sezon. Rakiplerin maçları da aynı motorla oynanır; yorgunluk, moral, kart cezası ve sakatlık maçtan maça taşınır, ilerleme tarayıcıda saklanır. Kurallar `oyun/sezon.js`, ekranlar `oyun/kupa.js`, ekransız deneme `node araclar/sezon_dene.js`.
+
 Kadro seçme modu: kulüp ya da milli takım, sonra diziliş seçilir; her bölge için o takımda o bölgede oynamış 5 futbolcudan biri alınır (11 + 5 yedek). Bilgisayara ya da aynı ekranda arkadaşına karşı. Havuzlar: `araclar/havuz_verisi.py`. 
 
 Yorgunluk, moral ve günün formu oyuncunun etkin gücünü değiştirir.

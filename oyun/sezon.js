@@ -1,0 +1,105 @@
+'use strict';
+/* Kupa ve lig: fikstür, puan durumu, eleme ağacı, maçlar arası yorgunluk / ceza / sakatlık. Ekrandan bağımsızdır.
+   Oyuncu: [ad, no, mevkiler, yaş, güç, özellikler, takım yazısı, 0, yıl]. Durum (d): k kondisyon, m moral, sk sakat maç sayısı, cz ceza, sr sarı, o maç, g gol, a asist, n not toplamı */
+(function (g) {
+const M = g.MOTOR || require('./motor.js'), kis = M.kis, R = Math.random;
+const karistir = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const durum = () => ({ k: 100, m: 55, sk: 0, cz: 0, sr: 0, o: 0, g: 0, a: 0, n: 0 });
+function takim(t) { const L = t.L.map(M.oyuncu), o = M.otoDiz(L); return { anlayis: 0, pas: 1, pres: 1, sert: 1, insan: null, ...t, diz: t.diz || o.diz, ilk: t.ilk || o.ilk, d: t.L.map(durum), guc: M.guc(L, t.ilk || o.ilk, t.diz || o.diz) }; }
+
+/* ---------- fikstür ---------- */
+function fikstur(ids, cift) {
+  const a = ids.slice(); if (a.length % 2) a.push(-1); const n = a.length, T = [];
+  for (let h = 0; h < n - 1; h++) { const m = []; for (let i = 0; i < n / 2; i++) { const x = a[i], y = a[n - 1 - i]; if (x >= 0 && y >= 0) m.push((i ? i % 2 : h % 2) ? [y, x, null] : [x, y, null]); } T.push(m); a.splice(1, 0, a.pop()); }
+  return cift ? T.concat(T.map(m => m.map(([x, y]) => [y, x, null]))) : T;
+}
+/* sonuç: [gol, gol, penaltı, penaltı, kazanan (0/1/-1), uzatma mı] */
+function tablo(ids, maclar) {
+  const S = {}; ids.forEach(i => S[i] = { i, o: 0, g: 0, b: 0, m: 0, a: 0, y: 0, p: 0, f: [] });
+  for (const [x, y, s] of maclar) if (s && S[x] && S[y]) { const f = (z, a, b) => { z.o++; z.a += a; z.y += b; a > b ? (z.g++, z.p += 3, z.f.push('G')) : a < b ? (z.m++, z.f.push('M')) : (z.b++, z.p++, z.f.push('B')); }; f(S[x], s[0], s[1]); f(S[y], s[1], s[0]); }
+  return Object.values(S).sort((a, b) => b.p - a.p || (b.a - b.y) - (a.a - a.y) || b.a - a.a || a.i - b.i);
+}
+
+/* ---------- kurulum ---------- */
+function ligKur(ad, takimlar, cift) { return { v: 1, tip: 'lig', ad, cift, sezon: 1, takimlar, tur: fikstur(karistir(takimlar.map((_, i) => i)), cift).map((m, i) => ({ ad: `${i + 1}. hafta`, m })), i: 0, odul: {}, son: {}, bitti: false }; }
+const bicim = n => n >= 40 ? [12, 32] : n >= 28 ? [8, 16] : n >= 20 ? [6, 16] : n >= 12 ? [4, 8] : n >= 6 ? [2, 4] : [0, 4];
+function kupaKur(ad, takimlar) {
+  let [G, K] = bicim(takimlar.length); const c = { v: 1, tip: 'kupa', ad, takimlar, gruplar: [], K, tur: [], i: 0, odul: {}, son: {}, bitti: false };
+  const s = takimlar.map((t, i) => i).sort((a, b) => takimlar[b].guc - takimlar[a].guc);
+  if (!G) { const ins = s.filter(i => takimlar[i].insan != null), dig = s.filter(i => takimlar[i].insan == null).slice(0, 4 - ins.length); elemeEkle(c, karistir([...ins, ...dig])); return c; }
+  c.gruplar = Array.from({ length: G }, () => []); // torbalar: her torbadan her gruba bir takım; iki insan aynı gruba düşmez
+  for (let p = 0; p < s.length; p += G) { let tor = karistir(s.slice(p, p + G)), yer = karistir([...Array(G).keys()]).sort((a, b) => c.gruplar[a].length - c.gruplar[b].length).slice(0, tor.length); const ins = i => takimlar[i].insan != null;
+    for (let d = 0; d < 20 && tor.some((t, n) => ins(t) && c.gruplar[yer[n]].some(ins)); d++) yer = karistir(yer); tor.forEach((t, n) => c.gruplar[yer[n]].push(t)); }
+  const F = c.gruplar.map(x => fikstur(karistir(x), false)), h = Math.max(...F.map(f => f.length));
+  for (let i = 0; i < h; i++) c.tur.push({ ad: `Grup maçları, ${i + 1}. hafta`, grup: 1, m: F.flatMap(f => f[i] || []) });
+  return c;
+}
+const TURAD = { 32: 'Son 32', 16: 'Son 16', 8: 'Çeyrek final', 4: 'Yarı final', 2: 'Final' };
+function elemeEkle(c, ids) { const m = []; for (let i = 0; i < ids.length; i += 2) m.push([ids[i], ids[i + 1], null]); c.tur.push({ ad: TURAD[ids.length], eleme: ids.length, m }); if (ids.length === 4) c.takimlar.forEach(t => t.d.forEach(d => d.sr = 0)); }
+function grupMac(c) { return c.tur.filter(t => t.grup).flatMap(t => t.m); }
+function gruptanCik(c) {
+  const mac = grupMac(c), H = []; c.gruplar.forEach((x, gi) => tablo(x, mac).forEach((s, n) => H.push({ ...s, gi, n })));
+  H.sort((a, b) => a.n - b.n || b.p / b.o - a.p / a.o || (b.a - b.y) / b.o - (a.a - a.y) / a.o || b.a / b.o - a.a / a.o);
+  const Q = H.slice(0, c.K); let o = [0]; while (o.length < c.K) { const n = o.length * 2; o = o.flatMap(x => [x, n - 1 - x]); }
+  for (let i = 0; i < o.length; i += 2) if (Q[o[i]].gi === Q[o[i + 1]].gi) for (let j = 0; j < o.length; j += 2) if (Q[o[j]].gi !== Q[o[i + 1]].gi && Q[o[i]].gi !== Q[o[j + 1]].gi) { [o[i + 1], o[j + 1]] = [o[j + 1], o[i + 1]]; break; }
+  elemeEkle(c, o.map(x => Q[x].i));
+}
+
+/* ---------- maç hazırlığı ---------- */
+/* Oynayabilecekler. Kadro çok azalırsa en hafif sakat iğneyle döner; kaleci hiç kalmazsa kaleci de öyle. */
+function hazir(t) {
+  const u = () => t.L.map((_, i) => i).filter(i => !t.d[i].sk && !t.d[i].cz), kl = i => t.L[i][2].includes('KL');
+  const don = f => { const s = t.L.map((_, i) => i).filter(i => (t.d[i].sk || t.d[i].cz) && f(i)).sort((a, b) => (t.d[a].cz * 20 + t.d[a].sk) - (t.d[b].cz * 20 + t.d[b].sk))[0]; if (s == null) return false; const d = t.d[s]; if (d.sk) d.k = Math.min(d.k, 60); d.sk = d.cz = 0; return true; };
+  if (!u().some(kl)) don(kl); while (u().length < Math.min(13, t.L.length) && don(() => true)); return u();
+}
+function kadro(c, ti, ev) {
+  const t = c.takimlar[ti], id = hazir(t), oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && c.tip === 'lig' ? 4 : 0), 15, 92) }; });
+  let diz = t.diz, ilk; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
+  if (t.insan == null) { const o = M.otoDiz(yor); diz = o.diz; ilk = o.ilk; }
+  else { ilk = t.ilk.map(i => id.indexOf(i)); const S = M.DIZ[diz]; ilk.forEach((i, k) => { if (i >= 0) return; let e = -1, v = -1; yor.forEach((o, j) => { if (ilk.includes(j)) return; const p = o.ov * M.uyum(S[k].m, o); if (p > v) { v = p; e = j; } }); ilk[k] = e; }); }
+  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert };
+}
+/* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil) */
+function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert']) t[a] = K[a]; }
+
+/* ---------- maç sonucu ---------- */
+function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fikstür satırı
+  const g = mac.tk.map(t => t.gol), haber = [], donme = c.tip === 'lig' ? .85 : .7, sinir = c.tip === 'lig' ? 4 : 2;
+  KS.forEach((K, n) => { const t = c.takimlar[K.ti], f = g[n] - g[1 - n], z = mac.kazanan < 0 ? 0 : mac.kazanan === n ? 1 : -1;
+    t.d.forEach(d => { if (d.sk) d.sk--; if (d.cz) d.cz--; });
+    const oyn = new Set(); mac.tk[n].L.forEach(o => { const d = t.d[o.asil]; if (!o.dk && !o.kirmizi) return; oyn.add(o.asil); d.o++; d.g += o.gol; d.a += o.asist; d.n += o.not; d.k = o.kond; d.m = o.mor;
+      if (o.kirmizi) { d.cz = o.sari >= 2 ? 1 : 2; haber.push([K.ti, `${o.ad} kırmızı kart gördü, ${d.cz} maç cezalı.`]); }
+      else if (o.sari) { d.sr += o.sari; if (d.sr >= sinir) { d.sr = 0; d.cz = 1; haber.push([K.ti, `${o.ad} sarı kart sınırını doldurdu, 1 maç cezalı.`]); } }
+      if (o.sakat) { const r = R(); d.sk = r < .5 ? 1 + Math.floor(R() * 2) : r < .85 ? 3 + Math.floor(R() * 3) : 6 + Math.floor(R() * 5); haber.push([K.ti, `${o.ad} sakatlandı, ${d.sk} maç yok.`]); } });
+    t.d.forEach((d, i) => { const fz = t.L[i][5][5], ys = t.L[i][3]; d.k = Math.round(kis(d.k + (100 - d.k) * kis(donme + (fz - 70) * .002 - Math.max(0, ys - 30) * .008, .45, .95), 20, 100));
+      d.m = Math.round(kis(55 + (d.m - 55) * (oyn.has(i) ? .6 : .85) + z * (eleme ? 6 : 4) + (Math.abs(f) > 2 ? Math.sign(f) * 3 : 0) - (oyn.has(i) ? 0 : 1), 22, 88)); }); });
+  const ters = KS[0].ti !== m[0], y = a => ters ? [a[1], a[0]] : a, p = mac.penalti ? y(mac.penalti.g) : [null, null];
+  m[2] = [...y(g), ...p, mac.kazanan < 0 ? -1 : ters ? 1 - mac.kazanan : mac.kazanan, mac.faz > 2 ? 1 : 0];
+  const gol = n => mac.olay.filter(o => o.tur === 'gol' && o.t === n).map(o => `${o.o.kisa} ${o.dk}'`).join(', ');
+  KS.forEach((K, n) => { const t = c.takimlar[K.ti]; if (t.insan != null) c.son[K.ti] = { m: m.slice(), gol: ters ? [gol(1), gol(0)] : [gol(0), gol(1)], tur: c.tur[c.i].ad, haber: haber.filter(h => h[0] === K.ti).map(h => h[1]) }; });
+}
+function simule(c, m) { const el = !!c.tur[c.i].eleme, KS = [kadro(c, m[0], true), kadro(c, m[1], false)]; isle(c, M.hizli(KS[0], KS[1], { uzatma: el }), KS, m, el); }
+const insanMac = c => c.bitti ? [] : c.tur[c.i].m.filter(m => !m[2] && [m[0], m[1]].some(i => c.takimlar[i].insan != null));
+
+/* İnsan maçları bitince: kalan maçlar oynanır, tur kapanır, ödüller dağıtılır */
+function turBitir(c) {
+  const T = c.tur[c.i]; T.m.forEach(m => m[2] || simule(c, m)); const ins = c.takimlar.map((t, i) => i).filter(i => c.takimlar[i].insan != null), ver = (i, n) => { if (c.takimlar[i].t) c.odul[i] = (c.odul[i] || 0) + n; };
+  c.i++;
+  if (c.tip === 'lig') { if (c.i === Math.floor(c.tur.length / 2)) ins.forEach(i => ver(i, c.cift ? 3 : 2)); if (c.i === c.tur.length) { c.bitti = true; c.sampiyon = tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m))[0].i; } return; }
+  if (T.grup) { if (c.i < c.tur.length) return; gruptanCik(c); const v = c.tur[c.i].m.flat(); ins.forEach(i => v.includes(i) && ver(i, 1)); return; }
+  const k = T.m.map(m => m[m[2][4]]); if (k.length === 1) { c.bitti = true; c.sampiyon = k[0]; return; }
+  elemeEkle(c, k); ins.forEach(i => k.includes(i) && ver(i, 1));
+}
+/* İnsanın kupada nereye kadar geldiği */
+function derece(c, ti) {
+  if (c.tip === 'lig') return tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)).findIndex(s => s.i === ti) + 1;
+  if (c.sampiyon === ti) return 'Şampiyon'; const e = c.tur.filter(t => t.eleme && t.m.some(m => m[0] === ti || m[1] === ti)).pop(); return e ? e.ad : 'Grup aşaması';
+}
+const elendi = (c, ti) => c.tip === 'kupa' && !c.bitti && !!c.tur[c.i].eleme && !c.tur[c.i].m.some(m => m[0] === ti || m[1] === ti);
+function istatistik(c) { const P = c.takimlar.flatMap((t, ti) => t.L.map((o, i) => ({ ad: o[0], yil: o[8], ti, ...t.d[i] }))).filter(p => p.o), en = Math.max(1, ...P.map(p => p.o)); return { gol: P.filter(p => p.g).sort((a, b) => b.g - a.g || a.o - b.o).slice(0, 15), asist: P.filter(p => p.a).sort((a, b) => b.a - a.a || a.o - b.o).slice(0, 15), not: P.filter(p => p.o >= en * .5).sort((a, b) => b.n / b.o - a.n / a.o).slice(0, 15) }; }
+/* Lig bitince aynı takımlarla yeni sezon */
+function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.L.map(durum)); const y = ligKur(c.ad, c.takimlar, c.cift); y.sezon = c.sezon + 1; c.takimlar.forEach((t, i) => { if (t.insan != null && t.t) y.odul[i] = 3; }); return y; }
+
+const D = { durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, isle, simule, insanMac, turBitir, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
+})(typeof window !== 'undefined' ? window : globalThis);

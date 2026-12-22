@@ -68,6 +68,7 @@ def tur(t):
     a=tad.get(t,'').lower()
     g=bool(re.search(r"under-?\s?\d\d|\bu-?\d\d\b|youth|olympic|junior|schoolboy|student",a))
     if 'national' in a and ('team' in a or 'national u' in a): return 'futsal' if ('futsal' in a or 'beach' in a) else ('G' if g or ' b ' in a or 'amateur' in a else 'A')
+    if 'junior' in a and not re.search(r"under-?\s?\d\d|\bu-?\d\d\b|youth|academy",a): return 'k'   # Boca Juniors, Argentinos Juniors, Junior de Barranquilla
     return 'a' if g or 'academy' in a else 'k'
 TT={}; DT=set()
 donem=collections.defaultdict(dict)

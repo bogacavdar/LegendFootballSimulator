@@ -15,13 +15,22 @@ def kisa(a):
     s=re.sub(r'\b(Club de F[úu]tbol|Football Club|Futbol Club|F[úu]tbol Club|Futbol Kulübü|Spor Kulübü|Calcio)\b','',a)
     s=re.sub(r'(^|\s)(?:[A-ZÇŞİ]\.){2,}(?=\s|$)|(^|\s)(FC|CF|SK|AFC|AC|AS|SSC|SS|US|UC|RC|CD|UD|SD|SC|OGC|FK|BK|IF|JK|1907|1899|1909)(?=\s|$)',' ',s)
     s=' '.join(s.split()).strip(' ,-'); return s if len(s)>3 else a
+# ayni kulubun ikinci kaydi -> asil kaydi
+AYNI={a:b for a,b in {'V18def763':'Q170703','Vb8613ccd':'Q170703','V62e609b0':'Q10467'}.items() if b in T}
+for a,b in (('Argentinos Juniors','Asociación Atlética Argentinos Juniors'),('RC Celta Fortuna','Celta de Vigo B'),('Real Zaragoza','Real Saragozza'),('Vanspor','Vanspor'),('Neftochimic','Neftochimic Burgas 1986')):
+    q=[t for t in T if t[0]=='Q' and T[t]['tur']=='kulup' and T[t]['ad'].startswith(a)]; v=[t for t in T if t[0]=='V' and b in T[t]['ad']]
+    if len(q)==1: AYNI.update({t:q[0] for t in v})
+    else: print('cift kayit cozulmedi',a,[(t,T[t]['ad']) for t in q])
 ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
 KART={}; ILKK={}   # oyuncu -> yil yil puanlar, ilk kulubu (kariyer modu)
 P=collections.defaultdict(dict); sad=collections.defaultdict(lambda:collections.Counter())
 def mil_ad(t):
     a=re.sub(r"\s*(men's )?national (association )?(football|soccer) team.*",'',T[t]['ad']); return MIL.get(a) or (T[t].get('ulke') if T[t].get('ulke')!='Birleşik Krallık' else a) or a
 MA={t:mil_ad(t) for t in T if T[t]['tur']=='milli' and not B2.search(T[t]['ad'])}
-KU={t for t in T if T[t]['tur']=='kulup' and not B2.search(T[t]['ad'])}
+KU={t for t in T if T[t]['tur']=='kulup' and (T[t]['ad']=='Willem II' or not B2.search(T[t]['ad']))}
+# Yedek takimlar (Bayern II, Castilla...): alt liglerde gercekten oynarlar. Yalnizca kadro kurmada secilir, kariyer ve sezon kadrolarina karismaz
+GENC=re.compile(r"U-?\d\d|Under|Olympic|wom[ae]n|Youth|Primavera|Academy|Futsal|national|regional|Reserve",re.I)
+YED={t for t in T if T[t]['tur']=='kulup' and t not in KU and not GENC.search(T[t]['ad'])}
 turn=collections.defaultdict(list)
 for t,u in json.loads((V/'turnuvalar.json').read_text('utf-8')).items():
     for ul,l in u.items():
@@ -34,9 +43,9 @@ for f in sorted((V/'oyuncular').glob('*.gz')):
         if c.get('kadin') or c.get('mevki_tahmin')==2: continue
         G=collections.defaultdict(lambda:[0,set()])
         for d in c['kulup']+c['milli']:
-            t,b,s,mac,_=d
-            if t not in KU and t not in MA or not b or mac==0: continue
-            if not s: s=BU if b>=2021 else b+(1 if t in KU else 3)
+            t,b,s,mac,_=d; t=AYNI.get(t,t)
+            if t not in KU and t not in YED and t not in MA or not b or mac==0: continue
+            if not s: s=BU if b>=2021 else b+(3 if t in MA else 1)
             if t in KU: ARA[t].setdefault(p,[]).append([b,s,25 if mac is None else mac])
             g=G[AT.get(MA[t],t) if t in MA else t]; g[0]+=mac if mac is not None else 25
             # yaz transferi: birden cok yil varsa son yil da sayilir
@@ -52,7 +61,7 @@ for f in sorted((V/'oyuncular').glob('*.gz')):
 print(); D={'k':[],'m':[]}; bayt=0; ad_=collections.Counter()
 for f in C.glob('*.js'): f.unlink()
 for t,o in P.items():
-    h=collections.Counter(m for r in o.values() for m in r[1]); k=t in KU; e=3   # her bolgede en az 3 oyuncu: 16 kisilik kadro cikabilsin
+    h=collections.Counter(m for r in o.values() for m in r[1]); k=t in KU or t in YED; e=3   # her bolgede en az 3 oyuncu: 16 kisilik kadro cikabilsin
     if min(h['KL'],h['STP'],h['BEK'],h['SF'],(h['DOS']+h['OS'])/2,h['OOS']+h['KNT'])<e: continue
     if k and not T[t].get('lig') and len(o)<30: continue
     g=round(sum(sorted((max(a[1] for a in r[5]) for r in o.values()),reverse=True)[:16])/16)

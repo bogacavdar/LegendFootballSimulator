@@ -13,7 +13,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sıradaki iş: dünya verisinin kalan açığı
 
-Oyundaki kulüp sayısı 2.771'den 5.409'a çıktı (147 ek ülke; Almanya 3. Ligi ve altı, İsviçre, İsveç, Yunanistan dahil). Sınır: her bölgede en az 3, toplam en az 30 futbolcu (`araclar/havuz_verisi.py`).
+Oyundaki kulüp sayısı 2.771'den 5.540'a çıktı (147 ek ülke; Almanya 3. Ligi ve altı, İsviçre, İsveç, Yunanistan dahil). Sınır: her bölgede en az 3, toplam en az 30 futbolcu (`araclar/havuz_verisi.py`).
 
 1. Bu ülkelerin sezon tabloları yok, bu yüzden ligleri oynanamıyor. `araclar/lig_sezon.py` yalnızca altı ligi okuyor
 2. Sınırın altındaki küçük kulüplerin eksik oyuncuları

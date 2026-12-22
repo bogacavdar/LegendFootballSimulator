@@ -31,7 +31,7 @@ const ulkeler = () => [...new Set(TAKIM.k.filter(t => !t[3] && !Object.values(UL
 /* ---------- takım ve diziliş ---------- */
 function takimSec(n) {
   const o = Z.o[n]; let tur = o.tur || null, ara = '', lig = 'TR', sec = o.t || null, diz = o.diz || '4-4-2';
-  const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[-.' ]+/g, ' ').trim();
   const adim1 = () => { kok.innerHTML = `<div class="sar gir"><p class="soluk">${D.iki ? e(o.ad) : 'Takımını kur'}</p><h1>Kulüp mü, milli takım mı?</h1><div class="buy"><button data-t="k"><b>Kulüp</b><span>${TAKIM.k.length} kulüp</span></button><button data-t="m"><b>Milli takım</b><span>${TAKIM.m.length} ülke</span></button></div><div class="kum"><button id="g">Geri</button></div></div>`;
     kok.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (tur !== b.dataset.t) sec = null; tur = b.dataset.t; adim2(); }); $('#g').onclick = () => n ? takimSec(0) : Z.bitir ? Z.geri() : giris(); };
   const adim2 = () => {

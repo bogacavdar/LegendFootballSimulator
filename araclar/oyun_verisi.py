@@ -12,7 +12,6 @@ DUZ={'Bülent Korkmaz':['STP'],'Ümit Davala':['KNT','BEK'],'Fatih Akyel':['BEK'
 dizin=[]; atlanan=0
 for t,u in sorted(T.items(),reverse=True):
     y=int(t[:4])
-    if y<1976: continue
     D={}
     for ul,l in u.items():
         kart=[]

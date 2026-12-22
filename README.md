@@ -1,11 +1,11 @@
 # Legend Football Simulator: futbolcu verisi
 
-1976'dan 2026'ya, yıl yıl puanlanmış futbolcular.
+Futbolun ilk günlerinden 2026'ya, yıl yıl puanlanmış futbolcular.
 
 | | |
 | --- | --- |
-| Futbolcu | 253.712 (45.456'sı kadın futbolcu) |
-| Oyuncu-yıl kartı | 2.941.857 |
+| Futbolcu | 354.017 (49.619'u kadın futbolcu) |
+| Oyuncu-yıl kartı | 4.361.189 |
 | Turnuva | 97 (Dünya Kupası, Avrupa Şampiyonası, Copa América, Afrika, Asya, CONCACAF, Konfederasyonlar) |
 
 ## Dosyalar
@@ -23,21 +23,27 @@
 - `kulup`, `milli`: `[takım kimliği, başlangıç, bitiş, maç, gol]`. Kaynakta olmayan değer `null`
 - `yil`: her yıl için `[OVR, HIZ, SUT, PAS, DRI, DEF, FIZ]`. Kalecide `[OVR, UCM, ELT, AYK, REF, CIK, YER]`
 - Mevkiler: `KL` kaleci, `STP` stoper, `BEK`, `DOS` defansif orta saha, `OS` orta saha, `OOS` ofansif orta saha, `KNT` kanat, `SF` santrfor
+- `sezon`: varsa sezon sezon `[başlangıç yılı, bölünmüş sezon mu (2001-02 gibi), takım, lig maçı, lig golü, toplam maç, toplam gol, asist]`
+- `dog_tahmin`: 1 = doğum yılı kaynakta yok, ilk kulüp yılından tahmin edildi
 - `mevki_tahmin`: 1 = kaynakta yalnızca genel mevki var, 2 = kaynakta mevki yok, atandı
 - `guven`: 4 = elle ayarlı, 3 = kulüp, yıl ve maç bilgisi var, 2 = maç yok, 1 = yıl yok, 0 = kulüp bilgisi yok
 
 ## Puanlar nasıl hesaplanıyor?
 
-Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanınırlık, milli maç, kulüplerin seviyesi, maç sayısı ve ödüllere göre, oyuncunun kendi kuşağı içindeki sırasından gelir. Yıllık puanı yaş, o yılki kulüp, gol oranı, ödüller ve turnuva kadrosunda olması değiştirir. Kaynak maç ve golü sezon sezon değil, kulüp dönemi toplamı olarak verir. Kadın futbolcular kendi aralarında sıralanır.
+Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanınırlık, milli maç, kulüplerin seviyesi, maç sayısı ve ödüllere göre, oyuncunun kendi kuşağı içindeki sırasından gelir. Yıllık puanı yaş, o yılki kulüp, gol oranı, ödüller ve turnuva kadrosunda olması değiştirir. Sezon tablosu olan yaklaşık 56 bin oyuncuda o yıl gerçekten oynadığı maç ve attığı gol, ötekilerde kulüp dönemi toplamları kullanılır. 1925'ten önce doğanların puanı biraz düşürülür. Kadın futbolcular kendi aralarında sıralanır.
 
 ## Kaynak ve lisans
 
-- Oyuncu, kulüp ve kariyer bilgileri: [Wikidata](https://www.wikidata.org), CC0
-- Turnuva kadroları ve lig listeleri: İngilizce ve Türkçe [Vikipedi](https://en.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Kimlik, kulüp ve kariyer bilgileri: [Wikidata](https://www.wikidata.org), CC0
+- Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/` ve `oyun/havuz/` klasörleri de CC BY-SA 4.0 ile paylaşılır
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı
 
 ## Oyun (ilk sürüm)
 
-**[Tarayıcıda oyna](https://bogacavdar.github.io/LegendFootballSimulator/)** ya da `oyun/index.html` dosyasını aç. CM tarzı menajerlik: 1976'dan bugüne 82 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. Yorgunluk, moral ve günün formu oyuncunun etkin gücünü değiştirir.
+**[Tarayıcıda oyna](https://bogacavdar.github.io/LegendFootballSimulator/)** ya da `oyun/index.html` dosyasını aç. CM tarzı menajerlik: 1930'dan bugüne 97 turnuvadan gerçek milli takım kadroları. Kadroyu, dizilişi ve taktiği kurar, maçı toplarla izler, maç sırasında müdahale edersin. 
+
+Kadro seçme modu: kulüp ya da milli takım, sonra diziliş seçilir; her bölge için o takımda o bölgede oynamış 5 futbolcudan biri alınır (11 + 5 yedek). Bilgisayara ya da aynı ekranda arkadaşına karşı. Havuzlar: `araclar/havuz_verisi.py`. 
+
+Yorgunluk, moral ve günün formu oyuncunun etkin gücünü değiştirir.
 
 - `oyun/motor.js`: maç motoru (ekrandan bağımsız) · `oyun/oyun.js`: ekranlar · `araclar/oyun_verisi.py`: kadroları oyuna hazırlar

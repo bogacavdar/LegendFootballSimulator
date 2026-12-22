@@ -1,11 +1,14 @@
-"""veri/toplu/*.tsv + turnuva.json + elle*.txt -> depo/veri : butun futbolcular, yil yil kartlar."""
+"""veri/toplu/*.tsv + Vikipedi (birlestir.py) + turnuva.json + elle*.txt -> depo/veri : butun futbolcular, yil yil kartlar."""
 import json, math, bisect, pathlib, collections, unicodedata, zlib, gzip, re, urllib.parse, sys
 import numpy as np
 KOK=pathlib.Path(__file__).resolve().parent.parent; T=KOK/'veri/toplu'; CIK=KOK/'depo/veri'
-BU=2026; BAS=1976
+BU=2026; BAS=1870
+sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent)); import birlestir
 W='<http://www.wikidata.org/entity/'
 def tsv(ad):
-    with open(T/(ad+'.tsv'),encoding='utf-8') as f:
+    for e in ('','_ek'):                                    # _ek: meslegi futbolcu yazilmamis olanlar (ek_cek.sh)
+      if e and not (T/(ad+e+'.tsv')).exists(): continue
+      with open(T/(ad+e+'.tsv'),encoding='utf-8') as f:
         next(f)
         for l in f: yield [c[len(W):-1] if c.startswith(W) else c for c in l.rstrip('\r\n').split('\t')]
 def metin(c):
@@ -18,7 +21,7 @@ def sade(s): return ' '.join(''.join(c for c in unicodedata.normalize('NFKD',s.l
 print('okunuyor',flush=True)
 ad={}; en={}
 for d in ('ad_mul','ad_en','ad_tr'):
-    for p,x in tsv(d): ad[p]=metin(x); en.setdefault(p,ad[p])
+    for p,x in tsv(d): ad[p]=re.sub(r'\s*\([^)]*(?:futbol|football|soccer|born|doğum)[^)]*\)$','',metin(x)); en.setdefault(p,ad[p])
 dogum={}
 for p,x in tsv('dogum'):
     y=yl(x)
@@ -35,13 +38,21 @@ def coklu(f):
     for p,x in tsv(f):
         if x not in r[p]: r[p].append(x)
     return r
+VI,VT=birlestir.topla()
 mevq=coklu('mevki'); uy=coklu('uyruk'); suy=coklu('sporuyruk')
 tad={}
 for t,x in tsv('takimad2'): tad[t]=metin(x)
 for t,x in tsv('takimad'): tad[t]=metin(x)
+for f in('tad2_tr','tad2_mul','tad2_en','tad_tr','tad_mul','tad_en'):
+    for t,x in tsv(f):
+        if t in VT: tad.setdefault(t,metin(x))
+for t,x in VT.items(): tad.setdefault(t,re.sub(r'\s*\(.*?\)$','',x))
 tun=collections.defaultdict(int)
 for t,u,_ in tsv('takimbilgi'): tun[t]=int(u)
-tulke={t:x for t,x in tsv('takimulke')}
+for f in('tun2','tun'):
+    for t,x in tsv(f):
+        if t in VT: tun[t]=int(x)
+tulke={t:x for f in('tulke2','tulke') for t,x in tsv(f) if t in VT}; tulke.update({t:x for t,x in tsv('takimulke')})
 ulad={}; ulen={}
 for u,x in tsv('ulkead'):
     if x.endswith('@tr'): ulad[u]=metin(x)
@@ -58,7 +69,7 @@ def tur(t):
     g=bool(re.search(r"under-?\s?\d\d|\bu-?\d\d\b|youth|olympic|junior|schoolboy|student",a))
     if 'national' in a and ('team' in a or 'national u' in a): return 'futsal' if ('futsal' in a or 'beach' in a) else ('G' if g or ' b ' in a or 'amateur' in a else 'A')
     return 'a' if g or 'academy' in a else 'k'
-TT={}
+TT={}; DT=set()
 donem=collections.defaultdict(dict)
 DB,DS,DM,DG=({s:x for s,x in tsv('donem_'+k)} for k in('bas','son','mac','gol'))
 for p,s,t in tsv('donem'):
@@ -67,6 +78,37 @@ for p,s,t in tsv('donem'):
     if t not in TT: TT[t]=tur(t)
     if TT[t]=='futsal': continue
     donem[p][s]=(t,yl(a),yl(e),sy(mac) if mac else None,sy(gol) if gol else None)
+# ---- Vikipedi donemleri: kulup kutusu varsa esas odur, Wikidata'dan yalnizca eksik kalan yillar eklenir
+def birles(w,q,genc=()):
+    if not any(a[1] for a in w): return q+[a[:5] for a in w if a[0] not in {b[0] for b in q}]
+    v=[list(a[:5]) for a in w]; ids={a[0] for a in w}|set(genc)
+    for a in v:
+        if not a[1]:
+            b=next((b for b in q if b[0]==a[0] and b[1]),None)
+            if b: a[1],a[2]=b[1],b[2]
+    for b in q:
+        if b[0] not in ids and b[1] and not any(a[1] and a[1]<=b[1]<=(a[2] or BU) for a in v): v.append(b)
+    return [tuple(a) for a in v]
+SEZ={}; vk=collections.Counter()
+for p,o in VI.items():
+    if p not in ad: ad[p]=en[p]=o['ad']; vk['yeni']+=1
+    if p not in dogum and o['dog']: dogum[p]=o['dog']; vk['dogum']+=1
+    if p not in boy and o['boy']: boy[p]=o['boy']; vk['boy']+=1
+    for a in o['kul']+o['mil']+o['gen']:
+        if a[0] not in TT: TT[a[0]]=tur(a[0])
+    if any('women' in tad[a[0]].lower() for a in o['mil']): kadin.add(p)
+    q=list(donem.get(p,{}).values()); K_=[a for a in o['kul'] if TT[a[0]] in 'ka']; M_=[a for a in o['mil'] if TT[a[0]] in 'AG']+[a for a in o['kul'] if TT[a[0]] in 'AG']
+    ku=birles(K_,[a for a in q if TT[a[0]]=='k'],[a[0] for a in o['gen']]); mi=birles(M_,[a for a in q if TT[a[0]] in 'AG'])
+    if len(ku)+len(mi): donem[p]=dict(enumerate(ku+mi)); vk['donem']+=len(ku)+len(mi)
+    if o['sez']: SEZ[p]=o['sez']; vk['sezonlu']+=1
+print('vikipediden',dict(vk),flush=True)
+for p in ad:                                                # dogum yili hic bilinmiyorsa ilk kulup yilindan tahmin
+    if p not in dogum:
+        y=[a[1] for a in donem.get(p,{}).values() if a[1] and a[1]>1860]
+        if y: dogum[p]=min(y)-20; vk['dt']+=1; boy.pop(p,None); DT.add(p)
+from latin import latin
+for p in ad: ad[p]=latin(ad[p])
+print('dogum tahmini',vk['dt'])
 odul=collections.defaultdict(list)
 BY=("ballon d'or",'fifa world player','best fifa','onze d','world soccer player','footballer of the year','player of the year','golden shoe','golden boot','golden ball','team of the year','capocannoniere','pichichi','top scorer','golden boy')
 for p,o,y in tsv('odul'):
@@ -85,7 +127,9 @@ for g,t in {'KL':'Q201330 Q172964 Q1317534','STP':'Q268258 Q1489923 Q904289 Q352
 GRUP={'KL':'K','STP':'D','BEK':'D','DOS':'O','OS':'O','OOS':'O','KNT':'F','SF':'F','d':'D','o':'O','f':'F'}
 def zar(p,k): return zlib.crc32(f'{p}/{k}'.encode())/2**32
 def mevki(p,go,bo):
-    l=[AM[q] for q in mevq.get(p,[]) if q in AM]
+    l=[AM[q] for q in mevq.get(p,[]) if q in AM]; w=VI[p]['mev'] if p in VI else []
+    if w:                                                   # Vikipedi once; genel yazilmissa (d/o/f) Wikidata'daki ayni bolgenin kesin mevkisi
+        l=[y for x in w for y in ([x] if x.isupper() or not any(i.isupper() and GRUP[i]==GRUP[x] for i in l) else [i for i in l if i.isupper() and GRUP[i]==GRUP[x]])]
     if not l: return [('STP','OS','SF','BEK')[int(zar(p,'m')*4)]],2          # kaynakta mevki yok
     a=[x for x in dict.fromkeys(l) if x.isupper()]
     if a: return a,0
@@ -96,7 +140,8 @@ def mevki(p,go,bo):
         else: c.append('KNT' if go is not None and go<.2 and (bo or 180)<182 else 'SF')
     return c,1
 # ---- turnuva kadrolari
-mak={urllib.parse.unquote(x[1:-1].split('/wiki/')[1]).replace('_',' '):p for p,x in tsv('makale')}
+mak={urllib.parse.unquote(x[1:-1].split('/wiki/',1)[1]).replace('_',' '):p for p,x in tsv('makale')}
+mak.update({o['bas']:p for p,o in VI.items() if o['dil']=='en'})
 isim=collections.defaultdict(list)
 for p,a in en.items(): isim[sade(a)].append(p)
 def turad(t):
@@ -135,20 +180,31 @@ for t,w in json.loads((T/'turnuva.json').read_text('utf-8')).items():
     if K: TUR[f'{y} {ta}']={entr.get(u,u):v for u,v in K.items()}
 print('turnuva',len(TUR),'kadro',sum(map(len,TUR.values())),'oyuncu satiri',topk,'eslesmeyen',sum(eks.values()),eks.most_common(4),flush=True)
 # ---- oyuncu ozeti
+# Sezon tablosu -> takvim yili basina (oynama orani, mac basina gol, mac). 2001-02 gibi bolunmus sezonun yarisi 2001'e yarisi 2002'ye
+def sezonlar(S,d):
+    if not S: return {}
+    A=collections.defaultdict(lambda:[0,0,0])
+    for y,bol,t,lm,lg,tm,tg,_ in S:
+        m=lm if lm is not None else tm
+        if m is None or m>90 or not d+14<=y<=BU or TT.get(t,'k')!='k': continue
+        for y2,w in(((y,.5),(y+1,.5)) if bol else ((y,1),)):
+            a=A[y2]; a[0]+=w*m; a[1]+=w*(lg or 0)
+            a[2]+=w
+    return {y:(min(1,a[0]/max(a[2],.5)/30) if a[2]<1.2 else min(1,a[0]/30),a[1]/a[0] if a[0]>=8 else None) for y,a in A.items() if a[0] or a[2]}
 O={}
 for p,d in dogum.items():
-    if not 1936<=d<=2008 or p not in ad: continue
+    if not 1850<=d<=BU-15 or p not in ad: continue
     ds=sorted(donem.get(p,{}).values(),key=lambda x:(x[1] or 9999,x[2] or 9999))
     ku=[x for x in ds if TT[x[0]]=='k']; mi=[x for x in ds if TT[x[0]]in'AG']; ty=[x[0] for x in oyt.get(p,[])]
     if not ds and p not in mevq: continue
     yb=[x[1] for x in ku if x[1] and d+14<=x[1]<=BU]; ye=[x[2] for x in ku if x[2] and x[2]<=BU+1]+ty
     acik=any(x[1] and not x[2] for x in ku)
     ilk=min(yb+ty) if yb or ty else d+19; son=max(ye+yb) if ye or yb else d+33
-    if acik and BU-d<=36: son=BU
+    if acik and BU-d<=(41 if p in VI else 36): son=BU
     elif not ye and not acik: son=max(son,d+33)
     if olum.get(p): son=min(son,olum[p])
     ilk=max(ilk,d+15); son=min(max(son,ilk),BU,d+45)
-    if son<BAS or ilk>BU: continue
+    if son<BAS or ilk>BU or son<ilk: continue
     A=[x for x in mi if TT[x[0]]=='A']; caps=max([x[3] or 0 for x in A] or [0])
     ust=sum(x[3] or 0 for x in ku if x[0] in tlig); top=sum(x[3] or 0 for x in ku)
     ag=[(min(x[3] or 15,150),math.log1p(tun[x[0]])) for x in ku]; kg=sum(a*b for a,b in ag)/sum(a for a,_ in ag) if ag else 1.5
@@ -156,7 +212,7 @@ for p,d in dogum.items():
     bp=sum(a for a,_ in odul.get(p,[]))
     sk=1.0*math.log1p(un.get(p,0))+.45*math.log1p(caps)+(.25 if A else 0)+.22*math.log1p(ust)+.05*math.log1p(top)+.45*kg+.35*math.log1p(bp)+.12*math.log1p(len(ty))
     mv,mt=mevki(p,go,boy.get(p))
-    O[p]=dict(d=d,ku=ku,mi=mi,ilk=ilk,son=son,sk=sk,kg=kg,go=go,mv=mv,mt=mt,oy=[y for _,y in odul.get(p,[]) if y],ty=ty,k=p in kadin,
+    O[p]=dict(d=d,ku=ku,mi=mi,ilk=ilk,son=son,sk=sk,kg=kg,go=go,mv=mv,mt=mt,oy=[y for _,y in odul.get(p,[]) if y],ty=ty,k=p in kadin,s=sezonlar(SEZ.get(p),d),
               gv=0 if not ku else 1 if not yb else 2 if not M else 3)
 print('oyuncu',len(O),flush=True)
 # ---- zirve: kendi kusagi (+-6 yil) icindeki sira
@@ -176,20 +232,23 @@ def yillar(o,z):
     zy=o['d']+ZY.get(o['mv'][0],27)
     if o['oy']: zy=round((zy+sorted(o['oy'])[len(o['oy'])//2])/2)
     if not(o['son']==BU and zy>BU): zy=max(min(zy,o['son']),o['ilk'])
-    ha=collections.Counter(o['oy']); P={}
+    ha=collections.Counter(o['oy']); P={}; S=o['s']; on=sorted(a for y,(a,_) in S.items() if 20<=y-o['d']<=33); on=on[len(on)//2] if len(on)>3 else None
     for y in range(max(o['ilk'],BAS),o['son']+1):
         v=z-min(.28*(zy-y)**1.75,26) if y<zy else z-min(.55*max(0,y-zy-2)**1.45,30)
+        s=S.get(y)
         # o yilin performansi: kulup seviyesi, gol orani, odul, turnuva kadrosu
         c=[x for x in o['ku'] if x[1] and x[1]<=y<=(x[2] or BU)]
         if c:
             v+=max(-2.5,min(2,1.2*(max(math.log1p(tun[x[0]]) for x in c)-o['kg'])))
             g=[x[4]/x[3] for x in c if x[3] and x[3]>=15 and x[4] is not None]
-            if g and o['go'] is not None and o['mv'][0] in('SF','KNT','OOS'): v+=max(-2,min(2,8*(max(g)-o['go'])))
+            if s and s[1] is not None and o['go'] is not None and o['mv'][0] in('SF','KNT','OOS'): v+=max(-2.5,min(2.5,7*(s[1]-o['go'])))   # o yilin gercek gol orani
+            elif g and o['go'] is not None and o['mv'][0] in('SF','KNT','OOS'): v+=max(-2,min(2,8*(max(g)-o['go'])))
+        if s and on is not None and y<BU: v+=max(-1.5,min(1,2.2*(s[0]-on)))       # o yil ne kadar oynadi
         if ha[y]: v+=min(3,1+ha[y])
         if y in o['ty']: v+=1
         P[y]=max(38,min(z+1.5,v))
     return P
-for o in O.values(): o['z']=zirve(o); o['p']=yillar(o,o['z'])
+for o in O.values(): o['z']=zirve(o)-min(12,.15*max(0,1925-o['d']))-(min(18,.5*max(0,1957-o['d'])) if o['k'] else 0); o['p']=yillar(o,o['z'])
 # ---- elle ayar
 ara=collections.defaultdict(list)
 for p,o in O.items():
@@ -229,8 +288,16 @@ ser=~sabit[ri]   # elle girilen ozellikler dengelenmez, oldugu gibi kalir
 for _ in range(5): R=np.clip(R+((V-(R*ag[ri]).sum(1))*ser)[:,None],12,99)
 R=np.concatenate([V[:,None],R],1).round().astype(int).tolist(); print('kart',len(R),flush=True)
 # ---- yaz
+for t in tad:
+    if re.search('[\u0370-\u06ff]',tad[t]): tad[t]=latin(re.sub(r'\s*\([^)]*(?:клуб|футбол|كرة|قدم)[^)]*\)','',tad[t]))
 CIK.mkdir(parents=True,exist_ok=True); (CIK/'oyuncular').mkdir(exist_ok=True)
-uyr=lambda p:[ulad.get(u) or ulen.get(u,u) for u in dict.fromkeys(suy.get(p,[])+uy.get(p,[]))]
+def uyr(p):
+    u=[ulad.get(u) or ulen.get(u,u) for u in dict.fromkeys(suy.get(p,[])+uy.get(p,[]))]
+    if not u:                                               # kaynakta uyruk yok: milli takimi
+        for x in O[p]['mi']:
+            a=re.sub(r"\s*(wom[ae]n's |men's )?national .*",'',tad[x[0]]); a=entr.get(a,a)
+            if a not in u and len(u)<2: u.append(a)
+    return u
 kt=set(); D=collections.defaultdict(dict); k=0; KART={}
 for p,m in zip(ids,n):
     o=O[p]; rs=R[k:k+m]; k+=m
@@ -241,12 +308,14 @@ for p,m in zip(ids,n):
     if o['k']: c['kadin']=1
     if ligde.get(p): c['lig']=sorted(ligde[p])
     if oyt.get(p): c['turnuva']=[f'{y} {t}' for y,t,_ in sorted(oyt[p])]
+    if p in SEZ: c['sezon']=[[*x] for x in SEZ[p] if TT.setdefault(x[2],tur(x[2])) in 'ka']; kt.update(x[2] for x in c['sezon'])
+    if p in DT: c['dog_tahmin']=1
     if o['mt']: c['mevki_tahmin']=o['mt']
     c['guven']=4 if 'e' in o else o['gv']; D[o['d']][p]=c; KART[p]=c
 js=lambda x:json.dumps(x,ensure_ascii=False,separators=(',',':'))
 for d,v in D.items():
     with open(CIK/f'oyuncular/{d}.json.gz','wb') as f, gzip.GzipFile('','wb',6,f,mtime=0) as g: g.write(js(v).encode())
-(CIK/'takimlar.json').write_text(js({t:dict(ad=tad[t],tur={'A':'milli','G':'genc_milli','k':'kulup','a':'altyapi'}[TT[t]],**({'ulke':ulad.get(tulke[t]) or ulen.get(tulke[t])} if tulke.get(t) in ulad or tulke.get(t) in ulen else {}),**({'lig':tlig[t]} if t in tlig else {})) for t in sorted(kt)}),'utf-8')
+(CIK/'takimlar.json').write_text(js({t:dict(ad=tad[t],tur={'A':'milli','G':'genc_milli','k':'kulup','a':'altyapi','futsal':'futsal'}[TT[t]],**({'ulke':ulad.get(tulke[t]) or ulen.get(tulke[t])} if tulke.get(t) in ulad or tulke.get(t) in ulen else {}),**({'lig':tlig[t]} if t in tlig else {})) for t in sorted(kt)}),'utf-8')
 (CIK/'turnuvalar.json').write_text(json.dumps({t:{u:[dict(id=q,ad=g,no=no,mevki=ps,kulup=cl) for q,g,no,ps,cl in l] for u,l in K.items()} for t,K in sorted(TUR.items())},ensure_ascii=False,separators=(',',':')).replace('},"','},\n"'),'utf-8')
 import csv
 with open(CIK/'oyuncu_listesi.csv','w',encoding='utf-8-sig',newline='') as f:

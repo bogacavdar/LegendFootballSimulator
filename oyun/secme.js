@@ -1,0 +1,73 @@
+'use strict';
+/* Kadro seçme modu: tür (kulüp / milli takım) -> takım -> diziliş -> her bölge için 5 adaydan biri -> 5 yedek */
+const HV = {}, U_ = M.uyum;
+window.HAVUZ = (s, d) => HV[s] = d;
+const havuzYukle = s => HV[s] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = `havuz/${s}.js`; x.onload = ok; x.onerror = no; document.head.append(x); });
+const LIG = { TR: 'Türkiye', EN: 'İngiltere', ES: 'İspanya', IT: 'İtalya', DE: 'Almanya', FR: 'Fransa' };
+const MAD = { KL: 'Kaleci', STP: 'Stoper', BEK: 'Bek', DOS: 'Defansif orta saha', OS: 'Orta saha', OOS: 'Ofansif orta saha', KNT: 'Kanat', SF: 'Santrfor' };
+const YEDEK = [['Yedek kaleci', ['KL']], ['Yedek defans', ['STP', 'BEK']], ['Yedek orta saha', ['OS', 'DOS', 'OOS']], ['Yedek kanat', ['KNT']], ['Yedek forvet', ['SF']]];
+const OZ = ['HIZ', 'ŞUT', 'PAS', 'DRİ', 'DEF', 'FİZ'], OZK = ['UÇM', 'ELT', 'AYK', 'REF', 'ÇIK', 'YER'];
+const KFORMA = { Galatasaray: ['#c8102e', '#f6b221'], 'Fenerbahçe': ['#17307a', '#ffe000'], 'Beşiktaş': ['#1b1b1f', '#f4f4f4'], Trabzonspor: ['#7a1f35', '#5fb4e5'], Bursaspor: ['#118a4e', '#f4f4f4'], Antalyaspor: ['#d0202e', '#f4f4f4'], 'Göztepe': ['#e2b007', '#b3202e'], 'Barcelona': ['#a01c45', '#f2d24a'], 'Real Madrid': ['#f4f4f4', '#4a3a9a'], 'Atlético Madrid': ['#cc2a36', '#1d2f66'], Valencia: ['#f4f4f4', '#1b1b1f'], Sevilla: ['#f4f4f4', '#cf2030'], Juventus: ['#1b1b1f', '#f4f4f4'], Milan: ['#c21a28', '#f4f4f4'], Inter: ['#1560bd', '#f4f4f4'], Roma: ['#8e1f2f', '#f4f4f4'], Napoli: ['#2ea2dc', '#f4f4f4'], Lazio: ['#8fd0f0', '#1d2f66'], 'Bayern Münih': ['#d3122e', '#f4f4f4'], 'Borussia Dortmund': ['#fde100', '#1b1b1f'], 'Manchester United': ['#d2122e', '#f4f4f4'], Liverpool: ['#c1121f', '#f4f4f4'], Arsenal: ['#db1f2f', '#f2d24a'], Chelsea: ['#1a3fa0', '#f4f4f4'], 'Manchester City': ['#7cc0ea', '#1d2f66'], 'Tottenham Hotspur': ['#f4f4f4', '#1d2650'], 'Newcastle United': ['#1b1b1f', '#f4f4f4'], Everton: ['#1f49a5', '#f4f4f4'], 'Paris Saint-Germain': ['#1b2f63', '#f4f4f4'], Marsilya: ['#f4f4f4', '#2fa3dc'], Lyon: ['#f4f4f4', '#1b3f94'], Monaco: ['#d8202e', '#f4f4f4'], Ajax: ['#d2122e', '#1d2f66'], 'PSV Eindhoven': ['#e01e2c', '#f4f4f4'], Porto: ['#1c4fa3', '#f4f4f4'], Benfica: ['#dc1f2c', '#f4f4f4'], 'Sporting Lizbon': ['#0f7f4a', '#f4f4f4'], 'Boca Juniors': ['#163a7d', '#f5c518'], 'River Plate': ['#f4f4f4', '#d0202f'], Santos: ['#f4f4f4', '#1b1b1f'], Flamengo: ['#b81d24', '#f4f4f4'] };
+Object.assign(FORMA, KFORMA);
+const Z = { iki: false, uzatma: false, o: [] };
+const rs = a => a[Math.floor(Math.random() * a.length)];
+
+/* ---------- açılış ---------- */
+function giris() {
+  if (iptal) { iptal(); iptal = null; } document.title = 'Legend Football Simulator';
+  kok.innerHTML = `<div class="sar gir"><h1>Legend Football Simulator</h1><p class="soluk">Futbolun ilk günlerinden bugüne gerçek futbolcular. Teknik direktör sensin.</p>
+  <div class="pn"><h2>Kadronu seç</h2><p>Bir kulüp ya da milli takım al, dizilişini kur. Her bölge için o takımda gerçekten o bölgede oynamış 5 futbolcu çıkar, birini seçersin.</p><div class="kum"><button class="ana" data-m="1">Bilgisayara karşı</button><button data-m="2">Arkadaşına karşı (aynı ekran)</button></div></div>
+  <div class="pn"><h2>Turnuva kadroları</h2><p>2002 Türkiye, 1986 Arjantin... Gerçek turnuva kadroları seçimsiz, olduğu gibi oynar.</p><div class="kum"><button data-m="0">Turnuva takımı seç</button></div></div>
+  <label class="uzl"><input type="checkbox" ${D.uzatma ? 'checked' : ''}> Berabere biterse uzatma ve penaltılar</label></div>`;
+  $('.uzl input').onchange = v => D.uzatma = v.target.checked;
+  kok.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = +b.dataset.m; D.iki = m === 2; D.secme = m > 0; if (!m) return secim(); Z.o = [{ n: 0, ad: m === 2 ? '1. oyuncu' : 'Sen' }, { n: 1, ad: m === 2 ? '2. oyuncu' : 'Bilgisayar', yz: m === 1 }]; takimSec(0); });
+}
+
+/* ---------- takım ve diziliş ---------- */
+function takimSec(n) {
+  const o = Z.o[n]; let tur = o.tur || null, ara = '', lig = 'TR', sec = o.t || null, diz = o.diz || '4-4-2';
+  const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  const adim1 = () => { kok.innerHTML = `<div class="sar gir"><p class="soluk">${D.iki ? e(o.ad) : 'Takımını kur'}</p><h1>Kulüp mü, milli takım mı?</h1><div class="buy"><button data-t="k"><b>Kulüp</b><span>${TAKIM.k.length} kulüp</span></button><button data-t="m"><b>Milli takım</b><span>${TAKIM.m.length} ülke</span></button></div><div class="kum"><button id="g">Geri</button></div></div>`;
+    kok.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { if (tur !== b.dataset.t) sec = null; tur = b.dataset.t; adim2(); }); $('#g').onclick = () => n ? takimSec(0) : giris(); };
+  const adim2 = () => {
+    kok.innerHTML = `<div class="sar gir"><p class="soluk">${D.iki ? e(o.ad) : 'Takımını kur'}</p><h1>${tur === 'k' ? 'Kulübünü seç' : 'Milli takımını seç'}</h1><div class="pn"><div class="arb"><input type="search" placeholder="Takım ara" aria-label="Takım ara" value="${e(ara)}">${tur === 'k' ? `<select aria-label="Ülke">${Object.entries(LIG).map(([a, b]) => `<option value="${a}" ${a === lig ? 'selected' : ''}>${b}</option>`).join('')}<option value="" ${lig ? '' : 'selected'}>Diğer ülkeler</option></select>` : ''}</div><div class="liste"></div></div><div class="kum"><button id="g">Geri</button><button id="r">Rastgele takım</button></div></div>`;
+    const ciz = () => { const q = norm(ara), L = TAKIM[tur].filter(t => q ? norm(t[1] + ' ' + t[2]).includes(q) : tur === 'm' || t[3] === lig).slice(0, 300); $('.liste').innerHTML = L.map(t => `<button data-q="${t[0]}"><span>${e(t[1])}${t[2] && !t[3] ? ` <small class="soluk">${e(t[2])}</small>` : ''}</span><span class="soluk">${t[5]} oyuncu</span></button>`).join('') || '<p class="soluk" style="padding:12px">Bu adla takım yok.</p>'; };
+    $('input').oninput = v => { ara = v.target.value; ciz(); }; if ($('select')) $('select').onchange = v => { lig = v.target.value; ara = $('input').value = ''; ciz(); };
+    $('.liste').onclick = v => { const b = v.target.closest('button'); if (b) { sec = TAKIM[tur].find(t => t[0] === b.dataset.q); adim3(); } }; $('#g').onclick = adim1; $('#r').onclick = () => { sec = rs(TAKIM[tur].filter(t => tur === 'm' ? t[4] >= 78 : t[3])); adim3(); }; ciz(); };
+  const adim3 = () => { const y = havuzYukle(sec[0]);
+    kok.innerHTML = `<div class="sar gir"><p class="soluk">${e(sec[1])}</p><h1>Dizilişini seç</h1><div class="dzl">${Object.keys(M.DIZ).map(d => `<button data-d="${d}" class="${d === diz ? 'acik' : ''}"><span class="mini">${M.DIZ[d].map(s => `<i style="left:${s.y}%;top:${96 - s.x * 1.12}%"></i>`).join('')}</span><b>${d}</b></button>`).join('')}</div><p class="uyari" role="alert"></p><div class="kum"><button id="g">Geri</button></div></div>`;
+    $('#g').onclick = adim2; kok.querySelectorAll('[data-d]').forEach(b => b.onclick = async () => { diz = b.dataset.d; try { await y; } catch { $('.uyari').textContent = 'Takım yüklenemedi. Bağlantını kontrol edip yeniden dene.'; HV[sec[0]] = undefined; return; } Object.assign(o, { tur, t: sec, diz, k: [] }); if (n === 0 && D.iki) takimSec(1); else secmeBasla().catch(() => { const u = $('.uyari'); if (u) u.textContent = 'Rakip takım yüklenemedi. Dizilişe yeniden dokun.'; }); }); };
+  tur && sec ? adim2() : adim1();
+}
+
+/* ---------- 5 aday ---------- */
+const kimlik = r => r[0] + r[2];
+function adaylar(o, mvler, alinan) {   // önce asıl mevkisi o bölge olanlar, yetmezse en yakın mevkiler
+  const ser = HV[o.t[0]].filter(r => !alinan.has(kimlik(r))), oyn = ser.filter(r => r[5].some(v => v[0] - r[2] >= 19)), H = oyn.filter(r => r[1].some(m => mvler.includes(m))).length >= 5 ? oyn : ser, tam = H.filter(r => r[1].some(m => mvler.includes(m))), kes = tam.filter(r => !r[3]), c = [];
+  const cek = L => { L = L.filter(r => !c.includes(r)); while (c.length < 5 && L.length) { let t = L.reduce((a, r) => a + r[4], 0) * Math.random(), i = 0; while (i < L.length - 1 && (t -= L[i][4]) > 0) i++; c.push(L.splice(i, 1)[0]); } };
+  cek(kes.length >= 12 ? kes : tam); if (c.length < 5) cek(tam); if (c.length < 5) { const u = r => Math.max(...mvler.map(m => U_(m, { mv: r[1] }))); cek(H.filter(r => u(r) >= .93)); if (c.length < 5) cek(H.filter(r => u(r) >= .8)); }
+  return c.map(r => { const buyuk = r[5].filter(v => v[0] - r[2] >= 19), v = rs(buyuk.length ? buyuk : r[5]); return { r, y: v[0], ov: v[1], oz: v.slice(2) }; }).sort(() => Math.random() - .5);
+}
+const NO = { KL: [1], STP: [4, 5, 6], BEK: [2, 3, 22], DOS: [6, 14, 16], OS: [8, 5, 20], OOS: [10, 21, 20], KNT: [7, 11, 17], SF: [9, 10, 18] };
+async function secmeBasla() {
+  const alinan = new Set(), T = Z.o; if (T[1].yz) { T[1].t = rs(TAKIM[T[0].tur].filter(t => t[0] !== T[0].t[0] && Math.abs(t[4] - T[0].t[4]) <= 5 && (T[0].tur === 'm' || t[3] || T[0].t[3] === ''))) || rs(TAKIM[T[0].tur]); T[1].diz = rs(Object.keys(M.DIZ)); await havuzYukle(T[1].t[0]); }
+  T.forEach(o => { o.k = []; o.r = forma(o.t[1]); }); renkAyar(T.map(o => o.t[1])).forEach((r, i) => T[i].renk = r);
+  const tur = k => k < 11 ? null : YEDEK[k - 11], mv = (o, k) => k < 11 ? [M.DIZ[o.diz][k].m] : tur(k)[1];
+  const al = (o, k, a) => { alinan.add(kimlik(a.r)); const m = mv(o, k)[0], kul = new Set(o.k.map(x => x.no)), no = [...(NO[m]), 12, 13, 15, 19, 23, 24, 25, 26, 27, 28].find(x => !kul.has(x)); o.k.push({ no, a }); };
+  const yzAl = (o, k) => { const m = mv(o, k), c = adaylar(o, m, alinan).map(a => [a, a.ov * Math.max(...m.map(x => U_(x, { mv: a.r[1] })))]).sort((a, b) => b[1] - a[1]); al(o, k, c[Math.random() < .7 || c.length < 2 ? 0 : 1][0]); };
+  const adim = () => {
+    const k = Math.min(...T.map(o => o.k.length)), o = T.find(x => x.k.length === k && !x.yz) || T.find(x => x.k.length === k);
+    if (k === 16) return bitir(); if (o.yz) { yzAl(o, k); return adim(); }
+    const R = T[1 - o.n], S = M.DIZ[o.diz], c = adaylar(o, mv(o, k), alinan), ad = tur(k) ? tur(k)[0] : MAD[S[k].m];
+    kok.innerHTML = `<div class="sar"><div class="ust"><div><p class="soluk">${D.iki ? `<b style="color:var(--vurgu)">${e(o.ad)}</b>, ` : ''}${e(o.t[1])}, seçim ${k + 1}/16</p><h1>${ad} seç</h1></div><button id="cik">Baştan başla</button></div>
+    <div class="secg"><div class="aday">${c.map((a, i) => { const K = a.r[1].includes('KL'), y = a.r[1].some(m => mv(o, k).includes(m)); return `<button data-i="${i}"><span class="ov">${a.ov}</span><span class="kim"><b>${e(a.r[0])}</b><span>${a.y}, ${a.y - a.r[2]} yaşında, ${a.r[1].map(m => MAD[m].toLocaleLowerCase('tr')).join(' / ')}${y ? '' : ' <em>(yakın mevki)</em>'}</span></span><span class="oz">${a.oz.map((v, j) => `<span><small>${(K ? OZK : OZ)[j]}</small>${v}</span>`).join('')}</span></button>`; }).join('')}</div>
+    <div><div class="saha kcks"><i></i>${S.map((s, j) => { const p = o.k[j]; return `<div class="oy ${j === k ? 'sec' : ''}" style="left:${10 + s.y * .8}%;top:${93 - s.x * 1.08}%"><b style="background:${p ? o.renk : '#0006'};color:${p ? ustyazi(o.renk) : '#fff'}">${p ? p.a.ov : ''}</b><span>${p ? e(soyad(p.a.r[0])) : s.m}</span>${p ? `<small>${p.a.y}</small>` : ''}</div>`; }).join('')}</div>
+    ${o.k.length > 11 ? `<p class="kck" style="margin-top:8px">Yedekler: ${o.k.slice(11).map(p => `${e(soyad(p.a.r[0]))} ${p.a.ov}`).join(', ')}</p>` : ''}
+    <p class="kck soluk" style="margin-top:8px">Rakip ${e(R.t[1])} (${R.diz})${R.k.length ? `. Son seçimi: ${e(R.k[R.k.length - 1].a.r[0])} ${R.k[R.k.length - 1].a.y}, gücü ${R.k[R.k.length - 1].a.ov}` : ''}</p></div></div></div>`;
+    scrollTo(0, 0); $('#cik').onclick = giris; kok.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { al(o, k, c[+b.dataset.i]); adim(); });
+  };
+  const bitir = () => { D.tk = T.map(o => ({ ad: o.t[1], tur: o.yz ? 'Bilgisayar' : D.iki ? o.ad : 'Senin takımın', yil: '', renk: o.renk, oyuncular: o.k.map(({ no, a }) => M.oyuncu([a.r[0], no, a.r[1], a.y - a.r[2], a.ov, a.oz, `${o.t[1]} ${a.y}`])), diz: o.diz, ilk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], anlayis: 0, pas: 1, pres: 1, sert: 1 })); D.tk.forEach((t, n) => t.oyuncular.forEach((p, i) => p.yil = T[n].k[i].a.y)); taktikEkrani(); };
+  adim();
+}
+const soyad = a => M.oyuncu([a]).kisa;
+giris();

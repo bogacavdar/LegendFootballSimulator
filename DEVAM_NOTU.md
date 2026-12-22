@@ -11,7 +11,8 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
-- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.11.0) eklendi.
+- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.12.0) eklendi.
+- 0.12.0: maç sahnesinin yönetmeni `oyun/yonetmen.js` oldu, gol tekrarı ve hakem geldi. Ölçüm: `araclar/sahne_dene.js`. Gerçek eleme grupları `oyun/eleme.js`, üreten `araclar/eleme_verisi.js`.
 - 0.11.0: Astra 0.10.0'a 7,4 verdi (KARARLAR.md). Yardımcı antrenör, yeni merkez ve sade maç ekranı bu yüzden geldi.
 - 0.10.0: gol, para ve itibar dengesi düzeltildi. Tesisler, altyapı, başarımlar ve rekorlar eklendi. Milli sakatlık kulübe yansıyor. Gol ölçümü: `araclar/gol_dene.js`.
 - Gerçek telefonda deneme yapılmadı.
@@ -30,7 +31,8 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 ## Bilinen sınırlar
 
 - Büyük kulüple oynamak kolay, küçük kulüple zor.
-- Milli takım eleme grupları gerçek kura değil. Bunun için maç sonuçları verisi indirilmeli, izin bekliyor.
+- Eleme gruplarında kadrosu olmayan çok küçük ülkeler yer almaz. Yedi ve daha çok takımlı gruplar tek maçlı oynanır (Güney Amerika).
+- Canlı görünüm hâlâ tuvale çizilen futbolcular. Gerçek üç boyut ayrı bir iş.
 - Bazı takım-sezonların kadrosu eksik (5.823'ün 35'i), onlar listelenmez.
 - Telefonda gözlemci ekibinin ücret yazısı açılır listede kesik görünüyor, listeyi açınca tam okunuyor.
 - Gerçekte oynanabilir ligler dışına giden oyuncuda kulüp adı yerine "başka bir lige" yazar.

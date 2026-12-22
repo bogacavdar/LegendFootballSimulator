@@ -112,6 +112,9 @@ Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0,
 | 22.12.2026 | Maç iki türlü izlenir: toplar (varsayılan) ve canlı (koşan futbolcular). Canlı görünümü isteyen açar, seçim hatırlanır |
 | 22.12.2026 | Canlı görünümde röveşata, vole, kafa, uçan kafa ve aşırtma vardır. Bunlar anlatım ve görüntüdür, gol olasılığını değiştirmez |
 | 22.12.2026 | Maç sırasında saha hiç durmaz: oyuncular bekleme anlarında da hareket eder |
+| 22.12.2026 | Boğaç: maç çok daha gerçekçi ve akıcı olmalı, saçma kafalar ve donmalar gitmeli. Sahne baştan yazıldı: topu alacak oyuncu önceden koşar, top ona yetişecek zamanda çıkar, yerinde olmayan kimse kafa vurmaz |
+| 22.12.2026 | Top yakındaysa önemli ana kesmeden bağlanılır, değilse takım renginde yayın geçişi olur. Gol tekrarı yalnızca canlı görünümde |
+| 22.12.2026 | Elemeler gerçek gruplarla oynanır, turnuvaya o gruptan gerçekte kaç ülke gittiyse o kadar ülke geçer. Kadrosu olmayan ülke gruptan düşer |
 | 22.12.2026 | "Resmi değildir" notu şimdilik eklenmez. Satış, reklam ya da mağaza gündeme gelirse isim hakları yayından önce yeniden konuşulur |
 
 ## Çalışma biçimi

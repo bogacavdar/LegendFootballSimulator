@@ -74,13 +74,13 @@ function taktikEkrani(n = 0) {
 let iptal = null;
 function macEkrani() {
   if (iptal) iptal(); const [A, B] = D.tk, mac = new M.Mac({ ...A, yz: false }, { ...B, yz: !D.iki }, D.sz ? D.sz.kural || { uzatma: D.sz.uzatma } : { uzatma: D.uzatma }); D.mac = mac;
-  let hiz = 1, tam = false, dur = false, bit = false, sk = 'kadro', metin = 'Takımlar sahada, hakem başlatmak üzere.', golMu = false, canli = localStorage.getItem('lfs-gor') === 'canli', pencere = false, sonCiz = 0;
+  let hiz = 1, tam = false, dur = false, bit = false, sk = 'kadro', metin = 'Takımlar sahada, hakem başlatmak üzere.', golMu = false, canli = localStorage.getItem('lfs-gor') === 'canli', pencere = false, sonCiz = 0, atla = false;
   const ins = D.iki ? [0, 1] : [0];   // insanın yönettiği takımlar
   document.title = `${A.ad} - ${B.ad}`;
   kok.innerHTML = `<div class="sar"><div class="macg"><div><div class="skor"><div class="t" style="--r:${A.renk}">${e(A.ad)}<small>${e(A.tur)}</small></div><div class="o"><b></b><span></span></div><div class="t" style="--r:${B.renk}">${e(B.ad)}<small>${e(B.tur)}</small></div></div>${D.sz && D.sz.not ? `<p class="rvn">${e(D.sz.not)}</p>` : ''}<canvas></canvas><div class="anl" aria-live="polite"></div><p class="ozt"></p><p class="yrd" aria-live="polite" hidden></p>
   <div class="kum">${ins.map(n => `<button class="ana" data-tk="${n}"></button>`).join('')}</div><div class="kum mkm"><button id="dr">Duraklat</button><button id="hz" title="Oynatma hızı"></button><button id="gr"></button><button id="dg" aria-expanded="false" aria-label="Diğer seçenekler">⋯</button></div><div class="kum" id="dgr" hidden><button id="tm"></button><button id="sn">Sonuca git</button></div></div>
   <div class="pn"><div class="sek"><button data-s="kadro">${D.iki ? e(A.ad) : 'Takımım'}</button><button data-s="rakip">${D.iki ? e(B.ad) : 'Rakip'}</button><button data-s="olay">Olaylar</button><button data-s="ist">İstatistik</button></div><div id="yan"></div></div></div></div>`;
-  const cv = $('canvas'), sh = SAHA.kur(cv, mac, canli), gz = { x: 50, y: 50 }; cv.classList.toggle('canli', canli);
+  const cv = $('canvas'), sh = SAHA.kur(cv, mac, canli); cv.classList.toggle('canli', canli);
   const hedef = (hucT, a, hx, hy) => { // her oyuncunun gideceği yer
     const R = [{}, {}]; [0, 1].forEach(t => { const T = mac.tk[t]; T.ilk.forEach((i, k) => { if (i < 0) return; const q = mac.konum(T, k, t ? 100 - hx : hx, t ? 100 - hy : hy, t === hucT); R[t][i] = { x: t ? 100 - q.x : q.x, y: t ? 100 - q.y : q.y }; }); });
     if (a && a.o && a.tip !== 'gol' && a.tip !== 'aut' && a.tip !== 'direk' && R[a.o.t][a.o.i]) R[a.o.t][a.o.i] = { x: a.x + (a.o.t ? .9 : -.9), y: a.y };
@@ -96,38 +96,18 @@ function macEkrani() {
       k.innerHTML = `<table class="tbl"><thead><tr><th>No</th><th>Oyuncu</th><th></th><th>Kond.</th>${sk === 'kadro' || D.iki ? '<th>Moral</th>' : ''}<th>Not</th></tr></thead><tbody>${sr.map(o => `<tr class="${o.sahada ? '' : 'kapali'}"><td>${o.no}</td><td>${e(o.kisa)}</td><td>${o.gol ? '⚽' + (o.gol > 1 ? o.gol : '') : ''}${o.kirmizi ? '🟥' : o.sari ? '🟨' : ''}${o.sakat ? '✚' : ''}</td><td>${cubuk(o.kond)}</td>${sk === 'kadro' || D.iki ? `<td>${moral(o.mor)}</td>` : ''}<td><b style="color:${o.not >= 7.3 ? 'var(--iyi)' : o.not < 6 ? 'var(--kotu)' : 'inherit'}">${o.not.toFixed(1)}</b></td></tr>`).join('')}</tbody></table>`; }
     else if (sk === 'olay') k.innerHTML = `<ol class="ol">${mac.olay.slice().reverse().map(o => `<li><time>${o.dk}'</time><span class="${o.tur === 'gol' ? 'g' : ''}">${e(o.metin)}${o.asist ? ` <span class="soluk">(asist: ${e(o.asist.kisa)})</span>` : ''}${o.skor ? ` ${o.skor.join('-')}` : ''}</span></li>`).join('') || '<li><span></span><span class="soluk">Henüz bir olay yok.</span></li>'}</ol>`;
     else k.innerHTML = istat(mac); };
-  const bekle = sh.bekle, metre = (a, b) => Math.hypot((a.x - b.x) * 1.05, (a.y - b.y) * .68);
-  /* Önemsiz bölüm: saat akar. Toplarda kısa paslar gösterilir, canlıda oyuncular yetişebildikleri hızla oynar */
-  const gecis = async h => { const S = h.adim, a = S[S.length - 1]; gosDk = mac.dakikaYazi(a.sn); if (a.metin) { metin = a.metin; golMu = false; } mac.akt = null; yazi();
-    if (!canli) { sh.hedefle(hedef(a.h, a, a.x, a.y)); sh.ucur(a.x, a.y, 330); return bekle(330); }
-    gz.x += (a.x - gz.x) * .3; gz.y += (a.y - gz.y) * .3; const R = hedef(a.h, null, gz.x, gz.y); sh.hedefle(R);
-    if (!sh.ucuyor()) { const T = mac.tk[a.h], v = sh.tasiyan(), al = mac.sahadakiler(T).filter(q => q[1] > 0 && q[0] !== v).map(q => [q[0], sh.uzaklik(q[0], gz.x, gz.y) + Math.random() * 9]).sort((p, q) => p[1] - q[1])[0]; if (al) { const n = R[a.h][al[0].i], m = sh.topUzak(n.x, n.y); sh.ucur(n.x, n.y, M.kis(m * 48, 350, 1300), { kim: al[0], yay: m > 26 ? 3 : 0 }); } }
-    return bekle(380); };
-  const DURAN = { santra: 1, al: 1, kale: 1, serbest: 1, korner: 1, penalti: 1, tac: 1 };
-  const HAVA = { kafa: [3.4, 190, .6], ucankafa: [1.5, 170, 1.3], vole: [1.3, 270, .95], rovesata: [2.9, 330, 1.35] };   // havadan vuruşlar: topun yüksekliği, vuruştan ne kadar önce başlar (ms), süresi (sn)
-  const oynat = async h => {
-    const onemli = h.onem >= 1 || tam; if (!onemli) return gecis(h);
-    const S = h.adim, basla = tam ? 0 : Math.max(0, S.length - (h.onem >= 2 ? 8 : 5));
-    if (canli) { const a = S[basla], R = hedef(a.h, a, a.x, a.y); let uz = 0, n = 0; for (const t of [0, 1]) for (const i in R[t]) { uz += sh.uzaklik(mac.tk[t].L[i], R[t][i].x, R[t][i].y); n++; } if (sh.topUzak(a.x, a.y) > 12 || uz / n > 7) await sh.kes(() => { gosDk = mac.dakikaYazi(a.sn); mac.akt = a.o; yazi(); sh.yerlestir(R); sh.koy(a.x, a.y); if (a.o) sh.tasi(a.o); }); }
-    for (let i = basla; i < S.length; i++) { const a = S[i], o = S[i - 1], nx = S[i + 1], son = o && o.vurus, ilk = i === basla, ol = a.tip === 'faul' || a.tip === 'kart', R = hedef(a.h, a, a.x, a.y); gosDk = mac.dakikaYazi(a.sn); mac.akt = a.o; if (a.metin && !son) { metin = a.metin; golMu = false; yazi(); }
-      let ms = a.tip === 'penalti' ? 900 : son ? 430 : a.vurus ? 520 : ilk ? 500 : a.metin ? 820 : 600; const v = sh.tasiyan(), m = sh.topUzak(a.x, a.y);
-      if (canli) { const u = a.o ? sh.uzaklik(a.o, a.x, a.y) : 0; ms = son ? M.kis(m * 42, 380, 1100) : a.tip === 'penalti' ? 1500 : a.vurus ? (HAVA[a.stil] ? 110 : 420) : ol ? 700 : a.tip === 'calim' ? M.kis(u * 125, 600, 1700) : ilk ? 500 : a.tip === 'korner' || a.tip === 'serbest' ? 900 : M.kis(Math.max(m * 46, u * 118), 520, a.tip === 'orta' ? 1500 : 2100); }
-      if (son && canli) { const kl = mac.kaleci(mac.tk[1 - a.h]), ky = a.y; if (kl && a.tip !== 'aut') { R[kl.t][kl.i] = { x: kl.t ? 98.4 : 1.6, y: 50 + (ky - 50) * (a.gol ? .45 : .8) }; const taraf = (ky - 50) * (kl.t ? -1 : 1) >= 0 ? 1 : -1; if (Math.abs(ky - 50) > .8) bekle(ms * .35).then(() => sh.poz(kl, 'dal', .95, taraf)); } }
-      sh.hedefle(R, a.o, ms);
-      if (!canli) sh.ucur(a.x, a.y, ms / (son ? 1 : 1.3), { kay: 0 });
-      else if (son) { const g = a.gol || a.tip === 'kurtaris', yon = a.x > 50 ? 1 : -1; sh.ucur(a.gol ? a.x + yon * 1.6 : a.x, a.y, ms, { z: a.gol ? .3 + Math.random() * 1.7 : a.tip === 'aut' ? (/[Üü]st/.test(a.metin) ? 3.4 : .6) + Math.random() * 1.5 : a.tip === 'direk' ? 1.2 : .6, yay: o.stil === 'asirtma' ? 2.6 : 0, kim: a.tip === 'kurtaris' && !/korner/.test(a.metin) ? a.o : null, kay: g ? .04 : a.tip === 'direk' || a.tip === 'blok' ? -.35 : .8 }); }
-      else if (ol) { sh.birak(); if (a.tip === 'faul' && v && v !== a.o) sh.poz(v, 'yat', 1.7); if (a.kart) sh.kart(a.o, a.kart); }
-      else if (a.vurus) { if (!HAVA[a.stil]) sh.tasi(a.o); }
-      else if (a.tip === 'calim' || (DURAN[a.tip] && m < 3)) sh.tasi(a.o);
-      else if (DURAN[a.tip] && a.tip !== 'tac') { sh.koy(a.x, a.y); sh.tasi(a.o); }
-      else { const kf = a.tip === 'orta' && nx && nx.vurus && HAVA[nx.stil]; if (kf) bekle(ms - kf[1]).then(() => { sh.poz(a.o, nx.stil, kf[2]); if (nx.stil === 'rovesata') sh.agirCekim(1.5); }); sh.ucur(a.x, a.y, ms, { kim: a.tip === 'aut' || a.tip === 'tac' ? null : a.o, yay: a.tip === 'orta' ? 3.4 : m > 28 ? 3 : 0, z: kf ? kf[0] : 0, kay: kf ? .03 : .5 }); }
-      if (!canli && a.kart) sh.kart(a.o, a.kart);
-      await bekle(ms);
-      if (son) { metin = a.metin; if (a.gol) { golMu = true; goster = [mac.olay.filter(o => o.tur === 'gol' && o.t === 0).length, mac.olay.filter(o => o.tur === 'gol' && o.t === 1).length]; } yazi(); if (a.gol) { yan(); sevinc(a); await bekle(canli ? 3400 : 2600); } else { sh.hedefle(hedef(a.h, null, a.x > 50 ? 82 : 18, a.y)); await bekle(canli ? 1300 : 900); } } else if (a.kart || a.tip === 'penalti' || (a.vurus && h.onem > 1 && !canli)) await bekle(a.vurus ? 150 : 900); }
-    golMu = false; gz.x = S[S.length - 1].x; gz.y = S[S.length - 1].y; if (S[S.length - 1].gol) { const y = () => { sh.yerlestir(dizil()); sh.koy(50, 50); }; if (canli) await sh.kes(y); else { sh.hedefle(dizil()); sh.ucur(50, 50, 500); await bekle(600); } gz.x = gz.y = 50; } };
+  const bekle = sh.bekle;
+  const goller = () => [0, 1].map(t => mac.olay.filter(o => o.tur === 'gol' && o.t === t).length);
+  const yon = YONETMEN(sh, mac, hedef, {
+    adim: a => { gosDk = mac.dakikaYazi(a.sn); if (a.metin) { metin = a.metin; golMu = false; } yazi(); },
+    sonuc: a => { metin = a.metin; if (a.gol) { golMu = true; goster = goller(); } yazi(); if (a.gol) yan(); },
+    gol: async (a, an) => { const son = sh.an(), r = mac.tk[a.h].renk; let tk; sevinc(a); await bekle(canli ? 3300 : 2500); if (canli && hiz < 8 && !atla) { await sh.kes(() => { tk = sh.tekrar(an - 2.6, son); }, r, 'GOL'); await tk; } await sh.kes(() => { golMu = false; sh.yerlestir(dizil()); sh.koy(50, 50); }, r, `${goster[0]} - ${goster[1]}`); },
+  });
+  cv.onclick = () => sh.tekrarGec();
+  const oynat = h => h.onem >= 1 || tam ? yon.an(h, tam) : yon.gecis(h);
   /* Gol sevinci: golcü köşeye koşar, takımı peşinden gelir, rakip orta sahaya döner */
   const sevinc = a => { const g = mac.olay.filter(o => o.tur === 'gol').pop(), t = g.t, o = g.o, kx = t ? 7 : 93, ky = a.y < 50 ? 9 : 91, R = dizil(), L = mac.sahadakiler(mac.tk[t]).filter(q => q[1] > 0 && q[0] !== o); L.sort((p, q) => sh.uzaklik(p[0], kx, ky) - sh.uzaklik(q[0], kx, ky));
-    if (R[t][o.i]) R[t][o.i] = { x: kx, y: ky }; L.slice(0, 6).forEach((q, n) => { const b = n * 1.05 + .4; R[t][q[0].i] = { x: kx + Math.cos(b) * 3.4, y: ky + Math.sin(b) * 5 }; }); sh.hedefle(R, o, 2600); if (canli) { sh.cosku(3.5, o); sh.poz(o, 'sevin', 3.4); L.slice(0, 6).forEach((q, n) => bekle(500 + n * 130).then(() => sh.poz(q[0], 'sevin', 2.6))); } };
+    if (R[t][o.i]) R[t][o.i] = { x: kx, y: ky }; L.slice(0, 6).forEach((q, n) => { const b = n * 1.05 + .4; R[t][q[0].i] = { x: kx + Math.cos(b) * 3.4, y: ky + Math.sin(b) * 5 }; }); sh.hedefle(R, [[o, kx, ky, 2.9]]); if (canli) { sh.cosku(3.5, o); sh.poz(o, 'sevin', 3.4); L.slice(0, 6).forEach((q, n) => bekle(500 + n * 130).then(() => sh.poz(q[0], 'sevin', 2.6))); } };
   const ac = (ic, dar) => { pencere = true; dur = sh.dur = true; const d = document.createElement('div'); d.className = 'pen'; d.innerHTML = `<div class="${dar ? 'dar' : ''}" role="dialog" aria-modal="true">${ic}</div>`; kok.append(d); return [d, () => { d.remove(); pencere = false; dur = sh.dur = false; dgm(); yan(); }]; };
   const tkAd = n => D.iki ? `${mac.tk[n].ad}: taktik ve değişiklik` : 'Taktik ve değişiklik';
   const taktik = (ek = '', n = 0) => new Promise(ok => { if (pencere || bit) return ok(); const [d, kapat] = ac(`<div class="ust"><h2>${ek ? (D.iki ? e(mac.tk[n].ad) + ': ' : '') + e(ek) : e(tkAd(n))}</h2><div class="kum" style="margin:0"><button id="vz">Vazgeç</button><button class="ana" id="uy">Uygula ve devam et</button></div></div><p class="uyari" role="alert"></p><div id="tp2"></div>`), T = mac.tk[n], y = taktikPano($('#tp2', d), T, T.L, mac);
@@ -135,7 +115,6 @@ function macEkrani() {
   const devre = (n = 0) => new Promise(ok => { const [A, B] = mac.tk, [d, kapat] = ac(`<h2>Devre arası: ${e(A.ad)} ${A.gol} - ${B.gol} ${e(B.ad)}</h2><p class="soluk">${D.iki ? `<b style="color:var(--vurgu)">${n + 1}. oyuncu</b>, ${e(mac.tk[n].ad)} soyunma odasındasın.` : 'Soyunma odasındasın.'} Takıma ne diyeceksin?</p><div class="kon"><button data-k="ov">Aferin, böyle devam<small>Öndeyken iyi gelir, gerideyken boş laf gibi kalır.</small></button><button data-k="ates">Çıkın ve bu maçı alın<small>Gerideyken ya da berabereyken ateşler.</small></button><button data-k="azar">Bu ne rezalet?<small>Riskli. Kimi oyuncuyu kendine getirir, kimini kırar.</small></button><button data-k="sakin">Sakin olun, oyununuzu oynayın<small>Morali düşük oyuncuları toparlar.</small></button></div>${istat(mac)}`, true);
     d.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const m = mac.konusma(n, b.dataset.k); $('.kon', d).innerHTML = `<p>${e(m)}</p><button id="t2">Değişiklik yap</button><button class="ana" id="dv">${n === ins[ins.length - 1] ? 'İkinci yarıyı başlat' : 'Sıra 2. oyuncuda'}</button>`; $('#dv', d).onclick = () => { kapat(); ok(); }; $('#t2', d).onclick = async () => { kapat(); await taktik('Devre arası: taktik ve değişiklik', n); ok(); }; }); });
   const dgm = () => { if (!$('#dr')) return; $('#dr').textContent = dur ? 'Devam et' : 'Duraklat'; $('#tm').textContent = tam ? 'Göster: tüm maç' : 'Göster: önemli anlar'; $('#gr').textContent = canli ? 'Toplarla izle' : 'Canlı izle'; $('#hz').textContent = `Hız ${hiz}×`; };
-  let atla = false;
   $('#hz').onclick = () => { hiz = sh.hiz = hiz > 3 ? 1 : hiz * 2; dgm(); }; $('#dg').onclick = () => { const k = $('#dgr'); k.hidden = !k.hidden; $('#dg').setAttribute('aria-expanded', !k.hidden); }; document.querySelectorAll('.sek button').forEach(b => b.onclick = () => { sk = b.dataset.s; yan(); });
   $('#dr').onclick = () => { dur = sh.dur = !dur; dgm(); }; $('#gr').onclick = () => { canli = !canli; localStorage.setItem('lfs-gor', canli ? 'canli' : 'top'); cv.classList.toggle('canli', canli); sh.gorunum(canli); dgm(); }; $('#tm').onclick = () => { tam = !tam; dgm(); }; document.querySelectorAll('[data-tk]').forEach(b => { b.textContent = tkAd(+b.dataset.tk); b.onclick = () => { istek.add(+b.dataset.tk); b.textContent = 'Top durunca açılacak...'; }; }); $('#sn').onclick = () => { atla = true; dur = sh.dur = false; hiz = sh.hiz = 40; };
   const istek = new Set(); iptal = () => { bit = 'x'; sh.bitir(); };
@@ -144,7 +123,7 @@ function macEkrani() {
     while (true) {
       if (istek.size && !atla) for (const n of [...istek]) { istek.delete(n); $(`[data-tk="${n}"]`).textContent = tkAd(n); await taktik('', n); }
       const h = mac.ilerle(); if (!h) break;
-      if (h.devre) { metin = h.metin; mac.akt = null; yazi(); yan(); if (h.devre === 'son') break; gosDk = mac.dakikaYazi(); if (atla) continue; for (const n of ins) if (h.devre === 1) await devre(n); else await taktik('Uzatma öncesi: taktik ve değişiklik', n); sh.yerlestir(dizil()); sh.koy(50, 50); gz.x = gz.y = 50; continue; }
+      if (h.devre) { metin = h.metin; mac.akt = null; yazi(); yan(); if (h.devre === 'son') break; gosDk = mac.dakikaYazi(); if (atla) continue; for (const n of ins) if (h.devre === 1) await devre(n); else await taktik('Uzatma öncesi: taktik ve değişiklik', n); sh.yerlestir(dizil()); sh.koy(50, 50); continue; }
       if (atla) { for (const n of ins) for (const o of mac.sahadakiler(mac.tk[n])) if (o[0].sakat) mac.yzDegistir(mac.tk[n], o[0]); continue; }
       try { await oynat(h); } catch (x) { console.error(x); } goster = mac.tk.map(t => t.gol); yardim(h); const n = performance.now(); if (n - sonCiz > 1500 || h.olay.length) { sonCiz = n; yan(); }
       if (h.sakat && ins.includes(h.sakat.t) && mac.tk[h.sakat.t].deg < mac.hak) await taktik(`${h.sakat.ad} sakatlandı`, h.sakat.t);

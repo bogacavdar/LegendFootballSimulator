@@ -1,6 +1,7 @@
 'use strict';
 /* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
 const SURUM = [
+  ['0.12.0', '22.12.2026', ['Maç görüntüsü baştan yazıldı: oyuncular topu sürüyor, pas ve şut kesintisiz akıyor', 'Kafa, vole ve röveşata yalnızca ceza sahasına yetişen oyuncudan geliyor', 'Canlı görünümde gol tekrarı, hakem, dalgalanan file, yeni ışık ve çim', 'Önemli anlara kesmeden bağlanıyor, gerekince yayın geçişi var', 'Milli takım elemeleri o yılın gerçek grubuyla oynanıyor']],
   ['0.11.0', '22.12.2026', ['Yardımcı antrenör: maçtan önce rapor ve plan önerir, maç içinde olanları anlatır', 'Kariyer merkezi yenilendi, sıradaki maç ve ligdeki yerin en üstte', 'Maç ekranı sadeleşti, şut ve topla oynama hep görünüyor', 'Sahada oyuncuların soyadı yazıyor', 'Sezon sonunda gerçek tarih ile senin tarihin yan yana']],
   ['0.10.0', '22.12.2026', ['Altyapı: her yaz kulübünden yeni gençler çıkar, oynattıkça büyürler', 'Tesisler: stat, altyapı ve antrenman tesisi geliştirilir', '22 başarım ve kariyer rekorları', 'Gol krallığı gerçeğe yaklaştı, orta saha ve kanatlar daha çok gol atıyor', 'Büyük kulüplerde para birikmesi ve itibarın hemen tavana çıkması düzeltildi', 'Milli maçtaki sakatlık ve yorgunluk kulübe de yansır']],
   ['0.9.0', '22.12.2026', ['Mutsuz oyuncular: oynamayan, az kazanan ya da gitmek isteyen oyuncu seninle konuşur', 'Verdiğin forma ve zam sözleri takip edilir', 'Sürüm numarası ve yenilikler listesi']],

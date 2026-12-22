@@ -32,7 +32,7 @@ Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjanti
 
 ## Maç görünümü
 
-`oyun/saha.js` tek döngüyle hareketi ve çizimi yapar, `oyun/oyun.js` içindeki `oynat` motorun adımlarını sahneye çevirir. Toplar varsayılandır. Canlıda yayın kamerası topu izler, golde golcüye döner; önemli anlar arasında saat akarken oyuncular oynamayı sürdürür. Havadan vuruşların zamanlaması `HAVA`, hareketleri `adam` fonksiyonundadır. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.
+`oyun/saha.js` tek döngüyle hareketi ve çizimi yapar. `oyun/yonetmen.js` motorun hücum adımlarını kesintisiz sahneye çevirir: ileride topu alacak oyuncular önceden koşar, topu süren oyuncu alıcı yetişene kadar ilerler, şut ile sonucu tek harekettir. `sh.topaUzak` ve `sh.uzaklik` yerinde olmayan oyuncunun kafa vurmasını engeller. Toplar varsayılandır, iki görünüm aynı hareketi kullanır. Canlıda yayın kamerası topu izler, gol tekrar oynar (`S.tekrar`, son kareler `bant` içinde). Kamera geçişi `S.kes`. Değişiklikten sonra `araclar/sahne_dene.js` çalıştırılır: kafa vuruşları x 88'in gerisine düşmemeli, vuruş anında topa uzaklık 1 metreyi geçmemeli. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.
 
 ## Modlar
 
@@ -127,6 +127,8 @@ Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da
 | --- | --- |
 | `oyun/motor.js` | Maç motoru, ekrandan bağımsız |
 | `oyun/sezon.js` | Fikstür, puan durumu, eleme, maçlar arası durum |
+| `oyun/yonetmen.js` | Maç sahnesinin akışı |
+| `oyun/eleme.js` | Gerçek eleme grupları (üretilen dosya) |
 | `oyun/kariyer.js` | Kariyer kuralları, ekrandan bağımsız |
 | `oyun/kariyer_ekran.js` | Kariyer ekranları |
 | `oyun/kupa.js` | Kupa ve lig ekranları, ortak merkez ekranı, kayıt |

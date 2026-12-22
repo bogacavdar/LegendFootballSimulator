@@ -8,7 +8,7 @@ import { clone } from './utils/SkeletonUtils.js';
 const kis = (v, a, b) => v < a ? a : v > b ? b : v, tuval = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
 let zar = 7; const r = () => (zar = zar * 16807 % 2147483647) / 2147483647;
 /* Vuruş anı: hareketin kaçıncı saniyesinde topa değiliyor */
-const VURUS = { vur: .4, pas: .333, kafa: .3, ucankafa: .24, vole: .3, rovesata: .42, tac: .45, dalL: .36, dalR: .36 };
+const VURUS = { vur: .4, pas: .333, kafa: .3, ucankafa: .24, vole: .3, rovesata: .42, tac: .45, elat: .3, dalAL: .36, dalAR: .36, dalOL: .38, dalOR: .38, dalYL: .4, dalYR: .4, uzanL: .28, uzanR: .28, tutA: .3, tutG: .25, tutY: .34 };
 const ADIM = { yuru: 1.38, kosY: 2.1, kosO: 2.4, kosH: 3.98 }, HIZ = [['dur', .15], ['yuru', 1.3], ['kosY', 2.9], ['kosO', 4.2], ['kosH', 6.8]];
 let cizer = null, model = null, ortak = null, yuz = null;
 
@@ -86,19 +86,23 @@ function forma(renk, sort, corap, i, no, Y) {
     if (bo == 3) re = mix(re, ser, step(.44, yb.y) * step(yb.y, .465));
     diffuseColor.rgb = re;`); }; m.customProgramCacheKey = () => 'futbolcu'; return m;
 }
+const E1 = new T.Vector3(), E2 = new T.Vector3();
 class Oyuncu {
   constructor(sahne, renk, sort, corap, i, no, Y) {
     this.k = clone(model.scene); this.m = []; const sil = []; this.k.traverse(o => { if (!o.isMesh) return; const kf = o.name.startsWith('kafa'); if (kf && o.name !== 'kafa' + Y.kafa) return sil.push(o); this.m.push(o); o.material = kf ? kafaMalzeme(Y) : forma(renk, sort, corap, i, no, Y); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }); for (const o of sil) o.removeFromParent(); this.k.scale.setScalar(.965 + (i * 37 % 11) * .007); sahne.add(this.k);
     this.mx = new T.AnimationMixer(this.k); this.a = {}; this.f = i * .37 % 1; this.s = i * 1.3; this.v = 0; this.tek = null; this.tg = 0; this.tt = 0; this.i = i;
   }
   ey(ad) { let a = this.a[ad]; if (!a) { const c = T.AnimationClip.findByName(model.animations, ad); a = this.a[ad] = this.mx.clipAction(c); a.play(); a.setEffectiveTimeScale(0); } return a; }
-  kur(p, dt, kaleci) {
+  kur(p, dt, kaleci, elde) {
     this.k.position.set(p.x, 0, p.y); this.k.rotation.y = Math.PI / 2 - p.yon; this.v += ((p.v || 0) - this.v) * Math.min(1, dt * 9); const v = this.v, w = {}, z = p.poz; this.s += dt;
     // hıza göre iki komşu hareket karışır, adımlar aynı fazda tutulur
     let i = 0; while (i < 3 && v > HIZ[i + 1][1]) i++; const [a, va] = HIZ[i], [b, vb] = HIZ[i + 1], o = kis((v - va) / (vb - va), 0, 1); w[a] = 1 - o; w[b] = (w[b] || 0) + o; const by = (ADIM[a] || 1.1) * (1 - o) + ADIM[b] * o; this.f = (this.f + dt * v / Math.max(.8, by)) % 1;
-    if (kaleci && w.dur) { w.kaleci = w.dur; w.dur = 0; }
+    // kaleci: hazır duruş, yüzü topa dönük yan adım ve topu göğsünde tutma birbirine yumuşak geçer
+    const yk = (a, b, h) => a + (b - a) * Math.min(1, dt * h); this.kh = yk(this.kh || 0, kaleci && !elde ? 1 : 0, 4); this.ke = yk(this.ke || 0, elde ? 1 : 0, 9);
+    if (this.kh > .01 || this.ke > .01) { const c = Math.cos(p.yon), s = Math.sin(p.yon), lat = Math.abs(c * (p.vy || 0) - s * (p.vx || 0)), on = Math.abs(c * (p.vx || 0) + s * (p.vy || 0)), y = v < 4 ? kis((lat - .25) / .7, 0, 1) * (lat > on * .8 ? 1 : .35) : 0; this.ya = yk(this.ya || 0, y, 9);
+      const k = this.kh * (1 - this.ya) * kis(1.5 - v * .55, 0, 1), q = this.kh * this.ya, e = this.ke * kis(1.6 - v * .6, 0, 1), kl = Math.max(0, 1 - k - q - e); for (const n in w) w[n] *= kl; w.kaleci = k; w.yan = q; w.topElde = e; }
     // tek seferlik hareket: vuruş anı oyunun söylediği ana denk gelir
-    if (z) { let ad = z.tip; if (ad === 'dal') ad = z.yon > 0 ? 'dalR' : 'dalL'; if (ad === 'sevin') ad = v > 2 ? 'sevK' : this.i % 2 ? 'sevin1' : 'sevin2'; if (this.tek !== ad) { if (!(ad.startsWith('sev') && this.tg > .2)) this.tg = Math.min(this.tg, .25); this.tek = ad; } const e = z.t * z.sn; this.tt = Math.max(0, e + (VURUS[ad] != null && z.vt != null ? VURUS[ad] - z.vt : 0)); this.tg = Math.min(1, this.tg + dt / .11); }
+    if (z) { let ad = z.tip; if (ad.startsWith('dal') || ad === 'uzan') ad += z.yon > 0 ? 'R' : 'L'; if (ad === 'sevin') ad = v > 2 ? 'sevK' : this.i % 2 ? 'sevin1' : 'sevin2'; if (this.tek !== ad) { if (!(ad.startsWith('sev') && this.tg > .2)) this.tg = Math.min(this.tg, .25); this.tek = ad; } const e = z.t * z.sn; this.tt = Math.max(0, e + (VURUS[ad] != null && z.vt != null ? VURUS[ad] - z.vt : 0)); this.tg = Math.min(1, this.tg + dt / .11); }
     else if (this.tek) { this.tt += dt; this.tg -= dt / .28; if (this.tg <= 0) { this.tg = 0; this.tek = null; } }
     const g = this.tek ? this.tg * this.tg * (3 - 2 * this.tg) : 0;
     for (const n in this.a) if (!(w[n] > .002) && n !== this.tek) this.a[n].setEffectiveWeight(0);
@@ -106,6 +110,8 @@ class Oyuncu {
     if (g) { const c = this.ey(this.tek), s = c.getClip().duration; c.setEffectiveWeight(g); c.time = this.tek === 'sevK' ? this.f * s * .9999 : Math.min(this.tt, s * .9999); }
     this.mx.update(0);
   }
+  /* iki elin arası: tutulan top burada durur */
+  el() { this.els ||= ['hand_l', 'hand_r'].map(n => this.k.getObjectByName(n)); const a = E1.set(0, .1, 0).applyMatrix4(this.els[0].matrixWorld), b = E2.set(0, .1, 0).applyMatrix4(this.els[1].matrixWorld); return a.add(b).multiplyScalar(.5); }
   at() { this.k.removeFromParent(); this.mx.stopAllAction(); this.mx.uncacheRoot(this.k); for (const m of this.m) { m.material.dispose(); m.skeleton.dispose(); } }
 }
 
@@ -127,9 +133,9 @@ export async function ac(ad) {   // ad: { renk: [ev, konuk], kaleci: [ev, konuk]
     kam.aspect = W / H; const uz = kam.position.distanceTo(v3); kam.fov = kis(2 * Math.atan(gen / kam.aspect / 2 / uz) * 57.3, 8, 62); kam.lookAt(v3); kam.updateProjectionMatrix(); kam.updateMatrixWorld();
     gun.target.position.set(v3.x, 0, v3.z); gun.position.set(v3.x - 26, 58, v3.z + 24); { const k = gun.shadow.camera, b = yk === 'genis' ? gen * .8 : 17; if (Math.abs(k.right - b) > .5) { k.left = -b; k.right = b; k.top = b; k.bottom = -b; k.updateProjectionMatrix(); } }
     // oyuncular
-    for (const o of O.values()) o.k.visible = false; const goster = (p, L) => { const o = oyuncu(p, L); v3.set(p.x, .9, p.y).project(kam); if (Math.abs(v3.x) > 1.25 || v3.y < -1.5 || v3.y > 1.35 || v3.z > 1) return; o.k.visible = true; o.kur(p, dt, L && L.hazir); }; for (const [p, L] of D.L) goster(p, L); if (!D.tek) goster(D.hakem);
+    for (const o of O.values()) o.k.visible = false; const goster = (p, L) => { const o = oyuncu(p, L); if (p === t.el) elO = o; v3.set(p.x, .9, p.y).project(kam); if (Math.abs(v3.x) > 1.25 || v3.y < -1.5 || v3.y > 1.35 || v3.z > 1) return; o.k.visible = true; o.kur(p, dt, L && L.hazir, t.el === p && t.tuttu); }; let elO = null; for (const [p, L] of D.L) goster(p, L); if (!D.tek) goster(D.hakem);
     // top
-    eks.set(t.x, t.z + .145, t.y); if (on) { const dx = eks.x - on.x, dz = eks.z - on.z, d = Math.hypot(dx, dz); if (d > .0005 && d < 4) { v3.set(dz / d, 0, -dx / d); don.setFromAxisAngle(v3, Math.min(d / .145, 1.1)); top.quaternion.premultiply(don); } } (on ||= new T.Vector3()).copy(eks); top.position.copy(eks); top.scale.setScalar(yk === 'genis' ? 1.25 : 1);
+    eks.set(t.x, t.z + .145, t.y); if (elO && t.eg > .01 && elO.k.visible) { elO.k.updateMatrixWorld(true); const q = t.eg * t.eg * (3 - 2 * t.eg); eks.lerp(elO.el(), q); } if (on) { const dx = eks.x - on.x, dz = eks.z - on.z, d = Math.hypot(dx, dz); if (d > .0005 && d < 4) { v3.set(dz / d, 0, -dx / d); don.setFromAxisAngle(v3, Math.min(d / .145, 1.1)); top.quaternion.premultiply(don); } } (on ||= new T.Vector3()).copy(eks); top.position.copy(eks); top.scale.setScalar(yk === 'genis' ? 1.25 : 1);
     // ağ ve seyirci
     const ks = t.x > 52.5 ? 1 : 0; KALE.forEach((k, i) => { const a = i === ks ? D.ag : 0; if (!a && !k.oyn) return; k.oyn = a; const q = k.g.attributes.position, P = q.array; for (let n = 0; n < P.length; n += 3) { const x = k.ilk[n], y = k.ilk[n + 1], z = k.ilk[n + 2], de = Math.abs(x - k.X), b = a * (1 + .3 * Math.sin(sy * 24)) * Math.exp(-(((z - D.agY) / 1.5) ** 2)) * Math.exp(-(((y - 1.1) / 1.1) ** 2)) * kis(de / 1.2, 0, 1); P[n] = x + k.y * b * .95; } q.needsUpdate = true; }); sy += dt;
     if (D.cos) DK.forEach((d, i) => { d.offset.y = Math.abs(Math.sin(sy * 9 + i)) * .012; });

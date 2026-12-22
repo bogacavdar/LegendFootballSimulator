@@ -1,6 +1,7 @@
 'use strict';
 /* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
 const SURUM = [
+  ['0.15.0', '22.12.2026', ['Kaleci baştan yapıldı: yan adım atıyor, topun geldiği yere uçuyor, yakalıyor, çeliyor, topu elinde tutup elle oyuna sokuyor', 'Uzaktan ve çapraz şutlar daha isabetli ve falsolu, çapraz şut uzak köşeyi arıyor, sapma oyuncunun yeteneğine bağlı', 'Direkten ve üst direkten dönen toplar arttı, dönen topu tamamlamak mümkün', 'Taç sayısı yarıya indi, ortadaki pas artık taça gitmiyor']],
   ['0.14.2', '22.12.2026', ['Takımlar devre arasında ve uzatmalarda kale değiştiriyor']],
   ['0.14.1', '22.12.2026', ['Stoper ve bekler de arada adam geçebiliyor, çalımı zayıf oyuncu nadiren başarıyor']],
   ['0.14.0', '22.12.2026', ['Her futbolcu kendi yeteneğine göre karar veriyor: çalımcı adam geçiyor, frikik ustası frikikte tehlikeli, iyi kafacı daha çok kafa golü atıyor', 'Kaleyi gören oyuncu şut çekiyor, boş yere geriye pas azaldı', 'Taç elden atılıyor, topu kullanacak oyuncu her zaman topun başında, frikikte baraj kuruluyor', 'Canlı görünümde gerçekçi yüzler, saç kesimleri ve sakal']],

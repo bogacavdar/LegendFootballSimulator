@@ -124,6 +124,8 @@ Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0,
 | 22.12.2026 | Taç, frikik, korner ve kale vuruşunda topu kullanan oyuncu yerine gelmeden vuruş yapılmaz. Rakip kurallardaki kadar açılır, yakın frikikte baraj kurulur |
 | 22.12.2026 | Yüzler Rocketbox kafalarından gelir. Aynı oyuncu her maçta aynı yüzle çıkar ama yüz gerçek kişiye benzemez |
 | 22.12.2026 | Takımlar her devre başında kale değiştirir, uzatmalarda da |
+| 22.12.2026 | Boğaç: uzaktan ve çapraz şutlar kötü, çok taç oluyor, direkten dönen yok, kaleci yapay. Şutun yeri oyuncunun yeteneğine bağlandı, direk maç başına yaklaşık 1,4 oldu, taç 52'den 28'e indi |
+| 22.12.2026 | Taç sayısı gerçekten (yaklaşık 40) bilerek az tutulur, maç akıcı kalsın |
 | 22.12.2026 | "Resmi değildir" notu şimdilik eklenmez. Satış, reklam ya da mağaza gündeme gelirse isim hakları yayından önce yeniden konuşulur |
 
 ## Çalışma biçimi

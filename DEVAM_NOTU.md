@@ -11,7 +11,7 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Ekransız uzun kariyerler ve telefon genişliğinde tarayıcı denemesi hatasız geçti.
 - Maç sahnesi yenilendi (`oyun/saha.js`): donmalar gitti, isteğe bağlı canlı görünüm eklendi.
 - Çalışırken iş teklifi, milli takım görevi ve basın toplantıları eklendi (`oyun/milli.js`, `oyun/basin.js`, `oyun/gorev_ekran.js`).
-- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.14.2) eklendi.
+- Mutsuz oyuncular (`oyun/dert.js`) ve sürüm numarası (`oyun/surum.js`, şu an 0.15.0) eklendi.
 - 0.12.0: maç sahnesinin yönetmeni `oyun/yonetmen.js` oldu, gol tekrarı ve hakem geldi. Ölçüm: `araclar/sahne_dene.js`. Gerçek eleme grupları `oyun/eleme.js`, üreten `araclar/eleme_verisi.js`.
 - 0.11.0: Astra 0.10.0'a 7,4 verdi (KARARLAR.md). Yardımcı antrenör, yeni merkez ve sade maç ekranı bu yüzden geldi.
 - 0.10.0: gol, para ve itibar dengesi düzeltildi. Tesisler, altyapı, başarımlar ve rekorlar eklendi. Milli sakatlık kulübe yansıyor. Gol ölçümü: `araclar/gol_dene.js`.
@@ -35,7 +35,16 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - Vuruş anı `VURUS` tablosunda; `poz.vt` oyunun beklediği an. İkisi üst üste getirilir.
 - three.js dosya adları değiştirilmez: `three.module.js` içeriden `three.core.js` ister.
 - Yüzler: Rocketbox kafaları gövdeye takılır (`kafa03/07/08/13/20`), dokusu `oyun/uc/kafa.webp`, üreten `araclar/futbolcu3b/kafa_doku.py`. Kafa, ten, saç rengi ve sakal `yuzSec` içinde oyuncunun adından seçilir.
-- Sıradaki fikirler: kalecinin topu tutuşu, gece maçı, yağmur.
+- Sıradaki fikirler: gece maçı, yağmur.
+
+### Şut ve kaleci (0.15.0)
+
+- Motor her şutun kale ağzındaki yerini (`y`) ve yüksekliğini (`z`) kendisi belirler: `sut` içinde `cap` çapraz şut, `sap` sapma, `DR` direk payı. Direkten dönen topun gideceği yer `don`.
+- Taç payı `TAC`; yalnızca çizgiye yakın oynanan pas taça çıkar.
+- Kaleci: `S.uzan` (`oyun/saha.js`) topun yüksekliğine ve uzaklığına göre hareketi seçer (`EL` tablosu: elin uzandığı yer ve topa değdiği an) ve gövdeyi o kadar kaydırır. Klip değişirse yap.py çıktısındaki `TEMAS` satırları `EL` tablosuna yazılır.
+- `top.tuttu`: top kalecinin elinde. Üç boyutta top iki el kemiğinin ortasına çizilir (`top.eg` geçiş ağırlığı).
+- Kaleci kalesinin 46 m yakınındaki topa yüzünü döner ve açıyı kapatır, yan adımla kayar (`p.kal`, `yan` klibi).
+- Elle yazılan hareketler artık duruşlarda durmadan akar (`egim`, yap.py).
 
 ### Kale değişimi (0.14.2)
 

@@ -6,7 +6,7 @@ const TUT = DIL.en ? [['Liverpool', 'istanbul'], ['Manchester United', 'barselon
 /* Sıradaki an: önce tuttuğun takımınki, sonra henüz çevrilmemiş olanlar kolaydan zora */
 function siradakiAn(son) {
   const K = oku(KIRK) || {}, t = tuttugun(), bit = m => K[m.id] && K[m.id].b, L = [...KIR].filter(m => m.id !== son).sort((a, b) => (b.t[0].ad === t) - (a.t[0].ad === t) || !!bit(a) - !!bit(b) || a.zor - b.zor);
-  const o = TUT.find(x => x[0] === t), ilk = o && KIR.find(m => m.id === o[1]); return ilk && ilk.id !== son && !K[ilk.id] ? ilk : L.find(m => !bit(m)) || L[0];
+  const o = TUT.find(x => x[0] === t), ilk = o && KIR.find(m => m.id === o[1]); return ilk && ilk.id !== son && !K[ilk.id] ? ilk : L.find(m => !K[m.id]) || L.find(m => !bit(m)) || L[0];   // oynanmamış an, kaybedilenden önce gelir
 }
 /* Unutulmaz maçı yazılmamış takım: ligde en iyi bitirdiği sezon, o yılın en yakın rakibine karşı */
 async function enIyiYil(t) {

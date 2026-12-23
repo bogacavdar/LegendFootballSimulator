@@ -11,6 +11,7 @@ const DIL = (() => {
   const kur = () => { hazir = 1; for (const [t, e] of DIL_AD) TAM.set(t, e); for (const [t, e] of DIL_EN) if (/\{\d/.test(t)) { const n = [], p = t.split(/\{(\d)\}/), r = p.map((x, i) => i % 2 ? (n.push(x), e.includes(`{${x}o}`) || /^\. \p{Ll}/u.test(p[i + 1]) ? '(\\d+)' : t.includes(`Rakip: {${x - 1}} {${x}}`) ? '(\\d.*?)' : '(.*?)') : kac(x)).join('').replace(/^((?:\(\.\*\?\))+) /, '(?:$1 )?').replace(/ ((?:\(\.\*\?\))+)$/, '(?: $1)?'), l = p.filter((_, i) => !(i % 2)); KAL.push({ r: new RegExp(`^${r}$`, 's'), n, e, a: l.slice().sort((a, b) => b.length - a.length)[0].trim(), u: l.join('').replace(/[^\p{L}]/gu, '').length }); } else TAM.set(t, e);
     KAL.sort((a, b) => b.u - a.u); AD = new RegExp(`(?<![\\p{L}\\d])(${DIL_AD.map(x => x[0]).sort((a, b) => b.length - a.length).map(kac).join('|')})(?![\\p{L}])`, 'gu'); };
   const sira = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'), eksiz = s => s.replace(/^(.+)['’](?:n?[ıiuü]n|y?[ıiuü]|[yn]?[ae]|n?[dt][ae]n?|y?l[ae])$/u, '$1');
+  D.sira = sira;
   const harf = s => s.replace(/[^\p{L}]/gu, '').length;
   const ters = q => { const b = q[0].toLocaleUpperCase('tr'); return (b === q[0] ? q[0].toLocaleLowerCase('tr') : b) + q.slice(1); };
   const bul = q => { for (const x of KAL) if (q.includes(x.a)) { const m = q.match(x.r); if (m) return [x, m]; } return null; };

@@ -262,3 +262,10 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Aynı kulübün iki kaydı varsa `havuz_verisi.py` birleştirir (`duz_`). Roberto Carlos bu yüzden Real Madrid'de yoktu.
 - Kırılma anına kadrosu kaynaktan doğrulanmayan maç eklenmez (1996 Trabzonspor-Fenerbahçe bu yüzden yok). Adları `araclar/an_dene.js` denetler.
 - Kariyerin ilk haftasında yalnızca sponsor sorulur; teklif ve basın sonraki haftalarda gelir.
+- 0.34.0, telefonda kariyer: ilk sekme "Masa" (sıradaki maç, konuşmalar, kulübün durumu). Öteki sekmeler yalnızca kendi içeriğini gösterir, hafta ilerleyince Masa'ya dönülür. Masaüstünde her şey tek sayfadadır.
+- Taktik değişikliğinin karşılığı `yardimci.js` içindeki `degisim` ve `etki` ile ölçülür: değişiklikten önceki ve sonraki dönem karşılaştırılır, on dakika dolmadan sonuç yazılmaz.
+- Sahne yeni yere kesilince eski anlatım cümlesi son olaylara iner. Gösterilmeyen hücumun şutu ana satıra yazılmaz.
+- Yorulan savunma son bölgede boşluk bırakır (`YORS`, `motor.js`). Şut ve gol maçın sonuna doğru azalmamalı.
+- Yardımcı hızlı ilerlemede oyuncuyu küstürmez ve söz vermez; ne sorulduğunu ve ne dediğini yazar. Derbide durma varsayılan açıktır, oyuncu kapatabilir (`KR.drb`).
+- Kupa istatistiği oyuncunun o kupadaki kaydından gelir (`d.kx`), cezası da kupaya aittir.
+- Süren sezon (2026-27) gerçek sonuç sayılmaz.

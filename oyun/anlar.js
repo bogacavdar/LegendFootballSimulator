@@ -56,7 +56,7 @@ const KAPTANLAR = { 'Galatasaray': 'Bülent Korkmaz,Tugay Kerimoğlu,Cüneyt Tan
 const kaptan = t => (KAPTANLAR[t.ad] || '').split(',').map(a => t.ilk.map(i => t.L[i]).find(o => o && o[0] === a)).find(Boolean) || t.ilk.map(i => t.L[i]).filter(Boolean).sort((a, b) => b[3] + b[4] * .5 - a[3] - a[4] * .5)[0];
 function toren(c, devam) {
   const t = c.takimlar[c.sampiyon], k = kaptan(t), lig = c.tip === 'lig', T = lig ? SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(x => x.m))[0] : null, fin = lig ? null : c.tur[c.tur.length - 1].m[0], r = fin && (fin[0] === c.sampiyon ? fin[1] : fin[0]), b1 = c.kar && c.kod !== 'mt' ? forma(t.ad) : [t.renk, '#fff'];
-  const S = SZ.istatistik(c), gk = S.gol.filter(x => x.ti === c.sampiyon)[0]; SES.kur(); SES.cal('kupa', 1);
+  const S = SZ.istatistik(c), gk = S.enGol(c.sampiyon); SES.kur(); SES.cal('kupa', 1);
   kok.innerHTML = `<div class="trn" style="--r:${b1[0]};--r2:${b1[1]}"><canvas></canvas><div class="tri"><p class="tru">${lig ? 'Şampiyon' : 'Kupa bizim'}</p>${KUPA_SVG}<h1>${e(t.ad)}</h1><p class="tra">${e(c.ad)}</p><p>Kaptan <b>${e(k[0])}</b> kupayı kaldırıyor.</p><p class="soluk">${lig ? `${T.o} maçta ${T.p} puan, ${T.g} galibiyet.` : `Finalde ${e(c.takimlar[r].ad)} ${skorYaz(fin[0] === c.sampiyon ? fin[2] : [fin[2][1], fin[2][0]])}${skorEk(fin[2]) ? `, ${skorEk(fin[2])}` : ''}.`}${gk ? ` ${lig ? `Ligde en çok golü ${e(gk.ad)} attı: ${gk.g}.` : `Bu kupada en çok golü ${e(gk.ad)} attı: ${gk.g}.`}` : ''}</p><p class="trk">${t.ilk.map(i => t.L[i] && e(M.soy(t.L[i][0]))).filter(Boolean).join(' · ')}</p><button class="ana" id="trd">Devam et</button></div></div>`;
   scrollTo(0, 0); konfeti($('.trn canvas'), [b1[0], b1[1], '#ffd84d', '#fff']); $('#trd').onclick = devam;
 }
@@ -82,7 +82,7 @@ function vedaKart() { const p = KR.plan; if (!p || p.veda) return; p.veda = 1; c
 
 /* ---------- sezon sonu gazetesi ---------- */
 function manset(s) {
-  const c = KR.c, B = x => x.toLocaleUpperCase('tr'), kup = (KR.gecmis[0].kup || []).filter(x => x[1] === 'Şampiyon').map(x => x[0]), ben = c.takimlar[0], ger = ben.ger, gt = c.takimlar.find(t => t.ger === 1), S = SZ.istatistik(c), gk = S.gol.filter(x => x.ti === 0)[0], T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), P2 = T[1], fark = T[0].p - P2.p; let h, a;
+  const c = KR.c, B = x => x.toLocaleUpperCase('tr'), kup = (KR.gecmis[0].kup || []).filter(x => x[1] === 'Şampiyon').map(x => x[0]), ben = c.takimlar[0], ger = ben.ger, gt = c.takimlar.find(t => t.ger === 1), S = SZ.istatistik(c), gk = S.enGol(0), T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), P2 = T[1], fark = T[0].p - P2.p; let h, a;
   if (KR.kov) { h = 'YÖNETİM KARARINI VERDİ'; a = `${KR.klp} ligi ${s.s}. sırada bitirdi, teknik direktörle yollar ayrıldı.`; }
   else if (s.s === 1 && kup.length > 1) { h = 'TARİHİN EN BÜYÜK SEZONU'; a = `${KR.klp} ligi de ${kup.join(' ve ')} zaferini de aldı.`; }
   else if (s.s === 1 && kup.length) { h = 'ÇİFTE ZAFER'; a = `Lig şampiyonu ${KR.klp}, ${/Kupası$/.test(kup[0]) ? kup[0] + '\'nı' : kup[0] + ' kupasını'} da müzesine götürdü.`; }

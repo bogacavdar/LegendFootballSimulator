@@ -97,7 +97,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     const dt = YENI[S[0].tip]; if (dt && (bas < 3 || S[0].tip === 'korner' || olu && S.length < 10)) bas = 0; const kopuk = olu && bas > 0; if (dt && !bas) { await basla(S); }
     else { olu = false; vuran = null; sh.presYok = false;
       const a = S[bas], v0 = sh.tasiyan(), bag = !kopuk && v0 && v0 !== a.o && v0.t === a.h && a.o && a.o.t === a.h && yk(bas) < 42, R = hedef(a.h, null, a.x, a.y); let uz = 0, n = 0; for (const t of [0, 1]) for (const i in R[t]) { uz += sh.uzaklik(mac.tk[t].L[i], R[t][i].x, R[t][i].y); n++; }
-      const kur = () => { let T = .4; const g = new Set(); for (let j = bas; j < S.length; j++) { const q = S[j]; if (j > bas) T += sure(S, j); if (!q.o || g.has(q.o) || j && S[j - 1].vurus) continue; g.add(q.o); const p = R[q.o.t][q.o.i]; if (!p) continue; const dx = (p.x - q.x) * 1.05, dy = (p.y - q.y) * .68, m = Math.hypot(dx, dy), en = j === bas ? 0 : T * 4.6; if (m > en) { p.x = q.x + (p.x - q.x) * en / m; p.y = q.y + (p.y - q.y) * en / m; } } sh.yerlestir(R); sh.koy(a.x, a.y); sh.tasi(a.o); surus(a.o, a.h, 1, 50, 50); sh.isit(.35); mac.akt = a.o; ui.adim(a); };
+      const kur = () => { ui.yeni && ui.yeni(); let T = .4; const g = new Set(); for (let j = bas; j < S.length; j++) { const q = S[j]; if (j > bas) T += sure(S, j); if (!q.o || g.has(q.o) || j && S[j - 1].vurus) continue; g.add(q.o); const p = R[q.o.t][q.o.i]; if (!p) continue; const dx = (p.x - q.x) * 1.05, dy = (p.y - q.y) * .68, m = Math.hypot(dx, dy), en = j === bas ? 0 : T * 4.6; if (m > en) { p.x = q.x + (p.x - q.x) * en / m; p.y = q.y + (p.y - q.y) * en / m; } } sh.yerlestir(R); sh.koy(a.x, a.y); sh.tasi(a.o); surus(a.o, a.h, 1, 50, 50); sh.isit(.35); mac.akt = a.o; ui.adim(a); };
       if (kopuk || !bag && sh.topUzak(a.x, a.y) > 16 || uz / n > 15) await sh.kes(kur, mac.tk[a.h].renk, mac.dakikaYazi(a.sn) + "'"); else if (bag) await pas(S, bas);
       else if (v0 && v0.t !== a.h && sh.topaUzak(a.o) < 12) await kap(S, bas);
       else { hiz(S, bas, .6); if (!v0) await topla(a.o, a.h); else if (v0 !== a.o) { const m = sh.topaUzak(a.o), tb = kis(m / 14, .25, 1.1); sh.vur(v0, a.x, a.y, tb * 1000, { kim: a.o, ay: .3, gec: .15 }); await bekle(tb + .15); } mac.akt = a.o; ui.adim(a); } }
@@ -121,7 +121,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     barajDiz(R, a); R[a.o.t][a.o.i] = { x: y[2], y: y[3] }; return R; };
   async function basla(S) {
     const a = S[0], o = a.o; let [tx, ty, ox, oy] = yeri(a); if (a.tip === 'serbest' && !sh.ucuyor() && sh.topUzak(tx, ty) < 5) { const qx = topX(), qy = topY(); if (qx > 1 && qx < 99 && qy > 1 && qy < 99) { ox += qx - tx; oy += qy - ty; tx = qx; ty = qy; } } const R = S.diz || duranDiz(a), tac = a.tip === 'tac', m = sh.uzaklik(o, ox, oy); olu = false; sh.presYok = true; mac.akt = null; ui.adim({ sn: a.sn }); gs.sah = 0;
-    const kur = () => { sh.yerlestir(R); sh.koy(tx, ty); };
+    const kur = () => { ui.yeni && ui.yeni(); sh.yerlestir(R); sh.koy(tx, ty); };
     if (m > 17 || sh.topUzak(tx, ty) > 26 || a.tip === 'kale' && m > 5) await sh.kes(kur, mac.tk[a.h].renk, mac.dakikaYazi(a.sn) + "'");
     else {
       sh.hedefle(R, [[o, ox, oy, m / 8 + .3]]); const tm = sh.topUzak(tx, ty); await sh.bekleK(() => sh.uzaklik(o, ox, oy) < 11, 1500);
@@ -142,7 +142,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   /* Önemsiz bölüm: saat hızlı akar ama top ayaktan ayağa gerçek hızda dolaşır. Top takımlar arasında ancak kapılarak el değiştirir */
   async function gecis(h) {
     const S = h.adim, a = S[S.length - 1], b = S[0], DT = .32; mac.akt = null; sh.konuk = [b.o];
-    if (olu) { if (YENI[b.tip]) await basla(S); else { olu = false; if (!sh.tasiyan() && !sh.ucuyor() && (topX() < 0 || topX() > 100 || topY() < 0 || topY() > 100)) await sh.kes(() => { sh.yerlestir(hedef(b.h, null, b.x, b.y)); sh.koy(b.x, b.y); sh.tasi(b.o); }, mac.tk[b.h].renk, mac.dakikaYazi(b.sn) + "'"); } }
+    if (olu) { if (YENI[b.tip]) await basla(S); else { olu = false; if (!sh.tasiyan() && !sh.ucuyor() && (topX() < 0 || topX() > 100 || topY() < 0 || topY() > 100)) await sh.kes(() => { ui.yeni && ui.yeni(); sh.yerlestir(hedef(b.h, null, b.x, b.y)); sh.koy(b.x, b.y); sh.tasi(b.o); }, mac.tk[b.h].renk, mac.dakikaYazi(b.sn) + "'"); } }
     ui.adim({ sn: a.sn }); if (sh.ucuyor()) { const k = sh.top.kim; sh.hedefle(hedef(k ? k.t : h.t, null, kis(sh.top.hx / 1.05, 8, 92), kis(sh.top.hy / .68, 6, 94)), k ? [[mac.tk[k.t].L[k.i], sh.top.hx / 1.05, sh.top.hy / .68, .6]] : []); gs.yas = 0; return bekle(DT); }
     let v = vuran || sh.tasiyan(); const duruk = !!vuran, elde = sh.top.mod === 'el';
     if (!v) { let e = null, m = 1e9; for (const t of [0, 1]) for (const [o] of mac.sahadakiler(mac.tk[t])) { const d = sh.topaUzak(o); if (d < m) { m = d; e = o; } } sh.presYok = false; if (e) { sh.sur(e, topX(), topY(), 7.6); await sh.bekleK(() => { sh.sur(e, topX(), topY(), 7.6); return sh.topaUzak(e) < 1.3; }, 2500); sh.tasi(e); gs = { yas: 0, sur: R_(.4, 1), sah: 0 }; } return; }

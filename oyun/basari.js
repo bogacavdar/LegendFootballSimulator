@@ -12,7 +12,7 @@ const B = [
   ['uefa', 'Avrupa\'da bir gece', 'UEFA Kupası ya da Avrupa Ligi\'ni kazan', x => kupa(x, 'uefa')],
   ['cl', 'Avrupa\'nın zirvesi', 'Şampiyonlar Ligi\'ni kazan', x => kupa(x, 'cl')],
   ['uclu', 'Üçlü zafer', 'Aynı sezon lig, yerel kupa ve Şampiyonlar Ligi', x => samp(x) && kupa(x, 'yk') && kupa(x, 'cl')],
-  ['tarih', 'Tarihi değiştirdin', 'Gerçekte ilk üçe giremeyen takımı şampiyon yap', x => samp(x) && (x.s.ger > 3 || !x.s.ger)],
+  ['tarih', 'Tarihi değiştirdin', 'Gerçekte ilk üçe giremeyen takımı şampiyon yap', x => samp(x) && x.s.y < globalThis.KARIYER.SON && (x.s.ger > 3 || !x.s.ger)],
   ['dev', 'Dev avcısı', 'Ligin 6. ya da daha zayıf kadrosuyla şampiyon ol', x => samp(x) && x.s.bek >= 6],
   ['anadolu', 'Anadolu ihtilali', 'Dört büyükler dışında bir takımla Türkiye şampiyonu ol', x => samp(x) && x.s.l === 'TR' && !ucBuyuk.has(x.s.klp)],
   ['trcl', 'Bir Türk masalı', 'Bir Türk takımıyla Şampiyonlar Ligi\'ni kazan', x => kupa(x, 'cl') && x.K.l === 'TR'],

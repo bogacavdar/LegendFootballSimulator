@@ -134,7 +134,7 @@ Hepsi 0.32.0 ile yapıldı. Ölçüm: Galatasaray 1999'un maç başına şutu 31
 - [x] Hayal kadrosunda "Boşları doldur" en iyileri önce koysun
 - [x] Düşük teklifte ana düğme "Reddet" olsun
 - [x] Günün maçında penaltı sonucu, "Kupası kupasını", güç yuvarlaması, ondalık virgülü, "aynı ligdesiniz", 44 piksel satır, İngilizce para yazımı
-- [ ] Sayaç ve "Bu maçı sevdin mi?" (dış hizmet gerekir, önce Boğaç'a sorulur)
+- [ ] Sayaç ve "Bu maçı sevdin mi?" (dış hizmet gerekir; Boğaç 23.12.2026: "şimdilik kalsın", yeniden önerme)
 
 ### Aşama 2: ilk on dakika
 - [x] "Hangi takımı tutuyorsun?" ve o takımın unutulmaz maçı
@@ -162,4 +162,4 @@ Hepsi 0.32.0 ile yapıldı. Ölçüm: Galatasaray 1999'un maç başına şutu 31
 - [x] Tek satırlık sonuç metni
 - [x] Kariyer vedası kartı
 
-0.33.0 ile yapıldı. Açık kalan: sayaç ve "Bu maçı sevdin mi?" (Boğaç'ın onayı gerekir), 1996 Trabzonspor-Fenerbahçe anı (kadro doğrulanamadı).
+0.33.0 ile yapıldı. Açık kalan: sayaç ve "Bu maçı sevdin mi?" (Boğaç: "şimdilik kalsın"), 1996 Trabzonspor-Fenerbahçe anı (kadro doğrulanamadı).

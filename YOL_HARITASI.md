@@ -53,14 +53,14 @@ Raporun açık bıraktığı beş konuda raporun önerisi uygulanıyor: ses 3. a
 - [x] İlk üç dakikada yol gösterme (R)
 - [x] Telefona kurulsun, internetsiz açılsın, maçta ekran kararmasın (R)
 - [x] Günün kadrosu ve kadro kodu (R)
-- [ ] İngilizce (R)
+- [ ] İngilizce (R), 0.27.0
 
 ## 6. Kariyer bitmesin
-- [ ] 2026 sonrası kurgu sezonlar (R)
-- [ ] Küme düşünce takımda kalma (R)
-- [ ] Hoca profili (R)
-- [ ] Rakip hocaların kişiliği (R)
-- [ ] Tek maçta Maradona ile Messi aynı takımda (R)
+- [x] 2026 sonrası kurgu sezonlar (R)
+- [x] Küme düşünce takımda kalma (R)
+- [x] Hoca profili (R)
+- [x] Rakip hocaların kişiliği (R)
+- [x] Tek maçta Maradona ile Messi aynı takımda (R)
 
 ## Yöntem
 Her aşama ayrı sürüm olarak yüklenir. Denge maddeleri ölçülmeden bitti sayılmaz. Ölçütler: Galatasaray 1999-2000 kendi haline bırakılınca 75-95 gol, ev sahibi %45-50, küçük takımın en iyi iki planı farklı ve arada en çok 3 puan, Eskişehirspor'un Real Madrid'i yenmesi en çok %1.

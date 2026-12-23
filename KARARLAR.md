@@ -234,3 +234,6 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Bir futbolcu bir sezonda tek kulüptedir: en çok maç yaptığı kulüp (`havuz_verisi.py`, `YER`). Golcünün puanı gerçek lig golüne göre yükselir (`araclar/performans.py`), elle puanlananlara dokunulmaz.
 - Kiralık: en çok 3 oyuncu, maaşın yarısı, takım gücünden en çok 1 fazlası. Genç oyuncu kirada gelişir. "Gerçek on bir" düğmesi yalnızca en az 9 oyuncunun maç sayısı bilinen takımda çıkar.
 - Kırılma anlarında takımın inancı ayrı bir katsayıdır; mucize maçlar nadir kalır (Camp Nou %1, İstanbul %13, Kopenhag %28). Gerçekte de nadirdi, ama imkânsız olmasın.
+- 2026'dan sonrası kurgudur ve öyle yazar. Dünya kariyerin tohumundan üretilir, kayda yalnızca tohum yazılır.
+- Küme düşen hoca güven varsa kalır. Maradona ile Messi'yi aynı takımda oynatmak yalnızca tek maçtaki hayal kadrosundadır.
+- Rakip hocanın huyu, takımı rakibinden 8 puandan fazla güçlüyse etki etmez; Eskişehirspor'un Real Madrid'i yenmesi böylece %1'in altında kalır.

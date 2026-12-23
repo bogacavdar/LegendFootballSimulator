@@ -45,7 +45,7 @@ function adaylar(K) {
 function goreve(K, u, H) { K.mt = { u, q: kod(u), bas: K.y, guven: 60, as: 'bos', tr: null, c: null, H: [], sec: [], el: 0, mor: [] }; K.mtT = null; sezonAc(K, H); KY.haber(K, `${u} Milli Takımı'nın da başına geçtin.`); }
 /* Yeni sezon: kadro havuzu yenilenir, bu yaz turnuva varsa yarış başlar */
 function sezonAc(K, H) {
-  const m = K.mt, T = K.y + 1, eski = m.el ? m.sec.map(i => m.H[i][0] + m.H[i][2]) : []; m.c = null; m.mor = []; m.tr = turnuva(m.u, T); m.H = havuzYil(H, T).slice(0, 70); if (!yeter(m.H)) { KY.haber(K, `${m.u} Milli Takımı dağıldı, görevin sona erdi.`); K.mt = null; return; }
+  const m = K.mt, T = K.y + 1, eski = m.el ? m.sec.map(i => m.H[i][0] + m.H[i][2]) : []; m.c = null; m.mor = []; m.tr = turnuva(m.u, T); m.H = havuzYil(H, T).slice(0, 70); if (!yeter(m.H)) { KY.haber(K, T > 2026 ? `${m.u} Milli Takımı ile sözleşmen bitti, görevin sona erdi.` : `${m.u} Milli Takımı dağıldı, görevin sona erdi.`); K.mt = null; return; }
   const e = m.H.map((r, i) => eski.includes(r[0] + r[2]) ? i : -1).filter(i => i >= 0); m.el = e.length > 10 ? m.el : 0; m.sec = oto(m.H, m.el ? e : []); m.as = !m.tr ? 'bos' : dogrudan(m.u, m.tr) ? 'hazir' : 'eleme';
   if (m.as === 'eleme' && ((g.ELEME || {})[m.tr.s] || { d: [] }).d.includes(m.u)) { m.as = 'hazir'; KY.haber(K, `${m.u}, ${m.tr.ad} turnuvasına eleme oynamadan katılıyor.`); }
 }

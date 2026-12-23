@@ -82,7 +82,7 @@ function kadro(c, ti, ev) {
   let diz = t.diz, ilk; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
   if (t.insan == null) { const o = M.otoDiz(yor); diz = o.diz; ilk = o.ilk; }
   else { ilk = t.ilk.map(i => id.indexOf(i)); const S = M.DIZ[diz]; ilk.forEach((i, k) => { if (i >= 0) return; let e = -1, v = -1; yor.forEach((o, j) => { if (ilk.includes(j)) return; const p = o.ov * M.uyum(S[k].m, o); if (p > v) { v = p; e = j; } }); ilk[k] = e; }); }
-  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, mark: -1, tz: t.insan == null ? null : t.tz };
+  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz };
 }
 /* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil) */
 function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K[a]; }

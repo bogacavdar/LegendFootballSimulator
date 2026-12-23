@@ -19,6 +19,7 @@ function tehlike(b, a) {
 function rapor(A, B, bil) {
   const a = saha(A), b = saha(B), S = [], f = M.guc(A.oyuncular, A.ilk, A.diz) - M.guc(B.oyuncular, B.ilk, B.diz), say = f => bil.form.filter(x => x === f).length;
   if (bil && bil.form.length > 2) { const g = say('G'), m = say('M'), n = bil.form.length; S.push({ m: `Ligde ${bil.sira}. sıradalar. Son ${n} maçta ${g ? g + ' galibiyet' : 'galibiyetleri yok'}${m ? `, ${m} yenilgi` : g ? ', yenilgileri yok' : ''}.${bil.gol ? ` En golcüleri ${bil.gol.ad}, ${bil.gol.g} gol.` : ''}` }); }
+  if (B.huy && B.huy !== 'denge' && globalThis.KARIYER) { const h = KARIYER.HUY[B.huy]; S.push({ m: `Hocaları ${h[0]}. ${h[1]}` }); }
   const th = tehlike(b, a); if (th) { const i = (B.oyuncular || B.L).indexOf(th.o); S.push({ m: th.m + (th.fark >= 5 && A.mark !== i ? ' Yanından adam ayırmayalım, ötekilere biraz boşluk kalır.' : ''), ...(th.fark >= 5 && A.mark !== i ? { ad: 'Yakından tut', yap: T => { T.mark = i; } } : {}) }); }
   if (A.tz && A.tz.s === M.imza(A) && A.tz.n >= 4) { const A2 = A.anlayis > 0 ? [{ anlayis: 0, pres: 2 }, 'Dengeli oyna, presi artır'] : A.anlayis < 0 ? [{ anlayis: 0, pas: 0, pres: 2 }, 'Kısa pas, yüksek pres'] : [{ anlayis: A.anlayis, pas: A.pas === 1 ? 0 : 1, pres: A.pres === 2 ? 1 : 2, yon: 0, terc: 0 }, 'Oyunu değiştir'];
     S.push({ m: `${A.tz.n} maçtır aynı oyunu oynuyoruz. ${A.tz.n > 4 ? 'Rakipler ezberledi, hazırlıklı geliyorlar.' : 'Bir maç daha oynarsak rakipler ezberleyecek.'}`, ad: A2[1], yap: T => Object.assign(T, A2[0]) }); }

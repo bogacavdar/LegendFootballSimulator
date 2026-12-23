@@ -103,7 +103,7 @@ class Mac {
   takim(T, n) {
     const L = T.oyuncular.map((o, i) => ({ ...o, i, t: n, kond: o.kond0 ?? 100, mor: kis((o.mor0 ?? 55) + this.n() * 5, o.mor0 == null ? 40 : 15, o.mor0 == null ? 70 : 92), form: kis(this.n() * .028, -.07, .07), not: 6.4, gol: 0, asist: 0, sari: 0, kirmizi: false, sakat: false, sahada: false, cikti: false, girdi: null, dk: 0 }));
     const o = T.diz && T.ilk ? T : otoDiz(L);
-    const R = { ad: T.ad, renk: T.renk, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yon: T.yon ?? 0, terc: T.terc ?? 0, mark: T.mark ?? -1, ezb: 0, tz: T.tz || null, yor: 0, yz: T.yz !== false, deg: 0, gol: 0,
+    const R = { ad: T.ad, renk: T.renk, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yon: T.yon ?? 0, terc: T.terc ?? 0, mark: T.mark ?? -1, ezb: 0, tz: T.tz || null, yor: 0, yz: T.yz !== false, huy: T.huy || '', deg: 0, gol: 0,
       ist: { sut: 0, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 }, tac: { h: [0, 0, 0], s: [0, 0, 0], o: [0, 0], ob: {}, a: [0, 0], m: [0, 0, 0], mi: -1 } };
     R.ilk.forEach(i => { if (i >= 0) L[i].sahada = true; }); this.kimyaKur(R); R.guc = guc(L, R.ilk, R.diz); this.yorul(R);
     return R;
@@ -153,6 +153,8 @@ class Mac {
   }
   yapayZeka(T, dk) {
     const n = T === this.tk[0] ? 0 : 1, R = this.tk[1 - n], o_ = this.ilkMac ? this.onde() : -1, f0 = T.gol - R.gol + (this.ilkMac ? this.ilkMac[n] - this.ilkMac[1 - n] : 0), f = f0 || (o_ < 0 ? 0 : o_ === n ? 1 : -1);
+    // hocanın huyu: inatçı planını bozmaz, kumarbaz gerideyken erken yüklenir, temkinli öne geçince kapanır. Kendinden çok zayıf takıma karşı huy konuşmaz, güç konuşur
+    const hu = T.guc - R.guc > 8 ? '' : T.huy; if (hu === 'inat') return this.yorgunDegis(T, dk); if (hu === 'kumar' && f < 0 && dk >= 35) { T.anlayis = 2; return this.yorgunDegis(T, dk); } if (hu === 'temkin' && f > 0) { T.anlayis = -1; return this.yorgunDegis(T, dk); }
     if (dk >= 55) T.anlayis = f < 0 ? (dk > 78 ? 2 : 1) : f > 0 && dk > 75 ? -1 : f > 1 ? -1 : R.guc - T.guc > 7 ? -1 : 0;
     if (dk > 80 && f < 0) T.pas = 2; this.yorgunDegis(T, dk);
   }

@@ -41,6 +41,9 @@ Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjanti
 - **Lig:** gerçek bir sezonun takımlarıyla ya da seçilmiş kadrolarla.
 - **Tek maç:** gerçek milli takım kadroları ya da kendi takımın.
 
+### Hayal kadrosu (tek maç)
+Her futbolcu en iyi yılıyla gelir, bütün dönemler karışır. Yalnızca tek maçtadır, kariyere karışmaz (`oyun/hayal.js`, veri `oyun/yildiz.js`, üreten `araclar/yildiz_verisi.js`).
+
 ### Takım kurma (tek maç, kupa, lig)
 
 Kulüp ya da milli takım seçilir, sonra iki yol vardır:
@@ -132,6 +135,15 @@ Geleceğin yıldızını, hemen oynayacak birini ya da ucuz fırsatı arar. Tahm
 ### Taraftar
 Ruh hali sonuçlara, yıldız alım satımına ve bilet fiyatına göre değişir. Doluluğu, iç saha moralini ve yönetimin güvenini etkiler. Genel hava ile son maça tepki ayrı gösterilir: derbi, farklı skor ve kupa vedası tepkiyi belirler.
 
+### Kurgu yıllar
+2025-26'dan sonra gerçek veri yoktur. `oyun/kurgu.js` kariyerin tohumundan 2035'e kadar aynı sonucu veren bir dünya üretir: yaşlanma, bırakma, gençler, transferler, düşme ve çıkma. Ekranda her yerde "kurgu" yazar. Dünyanın gücü 2025 dağılımına sabitlenir, kulüpler son on yıldaki ağırlığını korur. Yazın yönetim kadronun gücünü koruyacak bir liste önerir.
+
+### Küme düşmek
+Yönetimin güveni en az 30 ya da taraftarınki en az 60 ise takımda kalabilirsin. Alt ligin verisi varsa orada oynanır, yoksa sezon tek ekranda geçer: "Hemen dönelim" ya da "Gençlerle yeniden kur". İlk üç yükselir.
+
+### Hoca profili ve rakip hocalar
+`oyun/hoca.js` kariyerin özetidir, oyunu etkilemez. Rakip hocaların huyu (denge, hücum, inat, kumar, temkin) kulüp ve yıla göre sabittir, yardımcı maçtan önce söyler. Kendinden çok zayıf rakibe karşı huy etki etmez.
+
 ### Yönetim
 Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da takım küme düşerse görevden alınırsın ve başka kulüplerden teklif gelir. İtibar, gelecek teklifleri ve oyuncuların isteğini belirler.
 
@@ -151,6 +163,8 @@ Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da
 | `oyun/yonetmen.js` | Maç sahnesinin akışı |
 | `oyun/eleme.js` | Gerçek eleme grupları (üretilen dosya) |
 | `oyun/kariyer.js` | Kariyer kuralları, ekrandan bağımsız |
+| `oyun/kurgu.js` | 2026-2035 kurgu dünyası, ekrandan bağımsız |
+| `oyun/hayal.js`, `hoca.js` | Hayal kadrosu, hoca profili |
 | `oyun/kariyer_ekran.js` | Kariyer ekranları |
 | `oyun/kupa.js` | Kupa ve lig ekranları, ortak merkez ekranı, kayıt |
 | `oyun/secme.js` | Ana ekran ve kadro seçme |

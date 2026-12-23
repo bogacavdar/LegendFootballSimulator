@@ -49,7 +49,9 @@ function yerlestir(L, idx, diz) {
 const guc = (L, ilk, diz) => { let t = 0; ilk.forEach((i, k) => { if (i >= 0) t += L[i].ov * uyum(DIZ[diz][k].m, L[i]); }); return t / 11; };
 function otoDiz(L) { let e = null; for (const d in DIZ) { const r = yerlestir(L, L.map((_, i) => i), d), v = guc(L, r, d) + (d === '4-4-2' ? .25 : d[0] === '4' ? .15 : 0); if (!e || v > e.v) e = { diz: d, ilk: r, v }; } return e; }
 /* Sahada yazılan ad: soyadı, "van", "de" gibi eklerle birlikte */
-const soy = ad => { const w = ad.split(' '); let n = w.length - 1; if (n > 0 && /^(jr\.?|junior|júnior|ii|iii)$/i.test(w[n])) n--; while (n > 1 && /^(van|der|den|de|da|do|dos|di|del|della|el|al|von|le|la|ter|ten|mac|bin)$/i.test(w[n - 1])) n--; return n > 0 ? w.slice(n).join(' ') : ad; };
+/* Türkiye'de ilk adıyla ya da lakabıyla bilinenler */
+const TANIN = new Map(('Nihat Kahveci;Emre Belözoğlu;Tugay Kerimoğlu;Okan Buruk;Rüştü Reçber;Rıdvan Dilmen;Oğuz Çetin;Sergen Yalçın;Tanju Çolak;Arda Turan;Arda Güler;Bülent Korkmaz;Alpay Özalan;Fatih Akyel;Ergün Penbe;Abdullah Ercan;Tayfur Havutçu;Arif Erdem;Suat Kaya;Volkan Demirel;Selçuk İnan;Burak Yılmaz;Semih Şentürk;Tuncay Şanlı;Servet Çetin;Gökhan Gönül;Gökhan Zan;Caner Erkin;Sabri Sarıoğlu;Hamit Altıntop;Halil Altıntop;Umut Bulut;Olcay Şahan;Uğurcan Çakır;Cengiz Ünder;Orkun Kökçü;Feyyaz Uçar;Metin Tekin;Ali Gültiken;Rıza Çalımbay;Hami Mandıralı;Ogün Temizkanoğlu;Ünal Karaman;Orhan Çıkırıkçı;Aykut Kocaman;Ertuğrul Sağlam;Selçuk Yula;Cüneyt Tanman;Erdal Keser;Engin Verel;Cemil Turan;Fatih Terim;Raşit Çetiner;Şenol Güneş;Turgay Semercioğlu;Kerem Aktürkoğlu;Yunus Akgün;Abdülkerim Bardakçı;Ferdi Kadıoğlu;Ozan Tufan;Cenk Tosun;Salih Uçan;Semih Kılıçsoy;Oğuzhan Özyakup;Ümit Karan;Necati Ateş;Ayhan Akman;Gökdeniz Karadeniz;Tümer Metin;Uğur Boral;İlhan Mansız;Yıldıray Baştürk'.split(';').map(a => [a, a.split(' ')[0]])).concat([['Barış Alper Yılmaz', 'Barış Alper'], ['İrfan Kahveci', 'İrfan Can'], ['İrfan Can Kahveci', 'İrfan Can'], ['Alexsandro de Souza', 'Alex'], ['Hakan Şükür', 'Hakan Şükür'], ['Hasan Şaş', 'Hasan Şaş'], ['Roberto Carlos', 'Roberto Carlos'], ['Gilberto Silva', 'Gilberto Silva'], ['Bebeto', 'Bebeto']]));
+const soy = ad => TANIN.get(ad) || soyad(ad), soyad = ad => { const w = ad.split(' '); let n = w.length - 1; if (n > 0 && /^(jr\.?|junior|júnior|ii|iii)$/i.test(w[n])) n--; while (n > 1 && /^(van|der|den|de|da|do|dos|di|del|della|el|al|von|le|la|ter|ten|mac|bin)$/i.test(w[n - 1])) n--; return n > 0 ? w.slice(n).join(' ') : ad; };
 /* Ustalıklar. Beş ayrı beceri altı özellikten çıkar: c çalım, f frikik, k kafa, u uzaktan şut, g oyun görüşü. Kişiye göre küçük, hep aynı kalan bir sapma eklenir.
    Dünyaca bilinen ustaların derecesi (1-3) ayrıca yazılıdır; veri bunu tek başına gösteremez. */
 const USTA = {
@@ -62,7 +64,7 @@ function ustalik(a) {
   const [h, s, p, t, d, f] = a[5], ad = a[0]; let q = 7; for (let i = 0; i < ad.length; i++) q = q * 31 + ad.charCodeAt(i) | 0; const r = n => ((q >>> n * 5 & 31) / 31 - .5) * 2, us = k => EK[k][UD[k].get(ad) || 0] * (a[4] < 60 ? .3 : a[4] < 75 ? .7 : 1);
   return { c: t * .72 + h * .28 + r(0) * 3 + us('c'), f: p * .45 + t * .25 + s * .3 - 6 + r(1) * 7 + us('f'), k: f * .62 + Math.max(s, d) * .3 + (KROL[a[2][0]] || 0) + r(2) * 5 + us('k'), u: s * .7 + p * .3 + r(3) * 5 + us('f') * .25, g: p * .65 + t * .35 };
 }
-function oyuncu(a) { const w = a[0].split(' '); return { ad: a[0], kisa: a[0].length <= 15 ? a[0] : w[w.length - 1].length < 4 && w.length > 1 ? w.slice(-2).join(' ') : w[w.length - 1], no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], yl: a[9], yt: a[5] ? ustalik(a) : null }; }
+function oyuncu(a) { const w = a[0].split(' '); return { ad: a[0], kisa: a[0].length <= 15 ? a[0] : TANIN.has(a[0]) ? TANIN.get(a[0]) : w[w.length - 1].length < 4 && w.length > 1 ? w.slice(-2).join(' ') : w[w.length - 1], no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], yl: a[9], yt: a[5] ? ustalik(a) : null }; }
 
 /* Türkçe ekler: ek('Hagi','de') -> Hagi'de */
 function ek(ad, t) {
@@ -132,13 +134,16 @@ class Mac {
         if (o.kond < 50 && m !== 'KL' && this.r() < .0016 + (50 - o.kond) * .00016) this.sakatla(o, 'yorgunluk');
       }
     }
-    const dk = Math.floor(this.sn / 60); for (const T of this.tk) if (T.yz) this.yapayZeka(T, dk);
+    const dk = Math.floor(this.sn / 60); for (const T of this.tk) if (T.yz) this.yapayZeka(T, dk); else if (T.oto) this.yorgunDegis(T, dk);
   }
   yapayZeka(T, dk) {
     const n = T === this.tk[0] ? 0 : 1, R = this.tk[1 - n], o_ = this.ilkMac ? this.onde() : -1, f0 = T.gol - R.gol + (this.ilkMac ? this.ilkMac[n] - this.ilkMac[1 - n] : 0), f = f0 || (o_ < 0 ? 0 : o_ === n ? 1 : -1);
-    for (const [o] of this.sahadakiler(T)) if (o.sakat) this.yzDegistir(T, o);
     if (dk >= 55) T.anlayis = f < 0 ? (dk > 78 ? 2 : 1) : f > 0 && dk > 75 ? -1 : f > 1 ? -1 : R.guc - T.guc > 7 ? -1 : 0;
-    if (dk > 80 && f < 0) T.pas = 2;
+    if (dk > 80 && f < 0) T.pas = 2; this.yorgunDegis(T, dk);
+  }
+  /* Sakatların ve yorulanların yerine taze oyuncu. T.oto: oyuncu sonuca gitti, değişiklikleri yardımcısı yapıyor, taktiğe dokunmaz */
+  yorgunDegis(T, dk) {
+    for (const [o] of this.sahadakiler(T)) if (o.sakat) this.yzDegistir(T, o);
     if (dk < 56 || T.deg >= this.hak || dk % 4) return;
     let e = null, v = 0;
     for (const [o, k] of this.sahadakiler(T)) if (k > 0) { const a = (72 - o.kond) + (6.2 - o.not) * 9 + (o.sari ? 5 : 0); if (a > v) { v = a; e = o; } }
@@ -178,8 +183,9 @@ class Mac {
     }
     const a = top / 11; return a > 5 ? 'Soyunma odası ayağa kalktı. Oyuncular sahaya koşarak çıkıyor.' : a > 1.5 ? 'Sözlerin karşılık buldu, takım toparlandı.' : a > -1.5 ? 'Oyuncular dinledi ama pek bir şey değişmedi.' : 'Konuşma ters tepti. Bazı oyuncular başını öne eğdi.';
   }
-  sakatla(o, neden) { if (o.sakat) return; o.sakat = true; o.kond = Math.min(o.kond, 35); o.mor -= 10; this.ekSn += 50; this.yeniSakat = o; this.kayit('sakat', o, neden === 'yorgunluk' ? `${o.ad} adalesini tutuyor, devam etmekte zorlanıyor.` : `${o.ad} yerde kaldı, sakatlandı.`); }
-  puan(o, d) { o.not = kis(o.not + d, 3, 10); }
+  sakatla(o, neden) { if (o.sakat) return; o.sakat = true; o.sakSn = this.sn; o.kond = Math.min(o.kond, 35); o.mor -= 10; this.ekSn += 50; this.yeniSakat = o; this.kayit('sakat', o, neden === 'yorgunluk' ? `${o.ad} adalesini tutuyor, devam etmekte zorlanıyor.` : `${o.ad} yerde kaldı, sakatlandı.`); }
+  /* 7,5'ten sonra yükselmek zorlaşır; 10 ancak efsane bir maçta görülür */
+  puan(o, d) { o.not = kis(o.not + (d > 0 && o.not > 7.5 ? d * (10 - o.not) / 2.5 : d), 3, 10); }
   mor(T, d, o, oz) { for (const [a] of this.sahadakiler(T)) a.mor = kis(a.mor + (a === o ? oz : d), 8, 97); }
 
   /* ---- bir sonraki parça: bir hücum ya da devre sonu ---- */
@@ -346,6 +352,6 @@ class Mac {
 }
 /* Ekransız hızlı maç */
 function hizli(ev, dep, ay) { const m = new Mac(ev, dep, ay); let k = 0; while (!m.bitti && k++ < 5000) m.ilerle(); return m; }
-const D = { ustalik, SAV, SUT, soy, DIZ, UY, uyum, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
+const D = { ustalik, SAV, SUT, soy, soyad, DIZ, UY, uyum, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
 if (typeof module !== 'undefined') module.exports = D; else g.MOTOR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

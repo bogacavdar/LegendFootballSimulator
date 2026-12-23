@@ -97,6 +97,13 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - Sahne: oyun durunca `yonetmen.js` içindeki `basla` topu kullanacak oyuncuyu yerine götürür. Önemsiz bölümde pası `pasSec` seçer.
 - Ölçüm: `karar_dene.js` (geri pas, şut), `usta_dene.js` (tek tek oyuncular), `sahne_dene.js` (sahipsiz vuruş, taç).
 
+### Tuzaklar (0.21.0)
+
+- `TANIN` (`motor.js`): ilk adıyla ya da lakabıyla bilinen oyuncular. Yeni isim oraya eklenir, `soy()` onu döner; `soyad()` her zaman soyadı verir.
+- `T.oto`: oyuncu "Sonuca git" dedi, değişiklikleri `yorgunDegis` yapar, taktiğe dokunmaz.
+- `durak()` (`kupa.js`): haftaları ilerletmeyi durduran sebep, yazısı ve gidilecek yer.
+- Paylaşım resmi `oyun/paylas.jpg`: açılış ekranının 1200x630 görüntüsü.
+
 ## Bilinen sınırlar
 
 - Büyük kulüple oynamak kolay, küçük kulüple zor.

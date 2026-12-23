@@ -213,3 +213,11 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 | Derbi galibiyeti önceki farklı galibiyetin tepkisini değiştirmiyor (doğrulandı) | Aday |
 | Topla oynama yüzdesi sekmede bir puan geriden geliyor (doğrulandı) | Aday |
 | Hızlı sonuçta sakat oyuncu oyunda bırakılıyor, metin bunu menajere yazıyor | Aday |
+
+## 23.12.2026: yol haritası kabul edildi
+
+- Bekletme kalktı. Oyuncu raporu ile Astra bulguları birleşti: [YOL_HARITASI.md](YOL_HARITASI.md). Altı aşama ara onay beklenmeden sırayla yapılır, her aşama ayrı sürüm olarak yüklenir.
+- Raporun beş açık sorusunda raporun önerisi uygulanır (YOL_HARITASI.md başında).
+- Sesler ElevenLabs ile üretilir (Boğaç onayladı). Anahtar bu depoya hiçbir zaman girmez, yalnızca üretilmiş ses dosyaları girer.
+- 0.21.0: üç kariyer yan yana durur (`lfs-kar`, `lfs-kar-2`, `lfs-kar-3`; açık olan `lfs-yuva`). Kariyer dosyası `{ lfs: 1, surum, kar, bas }` biçimindedir.
+- Gösterimde ev sahibi hep önce yazılır (`evO`), motorda oyuncunun takımı hep sıfırdır.

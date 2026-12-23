@@ -1540,8 +1540,8 @@ Yedek defans	Reserve defender
 Yedek orta saha	Reserve midfielder
 Yedek kanat	Reserve winger
 Yedek forvet	Reserve forward
-UÇM	IN
-ÇIK	OUT
+UÇM	DIV
+ÇIK	RUS
 Açılış ekranı	Title screen
 Ne oynamak istersin?	What do you want to play?
 Tek maç: kadronu seç	Single match: pick your squad
@@ -2512,3 +2512,56 @@ Yardımcın en çok üç öğüt veriyor ve öğütleri birbiriyle çelişmiyor.
 Hızlı ilerlerken teklif gelirse, önemli bir oyuncun sakatlanırsa ya da verdiğin sözün süresi doluyorsa oyun duruyor. Süresi dolan teklifler haberlerde kalıyor	Skipping ahead now stops for a transfer offer, an injury to a key player or a promise about to run out. Expired offers stay in the news
 Hafta içi kupa maçı varsa yorgunları dinlendirip dinlendirmeyeceğini sen seçiyorsun	Before a midweek cup match you decide whether to rest the tired players
 Unvanlar artık maç sayısına da bakıyor, gazete sezonun hamlesini sahadaki katkıya göre seçiyor	Titles now also depend on matches managed, and the paper picks the move of the season by what he did on the pitch
+Sezonun hamlesi: {0} geldi, ligde {1} maçta {2} gol attı.	Move of the season: {0} arrived and scored {2} goals in {1} league matches.
+Sezonun hamlesi: {0} geldi, ligde {1} maçta formayı bırakmadı.	Move of the season: {0} arrived and kept his place for {1} league matches.
+{0} için verdiğin forma sözünü tuttun.	You kept your promise of playing time to {0}.
+{0} için verdiğin forma sözünü tutamadın.	You broke your promise of playing time to {0}.
+gerçekte	in reality
+Bu oyuncuyu onlara sen sattın. Ödediklerinin altına bırakmıyorlar.	You sold them this player. They won't let him go for less than they paid.
+{0}: {1} takımına {2} karşılığında sattın, {3} ödeyip geri aldın.{4}	{0}: you sold him to {1} for {2}, then paid {3} to bring him back.{4}
+Döndükten sonra {0} gol attı.	He has scored {0} goals since returning.
+En pahalı satışın {0} oldu: {1}, {2}.	Your record sale was {0}: {1}, {2}.
+{0} derbileri: {1}. {2}	{0} derbies: {1}. {2}
+Şehir senin.	The city is yours.
+Taraftar bunu unutmayacak.	The fans won't forget this.
+Hesap kapanmadı.	The score is not settled.
+Senin sezonun	Your season
+{0} gerçekte bu sezon hiç ayrılmamıştı.	{0} never left this season in reality.
+{0} {1}. Sende bu sezon {2}{3} maç{4}{5}.	{0} {1}. With you this season: {2}{3} matches{4}{5}.
+kupalarla birlikte	all competitions,
+{0} cevabını bekliyor	{0} waiting for your answer
+Bu haftayı oynarsan geri çekilirler.	They will be withdrawn if you play this week.
+Cevap verme, ilerle	Don't answer, go on
+{0} teklif	{0} offers
+Bir teklif	One offer
+{0}. dakika. Maç kaldığı yerden başlıyor.	Minute {0}. The match picks up where it left off.
+Tekrarı izle	Watch replay
+Birazdan	Coming up
+Bu takımla kariyere başla	Start a career with this team
+Rakip daha çok şut çekiyor, {0}-{1}. {2}	They shoot more than us, {0}-{1}. {2}
+Biraz daha kapanalım.	Let's close up a little.
+Zaten geride bekliyoruz, topu kazanınca acele etmeyelim.	We are already sitting deep, so let's not rush when we win the ball.
+{0}. dakikada eksik kaldık, bundan sonrası başka bir maçtı.	We went a man down in minute {0}, and it was a different match after that.
+Buna rağmen rakipten daha iyi oynadık.	Even so, we played better than them.
+Rakibin şutları o andan sonra arttı.	They had more shots from then on.
+Buna rağmen oyunun dengesi bozulmadı.	Even so, the balance of play held.
+Eksik kalınca önce boşalan yeri kapatıp geri çekilelim.	When we are a man down, let's fill the gap first and drop back.
+{0}. dakikada rakip eksik kaldı.	They went a man down in minute {0}.
+Üstünlüğümüzün çoğu oradan geldi.	Most of our edge came from that.
+Bir kişi fazlayla daha iyisini yapmalıydık.	With an extra man we should have done better.
+Rakip eksikken topu kanatlara açıp onları koşturalım.	When they are a man down, let's spread the ball wide and make them run.
+Kaleye daha çok adamla gittik, daha çok şut çektik.	We attacked with more men and had more shots.
+Yine de o dönemde golü rakip buldu.	Still, they were the ones who scored in that spell.
+Ama bunu gole çeviremedik.	But we could not turn it into goals.
+Buna rağmen golü biz bulduk.	Even so, we were the ones who scored.
+{0} orta açtık, hiçbiri yerini bulmadı. Bu kadroyla yerden oynamak daha doğru.	We put in {0} crosses and none found a teammate. With this squad it is better to play on the ground.
+Satıp geri aldığın oyuncunun hikâyesi tek ve doğru cümleyle anlatılıyor. Kulüpler, senden aldıkları oyuncuyu ödediklerinin altına bırakmıyor	The story of a player you sold and bought back is told in one correct sentence. Clubs no longer sell him back for less than they paid
+Cevap bekleyen teklif varken haftayı ilerletirsen oyun önce soruyor	If offers are waiting when you move the week on, the game asks first
+Yardımcın maç sonunda kırmızı kartı ve skoru da hesaba katıyor. Ortadan yüklen dediğinde atakların daha çoğu gerçekten ortadan geliyor	After a match your assistant takes red cards and the score into account. When you attack through the middle, more attacks really come from there
+Yağmur inceldi, sahayı kapatmıyor. Canlı izlemede şut anı biraz yavaşlıyor, kaçan büyük fırsatın tekrarını izleyebiliyorsun	Rain is lighter and no longer hides the pitch. In live view shots slow down slightly, and you can replay big missed chances
+Telefonda Maça çık düğmesi hep altta, kupa eşleşmeleri alt alta. Hayal kadrosunda oyuncunun o mevkideki gerçek gücü yazıyor	On phones the kick-off button stays at the bottom and cup ties are stacked. The dream team shows each player's real rating in that position
+Sezon sonunda Senin sezonun bölümü sözlerini, transferlerini ve derbilerini özetliyor. Kırılma anından sonra o takımla kariyere başlayabiliyorsun	At the end of the season, Your season sums up your promises, transfers and derbies. After a turning point you can start a career with that team
+ELT	HAN
+AYK	KIC
+REF	REF
+YER	POS

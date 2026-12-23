@@ -281,3 +281,8 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.36.0, unvan yalnızca itibara değil, yönetilen maç sayısına da bağlıdır (`HUNV`).
 - 0.36.0, sezonun hamlesi bedele göre değil sahadaki katkıya göre seçilir.
 - 0.36.0, 4 kat hızda sıradan pas cümleleri büyük yazılmaz, yalnızca son olaylara düşer.
+- 0.37.0, kulüp senden aldığı oyuncuyu ödediğinin altına geri satmaz. Sat, ucuza geri al açığı kapalı kalır.
+- 0.37.0, bekleyen teklif varken hafta sormadan ilerlemez (`bekSor`). Yeni bir ilerletme düğmesi eklenirse o da buradan geçer.
+- 0.37.0, yardımcının maç sonu açıklaması önce kırmızı karta, sonra skora, en son taktiğe bakar.
+- 0.37.0, top büyütülmez. Okunurluk yağmur, hız ve tekrarla sağlanır.
+- 0.37.0, büyük fırsatın tekrarı yalnızca isteyince ve oyunun boşluğunda gösterilir, akışı kendiliğinden kesmez.

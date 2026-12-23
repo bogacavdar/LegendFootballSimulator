@@ -15,7 +15,7 @@ function hafta(K) {
   const c = K.c, t = c.takimlar[0], h = c.i; if (K.kov) { K.dert = null; return; } const aday = [], b = guc(K);
   for (const p of K.P) {
     const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st); if (i < 0) continue; const d = t.d[i], mo = d.o + (d.ko || 0), oy = mo > (p.mo || 0); p.mo = mo; if (oy) p.yd = 0; else if (!d.sk && !d.cz) p.yd = (p.yd || 0) + 1;
-    if (p.sz) { if (mo - p.sz.o >= (p.sz.n || SOZ_M)) { p.sz = null; p.kir = 0; mor(K, p, 12); KY.haber(K, `${p.ad} sözünü tuttuğun için sana minnettar.`); } else if (d.sk) p.sz.h++; else if (h >= p.sz.h) { p.sz = null; mor(K, p, -20); hep(K, -3); kus(K, p, 'forma sözünü tutmadın'); } }
+    if (p.sz) { if (mo - p.sz.o >= (p.sz.n || SOZ_M)) { p.sz = null; p.kir = 0; mor(K, p, 12); KY.haber(K, `${p.ad} sözünü tuttuğun için sana minnettar.`); KY.ani(K, `${p.ad} için verdiğin forma sözünü tuttun.`); } else if (d.sk) p.sz.h++; else if (h >= p.sz.h) { p.sz = null; mor(K, p, -20); hep(K, -3); kus(K, p, 'forma sözünü tutmadın'); KY.ani(K, `${p.ad} için verdiğin forma sözünü tutamadın.`); } }
     if (p.mut) { mor(K, p, -1.5); if (oy && (p.iyi = (p.iyi || 0) + 1) >= 8 && !p.bv) { gonlu(K, p); KY.haber(K, `${p.ad} yeniden mutlu, oynadıkça yüzü güldü.`); } }
     if (p.sz || p.krl || p.id < 0 && !p.pot || h - (p.dh ?? -9) < 8) continue; const yas = KY.yasi(p.dog, K.y);
     if (p.mut) { if (!p.lis && !p.bv && h > 3) aday.push([p, 'git', 3]); continue; }

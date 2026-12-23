@@ -89,7 +89,7 @@ function ek(ad, t) {
 }
 
 /* Hücum yönü: -1 sol, 1 sağ, 2 merkez, 0 serbest. Topun gideceği yeri kaydırır; hep aynı yerden gelen takımı savunmak biraz kolaylaşır */
-const yonC = (A, x, y) => !A.yon || x < 42 ? 1 : A.yon === 2 ? Math.exp(-(((y - 50) / 34) ** 2)) + .25 : Math.exp(-(((y - 50 - 30 * A.yon) / 42) ** 2)) + .25;
+const yonC = (A, x, y) => !A.yon || x < 42 ? 1 : A.yon === 2 ? Math.exp(-(((y - 50) / 21) ** 2)) * 1.15 + .14 : Math.exp(-(((y - 50 - 30 * A.yon) / 42) ** 2)) + .25;
 /* Taktiğin imzası. Rakipler üst üste oynanan aynı oyunu beşinci maçtan sonra ezberler; dengeli oyunun ezberlenecek yanı yoktur. Hücum yönü sayılmaz: yalnız yönü değiştirmek ezberi bozmaz */
 const imza = T => { const s = [T.anlayis ?? 0, T.pas ?? 1, T.pres ?? 1, T.terc ?? 0].join(); return s === '0,1,1,0' ? '' : s; };
 /* Devre arası: odanın havasına göre her sözün karşılığı. -1 ters teper, 1 tam yerinde. İkinci yarının gol şansına işler */

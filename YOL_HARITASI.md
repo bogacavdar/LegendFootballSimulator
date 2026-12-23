@@ -243,4 +243,45 @@ Yapılmayan: maç başına karşı karşıya kalma sayısı (raporda 6,6, hedef 
 - Hızlı ilerleme teklifte, önemli sakatlıkta ve süresi dolan forma sözünde durur; cevapsız teklif haberlerde kalır.
 - Gazete, unvan, taraftar ve tören cümleleri düzeltildi. Telefonda öğütler tek satır, kadro ilk ekranda.
 
-Yapılmayan: gerçek telefonda deneme. Astra 0.36.0'ı oynamadı.
+Yapılmayan: gerçek telefonda deneme.
+
+## Astra'nın 0.36.0 incelemesi (23.12.2026): 7,4/10
+
+Önceki 7,6 (0.35.0). Fikir 9,4, derinlik 7,0, menajerlik 7,8, arayüz 7,2, maç izleme 6,7 (önce 6,3), uzun süre 7,0. İlk on dakika 9, korner 7,6. Boğaç onayladı, 0.37.0'da yapıldı.
+
+### Beş iş
+
+1. Maç görüntüsünün okunurluğu ve anlatım zamanı (+0,45)
+2. Yardımcının yorumu maçın gerçek olaylarına baksın (+0,35)
+3. Tarih kaydı ve transfer ekonomisi (+0,35)
+4. Hızlı ilerlemede bekleyen kararlar (+0,25)
+5. Telefon düzeni ve kişisel sezon hikâyesi (+0,20)
+
+### Kodda doğrulananlar
+
+- Satıp geri alınan oyuncu için iki çelişen tarih cümlesi (`kariyer_ekran.js` 184 ve 188; geri alınanın `esk` alanı yeni kulübü gösteriyor).
+- Aynı sezon satılan oyuncu, satış bedeline bakılmadan ucuza geri alınabiliyor (`kariyer.js` `istenen`).
+- "5 hafta ilerle" başlamadan önce bekleyen teklife bakmıyor (`kupa.js` `acil`, yalnızca h > 0).
+- `neden` kırmızı kartı ve skoru hesaba katmıyor.
+- Yağmur 3200 damla, sabit yoğunluk (`sahne3b.js` 63).
+
+### Doğrulanmayanlar
+
+- 30' ve 52-54' anlatım çelişkisi, telefonda kaydırma sorunları, hayal kadrosunda 99/94 farkı.
+- Galatasaray 96 puan, 31 puan fark: iki sezonluk ölçümde şampiyon 87 ve 99 puan aldı. Fark ayrıca ölçülmeli.
+
+Dikkat: Astra topun %20 büyümesini istiyor, Boğaç ise topun büyük olmasından şikâyet etmişti. Top büyütülmez.
+
+### 0.37.0'da yapılanlar
+
+- Tarih: satılıp geri alınan oyuncu tek cümleyle anlatılır. Kulüp, senden aldığı oyuncuyu aynı sezon ödediğinin 1,35 katından ucuza bırakmaz (`sattin`, `istenen`), kiralık da vermez.
+- Teklif: ilerlemeden önce bekleyen teklif sorulur (`bekSor`).
+- Yardımcı: `neden` önce kırmızı karta, sonra skora bakar. Kırmızı kartlı 814 maçın hepsinde kart yorumda geçti, golsüz dönemde "karşılığını aldık" hiç çıkmadı.
+- Ortadan yüklenmede atakların ortadan gelme payı %36'dan %43'e çıktı (`yonC`), gol sayısı değişmedi (TR-1999: 2,97-3,10 gol/maç).
+- Görüntü: yağmur 3200'den 1500 damlaya, saydamlık 0,5'ten 0,3'e indi. Canlı izlemede, normal hızda şut anı %28 yavaşlar. Kaçan büyük fırsatta "Tekrarı izle" çıkar (`anTekrar`).
+- Telefon: "Maça çık" altta sabit, kupa ağacı alt alta, ipucu bir kez görünür.
+- "Senin sezonun" (`sezonHikayem`), kırılma anından kariyere geçiş (`kirKar`, `karAc`), hayal kadrosunda mevkideki güç.
+
+Lig farkı ölçüldü, motor değiştirilmedi. Şampiyonla ikinci arasındaki ortalama puan farkı: EN-2003 4, ES-2010 3, IT-1999 9, DE-2012 14, TR-1999 19 (en çok 32). TR-1999'da Galatasaray'ın gücü 82, ikincilerinki 72-77; fark kadrolardan geliyor. Gerçekte o sezon 79-75 bitmişti.
+
+Astra'nın 30' ve 52-54' anlatım çelişkisi yeniden üretilemedi. Biten olayın yazısının yeni atağa taşması engellendi.

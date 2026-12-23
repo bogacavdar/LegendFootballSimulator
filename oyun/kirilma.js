@@ -110,6 +110,8 @@ const KIR = [
       { ad: 'Manchester City', k: 'EN-2021', diz: '4-3-3', on: 'Ederson Santana de Moraes,João Cancelo,Aymeric Laporte,Rúben Dias,Oleksandr Zinçenko,Rodri,Fernando Luiz Roza,İlkay Gündoğan,Jack Grealish,Phil Foden,Bernardo Silva', cik: 'Kyle Walker,Kevin De Bruyne,Gabriel Jesus,Riyad Mahrez' }],
     ol: [[1, 'Riyad Mahrez', 73]] },
 ];
+/* Anı oynadığın kulüple o sezondan kariyer açılabilir mi: { l, y, u }. Milli takımda ve kayıt yeri doluyken yoktur */
+const kirKar = id => { const t = (KIR.find(x => x.id === id) || { t: [{}] }).t[0], [l, y] = (t.k || '').split('-'), S = l && (LIGLER[l] || {})[y]; return S && S.t[t.ad] && YUVA.some(k => !oku(k)) ? { l, y: +y, u: t.ad } : null; };
 const KIRK = 'lfs-kirilma', kirSkor = (m, s = m.gol) => `${s[0]}-${s[1]}`, kirDk = m => m.dk === 45 ? 'Devre arası' : `${Math.floor(m.dk) + 1}. dakika`;
 const ZORLUK = ['', 'Zor', 'Çok zor', 'Neredeyse imkânsız'];
 const kirGiris = () => { const K = oku(KIRK) || {}, n = KIR.filter(m => K[m.id] && K[m.id].b).length; return `<div class="pn"><h2>Kırılma anları</h2><p>İstanbul 2005, devre arası, 3-0 gerideyiz. Gerçek maçlara gerçek dakikasında gir, gerisini sen yaz.</p>${n ? `<p class="kay1">${KIR.length} maçın ${n} tanesini çevirdin.</p>` : ''}<div class="kum"><button id="kirB">Maçını seç</button></div></div>`; };

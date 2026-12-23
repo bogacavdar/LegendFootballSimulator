@@ -241,3 +241,9 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.29.0 (Boğaç, 23.12): maç telefonda ve bilgisayarda tam ekran izlenebilir. "1×" yazan hız eski 1,7×'tir (`HZ`, `oyun.js`). Kornerler önemli anlarda hep baştan gösterilir.
 - Sahadaki herkes o anda mantıklı olanı yapar: savunmacı sahipsiz topa koşar, pasa uzanır, dibindeki topa ayak sokar (`tepki`, `saha.js`). Topu kimin kazandığını motor belirler, bu yalnızca görüntüdür.
 - İkinci raporun dört kararı: hücumun bedeli indi (savunma zayıflatılmadı), eski yılların golü gerçeğe yarı yola kadar yaklaştı, yeni gelen bir sonraki dönemde satılır, yarım maç kaldığı dakikadan sürer.
+- 0.30.0: kariyer hikâyeleri `oyun/hikaye.js` (veda, genç, eski kulüp, gol orucu). Aynı anda tek hikâye, arada en az 4 hafta, sezonda en çok 3. Verilen söz sonraki adımda ölçülür.
+- Avrupa kupalarına altı büyük lig dışından o yıl hak kazananlar girer (`araclar/avrupa_gercek.js`, avrupa dosyasında 4. alan `hak`: 1 Şampiyonlar Ligi, 2 UEFA, 0 hak yok). Kupanın sahibi ertesi sezon hep katılır (`SAHIP_`).
+- Ezberlenen planın cezası: eşit güçte tam savunma sezonda 52 puandan 40'a iner (yedinci maçtan sonra).
+- Yaz desteği: gerçek transferleri yönetim karşılar. Kurgu yazında en çok 5 isim desteklenir, kullanılmayan desteğin yüzde 30'u bütçeye kalır.
+- Dokunulmayan Barcelona 9 sezonda en çok 3 şampiyonluk almalı; 0.30.0'da 0, 2 ve 2.
+- "5 hafta ilerle" Şampiyonlar Ligi grup maçlarını kendisi oynatır, eleme turlarında durur.

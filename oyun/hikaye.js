@@ -1,0 +1,85 @@
+'use strict';
+/* Kariyer boyu hikâyeler: aynı anda en çok biri sürer, üç dört tek dokunuşluk andan oluşur ve verdiğin sözü sonra hatırlatır.
+   K.hik: { t: tür, id, a: an, h: an geldiği hafta, bek: cevap bekliyor, s: verilen cevaplar, o, g, b: başladığı hafta, x: rakip } ; K.hikB: anlatılmış hikâyeler */
+(function (g) {
+const M = g.MOTOR || require('./motor.js'), KY = g.KARIYER || require('./kariyer.js'), kis = KY.kis;
+const oyn = (K, id) => { const t = K.c.takimlar[0], i = t.L.findIndex((o, j) => o[10] === id && !t.d[j].st), d = t.d[i]; return d ? { o: d.o + (d.ko || 0), g: d.g + (d.kg || 0), sk: d.sk, d } : null; };
+const mor = (K, id, n) => KY.moralOyna(K, id, n), hep = (K, n) => K.c.takimlar[0].d.forEach(d => { if (!d.st) d.m = kis(d.m + n, 15, 92); });
+const mac = (K, h) => { const T = K.c.tur[h], m = T && T.m.find(x => x[0] === 0 || x[1] === 0); return m ? { r: K.c.takimlar[m[0] === 0 ? m[1] : m[0]].ad, ev: m[0] === 0, m } : null; };
+const soy = p => M.soy(p.ad), yas = (K, p) => KY.yasi(p.dog, K.y), KART_ = () => typeof KC !== 'undefined' ? KC : g.KC_ || {};
+/* Gerçekte o sezonun sonunda bırakan oyuncu; kurguda 36 yaşını geçen */
+const sonu = (K, p) => { if (p.krl || p.pot) return false; const y = yas(K, p); if (y < 33) return false; if (KY.kurguMu(K.y + 1)) return y > 36; const k = KART_()[p.id]; return !!k && KY.emekli(k, p.dog, K.y + 1); };
+
+const TUR = {
+  veda: {
+    bul: (K, h, N) => h >= 2 && h < N * .4 && K.P.filter(p => sonu(K, p) && p.ov >= KY.guc11(K.P.map(q => KY.satir(q, K.y))) - 5).sort((a, b) => b.ov - a.ov)[0],
+    an: [
+      (K, p) => ({ u: `${p.ad} kapını kapatıp oturdu`, s: '"Hocam, bu benim son sezonum. Kimseye söylemedim, önce sen bil."', c: ['Son sezonunda her hafta sahada olacaksın', 'Seni büyük maçlara saklayacağım', 'Kararına saygım var, formayı yine kazanman gerek'] }),
+      (K, p, H, o) => { const n = K.c.i - H.b, m = o.o - H.o, oz = m >= n * .6; return { u: `${p.ad}, devre arası`, s: H.s[0] === 0 ? oz ? '"Her hafta sahada olacaksın demiştin. Sözünü tuttun hocam, bacaklarım yirmi yaşında gibi."' : '"Her hafta sahada olacaksın demiştin. Tribünden izlemeye alıştım artık."' : H.s[0] === 1 ? '"Beni büyük maçlara saklayacaktın. Hazırım, hangisi büyük sen söyle."' : '"Formayı kazan demiştin. Kazandım mı hocam?"', a: `O konuşmadan beri ${n} haftada ${m} maç oynadı.`, c: ['Gençler seni izliyor, bildiğini onlara öğret', 'Kalan maçlarda sana daha çok ihtiyacım var', 'Bir yıl daha kalmayı düşünür müsün?'] }; },
+      (K, p, H, o) => { const x = mac(K, K.c.i); return { u: `Son maç: ${x ? x.r : ''}`, s: `Tribünler ${p.ad} için pankart hazırladı.`, a: `Bu sezon ${o.o} maç, ${o.g} gol.`, c: ['Pazubandı tak, ilk 11\'desin', 'Son yarım saatte gireceksin, herkes ayakta alkışlasın', 'Önce puan. Oynatamam'] }; },
+    ],
+    ne: (K, H, N, o) => H.a === 1 ? K.c.i >= Math.max(H.b + 6, Math.floor(N * .52)) : K.c.i >= N - 1,
+    ce: [
+      (K, p, i) => (mor(K, p.id, [12, 7, -3][i]), i < 2 && (p.gor = 1), [`${soy(p)} gülümsedi. "Söz mü hocam?"`, `${soy(p)} başını salladı. Dinlenmek ona da iyi gelecek.`, `${soy(p)} ayağa kalktı. "Başka türlüsünü beklemezdim."`][i]),
+      (K, p, i) => { if (i === 0) { hep(K, 3); for (const q of K.P) if (q.pot) q.gp = (q.gp || 0) + .3; return `${soy(p)} antrenmandan sonra gençlerle kalıyor. Bütün takımın morali yükseldi.`; } if (i === 1) { mor(K, p.id, 9); return `${soy(p)} botlarını parlattı. "Beni son düdüğe kadar oynat."`; } if (Math.random() < .4) { p.kal1 = K.y; K.hik.son = 1; mor(K, p.id, 14); KY.haber(K, `${p.ad} bırakmaktan vazgeçti, bir yıl daha kalıyor.`); return `Uzun uzun sustu. "Peki hocam. Bir yıl daha."`; } return `"Keşke hocam. Dizlerim izin vermiyor."`; },
+      (K, p, i, o) => { mor(K, p.id, [15, 8, -20][i]); KY.tarOyna(K, [6, 4, -7][i], [`${soy(p)} için gözyaşı döktüler.`, `${soy(p)} çıkarken stat ayaktaydı.`, `${soy(p)} veda edemeden gittiği için kırgınlar.`][i]); hep(K, [3, 2, -4][i]); KY.haber(K, i < 2 ? `${p.ad} futbola veda ediyor. Tribünler adını dakikalarca söyledi.` : `${p.ad} son maçını kulübeden izledi.`); return [`Pazubandı takarken elleri titredi.`, `"Yarım saat bana yeter hocam."`, `Hiçbir şey söylemeden çıktı. Takım gördü.`][i]; },
+    ],
+  },
+  genc: {
+    bul: (K, h, N) => h >= 5 && h < N * .55 && K.P.filter(p => !p.krl && yas(K, p) <= 19 && p.ov >= KY.guc11(K.P.map(q => KY.satir(q, K.y))) - 13 && (oyn(K, p.id) || { o: 9 }).o === 0).sort((a, b) => (b.pot || b.ov + 6) - (a.pot || a.ov + 6))[0],
+    an: [
+      (K, p) => ({ u: 'Altyapı hocan aradı', s: `"${p.ad} hazır. ${yas(K, p)} yaşında ama korkusu yok. Ona bir maç ver."`, c: ['İlk fırsatta oynatacağım', 'Önce benimle antrenmana çıksın', 'Daha erken, acele etmeyelim'] }),
+      (K, p, H, o) => o.o > H.o ? { u: `${p.ad} ilk maçına çıktı`, s: H.s[0] === 2 ? '"Daha erken demiştin hocam. Yine de beni oynattın, bunu unutmam."' : '"Soyunma odasında bacaklarım titriyordu. Çimlere basınca geçti."', c: ['Artık buralısın, forman hazır', 'Üç hatan vardı, gel birlikte izleyelim', 'Bugün eve git, annenle babanla kutla'] } : { u: `${p.ad} kapıda bekliyor`, s: H.s[0] === 0 ? '"İlk fırsatta demiştin hocam. Ben hâlâ bekliyorum."' : '"Arkadaşlarım başka takımlarda oynuyor. Ben ne zaman?"', c: ['Haklısın, bu ay oynayacaksın', 'Sabret, seni harcamak istemiyorum', 'Yazın kiraya gidip oynaman daha iyi'] },
+      (K, p, H, o) => o.o === H.o ? { u: `Gazeteler ${p.ad} için yazıyor`, s: H.s[1] === 0 ? '"Bu ay oynayacaksın denmiş ama hâlâ forma giymedi."' : '"Bu yetenek neden oynatılmıyor?"', c: ['Haklılar, bu hafta kadroda', 'Yazın onu oynayacağı bir kulübe göndereceğim', 'Basına "onu rahat bırakın" de'] } : ({ u: o.g > H.g ? `${p.ad} ilk golünü attı` : `Gazeteler ${p.ad} için yazıyor`, s: o.g > H.g ? 'Gol sonrası sana koştu. Bütün kulübe üstünüze atladı.' : `"Geleceğin yıldızı mı?" Genç oyuncun ${o.o} maçta göründü, herkes onu konuşuyor.`, c: ['Manşetleri odasına as, hak etti', 'Gazete okumasını yasakla', 'Basına "onu rahat bırakın" de'] }),
+    ],
+    ne: (K, H, N, o) => H.a === 1 ? o.o > H.o || K.c.i >= H.b + 9 : o.g > H.g || K.c.i >= H.h + 7,
+    ce: [
+      (K, p, i) => { mor(K, p.id, [12, 6, -6][i]); if (i === 1) p.gp = (p.gp || 0) + .5; return [`Altyapıdaki çocuklar duvara ${soy(p)} adını yazdı bile.`, `${soy(p)} ilk antrenmanda kimseye pas vermedi. Beğendin.`, `Altyapı hocan bir şey demedi ama yüzü düştü.`][i]; },
+      (K, p, i, o, H) => { const oy = o.o > H.o; mor(K, p.id, oy ? [10, 3, 8][i] : [8, -2, 0][i]); p.gp = (p.gp || 0) + (oy ? [.3, .8, .4][i] : [.1, .2, .2][i]); return oy ? [`Dolabına kendi adının yazılı olduğunu görünce ağladı.`, `Kaydı üç kez başa sardı. Çabuk öğreniyor.`, `Ertesi gün herkesten önce tesisteydi.`][i] : [`Gözleri parladı. Bu sözü unutmayacak.`, `Anladığını söyledi. Pek anlamış görünmüyordu.`, `"Nereye olursa hocam, yeter ki oynayayım."`][i]; },
+      (K, p, i, o, H) => { if (o.o === H.o) { mor(K, p.id, [7, 3, 1][i]); return [`${soy(p)} bu sefer inanmak istiyor.`, `"Teşekkür ederim hocam. Dönünce burada oynarım."`, `Haberler kesildi. ${soy(p)} yine bekliyor.`][i]; } mor(K, p.id, [9, 2, 6][i]); p.gp = (p.gp || 0) + [0, .6, .3][i]; if (i === 2) KY.tarOyna(K, 1.5); KY.haber(K, `${p.ad} artık herkesin bildiği bir isim.`); return [`Bir hafta boyunca yürüyüşü değişti.`, `Telefonunu masana bıraktı. Ayakları yerde.`, `${soy(p)} sana mesaj attı: "Sağ ol hocam."`][i]; },
+    ],
+  },
+  eski: {
+    bul: (K, h) => { const x = mac(K, h); if (!x || x.m[2]) return null; return K.P.filter(p => p.esk && p.esk === x.r && !p.krl && (oyn(K, p.id) || {}).o > 0).sort((a, b) => b.ov - a.ov)[0]; },
+    kur: (K, p, H) => { H.x = p.esk; },
+    an: [
+      (K, p, H) => ({ u: `Sıradaki rakip ${H.x}`, s: `"Orada yıllarım geçti hocam. Gol atarsam sevinmem, bunu bil." ${p.ad} eski takımına karşı oynayacak.`, c: ['Onlara neyi bıraktıklarını göster', 'Sıradan bir maç, öyle oyna', 'İstersen bu maçta dinlen'] }),
+      (K, p, H, o) => { const x = mac(K, H.b), r = x && x.m[2], bz = r ? r[x.ev ? 0 : 1] : 0, on = r ? r[x.ev ? 1 : 0] : 0; return { u: `${H.x} maçının ardından`, s: o.g > H.g ? `${p.ad} attı ve elini kaldırıp özür diledi. Deplasman tribünü bile alkışladı.` : o.o === H.o ? `${p.ad} maçı kenardan izledi, sonra eski arkadaşlarına sarıldı.` : bz > on ? `"Kazandık ama içim buruk hocam." ${p.ad} formasını eski takımına bıraktı.` : `"En çok bu maçı kazanmak istiyordum." ${p.ad} soyunma odasından en son çıktı.`, c: ['Yanına otur, bir şey söyleme', 'Artık senin evin burası', 'Geçti, gelecek haftaya bak'] }; },
+    ],
+    ne: (K, H) => K.c.i > H.b,
+    ce: [
+      (K, p, i) => { mor(K, p.id, [9, 3, -4][i]); return [`${soy(p)} dişlerini sıktı. Bu hafta kimse ona yaklaşmasın.`, `"Sıradan bir maç" dedi kendi kendine, üç kez.`, `"Kaçtı derler hocam." Yine de sana kırılmadı.`][i]; },
+      (K, p, i) => { mor(K, p.id, [6, 8, 1][i]); if (i === 1) p.sad = 1; return [`Uzun süre konuşmadınız. Bazen yetiyor.`, `"Evet hocam," dedi, "burası."`, `Başını salladı. Çantasını topladı.`][i]; },
+    ],
+  },
+  oruc: {
+    bul: (K, h) => h >= 6 && K.P.filter(p => !p.krl && p.mv[0] === 'SF' && (x => x && x.o >= 6 && !x.g)(oyn(K, p.id))).sort((a, b) => b.ov - a.ov)[0],
+    an: [
+      (K, p, H, o) => ({ u: `${p.ad} gol atamıyor`, s: `"${o.o} maç oldu hocam. Kale küçülüyor sanki."`, c: ['Senden vazgeçmem, forma senin', 'Birkaç hafta kenarda nefes al', 'Antrenmandan sonra her gün elli şut'] }),
+      (K, p, H, o) => o.g > H.g ? { u: `${p.ad} sonunda attı`, s: H.s[0] === 0 ? '"Senden vazgeçmem demiştin. O gol senindi hocam."' : H.s[0] === 1 ? '"Kenarda çok düşündüm. İyi geldi."' : '"Elli şutun hangisiydi bilmiyorum ama biri tuttu."', c: ['Zinciri kırdın, arkası gelir', 'Rakip artık senden korksun', 'Golü sana yakıştı, savunman da'] } : { u: `${p.ad} hâlâ suskun`, s: `${o.o} maç, gol yok. Tribünden ıslıklar geliyor.`, c: ['Tribünlere dön, onu alkışla', 'Bu yaz başka bir golcü bakacağız', 'Penaltıları sen atacaksın'] },
+    ],
+    ne: (K, H, N, o) => o.g > H.g || K.c.i >= H.b + 7,
+    ce: [
+      (K, p, i) => { mor(K, p.id, [12, -2, 5][i]); if (i === 2) p.gp = (p.gp || 0) + .3; return [`${soy(p)} ilk kez gözünün içine baktı.`, `Bir şey demedi. Belki de o da bunu istiyordu.`, `Tesis görevlisi ışıkları artık geç söndürüyor.`][i]; },
+      (K, p, i, o, H) => { const at = o.g > H.g; mor(K, p.id, at ? [12, 10, 7][i] : [10, -10, 7][i]); if (!at && i === 0) KY.tarOyna(K, -1); return at ? [`Gülerken gözleri doldu.`, `Kaleciler artık onu izliyor.`, `"Savunmayı da mı hocam?" Herkes güldü.`][i] : [`Islıklar bir an sustu. ${soy(p)} bunu gördü.`, `Duydu. Herkes duydu.`, `Topu alıp beyaz noktaya koydu, antrenmanda bile.`][i]; },
+    ],
+  },
+};
+const ARA = 4, EN = 3;   // iki hikâye arası en az dört hafta, sezonda en çok üç hikâye
+function hafta(K) {
+  const c = K.c; if (K.kov || c.bitti) { K.hik = null; return; } const h = c.i, N = c.tur.length; let H = K.hik; K.hikB ||= [];
+  if (H) {
+    const p = K.P.find(x => x.id === H.id), o = p && oyn(K, H.id); if (!p || p.krl || !o) { K.hik = null; K.hikH = h; return; }
+    if (H.bek) { if (h - H.h < 3) return; cevap(K, p, H, 1, o, 1); H = K.hik; if (!H) return; }   // cevap gelmezse orta yol
+    if (!H.bek && TUR[H.t].ne(K, H, N, o)) { H.bek = 1; H.h = h; } return;
+  }
+  if (h - (K.hikH ?? -9) < ARA || K.hikB.filter(x => x[2] === K.y).length >= EN) return;
+  for (const t of ['veda', 'eski', 'genc', 'oruc']) { if (K.hikB.some(x => x[0] === t && (x[2] === K.y || t !== 'veda' && x[2] > K.y - 2))) continue; const p = TUR[t].bul(K, h, N); if (!p || K.hikB.some(x => x[0] === t && x[1] === p.id)) continue;
+    const o = oyn(K, p.id) || { o: 0, g: 0 }; K.hik = { t, id: p.id, a: 0, h, b: h, bek: 1, s: [], o: o.o, g: o.g }; if (TUR[t].kur) TUR[t].kur(K, p, K.hik); K.hikB.push([t, p.id, K.y]); return; }
+}
+function oku(K) { const H = K.hik; if (!H || !H.bek) return null; const p = K.P.find(x => x.id === H.id), o = p && oyn(K, H.id); if (!o) { K.hik = null; return null; } return { p, ...TUR[H.t].an[H.a](K, p, H, o) }; }
+function cevap(K, p, H, i, o, oto) { const t = TUR[H.t].ce[H.a](K, p, i, o, H); H.s.push(i); H.bek = 0; H.a++; if (H.a >= TUR[H.t].an.length || H.son) { K.hik = null; K.hikH = K.c.i; } if (!oto) return { t, e: [] }; }
+const yanit = (K, i) => { const H = K.hik, p = K.P.find(x => x.id === H.id); return cevap(K, p, H, i, oyn(K, H.id)); };
+const D = { hafta, oku, yanit, yeniSezon(K) { K.hik = null; K.hikH = -9; }, sonu, TUR };
+if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.HIKAYE = D;
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -26,6 +26,8 @@ Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.30.0: gece ve yağmur, kariyer hikâyeleri, gerçek Avrupa katılımcıları, yaz desteği sınırı. Sıradaki: 2026-27 sezonunu gerçek veriyle eklemek (Boğaç, 23.12), sonra alt ligler, kaleci hareketi.
+
 0.26.0: 6. aşama bitti (kurgu yıllar, küme düşünce kalma, hoca profili, rakip huyu, hayal kadrosu). 0.27.0: İngilizce bitti, yol haritası tamamlandı. Göndermede git'in kendi toparlaması takılırsa: `git -c maintenance.auto=false -c gc.auto=0 commit/push`. Kurgu denemesi: `araclar/kariyer_dene.js TR 2025 <kulüp> 7 pasif`. Liste YOL_HARITASI.md. Yeni veri dosyası `oyun/kimlik/` (oyuncu geçmişi). Sıra: `havuz_verisi.py`, `avrupa_verisi.py`, `oyun_verisi.py`; her biri 1-2 dakika.
 
 0.20.0 yayında: Astra'nın 7,6 verdiği turdaki beş iş yapıldı. Astra yeniden oynadı: 7,3. İlk iş dev takımların aşırı baskınlığı, liste KARARLAR.md sonunda. Kalan adaylar: devre arasında doğru şıkkın belli olması, ceza sahasında üst üste binen toplar, gece ve yağmur, ses.

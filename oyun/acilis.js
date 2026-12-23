@@ -22,7 +22,7 @@ function acilis() {
   const diz = n => { const [s, u, dz, ad] = EFSANE[n % EFSANE.length], sonra = () => setTimeout(() => A.isConnected && diz(n + 1), 7500);
     yukle(s).then(() => { if (!A.isConnected) return; A.classList.add('gec');
       setTimeout(() => { if (!A.isConnected) return; const L = KD[s][u].map(M.oyuncu), o = { diz: dz, ilk: ad.split(',').map(a => L.findIndex(f => f.ad === a)) }, r = forma(u)[0];
-        M.DIZ[o.diz].forEach((g, k) => { const f = L[o.ilk[k]], q = P[k]; yer(q, g.x, g.y); q.style.transitionDelay = k * 45 + 'ms'; q.firstChild.textContent = f.no; q.firstChild.style.background = r; q.firstChild.style.color = ustyazi(r); q.lastChild.textContent = innerWidth < 860 && f.ad.length > 12 ? M.soy(f.ad) : f.kisa; });
+        M.DIZ[o.diz].forEach((g, k) => { const f = L[o.ilk[k]], q = P[k]; yer(q, g.x, g.y); q.style.transitionDelay = k * 45 + 'ms'; q.firstChild.textContent = f.no; q.firstChild.style.background = r; q.firstChild.style.color = ustyazi(r); q.lastChild.textContent = (innerWidth < 860 || g.x > 75) && f.ad.length > 11 ? M.soy(f.ad) : f.kisa; });
         $('b', T).textContent = u; $('span', T).textContent = DIZIN.find(d => d[0] === s)[1]; A.classList.remove('gec'); }, 350); sonra(); }, sonra); };
   diz(Math.floor(Math.random() * 3)); // ilk üçünden biri: en tanıdık kadrolar
 }

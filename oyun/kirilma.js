@@ -53,7 +53,7 @@ function kirMac(m) {
 async function kirKur(m) {
   const ay = s => (s || '').split(',').filter(Boolean), H = await Promise.all(m.t.map(t => yilKadro([0, t.ad], { ...t, y: +(t.k || t.s).match(/\d{4}/)[0] }))), R = renkAyar(m.t.map(t => t.ad));
   D.iki = false; D.secme = false; D.tk = m.t.map((t, n) => { const L = H[n].L.map(M.oyuncu); return { ad: t.ad, tur: n ? 'Bilgisayar' : 'Senin takımın', yil: '', renk: R[n], oyuncular: L, diz: t.diz, ilk: ay(t.on).map(a => L.findIndex(p => p.ad === a)), anlayis: n && m.gol[1] > m.gol[0] ? -1 : 0, pas: 1, pres: 1, sert: 1 }; });
-  D.sz = { yazi: m.ad + '.', kural: { hak: m.hak, saha: m.ev ? 0 : -1, uzatma: !!m.uz, ...(m.ilk ? { ilk: m.ilk, dis: true, ev: 0 } : {}), durum: { ruh: m.ruh, dk: m.dk, gol: m.gol, ol: m.ol, pen: m.pen, tk: m.t.map(t => ({ cik: ay(t.cik), kir: ay(t.kir), yok: ay(t.yok) })) } },
+  D.sz = { hava: { gece: m.id !== 'manchester', yag: false }, yazi: m.ad + '.', kural: { hak: m.hak, saha: m.ev ? 0 : -1, uzatma: !!m.uz, ...(m.ilk ? { ilk: m.ilk, dis: true, ev: 0 } : {}), durum: { ruh: m.ruh, dk: m.dk, gol: m.gol, ol: m.ol, pen: m.pen, tk: m.t.map(t => ({ cik: ay(t.cik), kir: ay(t.kir), yok: ay(t.yok) })) } },
     geri: () => kirMac(m), taktik() {}, not: m.ilk ? 'İlk maç 4-0 bitti. Tur için 6-1 gerekiyor.' : '', devam: kirilma,
     bitti: q => { const K = oku(KIRK) || {}, k = K[m.id] || (K[m.id] = { d: 0, b: 0 }); if (!k.b) { k.d++; if (q.kazanan === 0) k.b = k.d; } yazKayit(KIRK, K); },
     sonNot: q => q.kazanan === 0 ? `Başardın. ${m.ger}` : `Bu kez olmadı. ${m.ger}`,

@@ -194,6 +194,7 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 @media(min-width:861px) and (max-width:1120px){.kay .tbl{font-size:14px}.kay .tbl :is(td,th){padding-left:4px;padding-right:4px}.kay .tbl .cub{width:44px}}
 .anz dl{margin:0}.anz dt{color:var(--vurgu);font-weight:700;margin-top:8px}.anz dd{margin:2px 0 0}.oda{color:var(--soluk);margin:4px 0}
 @media(max-width:860px){.macg:not(.tam) .skor{position:sticky;top:0;z-index:3}}
+td[data-oz]::before{content:attr(data-oz);display:block;font-size:10px;line-height:1;color:var(--soluk)}
 .tamk,.tamk body{overflow:hidden}
 .macg.tam{position:fixed;inset:0;z-index:4;display:block;background:#03060c;padding:0;margin:0;max-width:none}
 .macg.tam>.pn,.macg.tam .ozt,.macg.tam .rvn{display:none}.macg.tam>div:first-child{position:absolute;inset:0;display:grid;place-items:center}
@@ -209,3 +210,4 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 .macg.tam .mkk .kum{margin:0;flex-wrap:nowrap}.macg.tam.sakin .mkk{opacity:0;pointer-events:none}
 .macg.tam .yrd{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));z-index:3;max-width:min(330px,60vw);margin:0;font-size:14px;background:#0b1326d9}
 .macg.tam .yrd{animation:ipson 10s linear forwards}.macg.tam .yrd[hidden]{display:none}@keyframes ipson{0%,94%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
+.yzb{font-style:normal}

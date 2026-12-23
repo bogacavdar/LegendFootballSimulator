@@ -80,25 +80,25 @@ R: rapor, A: Astra. Kararlar: hücumun bedeli azalır, savunma zayıflatılmaz; 
 - [x] Hücumun bedeli insin (R)
 - [x] 3-5-2, 5-3-2, 4-4-2 gol atabilsin (R)
 - [x] Gerideyken her şey hücuma işe yarasın (R)
-- [ ] Ezberlenen planın cezası hissedilsin (R)
+- [x] Ezberlenen planın cezası hissedilsin (R)
 - [x] Lig ve yıla göre gol sayısı (R)
 - [x] Ev sahibi ve Galatasaray golü bir tık insin (R)
 
 ## 9. Hata listesi
 - [~] Rapordaki 23 madde (R), ten rengi, kırılma anlarının on birleri, turnuva güçleri (R)
-- [ ] Transfer aramasında ekran sıçraması, İngilizce lig adları (A)
+- [x] Transfer aramasında ekran sıçraması, İngilizce lig adları (A)
 
 ## 10. Heyecan
 - [x] Yardımcıdan maç sonunda üç tespit (A)
 - [x] Soyunma odasını oku (R)
 - [x] Yarıda kalan maç kaldığı yerden (R)
-- [ ] Gece maçı ve yağmur (R)
-- [ ] Kaleci hareketi, kale önü çakışması, anlatım zamanlaması, sabit skor (A)
-- [ ] Kariyer boyu hikâyeler (R), verilen sözün hatırlanması (A)
+- [x] Gece maçı ve yağmur (R)
+- [~] Kaleci hareketi, kale önü çakışması, anlatım zamanlaması, sabit skor (A). Kalan: kaleci hareketi ve 4× hızda anlatım
+- [x] Kariyer boyu hikâyeler (R), verilen sözün hatırlanması (A)
 
 ## 11. Uzun kariyer
 - [x] "5 hafta ilerle" az bölünsün, sonunda özet (A)
-- [ ] Yaz desteğine sınır (A)
-- [ ] Büyük takım kendiliğinden kazanmasın (R)
-- [ ] Avrupa'ya altı lig dışından gerçek takımlar (R)
-- [ ] Alt ligler oynanabilsin (R)
+- [x] Yaz desteğine sınır (A)
+- [x] Büyük takım kendiliğinden kazanmasın (R)
+- [x] Avrupa'ya altı lig dışından gerçek takımlar (R)
+- [ ] Alt ligler oynanabilsin (R): veri indirmek gerekiyor, önce Boğaç'a sorulur

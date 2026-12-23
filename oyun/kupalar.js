@@ -10,6 +10,8 @@ const avrAd = (kod, y) => kod === 'cl' ? (y < 1992 ? 'Şampiyon Kulüpler Kupas�
 const clN = (l, y) => y < 1997 ? 1 : !S.BUYUK.includes(l) ? (y >= 1999 && ['NL', 'PT', 'GR', 'RU', 'UA', 'BE', 'SC'].includes(l) ? 2 : 1) : l === 'TR' ? (y < 1999 ? 1 : 2) : y < 1999 ? 2 : l === 'FR' ? 3 : l === 'DE' && y < 2012 || l === 'IT' && y >= 2012 && y < 2018 ? 3 : 4;
 const uefaN = (l, y) => !S.BUYUK.includes(l) || l === 'TR' || l === 'FR' || y >= 1997 ? 2 : 3;
 const yasak = (l, y) => l === 'EN' && y >= 1985 && y < 1990;   // Heysel sonrası İngiliz kulüpleri
+/* 1975'ten 2025'e Şampiyonlar Ligi sahipleri (o yılın finali). Ertesi sezon sırası ne olursa olsun katılırlar */
+const SAHIP_ = 'DE:Bayern Münih,DE:Bayern Münih,EN:Liverpool,EN:Liverpool,EN:Nottingham Forest,EN:Nottingham Forest,EN:Liverpool,EN:Aston Villa,DE:Hamburg,EN:Liverpool,IT:Juventus,,,,IT:Milan,IT:Milan,,ES:Barcelona,,IT:Milan,,IT:Juventus,DE:Borussia Dortmund,ES:Real Madrid,EN:Manchester United,ES:Real Madrid,DE:Bayern Münih,ES:Real Madrid,IT:Milan,,EN:Liverpool,ES:Barcelona,IT:Milan,EN:Manchester United,ES:Barcelona,IT:Inter,ES:Barcelona,EN:Chelsea,DE:Bayern Münih,ES:Real Madrid,ES:Barcelona,ES:Real Madrid,ES:Real Madrid,ES:Real Madrid,EN:Liverpool,DE:Bayern Münih,EN:Chelsea,ES:Real Madrid,EN:Manchester City,ES:Real Madrid,FR:Paris Saint-Germain'.split(',');
 /* Takımlar JSON'a girmeyen bir alandan okunur, ligdekiler iki kez kaydedilmez */
 function bagla(K) { for (const c of K.kup || []) Object.defineProperty(c, 'takimlar', { configurable: true, enumerable: false, get: () => c.tk.map(t => typeof t === 'number' ? K.c.takimlar[t] : t) }); return K; }
 
@@ -20,7 +22,7 @@ function katilim(K, V) {
   const cl = [], uefa = [], y = K.y;
   for (const l in V) { if (yasak(l, y) || !(S.BUYUK.includes(l) || l === K.l && avrVar(l))) continue;   // öteki ülkelerin temsilcileri AV'den gelir
     const var_ = u => V[l][u] && V[l][u].length >= 15 || l === K.l && u === K.klp, L = siraBul(K, l).filter(var_), a = clN(l, y), k = K.sonKupa && K.sonKupa.l === l && K.sonKupa.y === y - 1 ? K.sonKupa.u : null, s = K.avrSam && K.avrSam.y === y - 1 && K.avrSam.l === l && var_(K.avrSam.u) ? K.avrSam.u : null;
-    const C = L.slice(0, a); if (s && !C.includes(s)) C.push(s); const U = L.filter(u => !C.includes(u)).slice(0, uefaN(l, y)); if (k && var_(k) && !C.includes(k) && !U.includes(k)) U.push(k); C.forEach(u => cl.push([l, u])); U.forEach(u => uefa.push([l, u])); }
+    const C = L.slice(0, a); const sh = !(K.avrSam && K.avrSam.y === y - 1) && (SAHIP_[y - 1975] || '').split(':'); if (sh && sh[0] === l && var_(sh[1]) && !C.includes(sh[1])) C.push(sh[1]); if (s && !C.includes(s)) C.push(s); const U = L.filter(u => !C.includes(u)).slice(0, uefaN(l, y)); if (k && var_(k) && !C.includes(k) && !U.includes(k)) U.push(k); C.forEach(u => cl.push([l, u])); U.forEach(u => uefa.push([l, u])); }
   return { cl, uefa };
 }
 const avrupasi = (K, V) => { const k = katilim(K, V), v = L => L.some(([l, u]) => l === K.l && u === K.klp); return v(k.cl) ? 'cl' : v(k.uefa) ? 'uefa' : null; };
@@ -48,7 +50,8 @@ function avrupa(K, W, V, AV, forma, N, dolu) {
   k[K.avr].forEach(lig);
   for (const a in AV) if (K.c.takimlar.some(t => t.ad === a)) (AV = { ...AV }, delete AV[a]);   // kendi ligindekiler sıralamayla girer
   // altı lig dışı: güce göre, biraz rastlantıyla. Şampiyonların kupasına önce her ülkenin en iyisi girer
-  const say = {}, D = Object.entries(AV).map(([a, v]) => [a, v[0], v[1] + R() * 5, v[2]]).sort((a, b) => b[2] - a[2]), C = [], ust = y < 1997 ? 1 : 2, yer = L => L.length;
+  // hak: o yıl gerçekten katılma hakkı kazananlar öne geçer (araclar/avrupa_gercek.js); kazanmayan ancak yer kalırsa gelir
+  const hk = h => h == null ? 0 : h === 0 ? -25 : h === (cl ? 1 : 2) ? 9 : cl ? -12 : h === 1 ? 0 : 9, say = {}, D = Object.entries(AV).map(([a, v]) => [a, v[0], v[1] + hk(v[3]) + R() * 5, v[2]]).sort((a, b) => b[2] - a[2]), C = [], ust = y < 1997 ? 1 : 2, yer = L => L.length;
   for (const d of D) { say[d[1]] = (say[d[1]] || 0) + 1; if (say[d[1]] <= ust) C.push(d); } const clAl = new Set(C.slice(0, Math.max(0, (y < 1992 ? 32 : y < 1997 ? 16 : y < 1999 ? 24 : 32) - yer(k.cl))));
   const A = cl ? [...clAl] : D.filter(d => !clAl.has(d)); for (const d of A) if (tk.length < adet) kat(d[0], d[1], d[3]); for (const d of D) if (tk.length < adet && !tk.some(t => t.ad === d[0]) && (cl || !clAl.has(d))) kat(d[0], d[1], d[3]);
   for (const l in V) if (tk.length < adet && !yasak(l, y) && S.BUYUK.includes(l)) for (const u of siraBul(K, l).slice(0, 12)) if (V[l][u] && ![...k.cl, ...k.uefa].some(x => x[1] === u)) lig([l, u]);

@@ -78,7 +78,7 @@ Penaltı serisinde ilk beş atıcıyı oyuncu sıralar, atışlar tek tek izleni
 
 ### Denge
 
-Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azalan getirisi motordadır. Eskişehirspor'un Real Madrid'i yenme şansı %1 dolayında kalır.
+Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azalan getirisi motordadır. Kadro farkı sonuca eşiksiz, kademeli yansır; hatlar birbirine karşı değerlendirilir. Her mevki kendi özelliğiyle oynar: savunmacı kademeye girer, orta saha kilit pas atar, kanat hızla kaçar, forvet bitirir. Savunmadan uzun top orta sahayı atlayan ayrı bir yoldur.
 
 ## Kariyer
 

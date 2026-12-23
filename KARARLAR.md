@@ -57,7 +57,7 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | Tarih | Karar |
 | --- | --- |
 | 22.12.2026 | Doğru taktik işe yarar: geride kalınca hücuma dönmek, öne geçince ya da beraberlik yetince savunmaya çekilmek başarı şansını artırır |
-| 22.12.2026 | Kulübün büyüklüğü yine belirleyicidir. Eskişehirspor, Real Madrid'i ne yaparsa yapsın en çok %1 ihtimalle yener |
+| 22.12.2026 | Kulübün büyüklüğü yine belirleyicidir. Eskişehirspor-Real Madrid %1 sözü bir örnekti, kural değil (23.12.2026): sonuç oyuncuların özelliklerinden ve kadro farkından kademeli çıkar |
 
 ## İş teklifi, milli takım, basın
 
@@ -102,7 +102,7 @@ Puan 7,4. Fikir 9,4, uzun süre oynatma 8,3, derinlik 7,6, menajerlik hissi 7,0,
 | Maç ekranı kalabalık | 0.11.0: tek hız düğmesi, az kullanılanlar üç noktada |
 | Adlar kesiliyor, güç değişimi okunmuyor | 0.11.0: soyadı ve tablo |
 | Tarih değiştirme hissi zayıf | 0.11.0: sezon sonunda gerçek tarih ve senin tarihin |
-| Küçük takımın devi yenmesi %1 | Değişmedi. Bu yalnızca uç farklar için Boğaç'ın kararı, orta farkta oran zaten %7-17 |
+| Küçük takımın devi yenmesi %1 | 0.38.0'da kaldırıldı: %1 bir örnekti, sabit kural değil |
 | Görsel kimlik (arma, döneme göre görünüm, gazete manşeti) | Yapılmadı, sıradaki aday |
 
 ## Astra değerlendirmesi (22.12.2026, sürüm 0.16.0)
@@ -111,7 +111,7 @@ Puan 7,8 (0.10.0'da 7,4). Fikir 9,5, uzun süre oynatma 8,5, derinlik 8,2, menaj
 
 | Eleştiri | Durum |
 | --- | --- |
-| Küçük takımın devi yenmesi %1'in altında | Boğaç'ın kararı, değişmez. Yalnızca uç farklar için |
+| Küçük takımın devi yenmesi %1'in altında | 0.38.0'da kaldırıldı: %1 bir örnekti, sabit kural değil |
 | Şut (35), isabet (14,5) ve direk (1,6) fazla. Hedef 23-28 şut, 8-11 isabet, 0,4-0,7 direk | 0.17.0: 27 şut, 10 isabet, 0,6 direk |
 | Önemli anlar 7-8 dakika uzun, 3-4 dakika varsayılan olmalı | 0.17.0: kısa özet varsayılan, geniş özet ve tüm maç seçilebilir |
 | Top zor seçiliyor, canlı görünümde oyuncular telefonda küçük | 0.17.0: büyük top ve iz, yakın kamera |
@@ -203,7 +203,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 
 | Bulgu | Durum |
 | --- | --- |
-| Dev takımla sezon çok kolay, farklı skor çok (ölçümle doğrulandı) | Aday, ilk iş. %1 kuralı korunmalı |
+| Dev takımla sezon çok kolay, farklı skor çok (ölçümle doğrulandı) | Aday, ilk iş |
 | Şut sayısı vuruştan yaklaşık 0,3 saniye önce artıyor (kodda doğrulandı) | Aday |
 | Kalecinin topa dokunuşu seçilmiyor, bazen kale kadraja girmiyor; şut anında kısa yavaşlatma | Aday |
 | Yardımcı maçtan önce yorgun yıldız için "dinlendir ya da oynat" sorsun, taktik sayısını tek cümleyle yorumlasın | Aday |
@@ -221,7 +221,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Sesler ElevenLabs ile üretilir (Boğaç onayladı). Anahtar bu depoya hiçbir zaman girmez, yalnızca üretilmiş ses dosyaları girer.
 - 0.21.0: üç kariyer yan yana durur (`lfs-kar`, `lfs-kar-2`, `lfs-kar-3`; açık olan `lfs-yuva`). Kariyer dosyası `{ lfs: 1, surum, kar, bas }` biçimindedir.
 - Gösterimde ev sahibi hep önce yazılır (`evO`), motorda oyuncunun takımı hep sıfırdır.
-- 0.22.0, denge: üstün takımın her ek golü zorlaşır, zayıf takım 12 güce kadar açığı biraz kapatır, 17,5 güçten sonra kapatamaz (`FARK`, `taktik()`). %1 kuralı ölçüldü: Eskişehirspor 2010 Real Madrid'i 4.050 maçta %0,0-0,9 yeniyor.
+- 0.22.0, denge: üstün takımın her ek golü zorlaşır, zayıf takım 12 güce kadar açığı biraz kapatır, 17,5 güçten sonra kapatamaz (`FARK`, `taktik()`). (0.38.0'da eşik kalktı.) Ölçüm: Eskişehirspor 2010 Real Madrid'i 4.050 maçta %0,0-0,9 yeniyor.
 - Ev sahibi avantajı motordadır (`EV`, `ay.saha`), moral üzerinden değil.
 - Galibiyet puanı ve değişiklik hakkı yıla göredir (`hakY`, `puanY`; yarışmada `c.yl` ve `c.lg`). Yıllar karışık olan maçlarda 5 değişiklik.
 - Aynı taktik beşinci maçtan sonra ezberlenir (`imza`, `t.tz`). Dengeli oyun ezberlenmez: hiçbir şeye dokunmayan oyuncu ceza yemez.
@@ -236,7 +236,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Kırılma anlarında takımın inancı ayrı bir katsayıdır; mucize maçlar nadir kalır (Camp Nou %1, İstanbul %13, Kopenhag %28). Gerçekte de nadirdi, ama imkânsız olmasın.
 - 2026'dan sonrası kurgudur ve öyle yazar. Dünya kariyerin tohumundan üretilir, kayda yalnızca tohum yazılır.
 - Küme düşen hoca güven varsa kalır. Maradona ile Messi'yi aynı takımda oynatmak yalnızca tek maçtaki hayal kadrosundadır.
-- Rakip hocanın huyu, takımı rakibinden 8 puandan fazla güçlüyse etki etmez; Eskişehirspor'un Real Madrid'i yenmesi böylece %1'in altında kalır.
+- Rakip hocanın huyu, takımı rakibinden 8 puandan fazla güçlüyse etki etmez.
 - İngilizce sürüm ayrı bir oyun değildir: kurallar ve kayıtlar Türkçe kalır, yalnızca ekrandaki yazı çevrilir. İlk açılışta dil tarayıcıdan seçilir, düğmeyle değişir, kayıt bozulmaz.
 - 0.29.0 (Boğaç, 23.12): maç telefonda ve bilgisayarda tam ekran izlenebilir. "1×" yazan hız eski 1,7×'tir (`HZ`, `oyun.js`). Kornerler önemli anlarda hep baştan gösterilir.
 - Sahadaki herkes o anda mantıklı olanı yapar: savunmacı sahipsiz topa koşar, pasa uzanır, dibindeki topa ayak sokar (`tepki`, `saha.js`). Topu kimin kazandığını motor belirler, bu yalnızca görüntüdür.
@@ -286,3 +286,8 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.37.0, yardımcının maç sonu açıklaması önce kırmızı karta, sonra skora, en son taktiğe bakar.
 - 0.37.0, top büyütülmez. Okunurluk yağmur, hız ve tekrarla sağlanır.
 - 0.37.0, büyük fırsatın tekrarı yalnızca isteyince ve oyunun boşluğunda gösterilir, akışı kendiliğinden kesmez.
+- 0.38.0, güç farkında eşik ya da özel kural yoktur. Takım farkı hatlara bölünür (`hatlar`, `HAT`, `FARK.hat`): hücum rakibin savunmasıyla, orta saha orta sahayla karşılaşır.
+- 0.38.0, her mevki kendi özelliğiyle oynar (`ROL`). Kural isimlere değil özelliklere bakar; isimler yalnızca ölçüm örneğidir.
+- 0.38.0, karşı karşıya az olur ama çoğu kez gol olur. Sayısını savunmanın kalitesi, sonucunu forvetin bitiriciliği ve kaleci belirler. Forvet beklemez, koşu içinde vurur.
+- 0.38.0, menajer hamlesi hazır bir artı ya da eksi vermez; kimin kiminle karşılaştığını değiştirir, sonucu o iki oyuncu belirler. Değişiklik bazen hiçbir işe yaramaz.
+- 0.38.0, büyük takım kötü sezon geçirebilir ama bunun olasılığı kadrosuna göredir. Yasaklanmaz, kadrodan kendiliğinden çıkar.

@@ -2,7 +2,7 @@
 //  durum: 60. dakikada geride / önde / berabere iken her anlayışın sonucu (eşit takımlar)
 //  fark : zayıf takım güçlüye karşı en iyi taktikle ne yapıyor
 const fs = require('fs'), K = __dirname + '/../oyun/'; global.window = global; const LY = {}; global.LIGYIL = (k, d) => LY[k] = d;
-const M = require(K + 'motor.js'), ev = f => (0, eval)(fs.readFileSync(K + f, 'utf8')), [tip = 'durum', N = '1500', yil = '2010'] = process.argv.slice(2), n = +N, SUZ = process.argv[5];
+const M = require(process.env.MOTOR || K + 'motor.js'), ev = f => (0, eval)(fs.readFileSync(K + f, 'utf8')), [tip = 'durum', N = '1500', yil = '2010'] = process.argv.slice(2), n = +N, SUZ = process.argv[5];
 const kadro = (l, u, kond) => { const k = l + '-' + yil; if (!LY[k]) ev(`sezon/${k}.js`); const L = LY[k][u].map(o => ({ ...M.oyuncu(o.slice(0, 6)), kond0: kond ?? 100 })), o = M.otoDiz(L); return { ad: u, oyuncular: L, ...o, anlayis: 0, pas: 1, pres: 1, sert: 1, guc: M.guc(L, o.ilk, o.diz) }; };
 const yz = (a, b) => Math.round(a / b * 1000) / 10;
 if (tip === 'durum') {

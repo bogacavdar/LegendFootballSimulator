@@ -99,7 +99,7 @@ function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = 
 
 /* ---------- maç sonucu ---------- */
 function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fikstür satırı
-  const g = mac.tk.map(t => t.gol), haber = [], kk = c.kar && c.tip === 'kupa', donme = c.tip === 'lig' ? .85 : kk ? .75 : .7, sinir = c.tip === 'lig' || kk ? 4 : 2;
+  const g = mac.tk.map(t => t.gol), haber = [], kk = c.kar && c.tip === 'kupa', donme = c.tip === 'lig' ? (m[4] ? .75 : .85) : kk ? .75 : .7, sinir = c.tip === 'lig' || kk ? 4 : 2;
   KS.forEach((K, n) => { const t = c.takimlar[K.ti], f = g[n] - g[1 - n], z = mac.kazanan < 0 ? 0 : mac.kazanan === n ? 1 : -1;
     if (t.btc) t.para = +(t.para + t.btc * (z > 0 ? (c.tip === 'lig' ? .015 : .03) : z ? 0 : (c.tip === 'lig' ? .005 : .01))).toFixed(1);
     t.d.forEach(d => { const q = cezaK(c, d); if (d.sk) d.sk--; if (q.cz) q.cz--; });
@@ -113,20 +113,39 @@ function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fiks
   const ters = KS[0].ti !== m[0], y = a => ters ? [a[1], a[0]] : a, p = mac.penalti ? y(mac.penalti.g) : [null, null];
   m[2] = [...y(g), ...p, mac.kazanan < 0 ? -1 : ters ? 1 - mac.kazanan : mac.kazanan, mac.faz > 2 ? 1 : 0, ...(puanY(c) === 2 ? [2] : [])];
   if (c.kar) KS.forEach(K => { const t = c.takimlar[K.ti]; if (t.insan == null) return; const s = M.imza(t); t.tz = s ? { s, n: t.tz && t.tz.s === s ? t.tz.n + 1 : 1 } : null; });
-  const gol = n => mac.olay.filter(o => o.tur === 'gol' && o.t === n).map(o => `${o.o.kisa} ${o.dk}'`).join(', ');
+  const gol = n => mac.olay.filter(o => o.tur === 'gol' && o.t === n).map(M.golYaz).join(', ');
   KS.forEach((K, n) => { const t = c.takimlar[K.ti]; if (t.insan != null) c.son[K.ti] = { m: m.slice(), gol: ters ? [gol(1), gol(0)] : [gol(0), gol(1)], tur: turAdi(c.tur[c.i], m), haber: haber.filter(h => h[0] === K.ti).map(h => h[1]) }; });
 }
 /* Gol bolluğu: lig ve beşer yıllık dönem (1975'ten başlar), yüzde. Gerçek ortalamaya yaklaştırır, üreten araclar/gol_ayari.js */
-const GOLK = {AT: '99 99 99 102 104 101 99 95 96 100 99', SE: '103 104 105 106 107 109 108 106 105 106 112', HR: '100 100 100 98 99 100 100 99 97 96 101', BE: '101 100 99 102 105 106 104 101 99 97 97', SC: '109 106 100 103 108 106 102 100 102 105 109', UA: '100 100 107 109 110 108 106 102 102 101 101', DE: '116 118 116 110 104 101 98 96 99 101 104', FR: '99 96 89 87 90 90 86 90 93 96 101', BR: '100 100 100 100 111 105 96 90 87 84 85', ES: '99 95 93 94 95 93 92 92 89 88 88', IT: '88 82 79 82 85 87 89 91 92 89 84', SA: '100 100 100 100 99 98 98 102 101 98 95', GR: '100 81 84 92 102 102 96 93 88 88 89', CH: '94 93 92 97 105 109 107 102 98 98 97', RU: '99 99 97 100 102 101 101 95 92 92 93', NL: '110 108 108 113 115 112 107 103 98 99 102', PT: '100 95 94 93 96 99 96 95 94 91 91', D2: '120 120 116 110 104 99 97 97 100 103 105', NO: '104 105 107 107 106 106 103 103 102 102 100', DK: '100 100 104 103 103 107 106 103 103 102 102', RS: '100 100 105 104 103 105 105 102 98 98 98', PL: '107 107 105 106 109 109 104 99 99 98 95', CZ: '102 105 104 103 109 112 110 107 102 98 99', RO: '100 100 110 110 109 106 101 94 89 89 91', TR: '92 92 98 102 106 108 109 102 96 92 89', EN: '97 98 96 94 93 94 95 94 93 93 94', D3: '100 100 100 100 100 99 100 100 99 100 103'};
+const GOLK = {AT: '100 100 103 110 113 112 114 110 104 107 112', SE: '100 102 107 112 116 119 116 113 116 117 115', HR: '100 100 100 110 112 117 119 114 110 106 107', BE: '107 108 109 113 118 116 110 109 106 105 108', SC: '112 111 110 114 114 109 106 109 113 114 112', UA: '100 100 126 124 124 127 127 117 110 108 107', DE: '128 128 121 115 113 109 105 104 104 106 109', FR: '104 103 98 94 94 94 93 95 99 104 109', BR: '100 100 100 100 136 131 118 102 95 94 94', ES: '100 100 99 102 103 101 100 97 94 94 95', IT: '85 83 84 90 97 99 98 98 96 94 95', SA: '100 100 100 100 103 104 105 107 107 105 102', GR: '100 90 93 101 110 111 105 98 94 93 91', CH: '110 105 101 104 109 110 110 106 103 105 110', RU: '111 108 105 110 114 109 105 103 101 104 108', NL: '113 113 112 119 124 116 110 109 107 109 113', PT: '100 101 98 99 105 106 101 99 97 96 97', D2: '136 132 125 118 115 114 112 109 110 115 122', NO: '125 122 120 118 117 116 114 114 111 111 116', DK: '100 100 113 115 118 119 116 112 110 107 107', RS: '100 100 115 118 126 131 125 117 113 110 107', PL: '120 119 120 122 123 123 119 112 108 107 107', CZ: '112 111 112 117 126 128 120 116 112 107 105', RO: '100 100 125 123 120 118 114 104 96 97 101', TR: '104 101 105 114 118 118 113 107 103 101 101', EN: '103 103 103 99 94 96 103 105 105 104 101', D3: '100 100 100 100 100 110 114 116 114 112 113'};
 const golK = c => { const k = GOLK[c.lg]; return k && c.yl ? +k.split(' ')[Math.min(10, Math.max(0, Math.floor((c.yl - 1975) / 5)))] / 100 : 1; };
+/* VAR hangi kupada hangi yıl başladı: Şampiyonlar Ligi 2018-19 elemeleri, Avrupa Ligi 2019-20 elemeleri (gruplar 2021), milli elemeler 2021. Ligler motor.js VARY içinde */
+const varK = (c, T) => { const y = c.yl; if (!y) return {}; const v = c.eleme ? y > 2020 : c.kod === 'cl' ? y > 2018 || y === 2018 && !T.grup : c.kod === 'uefa' ? y > (T.grup ? 2020 : 2018) : c.kod === 'yk' ? y > 2018 : null; return v == null ? {} : { vr: v }; };
 /* Maçın kuralları. ev: ev sahibi motora kaçıncı takım olarak veriliyor. Rövanşta m[3] = ilk maçın golleri, [m[0], m[1]] sırasıyla */
-function kural(c, m, ev = 0) { const T = c.tur[c.i]; return { ...(c.kar ? { duvar: ev || c.takimlar[m[0]].insan != null ? 0 : 1 } : {}), hak: hakY(c), gk: golK(c), saha: T.notr || c.tip === 'kupa' && !c.kar ? -1 : ev, uzatma: !!T.eleme && T.ayak !== 1, ...(T.ayak === 2 ? { ilk: ev ? [m[3][1], m[3][0]] : m[3], dis: !!c.dis, ev } : {}) }; }
+function kural(c, m, ev = 0) { const T = c.tur[c.i]; return { ...(c.kar ? { duvar: ev || c.takimlar[m[0]].insan != null ? 0 : 1 } : {}), hak: hakY(c), gk: golK(c), lg: c.lg, yl: c.yl, ...varK(c, T), saha: T.notr || c.tip === 'kupa' && !c.kar ? -1 : ev, uzatma: !!T.eleme && T.ayak !== 1, ...(T.ayak === 2 ? { ilk: ev ? [m[3][1], m[3][0]] : m[3], dis: !!c.dis, ev } : {}) }; }
 function simule(c, m) { const el = !!c.tur[c.i].eleme, KS = [kadro(c, m[0], true), kadro(c, m[1], false)], ku = kural(c, m); isle(c, M.hizli(KS[0], KS[1], { ...ku, fark: ku.saha < 0 ? .5 : 1 }), KS, m, el); }
 const insanMac = c => c.bitti ? [] : c.tur[c.i].m.filter(m => !m[2] && [m[0], m[1]].some(i => c.takimlar[i].insan != null));
+
+/* Kar: karlı bir kış haftasında bazı maçlar oynanamaz, birkaç hafta sonra hafta arasına kalır.
+   [kış haftasının karlı olma olasılığı, karlı haftada bir maçın ertelenme olasılığı, 1995 öncesi çarpanı, uzun kış arası var mı]. Bilinen kış ertelemelerinden tahmin: ısıtmalı sahalardan önce daha sıktı */
+const KAR = { TR: [.08, .17, 1], EN: [.035, .3, 3], SC: [.12, .3, 1.5], DE: [.02, .2, 4], D2: [.05, .2, 2], D3: [.08, .25, 1], IT: [.03, .2, 1.5], FR: [.05, .2, 1.5], ES: [.02, .25, 1], NL: [.04, .25, 2], BE: [.07, .25, 1.5], GR: [.02, .25, 1], AT: [.1, .2, 1.5, 1], CH: [.1, .2, 1.5, 1], DK: [.08, .2, 1, 1], CZ: [.1, .2, 1.5, 1], PL: [.1, .2, 1.5, 1], RO: [.1, .2, 1, 1], RS: [.08, .2, 1, 1], HR: [.06, .2, 1, 1], UA: [.08, .2, 1, 1], RU: [.08, .2, 1, 1] };
+/* Karın maç durdurmadığı şehirler (ya da yalnızca durdurduğu şehirler) */
+const KARSIZ = { TR: /^(Adana|Alanya|Altay|Antalya|Bodrum|Bucaspor|Göztepe|Hatay|Mersin|Denizli|Akhisar|Manisa)/, IT: /Cagliari|Catania|Catanzaro|Crotone|Lecce|Bari|Livorno|Messina|Napoli|Palermo|Reggina|Salernitana|Roma|Lazio|Pisa|Spezia|Sampdoria|Genoa/, FR: /Ajaccio|Arles|Avignon|Bastia|Cannes|Istres|Marsilya|Martigues|Monaco|Montpellier|Nice|Nîmes|Toulon/, HR: /Split|Šibenik|Zadar|Rijeka|Istra|Pomorac/ };
+const KARLI = { ES: /Alavés|Albacete|Atlético Madrid|Burgos|Eibar|Getafe|Huesca|Leganés|Lleida|Logroñés|Numancia|Osasuna|Rayo|Real Madrid|Salamanca|Valladolid|Zaragoza/, GR: /Kalamarias|Aris|Iraklis|PAOK|Larissa|Doxa|Edessaikos|Kavala|Giannina|Panserraikos|Panthrakikos|Veria|Xanthi|Trikala|Pierikos/ };
+/* Sıradaki haftaya bakar. T.kar: [ev, deplasman, yeni haftanın sırası]; ertelenen maç yeni haftasında m[4] ile eskisini taşır. dolu(j): kulübün kupa maçı olan haftalar */
+function karBak(c, dolu) {
+  const k = KAR[c.lg], n = c.tur.length, T = c.tur[c.i], o = c.i / n, y = c.yl; if (!k || c.tip !== 'lig' || !y || c.bitti || T.kar || y < (ligOz(c.lg).tak || 0) || o < (k[3] ? .44 : .38) || o > (k[3] ? .6 : .68) || R() > k[0] * (y < 1995 ? k[2] : 1)) return [];
+  T.kar = []; for (const m of T.m.slice()) {
+    const ad = c.takimlar[m[0]].ad, P = [m[0], m[1]]; if (m[2] || m[4] || KARLI[c.lg] && !KARLI[c.lg].test(ad) || KARSIZ[c.lg] && KARSIZ[c.lg].test(ad) || R() > k[1]) continue;
+    const J = [2, 3, 4, 5, 6].map(a => c.i + a).filter(j => j < n - 1 && !c.tur[j].m.some(x => x[4] && P.some(p => x[0] === p || x[1] === p)) && !(dolu && P.some(p => c.takimlar[p].insan != null) && dolu(j))); if (!J.length) continue;
+    const j = J[Math.floor(R() * J.length)]; T.m.splice(T.m.indexOf(m), 1); m[3] = null; m[4] = c.i + 1; c.tur[j].m.unshift(m); T.kar.push([m[0], m[1], j]); }
+  return T.kar;
+}
 
 /* İnsan maçları bitince: kalan maçlar oynanır, tur kapanır, ödüller dağıtılır */
 function turBitir(c) {
   const T = c.tur[c.i]; T.m.forEach(m => m[2] || simule(c, m)); const ins = c.takimlar.map((t, i) => i).filter(i => c.takimlar[i].insan != null), ver = (i, n) => { const t = c.takimlar[i]; if (t.t) c.odul[i] = (c.odul[i] || 0) + n; if (t.btc && c.tip === 'kupa') t.para = +(t.para + t.btc * .1).toFixed(1); };
+  if (c.tip === 'lig') { /* bu hafta maçı olmayan takım dinlenir */ const oy = new Set(T.m.flatMap(m => [m[0], m[1]])); if (oy.size < c.takimlar.length) c.takimlar.forEach((t, i) => oy.has(i) || t.d.forEach(d => { if (d.sk) d.sk--; d.k = Math.round(d.k + (100 - d.k) * .9); })); }
   c.i++;
   if (c.tip === 'lig') { if (c.i === Math.floor(c.tur.length / 2)) ins.forEach(i => ver(i, c.cift ? 3 : 2)); if (c.i === c.tur.length) { c.bitti = true; c.sampiyon = tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m))[0].i; } return; }
   if (T.grup) { if (c.i < c.tur.length) return; gruptanCik(c); const v = c.tur[c.i].m.flat(); ins.forEach(i => v.includes(i) && ver(i, 1)); return; }
@@ -140,7 +159,7 @@ function derece(c, ti) {
   if (c.sampiyon === ti) return 'Şampiyon'; const e = c.tur.filter(t => t.eleme && t.m.some(m => m[0] === ti || m[1] === ti)).pop(); if (e && e.uc) { const m = e.m[1]; if (m[0] === ti || m[1] === ti) return m[2] ? m[m[2][4]] === ti ? 'Üçüncü' : 'Dördüncü' : 'Üçüncülük maçı'; } return e ? e.tad || e.ad : 'Grup aşaması';
 }
 /* Turun adı; final gününün ikinci maçı üçüncülük maçıdır */
-const turAdi = (T, m) => T.uc && m && m[0] === T.m[1][0] ? 'Üçüncülük maçı' : T.ad;
+const turAdi = (T, m) => m && m[4] ? `${m[4]}. hafta (erteleme)` : T.uc && m && m[0] === T.m[1][0] ? 'Üçüncülük maçı' : T.ad;
 const elendi = (c, ti) => c.tip === 'kupa' && !c.bitti && !!c.tur[c.i].eleme && !c.tur[c.i].m.some(m => m[0] === ti || m[1] === ti);
 /* Kariyerde lig ve kupalar aynı oyuncu kaydını paylaşır; kupanın kendi golü d.kx[kupa adı] içindedir */
 function istatistik(c) { const kx = c.kar && c.tip === 'kupa', P = c.takimlar.flatMap((t, ti) => t.L.map((o, i) => ({ ad: o[0], yil: o[8], ti, ...(kx ? (t.d[i].kx || {})[c.ad] || { o: 0, g: 0, a: 0, n: 0 } : t.d[i]) }))).filter(p => p.o), en = Math.max(1, ...P.map(p => p.o)); const G = P.filter(p => p.g).sort((a, b) => b.g - a.g || a.o - b.o); return { enGol: ti => G.find(p => p.ti === ti) || null, gol: G.slice(0, 15), asist: P.filter(p => p.a).sort((a, b) => b.a - a.a || a.o - b.o).slice(0, 15), not: P.filter(p => p.o >= en * .5).sort((a, b) => b.n / b.o - a.n / a.o).slice(0, 15) }; }
@@ -151,6 +170,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { cezaK, hakY, puanY, LIGA, BUYUK, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { cezaK, hakY, puanY, LIGA, BUYUK, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -15,7 +15,11 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 | Gerçek sezon kadroları | `node araclar/yil_dene.js TR-1999` |
 | Kadro seçme | `node araclar/havuz_dene.js` |
 | Taktiklerin etkisi | `node araclar/taktik_dene.js durum 500` |
-| Büyük, küçük takım farkı | `node araclar/taktik_dene.js fark 2000 2013 "Eskişehirspor-Real Madrid"` (galibiyet %1'i geçmemeli) |
+| Büyük, küçük takım farkı | `node araclar/taktik_dene.js fark 2000 2013 "Eskişehirspor-Real Madrid"` ve `node araclar/guc_dene.js 45` (oranlar kademeli değişmeli, eşik olmamalı) |
+| Hatlar, orta saha, uzun top, ön libero | `node araclar/hat_dene.js 150` |
+| Mevkiler özelliklerine göre mi oynuyor | `node araclar/bitirici_dene.js 130` |
+| Menajer hamlesi | `node araclar/hamle_dene.js 400 degis` ve `mark` |
+| Lig tabloları gerçeğe benziyor mu | `node araclar/lig_dene.js ES-2011 45` |
 | Gol dağılımı ve gol krallığı | `node araclar/gol_dene.js TR-1999 EN-2017` (maç başına 2,5-2,9 gol, kral çoğunlukla 25-40) |
 | Maç dengesi | `node araclar/denge.js Galatasaray 6` |
 

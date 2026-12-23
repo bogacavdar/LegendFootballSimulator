@@ -2565,3 +2565,120 @@ ELT	HAN
 AYK	KIC
 REF	REF
 YER	POS
+{0} kademeye girdi, topu aldı.	{0} stepped across to cover and won the ball.
+Kademede {0} var!	{0} is there to cover!
+{0} açığı kapattı.	{0} closed the gap.
+{0} uzun topunu {1} karşıladı.	{1} dealt with the long ball from {0}.
+Uzun top, {0} önde.	Long ball, {0} gets there first.
+{0} savunmanın arkasına uzun top! {1} kaçtı!	Long ball over the top from {0}! {1} is away!
+{0} uzun topa doğru anda koştu!	{0} timed his run onto the long ball perfectly!
+{0} uzun top, {1} indirdi.	Long ball from {0}, {1} brings it down.
+{0} stoperi sırtında tuttu, uzun topu aldı.	{0} held off the centre-back and took the long ball.
+{0} hızıyla {1} geride bıraktı!	{0} left {1} behind with his pace!
+{0} kanattan kaçtı!	{0} is away down the wing!
+{0} kaçırmadı, topu aldı.	{0} kept up and won the ball.
+Her oyuncu mevkisine ve kendi özelliklerine göre oynuyor: orta saha oyunu kurup kilit pas atıyor, kanat hızıyla kaçıyor, savunmacı kademeye giriyor	Every player acts by his position and his own attributes: midfielders build play and make key passes, wingers get away with pace, defenders step in to cover
+Forvet kaleciyle karşı karşıya kalınca durup beklemiyor, koşusunun içinde vuruyor. İyi bitirici çoğunu gole çeviriyor, iyi savunma da ona bu fırsatı daha az veriyor	A striker through on goal no longer stops and waits, he shoots within his run. A good finisher scores most of them, and a good defence gives him fewer such chances
+Hatlar birbirine karşı oynuyor: forveti güçlü, savunması zayıf takım çok atıp çok yiyor	Lines play against each other: a team with a strong attack and a weak defence scores a lot and concedes a lot
+Savunmadan uzun top gerçek bir yol oldu. Forvetin gücü topu indirmesini, hızı ve tecrübesi arkaya koşusunu belirliyor	The long ball from defence is now a real way to play. The striker's strength decides whether he holds it up, his pace and experience decide his runs in behind
+Markajın sonucu, tutan ile tutulanın yeteneğine bağlı. Yetersiz adam yıldızı durduramıyor	Man-marking depends on the ability of both the marker and the man he marks. A weak marker cannot stop a star
+Kadro farkı sonuca kademeli yansıyor: yakın takımlar başa baş, fark büyüdükçe sürpriz azalıyor	The gap between squads shows gradually in results: close teams are evenly matched, and upsets get rarer as the gap grows
+Tekrarda {0} ofsaytta görünüyor, hakem görmedi!	Replays show {0} was offside, the referee missed it!
+Tekrarda golden önce faul var, hakem görmedi!	Replays show a foul before the goal, the referee missed it!
+{0} topu ağlara yolladı ama bayrak havada!	{0} puts it in the net, but the flag is up!
+Top ağlarda ama hakem düdüğünü çaldı!	The ball is in the net, but the referee has blown the whistle!
+{0} topu ağlara gönderdi!	{0} puts the ball in the net!
+VAR ofsayt çizgilerini çekiyor...	VAR is drawing the offside lines...
+VAR elle oynama için bakıyor...	VAR is checking for handball...
+VAR golden önceki pozisyonu inceliyor...	VAR is checking the build-up to the goal...
+GOL GEÇERLİ! VAR baktı, ihlal yok. {0}!	GOAL STANDS! VAR found no offence. {0}!
+GOL GEÇERLİ! Bayrak kalkmıştı, VAR düzeltti: {0} çizginin gerisinde!	GOAL STANDS! The flag was up, but VAR corrected it: {0} was onside!
+GOL GEÇERLİ! VAR baktı, {0} çizginin gerisindeydi!	GOAL STANDS! VAR checked it, {0} was onside!
+GOL İPTAL! Ofsayt bayrağı kalktı ama tekrarda {0} çizginin gerisinde. Hakem hatası!	NO GOAL! The flag went up, but replays show {0} was onside. Refereeing error!
+GOL İPTAL! Yardımcı hakemin bayrağı havada, {0} ofsaytta.	NO GOAL! The assistant's flag is up, {0} is offside.
+GOL İPTAL! {0} ofsaytta.	NO GOAL! {0} is offside.
+GOL İPTAL! Yardımcı hakem uyardı: top {0} eline çarptı.	NO GOAL! The assistant alerts the referee: the ball hit {0} on the hand.
+GOL İPTAL! Top {0} eline çarptı.	NO GOAL! The ball hit {0} on the hand.
+GOL İPTAL! Yardımcı hakem faulü gördü: {0}, {1} itmiş.	NO GOAL! The assistant saw a foul: {0} pushed {1}.
+GOL İPTAL! {0}, {1} itmiş.	NO GOAL! {0} pushed {1}.
+GOL İPTAL! Hücum faulü.	NO GOAL! Attacking foul.
+{0} hakeme itirazdan sarı kart gördü.	{0} is booked for dissent.
+{0} hakemin üstüne yürüdü, itirazdan sarı kart!	{0} confronts the referee and is booked for dissent!
+{0} ile {1} birbirine girdi, saha karıştı!	{0} and {1} square up, tempers flare!
+Ortalık karıştı! İki takımın oyuncuları birbirini itiyor!	It's all kicking off! Players from both sides are pushing each other!
+{0} kavgada sarı kart gördü.	{0} is booked for the scuffle.
+KIRMIZI KART! {0} kavgadan sonra atıldı!	RED CARD! {0} is sent off after the brawl!
+{0} ceza sahasında düştü, hakem devam dedi! Tekrarda temas görünüyor.	{0} goes down in the box, the referee waves play on! Replays show contact.
+{0} ceza sahasında düştü, hakem penaltı vermedi. Tekrarda temas görünüyor.	{0} goes down in the box, no penalty given. Replays show contact.
+{0} ceza sahasında düştü, hakem devam dedi.	{0} goes down in the box, the referee waves play on.
+VAR penaltı için uyardı, hakem ekrana gidiyor...	VAR calls for a penalty review, the referee goes to the monitor...
+VAR penaltı kararını inceliyor...	VAR is checking the penalty decision...
+PENALTI İPTAL! {0} topa oynamış, temas yok.	PENALTY OVERTURNED! {0} played the ball, there was no contact.
+{0} doğrudan kaleye kesti!	{0} swings it straight at goal!
+{0} kalecinin önde olduğunu gördü, ORTA SAHADAN vuruyor!	{0} sees the keeper off the line and shoots FROM HALFWAY!
+GOOOL! Kornerden doğrudan! {0} kimseye değdirmeden ağlara gönderdi!	GOOOAL! Straight from the corner! {0} scores without anyone touching it!
+GOOOL! İNANILMAZ! {0} ORTA SAHADAN gol! Kaleci önde yakalandı!	GOOOAL! UNBELIEVABLE! {0} scores FROM HALFWAY! The keeper was caught off the line!
+GOOOL! {0} DOKSANA frikik! Kalecinin yapacağı bir şey yoktu!	GOOOAL! {0} puts the free kick in the TOP CORNER! Nothing the keeper could do!
+GOOOL! {0} frikiği tam çatala astı!	GOOOAL! {0} bends the free kick right into the top corner!
+GOOOL! {0} uzaktan tam DOKSANA!	GOOOAL! {0} from distance, into the TOP CORNER!
+GOOOL! {0} çatala giden bir füze!	GOOOAL! A rocket into the top corner from {0}!
+GOOOL! {0} kalecinin bacak arasından geçirdi!	GOOOAL! {0} puts it through the keeper's legs!
+GOOOL! {0} bacak arasından yuvarladı!	GOOOAL! {0} slips it between the keeper's legs!
+Barajdan döndü.	It comes back off the wall.
+{0} frikiği baraja çarptı.	The free kick from {0} hits the wall.
+{0} döndü.	It comes back off {0}.
+{0} şutun önüne attı kendini.	{0} throws himself in front of the shot.
+Dönen top {0}.	The loose ball falls to {0}.
+İkinci topu {0} topladı.	{0} picks up the second ball.
+{0} ortayı kesti, korner.	{0} blocks the cross, corner.
+{0} ortası {1} döndü.	The cross from {0} comes back off {1}.
+{0} ortayı taca çeldi.	{0} blocks the cross, throw-in.
+{0} ortaya izin vermedi.	{0} does not allow the cross.
+{0} ortanın önüne geçti, topu aldı.	{0} steps in front of the cross and takes the ball.
+{0} uzun attı, {1} bekliyor...	{0} launches a long throw, {1} is waiting...
+{0} ceza sahasına uzun taç!	A long throw into the box from {0}!
+{0} yerden çevirdi, {1} geliyor!	{0} squares it low, {1} arrives!
+{0} geriye çıkardı, {1}!	{0} cuts it back for {1}!
+{0} uzaklaştırmak isterken topu kendi ağlarına gönderdi!	{0} tries to clear it and puts it in his own net!
+{0} kornere attı.	{0} puts it behind for a corner.
+{0} kafayla uzaklaştırdı.	{0} heads it clear.
+{0} kısa kullandı, top {1}.	{0} plays it short to {1}.
+{0} uzaklaştırdı.	{0} clears it.
+{0} topu sürüyor.	{0} carries the ball.
+{0} boşluğu gördü, ilerliyor.	{0} sees the space and drives forward.
+{0} topu dışarı attı.	{0} puts it out of play.
+{0} araya girdi, top taçta.	{0} steps in, throw-in.
+{0} taca attı.	{0} puts it out for a throw-in.
+{0} pası kornere çeldi.	{0} deflects the pass behind for a corner.
+Kar yağışı yüzünden {0} - {1} maçı ertelendi, {2}. haftada oynanacak.	{0} - {1} was postponed because of snow and will be played in week {2}.
+Aynı hafta bir maçın daha var: {0} - {1}.	You have another match in the same week: {0} - {1}.
+Haftayı geç	Skip the week
+Kar yağışı yüzünden {0} maçı ertelendi. {1}. haftada, hafta arasında oynanacak.	The match against {0} was postponed because of snow. It will be played midweek in week {1}.
+Bu hafta maçın yok, takımın dinleniyor.	You have no match this week, your team is resting.
+Kar: {0}. haftaya	Snow: moved to week {0}
+{0}. hafta (erteleme)	Week {0} (rescheduled)
+erteleme	rescheduled
+{0} metre	{0} m
+{0} önde	{0} offside
+{0} geride	{0} onside
+Hakem hatası	Refereeing error
+Ofsayt kontrolü	Offside check
+Elle oynama kontrolü	Handball check
+Faul kontrolü	Foul check
+Penaltı kontrolü	Penalty check
+Elle oynama	Handball
+Hücum faulü	Attacking foul
+Temas yok	No contact
+GOL GEÇERLİ	GOAL STANDS
+GOL İPTAL	NO GOAL
+PENALTI	PENALTY
+PENALTI YOK	NO PENALTY
+OFSAYT	OFFSIDE
+OFSAYT YOK	ONSIDE
+Maç saklanamadı	The match could not be saved
+Ataklarımızın {0} kadarı oradan geldi{1}.	About {0} of our attacks came from there{1}.
+Hedef {0} idi, {1}. oldunuz ve yollar ayrıldı.	The target was {0}, you finished {1o} and parted ways.
+Gol iptal olabiliyor: ofsayt çizgisi, yardımcı hakemin bayrağı, VAR incelemesi ve arada bir hakem hatası var. VAR yalnızca gerçekte kullanıldığı sezonlarda çalışıyor	Goals can be disallowed: there is an offside line, the assistant's flag, VAR checks and now and then a refereeing error. VAR only works in seasons when it was really used
+Rövaşata, kafa golü, frikik, penaltı, aşırtma ve bacak arası gol, gerçek futbolda ne kadar görülüyorsa o kadar çıkıyor. Orta sahadan gol çok nadir	Overhead kicks, headers, free kicks, penalties, lobs and nutmegs happen as often as in real football. Goals from halfway are very rare
+İtirazdan sarı kart görülebiliyor, derbide saha karışabiliyor, kar yağarsa lig maçı erteleniyor	Players can be booked for dissent, derbies can boil over, and league matches can be postponed because of snow
+Şutun önüne gerçekten savunmacı giriyor, çelinen top taca ya da kornere çıkıyor. Kaleci topa doğru uzanıyor, uzak frikiklerde de baraj kuruluyor	Defenders really step in front of shots and deflected balls go out for a throw-in or a corner. The keeper dives towards the ball, and long free kicks have a wall too

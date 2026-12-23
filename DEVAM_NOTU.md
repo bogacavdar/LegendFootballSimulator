@@ -104,9 +104,14 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - `durak()` (`kupa.js`): haftaları ilerletmeyi durduran sebep, yazısı ve gidilecek yer.
 - Paylaşım resmi `oyun/paylas.jpg`: açılış ekranının 1200x630 görüntüsü.
 
+### Denge (0.22.0)
+
+- Ölçüm: `node araclar/denge_dene.js TR-1999` (ev/beraberlik/deplasman oranı, takımların puanı ve golü), `node araclar/denge_dene.js TR-1999 Vanspor` (yedi taktik planı). İki dakikadan kısa sürer, motorda sayı değişince çalıştır.
+- Kendi haline bırakılan kariyer sezonları: Galatasaray 1999 82p +75, Milan 1989 50p (2 puanlı) +53, Barcelona 2011 98p +106, Bayern 2012 74p +52, Vanspor 1999 37p -16.
+- `YARDIMCI.yorum`: sayılardan tek cümle ve tek dokunuş. `rapor` öğütlerinde `ad2`/`yap2` ikinci düğmedir.
+
 ## Bilinen sınırlar
 
-- Büyük kulüple oynamak kolay, küçük kulüple zor.
 - Eleme gruplarında kadrosu olmayan çok küçük ülkeler yer almaz. Yedi ve daha çok takımlı gruplar tek maçlı oynanır (Güney Amerika).
 - Üç boyutlu görünüm gerçek telefonda ölçülmedi. Yüzler gerçek kişiye benzemez, beş kafadan ada göre seçilir. Ten rengi kulüp takımlarında gerçek kişiyi göstermez.
 - Bazı takım-sezonların kadrosu eksik (5.823'ün 35'i), onlar listelenmez.

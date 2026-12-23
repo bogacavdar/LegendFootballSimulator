@@ -20,8 +20,14 @@ function rapor(A, B, bil) {
   const a = saha(A), b = saha(B), S = [], f = M.guc(A.oyuncular, A.ilk, A.diz) - M.guc(B.oyuncular, B.ilk, B.diz), say = f => bil.form.filter(x => x === f).length;
   if (bil && bil.form.length > 2) { const g = say('G'), m = say('M'), n = bil.form.length; S.push({ m: `Ligde ${bil.sira}. sıradalar. Son ${n} maçta ${g ? g + ' galibiyet' : 'galibiyetleri yok'}${m ? `, ${m} yenilgi` : g ? ', yenilgileri yok' : ''}.${bil.gol ? ` En golcüleri ${bil.gol.ad}, ${bil.gol.g} gol.` : ''}` }); }
   const th = tehlike(b, a); if (th) { const i = (B.oyuncular || B.L).indexOf(th.o); S.push({ m: th.m + (th.fark >= 5 && A.mark !== i ? ' Yanından adam ayırmayalım, ötekilere biraz boşluk kalır.' : ''), ...(th.fark >= 5 && A.mark !== i ? { ad: 'Yakından tut', yap: T => { T.mark = i; } } : {}) }); }
+  if (A.tz && A.tz.s === M.imza(A) && A.tz.n >= 4) { const A2 = A.anlayis > 0 ? [{ anlayis: 0, pres: 2 }, 'Dengeli oyna, presi artır'] : A.anlayis < 0 ? [{ anlayis: 0, pas: 0, pres: 2 }, 'Kısa pas, yüksek pres'] : [{ anlayis: A.anlayis, pas: A.pas === 1 ? 0 : 1, pres: A.pres === 2 ? 1 : 2, yon: 0, terc: 0 }, 'Oyunu değiştir'];
+    S.push({ m: `${A.tz.n} maçtır aynı oyunu oynuyoruz. ${A.tz.n > 4 ? 'Rakipler ezberledi, hazırlıklı geliyorlar.' : 'Bir maç daha oynarsak rakipler ezberleyecek.'}`, ad: A2[1], yap: T => Object.assign(T, A2[0]) }); }
+  // yorgun yıldız: kararı menajer verir
+  const yildiz = a.slice().sort((p, q) => q.o.ov - p.o.ov).slice(0, 4).filter(q => (q.o.kond0 ?? 100) < 80 && !(A.oynar || {})[q.o.asil ?? q.o.ad]).sort((p, q) => p.o.kond0 - q.o.kond0)[0], sorulan = yildiz && yildiz.o;
+  if (yildiz) { const k = M.DIZ[A.diz].indexOf(yildiz.s), ys = enIyi(A.oyuncular.map((o, i) => ({ o, i })).filter(q => !A.ilk.includes(q.i) && M.uyum(yildiz.s.m, q.o) >= .9), q => deg(q.o, yildiz.s.m));
+    if (ys) S.push({ soru: 1, m: `${sorulan.ad} (${sorulan.ov}) yorgun, kondisyonu ${kn_(sorulan.kond0)}. Oynarsa maçın sonuna doğru düşer, sakatlanması da kolaylaşır. Yerine ${ys.o.ad} (${ys.o.ov}) var.`, ad: 'Dinlensin', yap: T => { T.ilk = T.ilk.slice(); T.ilk[k] = ys.i; }, ad2: 'Oynasın', yap2: T => { T.oynar = { ...T.oynar, [sorulan.asil ?? sorulan.ad]: 1 }; } }); }
   // sahadakinden belirgin iyi yedek: en çok iki değişiklik
-  const ic = new Set(A.ilk), aday = []; M.DIZ[A.diz].forEach((s, k) => { const o = A.oyuncular[A.ilk[k]]; if (!o) return; A.oyuncular.forEach((y, i) => { if (ic.has(i)) return; const d = deg(y, s.m) - deg(o, s.m); if (d >= 3) aday.push({ d, i, k, y, o, m: s.m }); }); });
+  const ic = new Set(A.ilk), aday = []; M.DIZ[A.diz].forEach((s, k) => { const o = A.oyuncular[A.ilk[k]]; if (!o || o === sorulan || (A.oynar || {})[o.asil ?? o.ad]) return; A.oyuncular.forEach((y, i) => { if (ic.has(i)) return; const d = deg(y, s.m) - deg(o, s.m); if (d >= 3) aday.push({ d, i, k, y, o, m: s.m }); }); });
   const kul = new Set(); aday.sort((p, q) => q.d - p.d).forEach(x => { if (kul.size >= 4 || kul.has('i' + x.i) || kul.has('k' + x.k)) return; kul.add('i' + x.i).add('k' + x.k); const yr = (x.o.kond0 ?? 100) < 80 && (x.y.kond0 ?? 100) - x.o.kond0 > 10;
     S.push({ m: yr ? `${x.o.ad} yorgun, kondisyonu ${kn_(x.o.kond0)}. Yerine ${x.y.ad} oynayabilir (${x.y.ov}, kondisyonu ${kn_(x.y.kond0 ?? 100)}).` : `Yedekteki ${x.y.ad} (${kn_(x.y.ov * M.uyum(x.m, x.y))}) bu yerde ${x.o.ad} (${kn_(x.o.ov * M.uyum(x.m, x.o))}) yerine daha iyi.`, ad: `${M.soy(x.y.ad)} oynasın`, yap: T => { if (T.ilk[x.k] === A.ilk[x.k] || !T.ilk.includes(x.i)) { T.ilk = T.ilk.slice(); T.ilk[x.k] = x.i; } } }); });
   const bk = b.filter(q => q.s.m === 'BEK').sort((p, q) => p.v - q.v), kn = a.filter(q => q.s.m === 'KNT');
@@ -32,7 +38,8 @@ function rapor(A, B, bil) {
   if (hava && f > -5) ayar({ pas: 2 }, `${sf.o.ad} havada stoperlerinden çok üstün. Uzun oynayıp orta yaparsak gol buluruz.`, 'Uzun oyna');
   if (f >= 5) ayar({ anlayis: 1 }, `Kâğıt üstünde ${kn_(f)} güç üstünüz. Üstün takıma hücum oynamak daha çok galibiyet getirir.`, 'Hücumcu oyna');
   else if (f <= -5) ayar({ anlayis: -1, pas: 2, pres: 0 }, `Bizden ${kn_(-f)} güç yukarıdalar. En iyi şansımız geride beklemek ve uzun topla çıkmak.`, 'Bu planı kur');
-  else if (!hava) S.push({ m: 'Güçler yakın. Dengeli başla, gidişe göre değiştir.' });
+  { const kr = T => { const L = T.ilk.slice(1).map(i => T.oyuncular[i]).filter(Boolean); return L.reduce((t, o) => t + (o.kond0 ?? 100), 0) / (L.length || 1); }, kb = kr(B); if (kb < 87 && kr(A) - kb > -4) ayar({ pres: 2, pas: 0, anlayis: Math.min(0, A.anlayis) }, `Rakip hafta içinde oynadı, ortalama kondisyonları ${kn_(kb)}. Yüksek pres yorgun takımı hataya zorlar.`, 'Presle bas'); }
+  if (Math.abs(f) < 5 && !hava) S.push({ m: 'Güçler yakın. Dengeli başla, gidişe göre değiştir.' });
   const fr = enIyi(b, q => us(q.o, 'f')); if (A.sert === 2 && fr && us(fr.o, 'f') >= 85) ayar({ sert: 1 }, `Çok sert oynuyoruz ama ${fr.o.ad} iyi frikik kullanıyor.`, 'Sertliği düşür');
   if (A.pres === 2) { const h = enIyi(b.filter(q => q.s.x > 60 && q.o.oz), q => q.o.oz[0]), st = a.filter(q => q.s.m === 'STP' && q.o.oz), hv = st.reduce((t, q) => t + q.o.oz[0], 0) / (st.length || 1); if (h && st.length && h.o.oz[0] - hv >= 18) ayar({ pres: 1 }, `Yüksek presle arkamız boş kalıyor. ${h.o.ad} stoperlerimizden çok daha hızlı.`, 'Presi düşür'); }
   return { S };
@@ -47,6 +54,17 @@ function sonuc(mac, t = 0, hep = true) {
   if (hep) S.push(`Ataklarımız: soldan ${c.h[0]}, ortadan ${c.h[1]}, sağdan ${c.h[2]}. Rakip: soldan ${R.tac.h[0]}, ortadan ${R.tac.h[1]}, sağdan ${R.tac.h[2]}.`);
   return S;
 }
+/* Sayıların yorumu: tek cümle ve gerekirse tek dokunuşluk değişiklik */
+function yorum(mac, t = 0) {
+  const T = mac.tk[t], R = mac.tk[1 - t], c = T.tac, YN = [[-1, 'Sol taraf'], [2, 'Orta'], [1, 'Sağ taraf']], or = c.h.map((h, i) => [h, c.s[i], i]), iy = or.filter(q => q[0] >= 4 && q[1] >= 2).sort((p, q) => q[1] / q[0] - p[1] / p[0])[0];
+  if (T.terc === 1 && c.o[0] >= 6 && c.o[1] / c.o[0] < .25) return { m: `${c.o[0]} ortadan yalnızca ${c.o[1]} tanesi yerini buldu. Yerden oynamak daha iyi olur.`, ad: 'Yerden oyna', yap: () => { T.terc = 0; } };
+  if (T.terc === 2 && c.a[0] >= 6 && c.a[1] / c.a[0] < .3) return { m: `${c.a[0]} ara pasının ${c.a[1]} tanesi tuttu. Savunmaları hazırlıklı, sabırlı oynayalım.`, ad: 'Karışık oyna', yap: () => { T.terc = 0; } };
+  if (T.yon && iy) { const k = { '-1': 0, 2: 1, 1: 2 }[T.yon], s = c.s[k] / Math.max(1, c.h[k]); if (iy[2] !== k && iy[1] / iy[0] > s + .2) return { m: `${YN[iy[2]][1]} daha verimli: ${iy[0]} atakta ${iy[1]} şut. Oraya dönelim.`, ad: 'Oraya yüklen', yap: () => { T.yon = YN[iy[2]][0]; } }; if (c.h[k] >= 5 && s >= .4) return { m: `${YN[k][1]} işliyor: ${c.h[k]} atakta ${c.s[k]} şut. Böyle devam.` }; }
+  if (!T.yon && iy && iy[1] / iy[0] >= .5 && iy[1] >= 3) return { m: `${YN[iy[2]][1]} çok verimli: ${iy[0]} atakta ${iy[1]} şut. Oraya yüklenebiliriz.`, ad: 'Oraya yüklen', yap: () => { T.yon = YN[iy[2]][0]; } };
+  if (R.yor > 22 && R.yor - T.yor > 4 && T.pres < 2) return { m: 'Rakip bizden daha yorgun. Presi artırırsak hata yaparlar.', ad: 'Presi artır', yap: () => { T.pres = 2; } };
+  const rs = R.tac.h.map((h, i) => [h, i]).sort((p, q) => q[0] - p[0])[0], s = T.ist.sut - R.ist.sut; if (rs[0] >= 6 && rs[0] >= .55 * R.tac.h.reduce((p, q) => p + q, 0)) return { m: `Rakip en çok ${['solundan', 'ortadan', 'sağından'][rs[1]]} geliyor: ${rs[0]} atak.` };
+  return { m: s >= 4 ? 'Oyun bizde, sabırlı olursak gol gelir.' : s <= -4 ? `Rakip daha çok şut çekiyor, ${R.ist.sut}-${T.ist.sut}. Biraz daha kapanalım.` : 'Oyun başa baş gidiyor, taktiğin ne iyi ne kötü.', ...(s <= -4 && T.anlayis > -1 ? { ad: 'Biraz kapan', yap: () => { T.anlayis--; } } : {}) };
+}
 /* Maç içi: her hamleden sonra not(h) çağrılır, söyleyecek bir şey varsa cümle döner */
 function izle(mac) {
   const T = mac.tk[0], R = mac.tk[1], kan = [{ sol: 0, sag: 0 }, { sol: 0, sag: 0 }], dedi = new Set(); let son = -9, ran = R.anlayis, dg = null, yor = 0, geri = 0;
@@ -56,7 +74,7 @@ function izle(mac) {
     if (dg && dk() - dg.dk >= 14) { const o = dg, s = [T.ist.sut - o.s[0], R.ist.sut - o.s[1]], su = dk() - o.dk, ho = (o.s[0] - o.s[1]) / Math.max(10, o.dk), hs = (s[0] - s[1]) / su; dg = null;
       if ((hs - ho) * su >= 1.5 && s[0] > s[1]) return `Değişikliğin işe yaradı. O zamandan beri şutlar ${s[0]}-${s[1]}.`; if ((hs - ho) * su <= -1.5 && s[0] < s[1]) return `Değişiklikten beri zorlanıyoruz, şutlar ${s[0]}-${s[1]}. Başka bir şey deneyebilirsin.`; }
     if (R.anlayis !== ran) { const v = R.anlayis > ran; ran = R.anlayis; if (v && ran > 1) return 'Rakip her şeyiyle hücumda. Kaptığımız her top tehlike olabilir.'; if (v && ran > 0) return 'Rakip hücuma çıktı. Arkalarında boşluk bırakıyorlar.'; if (!v && ran < 0) return 'Rakip geriye çekildi, skoru korumaya çalışıyor.'; }
-    for (const [k, d] of [['t1', 28], ['t2', 68]]) if (dk() >= d && !dedi.has(k)) { dedi.add(k); if (k === 't2') dedi.add('t1'); const s = sonuc(mac, 0, false); if (s.length) return 'Taktiğin şu ana kadar: ' + s.join(' '); }
+    for (const [k, d] of [['t1', 28], ['t2', 68]]) if (dk() >= d && !dedi.has(k)) { dedi.add(k); if (k === 't2') dedi.add('t1'); const y = yorum(mac); return dg_(y.m, y.ad, y.yap); }
     for (const [t, K] of kan.entries()) for (const y of ['sol', 'sag']) if (K[y] >= 3 && K[y] >= 2 * K[y === 'sol' ? 'sag' : 'sol'] && !dedi.has(t + y)) { dedi.add(t + y); const ad = y === 'sol' ? 'sol' : 'sağ', b = bek(y === 'sol'); return t ? `Rakip hep ${ad} kanadımızdan geliyor, ${K[y]} şut oradan çıktı.${b ? ` ${M.soy(b.ad)} zorlanıyor.` : ''}` : `${ad === 'sol' ? 'Sol' : 'Sağ'} kanattan iyi geliyoruz, ${K[y]} şut oradan çıktı.`; }
     for (const q of mac.sahadakiler(R)) { const o = q[0]; if ((o.su || 0) >= 3 && !dedi.has('s' + o.i)) { dedi.add('s' + o.i); const st = mac.sahadakiler(T).filter(p => M.DIZ[T.diz][p[1]].m === 'STP').map(p => p[0]).sort((p, r) => p.not - r.not)[0]; return dg_(`${T.mark === o.i ? 'Yakın markaja rağmen ' : ''}${o.ad} ${o.su} şut çekti, onu durduramıyoruz.${st && st.not < 6.3 ? ` ${M.soy(st.ad)} kötü günde, notu ${st.not.toFixed(1)}.` : ''}`, T.mark === o.i ? null : 'Yakından tut', () => { T.mark = o.i; }); } }
     if (dk() >= 58 && T.gol < R.gol && !geri) { geri = 1; const on = T.L.filter(y => !y.sahada && !y.cikti && !y.sakat && !y.kirmizi && y.mv.some(m => m === 'SF' || m === 'KNT' || m === 'OOS')).sort((p, q) => q.ov - p.ov)[0], ek = T.anlayis < 1 ? ' Hücuma dönersek şansımız artar.' : ''; if (on && T.deg < mac.hak || ek) return dg_(`${T.gol}-${R.gol} gerideyiz.${ek}${on && T.deg < mac.hak ? ` Yedekteki en iyi hücumcu ${on.ad} (${on.mv[0]} ${on.ov}).` : ''}`, T.anlayis < 1 ? 'Hücuma dön' : null, () => { T.anlayis = 1; }); }
@@ -67,6 +85,6 @@ function izle(mac) {
     if (dk() - son < 5) return null; const m = bul(); if (m) son = dk(); return m;
   }, degisti() { dg = { dk: dk(), s: [T.ist.sut, R.ist.sut] }; } };
 }
-const D = { rapor, izle, sonuc };
+const D = { rapor, yorum, izle, sonuc };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.YARDIMCI = D;
 })(typeof window !== 'undefined' ? window : globalThis);

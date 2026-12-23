@@ -68,6 +68,7 @@ function avrupa(K, W, V, AV, forma, N, dolu) {
 const benim = (c, T) => T && T.m.find(m => m[0] === 0 || m[1] === 0);
 /* Oynanma günü gelen kupa maçı. Oyuncunun olmadığı turları kendisi oynatır */
 function sira(K) {
+  for (const c of tumu(K)) { c.yl ??= c.kod === 'mt' && c.notr ? K.mt.tr.y : K.y; c.lg = 'X'; }
   const mc = K.mt && K.mt.c; if (K.kov) return mc && !mc.bitti && !mc.eleme ? siraMil(K, mc) : null; if (mc) { const m = siraMil(K, mc); if (m) return m; } for (const c of K.kup || []) while (!c.bitti && c.h[Math.min(c.i, c.h.length - 1)] <= K.c.i) { if (S.insanMac(c).length) return c; kapat(K, c); } return null;
 }
 const siraMil = (K, c) => { while (!c.bitti && c.h[Math.min(c.i, c.h.length - 1)] <= K.c.i) { if (S.insanMac(c).length) { g.MILLI.esitle(K, c); return c; } g.MILLI.kapat(K, c); } return null; };

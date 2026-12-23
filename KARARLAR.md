@@ -221,3 +221,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Sesler ElevenLabs ile üretilir (Boğaç onayladı). Anahtar bu depoya hiçbir zaman girmez, yalnızca üretilmiş ses dosyaları girer.
 - 0.21.0: üç kariyer yan yana durur (`lfs-kar`, `lfs-kar-2`, `lfs-kar-3`; açık olan `lfs-yuva`). Kariyer dosyası `{ lfs: 1, surum, kar, bas }` biçimindedir.
 - Gösterimde ev sahibi hep önce yazılır (`evO`), motorda oyuncunun takımı hep sıfırdır.
+- 0.22.0, denge: üstün takımın her ek golü zorlaşır, zayıf takım 12 güce kadar açığı biraz kapatır, 17,5 güçten sonra kapatamaz (`FARK`, `taktik()`). %1 kuralı ölçüldü: Eskişehirspor 2010 Real Madrid'i 4.050 maçta %0,0-0,9 yeniyor.
+- Ev sahibi avantajı motordadır (`EV`, `ay.saha`), moral üzerinden değil.
+- Galibiyet puanı ve değişiklik hakkı yıla göredir (`hakY`, `puanY`; yarışmada `c.yl` ve `c.lg`). Yıllar karışık olan maçlarda 5 değişiklik.
+- Aynı taktik beşinci maçtan sonra ezberlenir (`imza`, `t.tz`). Dengeli oyun ezberlenmez: hiçbir şeye dokunmayan oyuncu ceza yemez.

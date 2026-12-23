@@ -15,14 +15,14 @@ Raporun açık bıraktığı beş konuda raporun önerisi uygulanıyor: ses 3. a
 - [x] Telefonda kadro listesi dört bilgi (A)
 - [x] İki kulüpte görünen oyuncuya "sen tuttun" denmesin, derbi tepkisi, topla oynama yüzdesi, bütçe yuvarlaması (A)
 
-## 2. Maçı dengele
-- [ ] Dev takımların skorları gerçeğe yaklaşsın, %1 kuralı korunsun (R, A)
-- [ ] Ev sahibi avantajı (R)
-- [ ] Küçük takımın ikinci iyi planı: yorgun rakibe yüksek pres (R)
-- [ ] Üst üste aynı taktiğe rakip önlem alsın, yardımcı söylesin (R)
-- [ ] Değişiklik hakkı ve galibiyet puanı yıla göre (R)
-- [ ] Maçtan önce yorgun yıldız sorusu, taktik sayılarına tek cümle yorum (R, A)
-- [ ] Şut sayısı vuruşla aynı anda, kaleci teması görünür, gol kadrajda (A)
+## 2. Maçı dengele (0.22.0)
+- [x] Dev takımların skorları gerçeğe yaklaşsın, %1 kuralı korunsun (R, A)
+- [x] Ev sahibi avantajı (R)
+- [x] Küçük takımın ikinci iyi planı: yorgun rakibe yüksek pres (R)
+- [x] Üst üste aynı taktiğe rakip önlem alsın, yardımcı söylesin (R)
+- [x] Değişiklik hakkı ve galibiyet puanı yıla göre (R)
+- [x] Maçtan önce yorgun yıldız sorusu, taktik sayılarına tek cümle yorum (R, A)
+- [x] Şut sayısı vuruşla aynı anda, kaleci teması görünür, gol kadrajda (A)
 
 ## 3. Büyük anları göster
 - [ ] Penaltılar tek tek izlensin, atıcıları oyuncu sıralasın (R)

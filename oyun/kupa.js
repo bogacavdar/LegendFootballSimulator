@@ -49,7 +49,7 @@ function yilTakim(n, not = '') {
 }
 async function yilKur() {
   const k = `${AY.sl}-${AY.sy}`; await ligYukle(k); const S = LIGLER[AY.sl][AY.sy], ad = [...AY.tb, ...Object.keys(S.t).filter(u => !AY.tb.includes(u))];
-  const c = SZ.ligKur(`${SZ.ligAd(AY.sl, AY.sy)} ${szn(AY.sy, AY.sl)}`, ad.map((u, i) => SZ.takim({ ad: u, alt: `Gerçekte ${S.t[u][1]}.`, ger: S.t[u][1], renk: forma(u)[0], L: LY[k][u].map(o => [...o.slice(0, 6), u, 0, o[6]]), insan: i < AY.tb.length ? (AY.iki ? `${i + 1}. oyuncu` : 'Senin takımın') : null })), AY.cift && SZ.tekrar(ad.length));
+  const c = SZ.ligKur(`${SZ.ligAd(AY.sl, AY.sy)} ${szn(AY.sy, AY.sl)}`, ad.map((u, i) => SZ.takim({ ad: u, alt: `Gerçekte ${S.t[u][1]}.`, ger: S.t[u][1], renk: forma(u)[0], L: LY[k][u].map(o => [...o.slice(0, 6), u, 0, o[6]]), insan: i < AY.tb.length ? (AY.iki ? `${i + 1}. oyuncu` : 'Senin takımın') : null })), AY.cift && SZ.tekrar(ad.length)); c.yl = AY.sy; c.lg = AY.sl;
   c.yil = { l: AY.sl, y: AY.sy }; kaydet(c); merkez(c);
 }
 /* Aynı takımla bir sonraki gerçek sezon; takım ligde yoksa yeni takım seçtirir */
@@ -85,12 +85,12 @@ async function kurulum(tip, T, alinan) {
       for (let j = 0; j < g.length; j++) { if (s[j].status === 'rejected') continue; const o = { t: g[j], k: [], diz: rs(Object.keys(M.DIZ)) }; for (let k = 0; k < 16; k++) yzAl(o, k, alinan); delete HV[g[j][0]]; if (o.k.length < 15) continue; tk.push(secilmis(o, null)); say(++i, n); } await new Promise(r => setTimeout(r)); } if (i < n) throw 0; };
     const tarih = async (n, yasak) => { const H = DIZIN.filter(d => /Dünya|Avrupa/.test(d[1])), ulke = {}; H.forEach(d => Object.entries(d[2]).forEach(([u, g]) => { if (g >= 74 && !yasak.includes(u)) (ulke[u] ??= []).push([d[0], g]); }));
       const U = SZ.karistir(Object.keys(ulke)).map(u => [u, rs(ulke[u])]).sort((a, b) => b[1][1] + Math.random() * 14 - a[1][1] - Math.random() * 14).slice(0, n); let i = 0; await Promise.all(U.map(async ([u, [s]]) => { await yukle(s); say(++i, n); })); U.forEach(([u, [s]]) => tk.push(gercekTakim(s, u, null))); };
-    if (tip === 'lig') {
+    let yl = 0; if (tip === 'lig') {
       if (T[0].tur === 'm') { ad = 'Milletler Ligi'; await klp(SZ.karistir(TAKIM.m.slice(0, 36)), 18 - tk.length); }
       else { const l = AY.lig || T[0].t[3] || 'X', X = l === 'X'; N = X || ['TR', 'DE', 'FR'].includes(l) ? 18 : 20; ad = X ? 'Dünya Karması Ligi' : `${LIG[l]} Ligi`; const h = X ? TAKIM.k.slice(0, 45) : TAKIM.k.filter(t => t[3] === l); await klp(X ? SZ.karistir(h) : h, N - tk.length); }
       c = SZ.ligKur(ad, tk, AY.cift);
     } else if (T) { if (T[0].tur === 'm') { ad = 'Efsaneler Dünya Kupası'; await tarih(32 - tk.length, T.map(o => o.t[1])); } else { ad = 'Efsaneler Kulüpler Kupası'; await klp(SZ.karistir(TAKIM.k.slice(0, 90)), 32 - tk.length); } c = SZ.kupaKur(ad, tk); }
-    else { await Promise.all(AY.tb.map(x => yukle(x.s))); tk = AY.tb.map((x, i) => gercekTakim(x.s, x.u, isim(i))); if (AY.rakip === 'ayni') { const s = AY.tb[0].s, d = DIZIN.find(x => x[0] === s); ad = d[1]; Object.keys(d[2]).filter(u => !AY.tb.some(x => x.u === u)).forEach(u => tk.push(gercekTakim(s, u, null))); } else { ad = 'Efsaneler Dünya Kupası'; await tarih(32 - tk.length, AY.tb.map(x => x.u)); } c = SZ.kupaKur(ad, tk); }
+    else { await Promise.all(AY.tb.map(x => yukle(x.s))); tk = AY.tb.map((x, i) => gercekTakim(x.s, x.u, isim(i))); if (AY.rakip === 'ayni') { const s = AY.tb[0].s, d = DIZIN.find(x => x[0] === s); ad = d[1]; Object.keys(d[2]).filter(u => !AY.tb.some(x => x.u === u)).forEach(u => tk.push(gercekTakim(s, u, null))); yl = parseInt(s); } else { ad = 'Efsaneler Dünya Kupası'; await tarih(32 - tk.length, AY.tb.map(x => x.u)); } c = SZ.kupaKur(ad, tk); if (yl) { c.yl = yl; c.lg = 'X'; } }
     Z.bitir = null; kaydet(c); merkez(c);
   } catch (h) { console.error(h); kok.innerHTML = `<div class="sar gir"><h1>Rakipler yüklenemedi</h1><p>Bağlantını kontrol edip yeniden dene. Seçtiğin kadro duruyor.</p><div class="kum"><button id="g">Ana ekran</button><button class="ana" id="y">Yeniden dene</button></div></div>`; $('#g').onclick = giris; $('#y').onclick = () => kurulum(tip, T, alinan); }
 }

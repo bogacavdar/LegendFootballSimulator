@@ -94,7 +94,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     const S = h.adim; sh.konuk = [...new Set(S.map(q => q.o).filter(Boolean))]; const K_ = q => q.tip === 'faul' || q.tip === 'kart'; let bas = tam ? 0 : Math.max(0, S.length - (h.onem >= 3 ? 8 : h.onem >= 2 ? 6 : 5)); while (bas && (S[bas].vurus || S[bas - 1].vurus || K_(S[bas]))) bas--;
     /* Hücum son topun yerinden başlar: top yakındaysa sahneyi kesmeden oradan sürdür */
     const yk = j => sh.topUzak(S[j].x, S[j].y); if (!tam) for (let j = bas, e = 15; j >= Math.max(0, S.length - 10); j--) if (yk(j) < e && !S[j].vurus && !(j && S[j - 1].vurus) && !K_(S[j])) { e = yk(j); bas = j; }
-    const dt = YENI[S[0].tip]; if (dt && (bas < 3 || olu && S.length < 10)) bas = 0; const kopuk = olu && bas > 0; if (dt && !bas) { await basla(S); }
+    const dt = YENI[S[0].tip]; if (dt && (bas < 3 || S[0].tip === 'korner' || olu && S.length < 10)) bas = 0; const kopuk = olu && bas > 0; if (dt && !bas) { await basla(S); }
     else { olu = false; vuran = null; sh.presYok = false;
       const a = S[bas], v0 = sh.tasiyan(), bag = !kopuk && v0 && v0 !== a.o && v0.t === a.h && a.o && a.o.t === a.h && yk(bas) < 42, R = hedef(a.h, null, a.x, a.y); let uz = 0, n = 0; for (const t of [0, 1]) for (const i in R[t]) { uz += sh.uzaklik(mac.tk[t].L[i], R[t][i].x, R[t][i].y); n++; }
       const kur = () => { let T = .4; const g = new Set(); for (let j = bas; j < S.length; j++) { const q = S[j]; if (j > bas) T += sure(S, j); if (!q.o || g.has(q.o) || j && S[j - 1].vurus) continue; g.add(q.o); const p = R[q.o.t][q.o.i]; if (!p) continue; const dx = (p.x - q.x) * 1.05, dy = (p.y - q.y) * .68, m = Math.hypot(dx, dy), en = j === bas ? 0 : T * 4.6; if (m > en) { p.x = q.x + (p.x - q.x) * en / m; p.y = q.y + (p.y - q.y) * en / m; } } sh.yerlestir(R); sh.koy(a.x, a.y); sh.tasi(a.o); surus(a.o, a.h, 1, 50, 50); sh.isit(.35); mac.akt = a.o; ui.adim(a); };
@@ -108,6 +108,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
       else if (q.tip === 'kap' && Math.hypot(q.x - o.x, q.y - o.y) < 1.5) await kap(S, i); else if (q.tip === 'faul') await kap(S, i, 1);
       else if (q.tip === 'kart') { sh.kart(q.o, q.kart); ui.adim(q); await bekle(1.2); }
       else { havada = await pas(S, i); if (q.tip === 'ofsayt') { const R = hedef(1 - q.h, null, topX(), topY()); sh.hedefle(R); sh.birak(); bekle(.25).then(() => q.o && sh.poz(q.o, 'uzul', 1.4)); await bekle(.9); } if (q.tip === 'ofsayt' || q.tip === 'tac' || q.tip === 'aut') await bekle(.6); } }
+    if (S[0].tip === 'korner' && !S.some(q => q.gol)) await bekle(1.3);   // kornerin sonu görünsün, sahne hemen kesilmesin
     sh.presYok = false; sh.bire = -1; vuran = null; const sn = S[S.length - 1], gol = S.some(q => q.gol); olu = gol || ['tac', 'aut', 'faul', 'kart', 'ofsayt'].includes(sn.tip) || !!(mac.bas && YENI[mac.bas.tur === 'aut' ? 'kale' : mac.bas.tur]); gs = { yas: 0, sur: R_(.5, 1.1), sah: 0 };
   }
 
@@ -127,7 +128,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
       if (tm > .3) { sh.yeniTop(tx, ty); await bekle(.3); } else sh.koy(tx, ty);
       await sh.bekleK(() => sh.uzaklik(o, ox, oy) < .9, 3500); if (sh.uzaklik(o, ox, oy) > 2.5) await sh.kes(kur, mac.tk[a.h].renk);
     }
-    vuran = o; if (tac) { sh.elde(o); await bekle(.2); } else await bekle(a.tip === 'penalti' ? 1.1 : a.tip === 'serbest' && Math.abs((a.h ? 0 : 100) - a.x) < 30 ? .8 : .1);
+    vuran = o; if (tac) { sh.elde(o); await bekle(.2); } else await bekle(a.tip === 'penalti' ? 1.1 : a.tip === 'korner' ? 2.4 : a.tip === 'serbest' && Math.abs((a.h ? 0 : 100) - a.x) < 30 ? 1.4 : .1);
   }
 
   /* Oyunun içinden pas seçimi: boştaki, öndeki ve pas yolu açık olan arkadaş aranır; geriye yalnızca baskı altında oynanır */
@@ -162,6 +163,6 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   const taciAt = async (v, x, y, tb, o, z = 0) => { sh.bak(v, x, y, .9); await bekle(.22); sh.poz(v, 'tac', 1.05); await bekle(.45); sh.ucur(x, y, tb * 1000, { kim: o, yay: .5 + tb * .5, z }); };
   /* kip 0: kısa özet (goller ve büyük fırsatlar, yaklaşık 4 dakika), 1: geniş özet, 2: tüm maç.
      Kısa özette önemsiz hücumların yarısı oynatılmaz, saat ilerler; top oyunda kalır */
-  let say = 0; const oynat = (h, kip = 0) => { sh.sutK = null; h.goruldu = true; if (kip === 2) return an(h, true); if (h.onem >= (kip ? 1 : 2) || h.onem && olu && ['korner', 'serbest'].includes(h.adim[0].tip) && h.adim.some(a => a.vurus)) { say = 0; return an(h); } h.goruldu = false; if (!kip && !olu && say++ % 2) return null; return gecis(h); };
+  let say = 0; const oynat = (h, kip = 0) => { sh.sutK = null; h.goruldu = true; if (kip === 2) return an(h, true); if (h.onem >= (kip ? 1 : 2) || h.adim[0].tip === 'korner' || h.onem && olu && h.adim[0].tip === 'serbest' && h.adim.some(a => a.vurus)) { say = 0; return an(h); } h.goruldu = false; if (!kip && !olu && say++ % 2) return null; return gecis(h); };
   return { an, gecis, oynat };
 };

@@ -48,8 +48,13 @@ function yanit(K, i) {
   if (i === 1) { const s = S.derece(c, 0); if (Math.random() < kis(.35 + K.itibar * .004 + (s <= K.hedef ? .2 : -.15), .15, .9)) { gonlu(K, p); return son(`${p.ad} ikna oldu, burada kalmak istiyor.`, 14); } p.kir = 1; return kir(`${p.ad} sözlerine inanmadı.`, -4, 'ayrılmak istiyor'); }
   hep(K, 1); p.kir = Math.random() < .5 ? 1 : p.kir || 0; return kir(`${p.ad} çok bozuldu ama takım kararlılığını gördü.`, -12, 'gitmesine izin vermedin');
 }
+/* Haftalar hızlı geçerken: takımın ilk sekizinde olmayan oyuncunun derdiyle yardımcı ilgilenir. Ne söz verir ne kapıyı çarpar; ne dediğini yazar */
+function yardimci(K) {
+  const d = K.dert, p = d && K.P.find(x => x.id === d.id); if (!p || K.P.filter(x => x.ov > p.ov).length < 8) return null;
+  const s = yanit(K, 1); return `Yardımcın konuştu: ${s.t}`;
+}
 /* Yeni sezon: sayaçlar sıfırlanır, tutulmayan zam sözü küstürür, bırakma sözü satış listesine koyar */
 function yeniSezon(K) { K.dert = null; K.dh = -9; for (const p of K.P) { p.yd = p.mo = 0; p.sz = null; p.dh = -9; if (p.bv) { p.bv = 0; if (p.id > 0) { p.lis = 1; KY.haber(K, `Söz verdiğin gibi ${p.ad} satış listesinde.`); } } if (p.mz && p.mz < K.y) { p.mz = 0; kus(K, p, 'zam sözünü tutmadın'); } } }
-const D = { hafta, oku, yanit, yeniSezon, SOZ_M };
+const D = { hafta, oku, yanit, yardimci, yeniSezon, SOZ_M };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.DERT = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1839,3 +1839,84 @@ Yeni gelen oyuncu bir sonraki transfer dönemine kadar satılamıyor. Bedelini y
 Yardımcı güçlü takıma artık yanlış yere hücum önermiyor	The assistant no longer wrongly tells a stronger team to attack
 Günün kadrosunda hakkın maç başlayınca harcanıyor	Your daily squad try is now used when the match starts
 Hayal kadrosunda seçimden sonra arama kutusu temizleniyor	The dream team search box is cleared after each pick
+Yardımcın konuştu: {0}	Your assistant had a word: {0}
+{0}, {1} takımına satıldı, {2}.{3}	{0} sold to {1} for {2}.{3}
+{0} yönetime döndü.	{0} went back to the board.
+Bedelini yönetim ödemişti, kasana {0} girer.	The board paid for him, so {0} goes into your budget.
+Bir kulüp seç, futbol tarihini değiştir. Sen dokunmadıkça her şey gerçeğe yakın akar.	Pick a club and change football history. Until you step in, everything stays close to what really happened.
+Uzatmanın dördüncü dakikası. Hagi az önce kırmızı kart gördü, Galatasaray on kişi. Karşında Henry, Kanu ve Overmars var.	Fourth minute of extra time. Hagi has just been sent off and Galatasaray are down to ten. You face Henry, Kanu and Overmars.
+{0} hafta oynandı.	{0} weeks played.
+Maça dön, {0}. dakika	Back to the match, minute {0}
+{0} sana iş teklif etti. Cevap verince devam edebilirsin.	{0} have offered you a job. You can go on once you answer.
+{0} galibiyet, {1} beraberlik, {2} yenilgi.	{0} wins, {1} draws, {2} losses.
+Sıran değişmedi: {0}.	Your position hasn't changed: {0o}.
+{0}. sıradan {1}. sıraya geldin.	You moved from {0o} to {1o}.
+Takıma ne diyeceksin?	What will you say to the team?
+Sıcak bir ses, omuza bir el.	A warm voice, a hand on the shoulder.
+Masaya vurup kapıyı göster.	Bang the table and point at the door.
+Kapıyı çarp, kimseye bakma.	Slam the door, look at no one.
+Otur, alçak sesle konuş.	Sit down and speak quietly.
+Maç {0}. dakikadan sürüyor.	The match goes on from minute {0}.
+Uzatma devre arası: taktik ve değişiklik	Half-time of extra time: tactics and substitutions
+Yardımcının değerlendirmesi	Your assistant's review
+Kâğıt üstünde {0} güç üstünüz. Üzerlerine gidelim, kalitemiz açık oyunda daha çok fark eder.	On paper we are {0} points stronger. Let's go at them, our quality tells more in an open game.
+Çok geride bekledik	We sat very deep
+Geride bekledik	We sat back
+Dengeli oynadık	We played balanced
+Hücuma çıktık	We attacked
+Her şeyimizle hücum ettik	We threw everything forward
+kısa pasla kurduk	built with short passes
+uzun topla çıktık	went long
+önde bastık	pressed high
+kendi sahamızda karşıladık	waited in our own half
+soldan yüklendik	pushed down the left
+sağdan yüklendik	pushed down the right
+ortadan yüklendik	pushed through the middle
+Gol beklentisi {0}-{1}, şutlar {2}-{3}.	Expected goals {0}-{1}, shots {2}-{3}.
+Evet. Hem kazandık hem daha iyi fırsat bulduk.	Yes. We won and had the better chances.
+Kazandık ama maç ortadaydı.	We won, but it could have gone either way.
+Kazandık ama rakip daha iyi fırsat buldu. Her hafta böyle olmaz.	We won, but they had the better chances. It won't be like this every week.
+Oyun olarak evet. Fırsatı bulduk, bitiremedik.	In our play, yes. We made the chances but didn't finish them.
+Başa baş oynadık, ayrıntılarda kaybettik.	It was even, we lost on the details.
+Hayır. Rakip bizden iyi fırsat buldu.	No. They had better chances than us.
+Oyun bizdeydi, gol eksik kaldı.	We had the game, only the goal was missing.
+Ne iyi ne kötü. Beraberlik maçın hakkı.	Neither good nor bad. A draw was fair.
+Puanı zor kurtardık, rakip daha iyi fırsat buldu.	We barely saved the point, they had the better chances.
+{0} kez ofsayta düştük. Ara pasını azaltmak ya da daha sabırlı oynamak iyi gelir.	We were offside {0} times. Fewer through balls or more patience would help.
+Rakip {0} şutunu ortadan buldu. Orta sahayı kalabalık tutalım.	They got {0} shots through the middle. Let's keep the midfield crowded.
+Rakip {0} şutunu {1} kanadımızdan buldu. O bekin önüne destek koyalım.	They got {0} shots down our {1} side. Let's give that full-back some cover.
+Takım maçın sonunda bitti. Önümüzdeki maçta birkaç kişiyi dinlendirelim.	The team was finished by the end. Let's rest a few players next match.
+{0} ortanın {1} tanesi yerini buldu. Bu kadroyla yerden oynamak daha doğru.	{1} of {0} crosses found a man. This squad is better off on the ground.
+{0} şutun yalnızca {1} tanesi kaleyi buldu. Antrenmanda bitiriciliğe bakalım.	Only {1} of {0} shots were on target. Let's work on finishing in training.
+En verimli yerimiz {0} taraftı: {1} atakta {2} şut. Oradan daha çok gelebiliriz.	Our best route was the {0}: {2} shots from {1} attacks. We can use it more.
+Bu plan bu rakibe yetmedi. Aynı güçte biriyle oynarken başka bir düzen deneyelim.	This plan wasn't enough for them. Against a side this strong, let's try something else.
+Büyük bir değişiklik gerekmiyor. Aynı oyunu çok tekrar edersek rakipler ezberler, onu unutmayalım.	No big change needed. Just remember that rivals learn our game if we repeat it too often.
+Ne denedik?	What did we try?
+İşe yaradı mı?	Did it work?
+Sırada ne var?	What next?
+Odada gülüşmeler var, biri şimdiden pazar gününü konuşuyor.	There is laughter in the room, someone is already talking about Sunday.
+Yüzler rahat ama kimse yüksek sesle konuşmuyor.	The faces are relaxed, but no one speaks loudly.
+Kapı kapandı, içeride çıt yok. Kimse kafasını kaldırmıyor.	The door closes and there isn't a sound. No one looks up.
+Kimse kimsenin yüzüne bakmıyor. Biri havluyu yere attı.	No one looks at anyone. Someone throws a towel on the floor.
+Herkes ayakta, bir an önce sahaya dönmek istiyorlar.	Everyone is on their feet, eager to get back out.
+Sular içiliyor, oda sakin. Herkes sana bakıyor.	They are drinking water, the room is calm. Everyone looks at you.
+{0} ile {1} köşede sessizce oturuyor, omuzları düşük.	{0} and {1} sit silently in the corner, shoulders down.
+{0} köşede tek başına oturuyor, omuzları düşük.	{0} sits alone in the corner, shoulders down.
+{0} kötü oynadığının farkında, ayakkabısına bakıyor.	{0} knows he is playing badly and stares at his boots.
+{0} nefesini hâlâ toparlayamadı.	{0} still hasn't got his breath back.
+{0} yerinde duramıyor, arkadaşlarını kaldırıyor.	{0} can't sit still and is lifting his teammates.
+Maç dengesi: güçlü takım hücum edince kazanır, zayıf takım kapanınca. Dizilişler birbirine yaklaştı, geriye düşünce hücuma çıkmak işe yarıyor	Match balance: strong teams win by attacking, weak teams by defending. Formations are closer, and attacking when behind pays off
+Gol sayısı lige ve yıla göre değişiyor: seksenlerin İtalya'sı daha kapalı, Almanya'sı daha gollü	Goals now depend on league and year: Italy in the eighties is tighter, Germany has more goals
+Yarım kalan lig, kupa ve kariyer maçı kaldığı dakikadan sürüyor	An interrupted league, cup or career match goes on from the same minute
+Maç sonunda yardımcın üç şey söylüyor: ne denedik, işe yaradı mı, sırada ne var	After the match your assistant tells you three things: what we tried, did it work, what next
+Devre arasında oyuncuların yüzünü okuyup konuşmanı kendin seçiyorsun	At half-time you read the players' faces and choose your own words
+5 hafta ilerle artık küçük dertlerde durmuyor, sonunda ne olduğunu özetliyor	Advance 5 weeks no longer stops for minor concerns and sums up what happened
+Tek maçta değişiklik hakkı o yılın kuralına göre: 1988'de iki	In single matches the number of substitutions follows that year's rule: two in 1988
+Üç boyutlu maçta futbolcuların ten rengi kişiye göre	In the 3D match each player has his own skin tone
+Toplarla izlerken üst üste binen oyuncular birbirini itiyor	In the ball view overlapping players push each other apart
+22 küçük hata düzeltildi: kırılma anlarının kadroları, Henry'nin gibi ekler, yeni derbiler, gerçek kaptanlar	22 small fixes: turning point line-ups, new derbies, real captains
+Tam ekran	Full screen
+Maç tam ekran izleniyor: telefonda ve bilgisayarda ⛶ düğmesi, F tuşu ya da sahaya çift dokunuş	Watch the match in full screen on phone and computer: the ⛶ button, the F key or a double tap on the pitch
+Normal hız canlandı, futbolcular artık yürüyor gibi durmuyor	Normal speed is livelier, players no longer look like they are walking
+Kornerler baştan sona görünüyor	Corners are shown from start to finish
+Savunmacılar artık seyretmiyor: sahipsiz topa koşuyor, yanından geçen pasa uzanıyor, ayak sokuyor, şutun önüne atılıyor	Defenders no longer just watch: they chase loose balls, stretch for passes, put a foot in and throw themselves in front of shots

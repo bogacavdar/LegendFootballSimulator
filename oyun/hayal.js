@@ -6,10 +6,11 @@ const hyNorm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-
 const hyKey = o => o[0] + '|' + o[2];
 const hySoy = a => { const k = soyad(a), w = k.split(' '); return w.length > 1 && k.length > 10 ? w[w.length - 1].length < 4 ? w.slice(-2).join(' ') : w[w.length - 1] : k; };
 /* Diziliş için güce göre ya da biraz rastlantıyla on bir ve beş yedek */
+const YAKIN = { STP: ['DOS', 'BEK'], BEK: ['STP', 'KNT'], DOS: ['OS', 'STP'], OS: ['DOS', 'OOS'], OOS: ['OS', 'KNT', 'SF'], KNT: ['OOS', 'SF'], SF: ['KNT', 'OOS'] };
 function hyDoldur(diz, var_, sans) {
   const O = YILDIZ.o, al = new Set(var_.filter(Boolean).map(hyKey)), R = var_.slice(), Y = [['KL'], ['STP', 'BEK'], ['OS', 'DOS', 'OOS'], ['KNT'], ['SF']];
   const sec = f => { const L = O.filter(o => !al.has(hyKey(o)) && f(o)).slice(0, sans || 1), o = L[Math.floor(Math.random() * L.length)]; if (o) al.add(hyKey(o)); return o; };
-  M.DIZ[diz].forEach((s, i) => { if (!R[i]) R[i] = sec(o => o[1][0] === s.m) || sec(o => o[1].includes(s.m)); }); Y.forEach((m, i) => { if (!R[11 + i]) R[11 + i] = sec(o => m.includes(o[1][0])); }); return R;
+  M.DIZ[diz].forEach((s, i) => { if (!R[i]) R[i] = sec(o => o[1][0] === s.m) || sec(o => o[1].includes(s.m)) || sec(o => (YAKIN[s.m] || []).includes(o[1][0])); }); Y.forEach((m, i) => { if (!R[11 + i]) R[11 + i] = sec(o => m.includes(o[1][0])); }); return R;
 }
 async function hayal() {
   kok.innerHTML = '<div class="sar gir"><h1>Hayal kadrosu</h1><p class="soluk">Futbolcular yükleniyor.</p></div>';

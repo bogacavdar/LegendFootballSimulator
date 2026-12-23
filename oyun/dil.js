@@ -2,7 +2,7 @@
 /* Dil. Oyun Türkçe yazılır; İngilizcede ekrana çıkan her yazı burada çevrilir, kurallar ve kayıtlar Türkçe kalır.
    Tablo dil_en.js içindedir (araclar/ceviri). Eksik kalanlar DIL.eksik kümesinde toplanır. */
 const DIL = (() => {
-  let d = 'tr'; try { d = localStorage.getItem('lfs-dil') || ([...(navigator.languages || []), navigator.language].some(x => /^tr/i.test(x)) ? 'tr' : 'en'); } catch { }
+  let d = 'tr'; try { d = localStorage.getItem('lfs-dil') || ([...(navigator.languages || []), navigator.language].some(x => /^tr/i.test(x)) ? 'tr' : 'en'); localStorage.setItem('lfs-dil', d); } catch { }
   const D = { d, en: d === 'en', eksik: new Set(), sec(x) { try { localStorage.setItem('lfs-dil', x); } catch { } location.reload(); }, cev: s => s, var_: () => true };
   if (!D.en) return D;
   document.write('<script src="dil_en.js"><\/script>'); document.documentElement.lang = 'en';

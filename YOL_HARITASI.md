@@ -25,13 +25,13 @@ Raporun açık bıraktığı beş konuda raporun önerisi uygulanıyor: ses 3. a
 - [x] Şut sayısı vuruşla aynı anda, kaleci teması görünür, gol kadrajda (A)
 
 ## 3. Büyük anları göster
-- [ ] Penaltılar tek tek izlensin, atıcıları oyuncu sıralasın (R)
-- [ ] Kupa töreni (R)
-- [ ] Sezon sonu gazete manşeti, "Tarih aynı aktı" çelişkisi (R, A)
-- [ ] Ses: tribün, düdük, gol; tek düğmeyle kapanır (R)
-- [ ] Dünya Kupası kapanış ekranı ve üçüncülük maçı (R)
-- [ ] Tek kartlık anlar: imza, satış, rekor, veda (R)
-- [ ] Gol türleri ve anlatım çeşitlensin (R)
+- [x] Penaltılar tek tek izlensin, atıcıları oyuncu sıralasın (R)
+- [x] Kupa töreni (R)
+- [x] Sezon sonu gazete manşeti, "Tarih aynı aktı" çelişkisi (R, A)
+- [x] Ses: tribün, düdük, gol; tek düğmeyle kapanır (R)
+- [x] Dünya Kupası kapanış ekranı ve üçüncülük maçı (R)
+- [x] Tek kartlık anlar: imza, satış, rekor, veda (R)
+- [x] Gol türleri ve anlatım çeşitlensin (R)
 
 ## 4. Tarihi tamamla
 - [ ] "Gerçek on bir" (R)

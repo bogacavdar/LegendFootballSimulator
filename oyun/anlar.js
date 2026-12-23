@@ -1,0 +1,88 @@
+'use strict';
+/* Büyük anlar: stat sesi, penaltı serisi, kupa töreni, turnuva kapanışı, tek kartlık anlar, sezon sonu gazetesi */
+
+/* ---------- ses ---------- */
+/* Her ses sahada olan bir şeye bağlıdır. Tek düğmeyle kapanır (lfs-ses = 0). Tarayıcı sesi ilk dokunuştan sonra açar */
+const SES = (() => {
+  let cx = null, ana = null, B = {}, dongu = null, dg = null, acik = localStorage.getItem('lfs-ses') !== '0', ev = 0, son = {}; const hazir = {};
+  const kur = () => { if (cx) { if (cx.state === 'suspended') cx.resume().catch(() => {}); return true; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; try { cx = new A(); ana = cx.createGain(); ana.gain.value = .8; ana.connect(cx.destination); } catch { cx = null; return false; } return true; };
+  const al = ad => hazir[ad] || (hazir[ad] = fetch(`ses/${ad}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((o, r) => cx.decodeAudioData(b, o, r))).then(b => B[ad] = b).catch(() => { delete hazir[ad]; }));
+  const cal = (ad, g = 1, ara = 0, bek = 0) => { if (!acik || !cx) return; const n = performance.now(); if (ara && n - (son[ad] || -1e9) < ara) return; son[ad] = n; const ol = () => { if (!acik || !B[ad]) return; const s = cx.createBufferSource(), k = cx.createGain(); s.buffer = B[ad]; k.gain.value = g; s.connect(k).connect(ana); s.start(cx.currentTime + bek); }; B[ad] ? ol() : al(ad).then(() => performance.now() - n < 900 && ol()); };
+  const sev = (v, sn = 1.2) => { if (dg) { dg.gain.cancelScheduledValues(cx.currentTime); dg.gain.setTargetAtTime(v, cx.currentTime, sn / 3); } };
+  const sus = () => { if (dongu) { sev(0, .8); const d = dongu; dongu = dg = null; setTimeout(() => { try { d.stop(); } catch {} }, 1500); } };
+  const basla = mac => { ev = mac.saha; bitir(); if (!acik || !kur()) return; const bu = basla.n = (basla.n || 0) + 1; for (const a of ['gol', 'gol_dep', 'ah', 'duduk', 'duduk_son', 'vurus', 'eldiven', 'direk', 'islik', 'tezahurat']) al(a); al('tribun').then(() => { if (bu !== basla.n || !B.tribun || !acik) return; dongu = cx.createBufferSource(); dongu.buffer = B.tribun; dongu.loop = true; dongu.loopStart = .1; dongu.loopEnd = B.tribun.duration - .1; dg = cx.createGain(); dg.gain.value = 0; dongu.connect(dg).connect(ana); dongu.start(0, .1); sev(.3, 2); }); };
+  const bitir = () => { basla.n = (basla.n || 0) + 1; sus(); };
+  document.addEventListener('visibilitychange', () => { if (cx) document.hidden ? cx.suspend().catch(() => {}) : acik && cx.resume().catch(() => {}); });
+  return { kur, cal, basla, bitir, heyecan: v => sev(v), get acik() { return acik; }, gol: t => { sev(.75, .3); cal(ev < 0 || ev === t ? 'gol' : 'gol_dep', 1); if (ev < 0 || ev === t) cal('tezahurat', .5, 20000, 5.5); setTimeout(() => sev(.32, 5), 6000); },
+    degis(mac) { acik = !acik; localStorage.setItem('lfs-ses', acik ? '1' : '0'); if (acik) { if (kur() && mac) basla(mac); } else bitir(); return acik; } };
+})();
+
+/* ---------- penaltı serisi ---------- */
+/* Atıcıları oyuncu sıralar. Dokundukça sıraya girerler */
+const penSirala = (mac, n, ac, bas) => new Promise(ok => {
+  const L = mac.pen.S[n], sec = [], [d, kapat] = ac(`<h2>${bas}Penaltılara gidiyoruz</h2><p>İlk beş atıcını sırayla seç. Şutu ve morali yüksek olan daha az kaçırır, yorgunluk da etkiler.</p><div class="liste pns"></div><div class="kum"><button id="py">Yardımcım seçsin</button><button class="ana" id="pt" disabled>Başlat</button></div>`, true);
+  const ciz = () => { $('.pns', d).innerHTML = L.map((o, i) => { const s = sec.indexOf(o) + 1; return `<button data-p="${i}" class="${s ? 'secili' : ''}"><i>${s || ''}</i><span><b>${e(o.ad)}</b> <small class="soluk">${o.mv[0]}, moral ${moral(o.mor).toLocaleLowerCase('tr')}, kondisyon ${Math.round(o.kond)}</small></span><span>şut ${Math.round(mac.ef(o, 1))}</span></button>`; }).join(''); $('#pt', d).disabled = sec.length < Math.min(5, L.length); };
+  $('.pns', d).onclick = v => { const b = v.target.closest('[data-p]'); if (!b) return; const o = L[+b.dataset.p], i = sec.indexOf(o); i >= 0 ? sec.splice(i, 1) : sec.length < 5 && sec.push(o); ciz(); };
+  const bitir = () => { mac.pen.S[n] = [...sec, ...L.filter(o => !sec.includes(o))]; kapat(); ok(); }; $('#py', d).onclick = () => { sec.length = 0; bitir(); }; $('#pt', d).onclick = bitir; ciz();
+});
+/* Bütün atışlar aynı kaleye yapılır: atan takım değişince saha döner. Atmayanlar orta sahada bekler */
+async function penaltiSerisi(mac, { sh, yon, ac, ins, bekle, atla, bittiMi }) {
+  if (!atla()) for (const n of ins) await penSirala(mac, n, ac, ins.length > 1 ? `${e(mac.tk[n].ad)}: ` : ''); const kt = document.createElement('div'); kt.className = 'pnl'; $('.skor').after(kt); const ter = sh.ters;
+  const ciz = () => { kt.innerHTML = evO([0, 1]).map(t => { const A = mac.pen.L.filter(x => x.t === t), n = Math.max(5, A.length); return `<div><b>${e(mac.tk[t].ad)}</b><span>${Array.from({ length: n }, (_, i) => `<i class="${A[i] ? A[i].ok ? 'g' : 'k' : ''}"></i>`).join('')}</span><b>${mac.pen.g[t]}</b></div>`; }).join(''); }; ciz();
+  const diz = (t, o) => { const R = [{}, {}]; for (const q of [0, 1]) { let n = 0; for (const [p, k] of mac.sahadakiler(mac.tk[q])) R[q][p.i] = p === o ? { x: t ? 13 : 87, y: 48.5 } : k === 0 ? q === t ? { x: t ? 19 : 81, y: 9 } : { x: t ? .6 : 99.4, y: 50 } : { x: 50 + (q ? 2.4 : -2.4), y: 26 + n++ * 5 }; } return R; };
+  while (!mac.penalti && !bittiMi()) { if (atla()) { mac.penaltilar(); break; } const h = mac.penaltiAt(), t = h.t; h.adim.diz = diz(t, h.o);
+    await sh.kes(() => { if (sh.ters !== (t ? !ter : ter)) sh.degis(); sh.yerlestir(h.adim.diz); sh.koy(t ? 10.5 : 89.5, 50); }, mac.tk[t].renk, `${h.no}. penaltı`); if (bittiMi()) return;
+    try { await yon.an({ adim: h.adim, onem: 3, t }, true); } catch (x) { console.error(x); } if (bittiMi()) return; ciz(); await bekle(800); }
+  if (bittiMi()) return; ciz(); mac.penBitir(); if (!atla()) { const w = mac.kazanan; SES.cal(ins.includes(w) || mac.saha === w ? 'gol' : 'gol_dep', 1); $('.anl').textContent = `${mac.tk[w].ad} penaltılarla kazandı!`; $('.anl').classList.add('gol'); await bekle(2200); }
+}
+
+/* ---------- kupa töreni ---------- */
+const KUPA_SVG = '<svg viewBox="0 0 120 150" class="kps" aria-hidden="true"><defs><linearGradient id="al" x1="0" x2="1"><stop offset="0" stop-color="#a87412"/><stop offset=".3" stop-color="#ffe9a0"/><stop offset=".55" stop-color="#f3bf33"/><stop offset="1" stop-color="#8a5c0a"/></linearGradient></defs><path d="M30 24C4 20 6 62 40 66M90 24c26-4 24 38-10 42" fill="none" stroke="url(#al)" stroke-width="7" stroke-linecap="round"/><path d="M26 12h68c0 40-8 66-34 72C34 78 26 52 26 12z" fill="url(#al)"/><ellipse cx="60" cy="12" rx="34" ry="6" fill="#7a5008"/><path d="M54 82h12l3 26H51z" fill="url(#al)"/><path d="M38 108h44l5 14H33z" fill="url(#al)"/><path d="M28 122h64v18H28z" fill="#1b1f2b"/><path d="M42 127h36v8H42z" fill="url(#al)"/></svg>';
+function konfeti(cv, renkler) {
+  const c = cv.getContext('2d'), P = Array.from({ length: 130 }, () => ({ x: Math.random(), y: -Math.random() * 1.2, h: .1 + Math.random() * .16, s: Math.random() * 6, g: 5 + Math.random() * 6, r: renkler[Math.floor(Math.random() * renkler.length)] })); let son = 0; const az = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kare = z => { if (!cv.isConnected) return; const dt = Math.min(.05, (z - son) / 1000); son = z; const w = cv.width = cv.clientWidth, h = cv.height = cv.clientHeight; for (const p of P) { if (!az) { p.y += p.h * dt; p.s += dt * 4; } else if (p.y < 0) p.y = Math.random(); if (p.y > 1.05) p.y = -.05; c.save(); c.translate(p.x * w + Math.sin(p.s) * 14, p.y * h); c.rotate(p.s); c.scale(1, Math.abs(Math.cos(p.s * 1.7)) + .15); c.fillStyle = p.r; c.fillRect(-p.g / 2, -p.g / 3, p.g, p.g * .66); c.restore(); } if (!az) requestAnimationFrame(kare); }; requestAnimationFrame(kare);
+}
+/* Kaptan: ilk on birin en tecrübeli ve en güçlü ismi */
+const kaptan = t => t.ilk.map(i => t.L[i]).filter(Boolean).sort((a, b) => b[3] + b[4] * .5 - a[3] - a[4] * .5)[0];
+function toren(c, devam) {
+  const t = c.takimlar[c.sampiyon], k = kaptan(t), lig = c.tip === 'lig', T = lig ? SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(x => x.m))[0] : null, fin = lig ? null : c.tur[c.tur.length - 1].m[0], r = fin && (fin[0] === c.sampiyon ? fin[1] : fin[0]), b1 = c.kar && c.kod !== 'mt' ? forma(t.ad) : [t.renk, '#fff'];
+  const S = SZ.istatistik(c), gk = S.gol.filter(x => x.ti === c.sampiyon)[0]; SES.kur(); SES.cal('kupa', 1);
+  kok.innerHTML = `<div class="trn" style="--r:${b1[0]};--r2:${b1[1]}"><canvas></canvas><div class="tri"><p class="tru">${lig ? 'Şampiyon' : 'Kupa bizim'}</p>${KUPA_SVG}<h1>${e(t.ad)}</h1><p class="tra">${e(c.ad)}</p><p>Kaptan <b>${e(k[0])}</b> kupayı kaldırıyor.</p><p class="soluk">${lig ? `${T.o} maçta ${T.p} puan, ${T.g} galibiyet.` : `Finalde ${e(c.takimlar[r].ad)} ${skorYaz(fin[0] === c.sampiyon ? fin[2] : [fin[2][1], fin[2][0]])}${skorEk(fin[2]) ? `, ${skorEk(fin[2])}` : ''}.`}${gk ? ` En çok golü ${e(gk.ad)} attı: ${gk.g}.` : ''}</p><p class="trk">${t.ilk.map(i => t.L[i] && e(M.soy(t.L[i][0]))).filter(Boolean).join(' · ')}</p><button class="ana" id="trd">Devam et</button></div></div>`;
+  scrollTo(0, 0); konfeti($('.trn canvas'), [b1[0], b1[1], '#ffd84d', '#fff']); $('#trd').onclick = devam;
+}
+/* Turnuva bitince: ilk dört ve turnuvanın enleri */
+function turnuvaSonu(c, devam) {
+  const F = c.tur[c.tur.length - 1], f = F.m[0], iki = f[0] === c.sampiyon ? f[1] : f[0], S = SZ.istatistik(c), ben = c.takimlar.findIndex(t => t.insan != null), uc = F.uc ? F.m[1] : null, ucu = uc && uc[uc[2][4]], dort = uc && uc[1 - uc[2][4]], sr = (n, i) => `<li class="${i === ben ? 'ben' : ''}"><i>${n}</i><b>${e(c.takimlar[i].ad)}</b></li>`, en = (a, p, y) => p ? `<div><small>${a}</small><b>${e(p.ad)}</b><span class="soluk">${e(c.takimlar[p.ti].ad)}, ${y}</span></div>` : '';
+  kok.innerHTML = `<div class="sar gir"><p class="soluk">Turnuva bitti</p><h1>${e(c.ad)}</h1><div class="pn"><ol class="krl">${sr(1, c.sampiyon)}${sr(2, iki)}${uc ? sr(3, ucu) + sr(4, dort) : ''}</ol><p>Final: ${e(c.takimlar[f[0]].ad)} ${skorYaz(f[2])} ${e(c.takimlar[f[1]].ad)}${skorEk(f[2]) ? ` (${skorEk(f[2])})` : ''}.</p>${ben >= 0 && c.sampiyon !== ben ? `<p>${e(c.takimlar[ben].ad)}: <b>${e(SZ.derece(c, ben).toLocaleLowerCase('tr'))}</b>.</p>` : ''}</div><div class="pn odl">${en('Gol kralı', S.gol[0], S.gol[0]?.g + ' gol')}${en('Asist kralı', S.asist[0], S.asist[0]?.a + ' asist')}${en('En iyi oyuncu', S.not[0], 'ortalama ' + (S.not[0] ? (S.not[0].n / S.not[0].o).toFixed(1) : ''))}</div><div class="kum"><button class="ana" id="trd">Devam et</button></div></div>`; scrollTo(0, 0); $('#trd').onclick = devam;
+}
+/* Merkeze dönmeden önce gösterilecek tören var mı. Her yarışma bir kez gösterilir */
+function torenBak(c) {
+  const L = [...(c.kar ? KUPALAR.tumu(KR) : []), c].filter(x => x.bitti && !x.trn && !x.eleme && x.sampiyon != null); const x = L[0]; if (!x) return false; x.trn = 1; kaydet(c); const biz = x.takimlar[x.sampiyon].insan != null, tv = x.tip === 'kupa' && x.kod == null || x.kod === 'mt', don = () => merkez(c);
+  if (!biz && !tv) return torenBak(c); biz ? toren(x, tv ? () => turnuvaSonu(x, don) : don) : turnuvaSonu(x, don); return true;
+}
+
+/* ---------- tek kartlık anlar ---------- */
+const formaSvg = (r1, r2, no) => `<svg viewBox="0 0 120 110" class="fsv" aria-hidden="true"><path d="M38 8 60 18 82 8l30 20-13 24-13-7v57H34V45l-13 7L8 28z" fill="${r1}" stroke="#0006" stroke-width="2" stroke-linejoin="round"/><path d="M8 28 38 8l6 3-18 38-5 3zM112 28 82 8l-6 3 18 38 5 3z" fill="${r2}"/><text x="60" y="76" text-anchor="middle" font-size="38" font-weight="700" fill="${ustyazi(r1)}" stroke="#0005" stroke-width="1">${no}</text></svg>`;
+/* { ust, ad, no, satir: [], rozet } */
+const anKart = x => new Promise(ok => { const [r1, r2] = forma(x.klp || KR.klp); kutu(`<div class="ank" style="--r:${r1}"><p class="tru">${e(x.ust)}</p>${formaSvg(r1, r2, x.no ?? '')}<h2>${e(x.ad)}</h2>${x.rozet ? `<p class="rzt">${e(x.rozet)}</p>` : ''}${x.satir.filter(Boolean).map(s => `<p>${s}</p>`).join('')}<div class="kum"><button class="ana kpt">Tamam</button></div></div>`, (d, kapat) => { $('.kpt', d).onclick = () => { kapat(); ok(); }; }); });
+const rekorMu = (ad, sat) => { const r = BASARI.rekorlar(KR).find(q => q[0] === (sat ? 'En pahalı satış' : 'En pahalı transfer')); return r && r[1].startsWith(ad + ',') ? `Senin döneminin en pahalı ${sat ? 'satışı' : 'transferi'}` : ''; };
+/* Yaz başında: uzun süre emek vermiş ya da yıldız biri futbolu bırakıyorsa */
+function vedaKart() { const p = KR.plan; if (!p || p.veda) return; p.veda = 1; const x = p.birakan.map(b => ({ ...b, p: KR.P.find(q => q.id === b.id) })).filter(b => b.p && (KR.y - b.p.gel >= 4 || b.p.ov >= 80)).sort((a, b) => b.p.ov - a.p.ov)[0]; if (!x) return; const g = KR.y - x.p.gel + 1;
+  anKart({ ust: 'Bir efsane veda ediyor', ad: x.ad, no: x.p.no ?? '', satir: [`${x.yas} yaşında futbolu bıraktı.`, g > 1 ? `Bu formayı ${g} sezon giydi.` : '', 'Tribünler onu ayakta alkışladı.'] }); }
+
+/* ---------- sezon sonu gazetesi ---------- */
+function manset(s) {
+  const c = KR.c, B = x => x.toLocaleUpperCase('tr'), kup = (KR.gecmis[0].kup || []).filter(x => x[1] === 'Şampiyon').map(x => x[0]), ben = c.takimlar[0], ger = ben.ger, gt = c.takimlar.find(t => t.ger === 1), S = SZ.istatistik(c), gk = S.gol.filter(x => x.ti === 0)[0], T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), P2 = T[1], fark = T[0].p - P2.p; let h, a;
+  if (KR.kov) { h = 'YÖNETİM KARARINI VERDİ'; a = `${KR.klp} ligi ${s.s}. sırada bitirdi, teknik direktörle yollar ayrıldı.`; }
+  else if (s.s === 1 && kup.length > 1) { h = 'TARİHİN EN BÜYÜK SEZONU'; a = `${KR.klp} ligi de ${kup.join(' ve ')} zaferini de aldı.`; }
+  else if (s.s === 1 && kup.length) { h = 'ÇİFTE ZAFER'; a = `Lig şampiyonu ${KR.klp}, ${kup[0]} kupasını da müzesine götürdü.`; }
+  else if (s.s === 1) { h = ger > 1 ? `KUPAYI ${B(gt.ad)} DEĞİL ${B(KR.klp)} ALDI` : fark <= 2 ? 'SON NEFESTE ŞAMPİYON' : fark >= 12 ? 'RAKİPSİZ ŞAMPİYON' : `${B(KR.klp)} ŞAMPİYON`; a = `En yakın rakip ${c.takimlar[P2.i].ad} ${fark ? `${fark} puan geride kaldı` : 'averajla geçildi'}.`; }
+  else if (kup.length) { h = `${B(kup[0])} ${B(KR.klp)} MÜZESİNDE`; a = `Ligde ${s.s}. olan takım sezonu kupayla kapattı.`; }
+  else if (KR.sat.cik) { h = `${B(KR.klp)} ÜST LİGDE`; a = 'Şehir sabaha kadar uyumadı.'; }
+  else if (s.s === 2) { h = `KUPA ${fark} PUANLA KAÇTI`; a = `${KR.klp} sezonu ${c.takimlar[T[0].i].ad} takımının arkasında bitirdi.`; if (!fark) h = 'KUPA AVERAJLA KAÇTI'; }
+  else if (ger && ger - s.s >= 4) { h = `${B(KR.klp)} HERKESİ ŞAŞIRTTI`; a = `Kimse bunu beklemiyordu: ligi ${s.s}. sırada bitirdi.`; }
+  else if (!s.tut) { h = 'HAYAL KIRIKLIĞI'; a = `Hedef "${KY.hedefAd(s.hedef, s.n).toLocaleLowerCase('tr')}" idi, takım ${s.s}. oldu.`; }
+  else { h = s.s > s.n - 6 ? `${B(KR.klp)} LİGDE KALDI` : 'HEDEF TAMAM'; a = `${KR.klp} ligi ${s.s}. sırada bitirdi.`; }
+  const [r1] = forma(KR.klp), I = [gk ? `${gk.ad} ligde ${gk.g} golle takımın en golcüsü oldu.` : '', KR.islem.filter(x => x.y === KR.y).sort((x, y) => (y.b || 0) - (x.b || 0)).slice(0, 1).map(x => `Sezonun hamlesi: ${x.ad} ${x.t === 'sat' ? `${x.klp} takımına satıldı` : 'transferi'}${x.b ? `, ${kp(x.b)}` : ''}.`)[0] || '', gt && gt.ad !== c.takimlar[c.sampiyon].ad ? `Gerçek tarihte şampiyon ${gt.ad} olmuştu.` : ''].filter(Boolean);
+  return `<article class="gzt" style="--r:${r1}"><header><b>FUTBOL POSTASI</b><span>${KY.sezonAd(KR.y, KR.l)}</span></header><h1>${e(h)}</h1><p class="spt">${e(a)}</p>${I.length ? `<ul>${I.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}</article>`;
+}

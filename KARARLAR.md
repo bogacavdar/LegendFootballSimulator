@@ -225,3 +225,6 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Ev sahibi avantajı motordadır (`EV`, `ay.saha`), moral üzerinden değil.
 - Galibiyet puanı ve değişiklik hakkı yıla göredir (`hakY`, `puanY`; yarışmada `c.yl` ve `c.lg`). Yıllar karışık olan maçlarda 5 değişiklik.
 - Aynı taktik beşinci maçtan sonra ezberlenir (`imza`, `t.tz`). Dengeli oyun ezberlenmez: hiçbir şeye dokunmayan oyuncu ceza yemez.
+- 0.23.0: sesler `oyun/ses/` altında, `araclar/ses_uret.ps1` ile üretilir (12 ses, yaklaşık 700 kredi). Her ses sahadaki bir olaya bağlıdır, tek düğmeyle kapanır (`lfs-ses`).
+- Penaltı serisi: ekrandaki maçta tek tek (`mac.elPen`, `penaltiAt`), arka planda bir arada (`penaltilar`). İkisi aynı hesabı kullanır.
+- Üçüncülük maçı `c.ucl` olan turnuvalarda final günündedir (`T.uc`, `T.m[1]`). Avrupa Şampiyonası'nda 1980'den sonra yoktur.

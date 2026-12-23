@@ -60,7 +60,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
       const p = sh.yer(kl), ux = (gx - bx) * 1.05, uy = (r.y - by) * .68, w = kis((((p.x - bx) * 1.05) * ux + ((p.y - by) * .68) * uy) / (ux * ux + uy * uy || 1), .35, 1), cx = bx + (gx - bx) * w, cy = by + (r.y - by) * w, cz = Math.max(.12, kis(z, 0, 2.5) * w + yay * 4 * w * (1 - w)), kurt = r.tip === 'kurtaris', uz = Math.hypot((cx - p.x) * 1.05, (cy - p.y) * .68), dis = r.tip === 'aut' ? Math.max(Math.abs(r.y - 50) - 5.4, 0) * .68 + Math.max(0, z - 2.44) : 0;
       if (kurt) { hx = cx; hy = cy; hz = cz; ht = t * w; }
       /* Uzak topa önce yan adımla yaklaşır, son anda uzanır. Çok açıktan giden topu gözüyle izler, bazen yetişemeyeceği topa kıpırdamaz */
-      const pn = a.tip === 'penalti', ters = pn && r.gol && Math.random() < .35, top2 = gec + t * w, uzanir = kurt || pn ||   // penaltıda kaleci hep bir köşe seçer, bazen yanlış köşeyi
+      const pn = !!S[i - 1] && S[i - 1].tip === 'penalti', ters = pn && r.gol && Math.random() < .35, top2 = gec + t * w, uzanir = kurt || pn ||   // penaltıda kaleci hep bir köşe seçer, bazen yanlış köşeyi
          dis < 1.4 && (r.tip !== 'gol' || uz < 3.4 || Math.random() < .55) && !(asir && r.gol), h2 = Math.min(cz, 2.35), on = kis((uz > 1.6 ? .4 : .3) * (r.gol ? R_(.55, .95) : 1), .12, Math.max(.14, Math.min(top2, t * w - .1)));   // golde kaleci bir an geç kalır
       if (!pn && uz > .4 && top2 > .55) bekle(Math.max(.05, top2 - on - .5)).then(() => { const q = sh.yer(kl); sh.sur(kl, q.x, q.y + (cy - q.y) * (uz > 1.6 ? .55 : .3), 3.4); });
       if (uzanir) bekle(Math.max(.02, top2 - on)).then(() => sh.uzan(kl, cx, ters ? 100 - cy + (Math.abs(cy - 50) < 2 ? 5 : 0) : cy, ters ? .8 : h2, on, { iyi: kurt, tut, eksik: kurt ? 0 : r.gol ? R_(.35, .8) : .2 }));
@@ -117,7 +117,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   const duranDiz = a => { const R = hedef(a.h, null, a.x, a.y), y = yeri(a); if (a.tip === 'penalti') penDiz(R, a.h); if (a.tip === 'korner') kornerDiz(R, a.h, a.o); const uz = { serbest: 9.4, korner: 9.4, santra: 9.4, tac: 4 }[a.tip]; if (uz) for (const i in R[1 - a.h]) { const p = R[1 - a.h][i], dx = (p.x - a.x) * 1.05, dy = (p.y - a.y) * .68, m = Math.hypot(dx, dy); if (m < uz) { const kx = a.h ? -1 : 1, ux = m > 1 ? dx / m : kx, uy = m > 1 ? dy / m : 0; p.x = kis(a.x + ux * uz / 1.05, 1.5, 98.5); p.y = kis(a.y + uy * uz / .68, 2, 98); } }   // rakip kurallardaki kadar açılır
     barajDiz(R, a); R[a.o.t][a.o.i] = { x: y[2], y: y[3] }; return R; };
   async function basla(S) {
-    const a = S[0], o = a.o; let [tx, ty, ox, oy] = yeri(a); if (a.tip === 'serbest' && !sh.ucuyor() && sh.topUzak(tx, ty) < 5) { const qx = topX(), qy = topY(); if (qx > 1 && qx < 99 && qy > 1 && qy < 99) { ox += qx - tx; oy += qy - ty; tx = qx; ty = qy; } } const R = duranDiz(a), tac = a.tip === 'tac', m = sh.uzaklik(o, ox, oy); olu = false; sh.presYok = true; mac.akt = o; ui.adim(a); gs.sah = 0;
+    const a = S[0], o = a.o; let [tx, ty, ox, oy] = yeri(a); if (a.tip === 'serbest' && !sh.ucuyor() && sh.topUzak(tx, ty) < 5) { const qx = topX(), qy = topY(); if (qx > 1 && qx < 99 && qy > 1 && qy < 99) { ox += qx - tx; oy += qy - ty; tx = qx; ty = qy; } } const R = S.diz || duranDiz(a), tac = a.tip === 'tac', m = sh.uzaklik(o, ox, oy); olu = false; sh.presYok = true; mac.akt = o; ui.adim(a); gs.sah = 0;
     const kur = () => { sh.yerlestir(R); sh.koy(tx, ty); };
     if (m > 17 || sh.topUzak(tx, ty) > 26 || a.tip === 'kale' && m > 5) await sh.kes(kur, mac.tk[a.h].renk, mac.dakikaYazi(a.sn) + "'");
     else {

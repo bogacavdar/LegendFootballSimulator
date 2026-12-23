@@ -120,6 +120,12 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 
 - Avrupa kupalarında altı büyük lig ve oyuncunun ligi dışındaki katılımcılar gerçek liste değil, güce göre seçiliyor. Kupa Galipleri Kupası ve Konferans Ligi yok.
 
+### Büyük anlar (0.23.0)
+
+- `anlar.js`: SES, penaltı serisi, kupa töreni, turnuva kapanışı, tek kartlık anlar (`anKart`), gazete (`manset`). `merkez()` açılırken `torenBak` her yarışmanın törenini bir kez gösterir (`c.trn`).
+- Final turunda iki maç olabilir (`T.uc`). Şampiyon yalnızca `T.m[0]`'dan çıkar, tur adı için `SZ.turAdi(T, m)` kullan.
+- Kendi kalesine gol yok. Eklenecekse golün sahibi `o.t` üzerinden sayılan her yer (skor, `isle`, `macSonu`) değişmeli.
+
 ## Deneme
 
 `efsane-kadro-dene` skill'inde. Yükleme: `efsane-kadro-yayinla`.

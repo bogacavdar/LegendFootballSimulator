@@ -72,7 +72,7 @@ function turnuvaKur(K, KD, forma) {
     const ad = new Map(m.H.map((r, i) => [r[0], i])); m.sec = []; for (const o of KD[ben].slice(0, 26)) { let i = ad.get(o[0]); if (i == null) { m.H.push([o[0], o[2], m.tr.y - o[3], o[4], o[5], o[1]]); i = m.H.length - 1; } else m.H[i][5] = o[1]; if (!m.sec.includes(i)) m.sec.push(i); } if (m.sec.length < 18 || !m.sec.some(i => m.H[i][1].includes('KL'))) m.sec = oto(m.H, m.sec); }
   if (ben) U = U.filter(u => u !== ben); else { const ay = U.filter(u => konf[adDuz(u)] === konf[m.u]), z = (ay.length ? ay : U).sort((a, b) => D[2][a] - D[2][b])[0]; U = U.filter(u => u !== z); m.yer = adDuz(z); }
   const tk = [kendi(K, forma), ...U.map(u => S.takim({ ad: adDuz(u), alt: m.tr.ad, renk: forma(adDuz(u)), L: KD[u].map(o => [...o.slice(0, 7), 0, '']) }))], c = S.kupaKur(m.tr.ad, tk), n = tk.filter(t => t.guc > tk[0].guc).length + 1;
-  Object.assign(c, { kar: 1, kod: 'mt', notr: 1, h: [0] }); c.tur.forEach(t => t.notr = 1); const b = c.gruplar.length ? c.K : 4; m.hd = n <= 2 && b >= 8 ? 4 : n <= 5 && b >= 16 ? 8 : n <= b * .8 ? b : 99; m.c = c; m.as = 'turnuva'; m.yeni = 1; return c;
+  Object.assign(c, { kar: 1, kod: 'mt', notr: 1, h: [0], ...(/Avrupa/.test(m.tr.ad) && m.tr.y > 1980 ? {} : { ucl: 1 }) }); c.tur.forEach(t => t.notr = 1); const b = c.gruplar.length ? c.K : 4; m.hd = n <= 2 && b >= 8 ? 4 : n <= 5 && b >= 16 ? 8 : n <= b * .8 ? b : 99; m.c = c; m.as = 'turnuva'; m.yeni = 1; return c;
 }
 const HAD = { 2: 'Finale çık', 4: 'Yarı finale çık', 8: 'Çeyrek finale çık', 16: 'Son 16\'ya kal', 32: 'Gruptan çık', 99: 'Ülkeni onurla temsil et' };
 const hedefYaz = m => m.as === 'eleme' ? m.bek <= m.gec ? `${m.tr.ad} biletini al` : 'Elinden geleni yap' : HAD[m.hd] || '';
@@ -91,7 +91,7 @@ function kapat(K, c) {
     if (s <= m.gec) { m.as = 'hazir'; m.guven = kis(m.guven + 12, 0, 100); itb(K, 2); KY.haber(K, `${m.u} ile ${m.tr.ad} biletini aldın!`); }
     else { sonuc(K, 'Elemeleri geçemedi'); m.as = 'bitti'; KY.haber(K, `${m.u}, ${m.tr.ad} biletini alamadı.`); m.guven -= m.bek <= m.gec ? 32 : 4; itb(K, m.bek <= m.gec ? -3 : 0); kovar(K); } return; }
   if (c.eleme) { T.m.forEach(x => x[2] || S.simule(c, x)); c.i++; return; }
-  S.turBitir(c); if (!c.bitti) return; K.milSk = {}; ortak(K, c, (d, b, p) => { if (d.sk > 2) K.milSk[p.id] = d.sk - 2; }); const d = S.derece(c, 0), e = c.tur.filter(t => t.eleme && KP.benim(c, t)).pop(), no = c.sampiyon === 0 ? 1 : e ? e.eleme : 99, dk = dunyaMi(m.tr) ? 1.4 : 1; m.as = 'bitti'; sonuc(K, d);
+  S.turBitir(c); if (!c.bitti) return; K.milSk = {}; ortak(K, c, (d, b, p) => { if (d.sk > 2) K.milSk[p.id] = d.sk - 2; }); const d = S.derece(c, 0), e = c.tur.filter(t => t.eleme && KP.benim(c, t)).pop(), no = c.sampiyon === 0 ? 1 : e ? e.uc && KP.benim(c, e) === e.m[1] ? 4 : e.eleme : 99, dk = dunyaMi(m.tr) ? 1.4 : 1; m.as = 'bitti'; sonuc(K, d);
   const tut = no <= m.hd; if (no === 1) { itb(K, 12 * dk); m.guven = 100; KY.haber(K, `${m.u} ile ${m.tr.ad} şampiyonu oldun!`); KY.tarOyna(K, 8, `Hocalarının ${m.tr.ad} zaferiyle gurur duyuyorlar.`); } else { itb(K, tut ? (no < m.hd || m.hd < 99 ? 4 : 1) * dk : -3); m.guven = kis(m.guven + (tut ? 15 : -30), 0, 100); KY.haber(K, `${m.ad || m.tr.ad}: ${m.u} ile yolculuğun bitti (${d.toLocaleLowerCase('tr')}).`); } kovar(K);
 }
 function kovar(K) { const m = K.mt; if (m.guven >= 35) return; m.bitis = 1; KY.haber(K, `${m.u} federasyonu görevine son verdi.`); }

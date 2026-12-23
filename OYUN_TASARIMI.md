@@ -59,6 +59,14 @@ Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır:
 - Kondisyon, moral, kart cezası ve sakatlık maçtan maça taşınır.
 - Kural: `oyun/motor.js` (maç), `oyun/sezon.js` (kupa, lig, maçlar arası durum).
 
+### Büyük anlar
+
+Penaltı serisinde ilk beş atıcıyı oyuncu sıralar, atışlar tek tek izlenir. Kupa kazanınca kaptan kupayı kaldırır. Dünya Kupası bitince ilk dört ve turnuvanın enleri görünür. Sezon sonunda gazete manşeti o sezonu anlatır. Transfer, satış, rekor ve efsane vedası tek kartla kutlanır. Tribün sesi heyecana göre yükselir.
+
+### Denge
+
+Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azalan getirisi motordadır. Eskişehirspor'un Real Madrid'i yenme şansı %1 dolayında kalır.
+
 ## Kariyer
 
 ### Zaman

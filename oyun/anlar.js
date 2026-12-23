@@ -4,18 +4,24 @@
 /* ---------- ses ---------- */
 /* Her ses sahada olan bir şeye bağlıdır. Tek düğmeyle kapanır (lfs-ses = 0). Tarayıcı sesi ilk dokunuştan sonra açar */
 const SES = (() => {
-  let cx = null, ana = null, B = {}, dongu = null, dg = null, acik = localStorage.getItem('lfs-ses') !== '0', ev = 0, son = {}; const hazir = {};
+  let cx = null, ana = null, B = {}, dongu = null, dg = null, acik = localStorage.getItem('lfs-ses') !== '0', ev = 0, son = {}; const hazir = {}, calan = []; let ekN = 0; const GOLS = new Set(['gol', 'gol_dep', 'cosku']);
   const kur = () => { if (cx) { if (cx.state === 'suspended') cx.resume().catch(() => {}); return true; } const A = window.AudioContext || window.webkitAudioContext; if (!A) return false; try { cx = new A(); ana = cx.createGain(); ana.gain.value = .8; ana.connect(cx.destination); } catch { cx = null; return false; } return true; };
   const al = ad => hazir[ad] || (hazir[ad] = fetch(`ses/${ad}.mp3`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => new Promise((o, r) => cx.decodeAudioData(b, o, r))).then(b => B[ad] = b).catch(() => { delete hazir[ad]; }));
-  const cal = (ad, g = 1, ara = 0, bek = 0) => { if (!acik || !cx) return; const n = performance.now(); if (ara && n - (son[ad] || -1e9) < ara) return; son[ad] = n; const ol = () => { if (!acik || !B[ad]) return; const s = cx.createBufferSource(), k = cx.createGain(); s.buffer = B[ad]; k.gain.value = g; s.connect(k).connect(ana); s.start(cx.currentTime + bek); }; B[ad] ? ol() : al(ad).then(() => performance.now() - n < 900 && ol()); };
+  const cal = (ad, g = 1, ara = 0, bek = 0) => { if (!acik || !cx) return; const n = performance.now(); if (ara && n - (son[ad] || -1e9) < ara) return; son[ad] = n; const ek = ekN, ol = () => { if (!acik || !B[ad] || ek !== ekN) return; const s = cx.createBufferSource(), k = cx.createGain(); s.buffer = B[ad]; k.gain.value = g; s.connect(k).connect(ana); s.start(cx.currentTime + bek); const q = [s, k, ad, n]; calan.push(q); s.onended = () => { const i = calan.indexOf(q); if (i >= 0) calan.splice(i, 1); }; }; B[ad] ? ol() : al(ad).then(() => performance.now() - n < 900 && ol()); };
   const sev = (v, sn = 1.2) => { if (dg) { dg.gain.cancelScheduledValues(cx.currentTime); dg.gain.setTargetAtTime(v, cx.currentTime, sn / 3); } };
   const sus = () => { if (dongu) { sev(0, .8); const d = dongu; dongu = dg = null; setTimeout(() => { try { d.stop(); } catch {} }, 1500); } };
-  const basla = mac => { ev = mac.saha; bitir(); if (!acik || !kur()) return; const bu = basla.n = (basla.n || 0) + 1; for (const a of ['gol', 'gol_dep', 'ah', 'duduk', 'duduk_son', 'vurus', 'eldiven', 'direk', 'islik', 'tezahurat']) al(a); al('tribun').then(() => { if (bu !== basla.n || !B.tribun || !acik) return; dongu = cx.createBufferSource(); dongu.buffer = B.tribun; dongu.loop = true; dongu.loopStart = .1; dongu.loopEnd = B.tribun.duration - .1; dg = cx.createGain(); dg.gain.value = 0; dongu.connect(dg).connect(ana); dongu.start(0, .1); sev(.3, 2); }); };
-  const bitir = () => { basla.n = (basla.n || 0) + 1; sus(); };
+  const basla = mac => { ev = mac.saha; bitir(); if (!acik || !kur()) return; const bu = basla.n = (basla.n || 0) + 1; for (const a of ['gol', 'gol_dep', 'ah', 'duduk', 'duduk_son', 'vurus', 'eldiven', 'direk', 'islik', 'cosku']) al(a); al('tribun').then(() => { if (bu !== basla.n || !B.tribun || !acik) return; dongu = cx.createBufferSource(); dongu.buffer = B.tribun; dongu.loop = true; dongu.loopStart = .1; dongu.loopEnd = B.tribun.duration - .1; dg = cx.createGain(); dg.gain.value = 0; dongu.connect(dg).connect(ana); dongu.start(0, .1); sev(.3, 2); }); };
+  /* Gol sevinci oyun yeniden başlayınca kısılarak biter, sonraki pozisyona taşmaz */
+  const kes = (sec, sn) => { for (const q of calan.filter(sec)) { calan.splice(calan.indexOf(q), 1); const [s, k] = q; try { k.gain.setTargetAtTime(0, cx.currentTime, sn / 3); s.stop(cx.currentTime + sn * 1.6); } catch {} } }, golBit = (sn = .6) => { if (cx) { kes(q => GOLS.has(q[2]), sn); sev(.3, 1.5); } };
+  /* Ses ekrana aittir: ekran değişince o ekranın sesi kısılıp susar, yeni ekranın başlattığı ses kalır */
+  const ekran = () => { if (cx) { const n = performance.now(); kes(q => n - q[3] > 60, .35); } };
+  const bitir = () => { ekN++; if (cx) kes(() => true, .35); basla.n = (basla.n || 0) + 1; sus(); };
   document.addEventListener('visibilitychange', () => { if (cx) document.hidden ? cx.suspend().catch(() => {}) : acik && cx.resume().catch(() => {}); });
-  return { kur, cal, basla, bitir, heyecan: v => sev(v), get acik() { return acik; }, gol: t => { sev(.75, .3); cal(ev < 0 || ev === t ? 'gol' : 'gol_dep', 1); if (ev < 0 || ev === t) cal('tezahurat', .5, 20000, 5.5); setTimeout(() => sev(.32, 5), 6000); },
+  return { kur, cal, basla, bitir, golBit, ekran, heyecan: v => sev(v), get acik() { return acik; }, gol: (t, hizli) => { sev(.75, .3); cal(ev < 0 || ev === t ? 'gol' : 'gol_dep', 1); if (!hizli && (ev < 0 || ev === t)) cal('cosku', .6, 9000, 2.6); },
     degis(mac) { acik = !acik; localStorage.setItem('lfs-ses', acik ? '1' : '0'); if (acik) { if (kur() && mac) basla(mac); } else bitir(); return acik; } };
 })();
+
+new MutationObserver(L => { if (L.some(m => [...m.removedNodes].some(n => n.nodeType === 1 && n.matches('.sar, .trn')))) SES.ekran(); }).observe(kok, { childList: true });
 
 /* ---------- penaltı serisi ---------- */
 /* Atıcıları oyuncu sıralar. Dokundukça sıraya girerler */
@@ -83,6 +89,6 @@ function manset(s) {
   else if (ger && ger - s.s >= 4) { h = `${B(KR.klp)} HERKESİ ŞAŞIRTTI`; a = `Kimse bunu beklemiyordu: ligi ${s.s}. sırada bitirdi.`; }
   else if (!s.tut) { h = 'HAYAL KIRIKLIĞI'; a = `Hedef "${KY.hedefAd(s.hedef, s.n).toLocaleLowerCase('tr')}" idi, takım ${s.s}. oldu.`; }
   else { h = s.s > s.n - 6 ? `${B(KR.klp)} LİGDE KALDI` : 'HEDEF TAMAM'; a = `${KR.klp} ligi ${s.s}. sırada bitirdi.`; }
-  const [r1] = forma(KR.klp), I = [gk ? `${gk.ad} ligde ${gk.g} golle takımın en golcüsü oldu.` : '', KR.islem.filter(x => x.y === KR.y).sort((x, y) => (y.b || 0) - (x.b || 0)).slice(0, 1).map(x => `Sezonun hamlesi: ${x.ad} ${x.t === 'sat' ? `${x.klp} takımına satıldı` : 'transferi'}${x.b ? `, ${kp(x.b)}` : ''}.`)[0] || '', gt && gt.ad !== c.takimlar[c.sampiyon].ad ? `Gerçek tarihte şampiyon ${gt.ad} olmuştu.` : ''].filter(Boolean);
+  const [r1] = forma(KR.klp), I = [gk ? `${gk.ad} ligde ${gk.g} golle takımın en golcüsü oldu.` : '', KR.islem.filter(x => x.y === KR.y && (x.t === 'al' || x.t === 'sat')).sort((x, y) => (y.b || 0) - (x.b || 0)).slice(0, 1).map(x => `Sezonun hamlesi: ${x.ad} ${x.t === 'sat' ? `${x.klp} takımına satıldı` : 'transferi'}${x.b ? `, ${kp(x.b)}` : ''}.`)[0] || '', gt && gt.ad !== c.takimlar[c.sampiyon].ad ? `Gerçek tarihte şampiyon ${gt.ad} olmuştu.` : ''].filter(Boolean);
   return `<article class="gzt" style="--r:${r1}"><header><b>FUTBOL POSTASI</b><span>${KY.sezonAd(KR.y, KR.l)}</span></header><h1>${e(h)}</h1><p class="spt">${e(a)}</p>${I.length ? `<ul>${I.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}</article>`;
 }

@@ -236,6 +236,18 @@ def kollu(K, a):   # koşarak kollarını açan golcü
         C_.append((D, z))
     return C_
 cevrim('sevK', kollu(KO, 105), h2)
+def surus(K, eg, ac, dir_):   # top sürme: gövde topun üstüne eğilir, kollar denge için açılır, baş kalkık kalır
+    C_ = []; US = [t for t in ES if t.startswith(('spine', 'neck', 'clavicle', 'upperarm', 'lowerarm', 'hand')) or t == 'head']
+    for D, z in K:
+        D = dict(D)
+        for t in US: D[t] = eul((eg * (.5 if t == 'spine_01' else -.35 if t in ('neck_01', 'head') else 1), 0, 0)) @ D[t]
+        for s, y_ in (('l', 1), ('r', -1)):
+            g = eul((0, -ac * y_, 0))
+            for t in ('upperarm_', 'lowerarm_', 'hand_'): D[t + s] = g @ D[t + s]
+            for t in ('lowerarm_', 'hand_'): D[t + s] = eul((dir_, 0, 0)) @ D[t + s]
+        C_.append((D, z - .02))
+    return C_
+cevrim('surY', surus(KS, 9, 24, 12), h1); cevrim('surO', surus(KO, 11, 28, 14), h2); cevrim('surH', surus(KH, 8, 20, 8), h3)
 yaz('vur', oku_cmu('11_01', 91, 127, 103)); yaz('pas', oku_cmu('10_05', 67, 97, 77))   # vuruş 12. ve 10. karede
 HAZIR = {'bel': (18, 0, 0), 'sirt': (12, 0, 0), 'boyun': (-16, 0, 0), 'butL': (-42, -14, 0), 'butR': (-42, 14, 0), 'dizL': (62, 0, 0), 'dizR': (62, 0, 0), 'ayL': (-20, 0, 0), 'ayR': (-20, 0, 0), 'kolL': (-22, -30, 0), 'kolR': (-22, 30, 0), 'dirL': (-48, 0, 0), 'dirR': (-48, 0, 0)}
 H2 = {**HAZIR, 'butL': (-48, -14, 0), 'butR': (-48, 14, 0), 'dizL': (72, 0, 0), 'dizR': (72, 0, 0), 'ayL': (-24, 0, 0), 'ayR': (-24, 0, 0)}
@@ -243,6 +255,13 @@ KS_ = lambda e, d, k: {**HAZIR, 'ust': (0, e, 0), 'butL': (-40 - d, -14 - e, 0),
 elle('kaleci', T0, [(0, KS_(0, 0, 0)), (.7, KS_(3, 3, 5)), (1.5, KS_(1, -4, -3)), (2.3, KS_(-3.5, 2, 4)), (3.1, KS_(-1, 5, 8)), (4, KS_(0, 0, 0))], 6); BOS = {}
 def yan_(a, b, z): return {**HAZIR, 'butL': (-36, a, 0), 'butR': (-36, b, 0), 'dizL': (56, 0, 0), 'dizR': (56, 0, 0), 'kolL': (-24, -34, 0), 'kolR': (-24, 34, 0), 'z': z}
 elle('yan', T0, [(0, yan_(-24, 24, 0)), (.14, yan_(-14, 14, .03)), (.26, yan_(-3, 3, 0)), (.4, yan_(-15, 15, .04)), (.52, yan_(-24, 24, 0))], 1)
+# sahadaki oyuncunun topsuz duruşu: dizler kırık, ağırlık bir ayaktan ötekine geçer, kollar yarı açık
+BK = lambda e, d, k, b=0: {'ust': (0, e, b), 'bel': (13 + d * .3, 0, 0), 'sirt': (7, 0, -b * .5), 'boyun': (-13, 0, -b * .5), 'butL': (-24 - d - e * 1.2, -11 - e, 0), 'butR': (-24 - d + e * 1.2, 11 - e, 0), 'dizL': (38 + d * 1.7 + e * 2, 0, 0), 'dizR': (38 + d * 1.7 - e * 2, 0, 0), 'ayL': (-14 - d * .7 - e * .8, 0, 0), 'ayR': (-14 - d * .7 + e * .8, 0, 0), 'kolL': (-6 - k, -24 + k * .4, 0), 'kolR': (-10 + k, 24 + k * .3, 0), 'dirL': (-44 - k, 0, 6), 'dirR': (-40 + k, 0, -6)}
+elle('bekle', T0, [(0, BK(0, 0, 0)), (.45, BK(4, 4, 5, 4)), (.95, BK(2, -2, -3, 2)), (1.4, BK(-4, 5, 4, -5)), (1.95, BK(-5, 0, 7, -3)), (2.4, BK(1, 6, -4, 3)), (3, BK(0, 0, 0))], 4)
+YS = lambda a, b, d, z: {**BK(0, 0, 3), 'butL': (-22 - d, a, 0), 'butR': (-22 - d, b, 0), 'dizL': (36 + d * 1.6, 0, 0), 'dizR': (36 + d * 1.6, 0, 0), 'z': z}
+elle('yanS', T0, [(0, YS(-22, 22, 4, 0)), (.13, YS(-12, 13, 0, .03)), (.25, YS(-2, 3, 5, 0)), (.38, YS(-14, 14, 0, .04)), (.5, YS(-22, 22, 4, 0))], 1)
+BL = lambda e, b: {'ust': (0, e, 0), 'bel': (3 + b, 0, 0), 'boyun': (-2 - b, 0, e * 4), 'butL': (-3, -7 - e, 0), 'butR': (3, 7 - e, 0), 'dizL': (5 + e, 0, 0), 'dizR': (6 - e, 0, 0), 'kolL': (22, -38, 0), 'kolR': (22, 38, 0), 'dirL': (-30, 78, 20), 'dirR': (-30, -78, -20)}
+elle('belde', T0, [(0, BL(0, 0)), (1.1, BL(2.5, 3)), (2.3, BL(1, 0)), (3.4, BL(-2.5, 3)), (4.6, BL(0, 0))], 6)
 elle('kafa', T0, [(0, {'bel': (12, 0, 0), 'butL': (-35, 0, 0), 'butR': (-35, 0, 0), 'dizL': (60, 0, 0), 'dizR': (60, 0, 0), 'ayL': (-25, 0, 0), 'ayR': (-25, 0, 0), 'kolL': (35, -10, 0), 'kolR': (35, 10, 0), 'dirL': (-40, 0, 0), 'dirR': (-40, 0, 0)}),
     (.2, {'ust': (-6, 0, 0), 'bel': (-14, 0, 0), 'sirt': (-16, 0, 0), 'boyun': (-18, 0, 0), 'butL': (22, 0, 0), 'butR': (-10, 0, 0), 'dizL': (55, 0, 0), 'dizR': (45, 0, 0), 'ayL': (35, 0, 0), 'ayR': (35, 0, 0), 'kolL': (-55, -45, 0), 'kolR': (-55, 45, 0), 'dirL': (-55, 0, 0), 'dirR': (-55, 0, 0), 'z': .5}),
     (.32, {'ust': (6, 0, 0), 'bel': (20, 0, 0), 'sirt': (16, 0, 0), 'boyun': (22, 0, 0), 'butL': (-18, 0, 0), 'butR': (-26, 0, 0), 'dizL': (40, 0, 0), 'dizR': (35, 0, 0), 'ayL': (35, 0, 0), 'ayR': (35, 0, 0), 'kolL': (25, -45, 0), 'kolR': (25, 45, 0), 'dirL': (-70, 0, 0), 'dirR': (-70, 0, 0), 'z': .55}),
@@ -300,7 +319,7 @@ import os; print('GLB', os.path.getsize(CIK))
 if ON:
     for t in rig.animation_data.nla_tracks: t.mute = True
     sc = bpy.context.scene; sc.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in sc.render.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'
-    KR = [('kaleci', 0), ('yan', 0), ('yan', 8), ('topElde', 0), ('elat', 5), ('elat', 9), ('elat', 15), ('tutG', 8), ('tutG', 14), ('tutG', 30), ('tutA', 9), ('tutA', 17), ('tutA', 34), ('tutY', 10), ('tutY', 20), ('uzanL', 8), ('uzanR', 8), ('dalAL', 4), ('dalAL', 7), ('dalAL', 11), ('dalAL', 22), ('dalAL', 34), ('dalAL', 46), ('dalAR', 11), ('dalOL', 11), ('dalOR', 19), ('dalYL', 7), ('dalYL', 12), ('dalYL', 22), ('dalYL', 40), ('dalYR', 12), ('dalYR', 52), ('kafa', 10), ('vole', 9), ('rovesata', 13), ('kayma', 12), ('sevin1', 23), ('ucankafa', 7), ('vur', 12), ('tac', 13)]; NS = 8
+    KR = [('bekle', 0), ('bekle', 14), ('bekle', 42), ('yanS', 0), ('yanS', 8), ('belde', 0), ('surY', 0), ('surY', 8), ('surO', 0), ('surO', 6), ('surH', 0), ('surH', 5), ('kosO', 0), ('kosH', 5), ('dur', 0), ('yuru', 6), ('kaleci', 0), ('yan', 0), ('yan', 8), ('topElde', 0), ('elat', 5), ('elat', 9), ('elat', 15), ('tutG', 8), ('tutG', 14), ('tutG', 30), ('tutA', 9), ('tutA', 17), ('tutA', 34), ('tutY', 10), ('tutY', 20), ('uzanL', 8), ('uzanR', 8), ('dalAL', 4), ('dalAL', 7), ('dalAL', 11), ('dalAL', 22), ('dalAL', 34), ('dalAL', 46), ('dalAR', 11), ('dalOL', 11), ('dalOR', 19), ('dalYL', 7), ('dalYL', 12), ('dalYL', 22), ('dalYL', 40), ('dalYR', 12), ('dalYR', 52), ('kafa', 10), ('vole', 9), ('rovesata', 13), ('kayma', 12), ('sevin1', 23), ('ucankafa', 7), ('vur', 12), ('tac', 13)]; NS = 8
     for i, (a, f) in enumerate(KR):
         rig.animation_data.action = AC[a]
         if hasattr(rig.animation_data, 'action_slot') and AC[a].slots: rig.animation_data.action_slot = AC[a].slots[0]

@@ -5,8 +5,8 @@ $anahtar = [Environment]::GetEnvironmentVariable("ELEVENLABS_API_KEY", "User"); 
 New-Item -ItemType Directory -Force $Hedef | Out-Null
 # ad, süre (sn), döngü mü, tarif
 $ISLER = @(
-	@("tribun", 14, $true, "large football stadium crowd during a match, steady deep murmur of forty thousand fans, distant singing and drums, no announcer, no music, seamless loop"),
-	@("tezahurat", 14, $true, "football stadium home fans chanting together rhythmically with drums and clapping, passionate, wordless ooh chant, distant, seamless loop"),
+	@("tribun", 14, $true, "large football stadium crowd during a match, steady deep natural murmur and chatter of forty thousand fans, occasional distant shouts, no drums, no clapping, no chanting, no rhythm, no announcer, no music, seamless loop"),
+	@("cosku", 7, $false, "real stadium field recording, fifty thousand adult football supporters in continuous wild roaring celebration after a goal, dense wall of deep male voices shouting, slowly settling into crowd noise, no clapping, no drums, no chant, no rhythm, no music, no announcer"),
 	@("gol", 7, $false, "football stadium crowd erupting in a huge roar as the home team scores a goal, explosive cheer then sustained celebration, no announcer"),
 	@("gol_dep", 4, $false, "small section of away fans cheering far away in a stadium while the home crowd groans in disappointment, no announcer"),
 	@("ah", 3, $false, "stadium crowd gasping ooooh together as a shot narrowly misses the goal, followed by applause, no announcer"),

@@ -26,4 +26,4 @@ function acilis() {
         $('b', T).textContent = u; $('span', T).textContent = DIZIN.find(d => d[0] === s)[1]; A.classList.remove('gec'); }, 350); sonra(); }, sonra); };
   diz(Math.floor(Math.random() * 3)); // ilk üçünden biri: en tanıdık kadrolar
 }
-acilis();
+kodluGiris() || acilis();

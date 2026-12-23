@@ -70,8 +70,9 @@ function turnuvaKur(K, KD, forma) {
   const m = K.mt, D = g.DIZIN.find(d => d[0] === m.tr.s), ben = icinde(D[2], m.u); let U = Object.keys(D[2]).filter(u => KD[u]);
   if (ben && !m.el) {   // kadroya dokunmadıysan gerçekte gidenler gider
     const ad = new Map(m.H.map((r, i) => [r[0], i])); m.sec = []; for (const o of KD[ben].slice(0, 26)) { let i = ad.get(o[0]); if (i == null) { m.H.push([o[0], o[2], m.tr.y - o[3], o[4], o[5], o[1]]); i = m.H.length - 1; } else m.H[i][5] = o[1]; if (!m.sec.includes(i)) m.sec.push(i); } if (m.sec.length < 18 || !m.sec.some(i => m.H[i][1].includes('KL'))) m.sec = oto(m.H, m.sec); }
-  if (ben) U = U.filter(u => u !== ben); else { const ay = U.filter(u => konf[adDuz(u)] === konf[m.u]), z = (ay.length ? ay : U).sort((a, b) => D[2][a] - D[2][b])[0]; U = U.filter(u => u !== z); m.yer = adDuz(z); }
-  const tk = [kendi(K, forma), ...U.map(u => S.takim({ ad: adDuz(u), alt: m.tr.ad, renk: forma(adDuz(u)), L: KD[u].map(o => [...o.slice(0, 7), 0, '']) }))], c = S.kupaKur(m.tr.ad, tk), n = tk.filter(t => t.guc > tk[0].guc).length + 1;
+  const SR = Object.keys(D[2]).filter(u => KD[u] && !(D[0].startsWith('1992-avrupa') && u === 'FR Yugoslavia' && ben !== u)); let yr = ben; if (!SR.includes('FR Yugoslavia')) U = U.filter(u => SR.includes(u));
+  if (ben) U = U.filter(u => u !== ben); else { const ay = U.filter(u => konf[adDuz(u)] === konf[m.u]), z = (ay.length ? ay : U).sort((a, b) => D[2][a] - D[2][b])[0]; U = U.filter(u => u !== z); m.yer = adDuz(z); yr = z; }
+  const tk = [kendi(K, forma), ...U.map(u => S.takim({ ad: adDuz(u), alt: m.tr.ad, renk: forma(adDuz(u)), L: KD[u].map(o => [...o.slice(0, 7), 0, '']) }))], c = S.kupaKur(m.tr.ad, tk, SR.map(u => u === yr ? 0 : U.indexOf(u) + (U.includes(u) ? 1 : 0))), n = tk.filter(t => t.guc > tk[0].guc).length + 1;
   Object.assign(c, { kar: 1, kod: 'mt', notr: 1, h: [0], ...(/Avrupa/.test(m.tr.ad) && m.tr.y > 1980 ? {} : { ucl: 1 }) }); c.tur.forEach(t => t.notr = 1); const b = c.gruplar.length ? c.K : 4; m.hd = n <= 2 && b >= 8 ? 4 : n <= 5 && b >= 16 ? 8 : n <= b * .8 ? b : 99; m.c = c; m.as = 'turnuva'; m.yeni = 1; return c;
 }
 const HAD = { 2: 'Finale çık', 4: 'Yarı finale çık', 8: 'Çeyrek finale çık', 16: 'Son 16\'ya kal', 32: 'Gruptan çık', 99: 'Ülkeni onurla temsil et' };

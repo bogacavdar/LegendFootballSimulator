@@ -34,20 +34,25 @@ Raporun açık bıraktığı beş konuda raporun önerisi uygulanıyor: ses 3. a
 - [x] Gol türleri ve anlatım çeşitlensin (R)
 
 ## 4. Tarihi tamamla
-- [ ] "Gerçek on bir" (R)
-- [ ] Gerçek Dünya Kupası grupları, Şampiyonlar Ligi üçüncüsü UEFA'ya (R)
-- [ ] Eksik ve düşük puanlı futbolcular (R)
-- [ ] Aynı futbolcu iki kulüpte görünmesin (R, A)
-- [ ] Ezeli rakip kolay satmasın (R)
-- [ ] Oyuncu kartında ülke, eski kulüpler, o yılki gerçek gol (R)
-- [ ] Kiralık futbolcu (R)
+- [x] "Gerçek on bir" (R)
+- [x] Gerçek Dünya Kupası grupları, Şampiyonlar Ligi üçüncüsü UEFA'ya (R)
+- [x] Eksik ve düşük puanlı futbolcular (R)
+- [x] Aynı futbolcu iki kulüpte görünmesin (R, A)
+- [x] Ezeli rakip kolay satmasın (R)
+- [x] Oyuncu kartında ülke, eski kulüpler, o yılki gerçek gol (R)
+- [x] Kiralık futbolcu (R)
+
+## 4b. Görüntü ve hareket (Boğaç, 23.12)
+- [x] Top boyu, gol sonrası ses, vuruş öncesi donma, ofsaytta sevinme, şut mu pas mı kararı
+- [x] Koşu, dönüş, duruş ve top sürme hareketleri daha doğal; topsuz oyuncular dikilmesin
+- [x] Genel görüntü kalitesi
 
 ## 5. Yayılmasını sağla
-- [ ] "Tarihi değiştirdin" paylaşılacak resim (R)
-- [ ] Kırılma anları: İstanbul 2005, Kopenhag 2000, Türkiye-Çekya 2008 (R)
-- [ ] İlk üç dakikada yol gösterme (R)
-- [ ] Telefona kurulsun, internetsiz açılsın, maçta ekran kararmasın (R)
-- [ ] Günün kadrosu ve kadro kodu (R)
+- [x] "Tarihi değiştirdin" paylaşılacak resim (R)
+- [x] Kırılma anları: İstanbul 2005, Kopenhag 2000, Türkiye-Çekya 2008 (R)
+- [x] İlk üç dakikada yol gösterme (R)
+- [x] Telefona kurulsun, internetsiz açılsın, maçta ekran kararmasın (R)
+- [x] Günün kadrosu ve kadro kodu (R)
 - [ ] İngilizce (R)
 
 ## 6. Kariyer bitmesin

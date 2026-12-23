@@ -113,6 +113,9 @@ Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büy
 - Oyuncunun isteği: menajer itibarı, takımın gücü, ilk 11 şansı.
 - Kadro 15 ile 32 kişi arasındadır, en az bir kaleci bulunur.
 
+### Kiralık
+Transfer döneminde yedekte kalan ya da genç oyuncular kiralanabilir: küçük bir bedel ve maaşının yarısı. Sezon bitince döner. Kendi oyuncunu da kiraya verebilirsin; gençler gelişmiş döner. Ezeli rakiple kiralık olmaz.
+
 ### Antrenman
 | Seçenek | Etki |
 | --- | --- |
@@ -131,6 +134,13 @@ Ruh hali sonuçlara, yıldız alım satımına ve bilet fiyatına göre değişi
 
 ### Yönetim
 Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da takım küme düşerse görevden alınırsın ve başka kulüplerden teklif gelir. İtibar, gelecek teklifleri ve oyuncuların isteğini belirler.
+
+## Yayılma
+
+- Kırılma anları: gerçek bir maçı gerçek dakikası, skoru ve kadrosuyla devralırsın. Başarırsan kayda geçer.
+- Günün kadrosu: tarih herkese aynı adayları ve aynı rakibi verir. Günde bir sonuç yazılır.
+- Kadro kodu: takım kısa bir koda ya da bağlantıya sığar, açan ona karşı oynar.
+- Paylaşım resmi: sezon sonu, kulüp geçmişi, maç ve günün kadrosu tek dokunuşla resme dönüşür.
 
 ## Dosyalar
 

@@ -228,3 +228,9 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.23.0: sesler `oyun/ses/` altında, `araclar/ses_uret.ps1` ile üretilir (12 ses, yaklaşık 700 kredi). Her ses sahadaki bir olaya bağlıdır, tek düğmeyle kapanır (`lfs-ses`).
 - Penaltı serisi: ekrandaki maçta tek tek (`mac.elPen`, `penaltiAt`), arka planda bir arada (`penaltilar`). İkisi aynı hesabı kullanır.
 - Üçüncülük maçı `c.ucl` olan turnuvalarda final günündedir (`T.uc`, `T.m[1]`). Avrupa Şampiyonası'nda 1980'den sonra yoktur.
+- 0.24.0: şutör kaleciyi ya da savunmacıyı durarak beklemez; onlar şutör sürerken yerini alır (`kHaz`, `bHaz`, `yonetmen.js`). Ölçü: top ayağındayken son bir saniyede 0,3 saniyeden çok durmak 0 olmalı.
+- Şut ya da pas: `motor.js` içindeki "Daha iyi durumda bir arkadaşı var mı" bölümü. Oyun görüşü (pas ustalığı) pası, şut-pas farkı ile moral bencilliği artırır. Eklenen goller `SAV.xg` düşürülerek dengelendi (2,6 gol/maç).
+- Ses ekrana aittir: ekran değişince o ekranın sesi susar (`SES.ekran`). Gol sesi santrada ve hızlandırınca kesilir. Ritimli tezahürat yok.
+- Bir futbolcu bir sezonda tek kulüptedir: en çok maç yaptığı kulüp (`havuz_verisi.py`, `YER`). Golcünün puanı gerçek lig golüne göre yükselir (`araclar/performans.py`), elle puanlananlara dokunulmaz.
+- Kiralık: en çok 3 oyuncu, maaşın yarısı, takım gücünden en çok 1 fazlası. Genç oyuncu kirada gelişir. "Gerçek on bir" düğmesi yalnızca en az 9 oyuncunun maç sayısı bilinen takımda çıkar.
+- Kırılma anlarında takımın inancı ayrı bir katsayıdır; mucize maçlar nadir kalır (Camp Nou %1, İstanbul %13, Kopenhag %28). Gerçekte de nadirdi, ama imkânsız olmasın.

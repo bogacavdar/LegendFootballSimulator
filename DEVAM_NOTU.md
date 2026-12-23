@@ -1,6 +1,6 @@
 # Devam notu
 
-Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince günceller.
+Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince günceller.
 
 ## Şimdi neredeyiz
 
@@ -25,6 +25,8 @@ Son güncelleme: 22.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Kalan açık: sınırın altındaki küçük kulüplerin eksik oyuncuları, öbür ülkelerin ve İngiltere, İspanya, İtalya, Fransa, Türkiye'nin alt ligleri.
 
 ## Sonraki adım
+
+0.25.0 yayında: yol haritasının ilk beş aşaması (İngilizce dışında) ve 4b bitti. Sırada 6. aşama (ömür) ve İngilizce. Liste YOL_HARITASI.md. Yeni veri dosyası `oyun/kimlik/` (oyuncu geçmişi). Sıra: `havuz_verisi.py`, `avrupa_verisi.py`, `oyun_verisi.py`; her biri 1-2 dakika.
 
 0.20.0 yayında: Astra'nın 7,6 verdiği turdaki beş iş yapıldı. Astra yeniden oynadı: 7,3. İlk iş dev takımların aşırı baskınlığı, liste KARARLAR.md sonunda. Kalan adaylar: devre arasında doğru şıkkın belli olması, ceza sahasında üst üste binen toplar, gece ve yağmur, ses.
 
@@ -129,3 +131,5 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 ## Deneme
 
 `efsane-kadro-dene` skill'inde. Yükleme: `efsane-kadro-yayinla`.
+- 0.25.0: `oyun/kirilma.js` (kırılma anları, `ruh` inanç katsayısı; motorda `ay.durum`), `oyun/paylas.js` (resim, kadro kodu, günün kadrosu), `oyun/rehber.js` (nasıl oynanır, ipucu, kurulum), `oyun/sw.js` ve `manifest.webmanifest` (internetsiz oynama).
+- Canlı görünüm: `saha.js` içindeki `canlan` topsuz oyuncuyu hareket ettirir (yalnız görüntü, sonucu etkilemez). Yeni hareketler `bekle`, `yanS`, `belde`, `surY/surO/surH` `araclar/futbolcu3b/yap.py` içinde. Model değişince `sahne3b.js` içindeki `futbolcu.glb?v=` sayısı artırılır, yoksa tarayıcı eski modeli açar.

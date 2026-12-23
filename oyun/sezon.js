@@ -43,13 +43,15 @@ function tablo(ids, maclar) {
 /* ---------- kurulum ---------- */
 function ligKur(ad, takimlar, cift) { return { v: 1, tip: 'lig', ad, cift, sezon: 1, takimlar, tur: fikstur(karistir(takimlar.map((_, i) => i)), cift).map((m, i) => ({ ad: `${i + 1}. hafta`, m })), i: 0, odul: {}, son: {}, bitti: false }; }
 const bicim = n => n >= 40 ? [12, 32] : n >= 28 ? [8, 16] : n >= 20 ? [6, 16] : n >= 12 ? [4, 8] : n >= 6 ? [2, 4] : [0, 4];
-function kupaKur(ad, takimlar) {
+/* ger: takımların gerçek kura sırası (dörder dörder gruplar). Yoksa ya da eksikse kura çekilir */
+function kupaKur(ad, takimlar, ger) {
   let [G, K] = bicim(takimlar.length); const c = { v: 1, tip: 'kupa', ad, takimlar, gruplar: [], K, tur: [], i: 0, odul: {}, son: {}, bitti: false };
   const s = takimlar.map((t, i) => i).sort((a, b) => takimlar[b].guc - takimlar[a].guc);
   if (!G) { const ins = s.filter(i => takimlar[i].insan != null), dig = s.filter(i => takimlar[i].insan == null).slice(0, 4 - ins.length); elemeEkle(c, karistir([...ins, ...dig])); return c; }
-  c.gruplar = Array.from({ length: G }, () => []); // torbalar: her torbadan her gruba bir takım; iki insan aynı gruba düşmez
+  if (ger && ger.length === takimlar.length && ger.length === G * 4 && ger.every(i => i >= 0)) { for (let i = 0; i < ger.length; i += 4) c.gruplar.push(ger.slice(i, i + 4)); c.gerG = 1; }
+  else { c.gruplar = Array.from({ length: G }, () => []); // torbalar: her torbadan her gruba bir takım; iki insan aynı gruba düşmez
   for (let p = 0; p < s.length; p += G) { let tor = karistir(s.slice(p, p + G)), yer = karistir([...Array(G).keys()]).sort((a, b) => c.gruplar[a].length - c.gruplar[b].length).slice(0, tor.length); const ins = i => takimlar[i].insan != null;
-    for (let d = 0; d < 20 && tor.some((t, n) => ins(t) && c.gruplar[yer[n]].some(ins)); d++) yer = karistir(yer); tor.forEach((t, n) => c.gruplar[yer[n]].push(t)); }
+    for (let d = 0; d < 20 && tor.some((t, n) => ins(t) && c.gruplar[yer[n]].some(ins)); d++) yer = karistir(yer); tor.forEach((t, n) => c.gruplar[yer[n]].push(t)); } }
   const F = c.gruplar.map(x => fikstur(karistir(x), false)), h = Math.max(...F.map(f => f.length));
   for (let i = 0; i < h; i++) c.tur.push({ ad: `Grup maçları, ${i + 1}. hafta`, grup: 1, m: F.flatMap(f => f[i] || []) });
   return c;

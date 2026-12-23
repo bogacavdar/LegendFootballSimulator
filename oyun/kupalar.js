@@ -64,6 +64,15 @@ function avrupa(K, W, V, AV, forma, N, dolu) {
   } return c;
 }
 
+/* Şampiyonlar Ligi grubunda üçüncü olan, yolculuğuna UEFA Kupası'nda (sonra Avrupa Ligi) devam eder: sekiz üçüncü ve o kupadan sekiz takım */
+function ucuncu(K, V, forma) {
+  K.uc3 = 0; const cl = K.kup.find(c => c.kod === 'cl'), W = KY.dunya(K, V), M_ = S.grupMac(cl), U3 = cl.gruplar.map(x => S.tablo(x, M_)[2].i).filter(i => i !== 0), ad = new Set(cl.takimlar.map(t => t.ad)), ben = new Set(K.P.map(p => p.id));
+  const tk = [0, ...U3.map(i => cl.tk[i])], A = [...katilim(K, V).uefa, ...Object.keys(W).filter(l => S.BUYUK.includes(l)).flatMap(l => siraBul(K, l).slice(3, 9).map(u => [l, u]))].filter(([l, u]) => W[l][u] && u !== K.klp && !ad.has(u));
+  const gc = {}; for (const [l, u] of A) gc[u] ??= [l, u, KY.guc11(W[l][u])]; for (const [l, u] of Object.values(gc).sort((a, b) => b[2] - a[2])) { if (tk.length >= 16) break; const i = l === K.l ? K.c.takimlar.findIndex(t => t.ad === u) : -1; if (l === K.l && i < 1) continue; tk.push(i > 0 ? i : S.takim({ ad: u, alt: ULKE[l], ulke: ULKE[l], renk: forma(u), L: kirp(W[l][u].filter(o => !ben.has(o[8]))).map(KY.lg) })); }
+  const c = bos('uefa', avrAd('uefa', K.y), tk.slice(0, tk.length >= 16 ? 16 : 8), { cift: true, dis: K.y < 2021 ? 1 : 0, gir: 1 }), n = K.c.tur.length, dolu = new Set(K.kup.flatMap(x => x.bitti ? [] : x.h)), o = [.6, .65, .72, .78, .86, .91, 1].slice(c.tk.length === 16 ? 0 : 2);
+  S.elemeEkle({ ...c, tur: c.tur, takimlar: [] }, kar(c.tk.map((_, i) => i))); c.h = yay(o, n, dolu).map((h, i) => Math.max(h, Math.min(n - 1, K.c.i + i))); K.kup.splice(K.kup.indexOf(cl) + 1, 0, c); bagla(K); return c;
+}
+
 /* ---------- sezon içinde ---------- */
 const benim = (c, T) => T && T.m.find(m => m[0] === 0 || m[1] === 0);
 /* Oynanma günü gelen kupa maçı. Oyuncunun olmadığı turları kendisi oynatır */
@@ -92,7 +101,7 @@ function kapat(K, c) {
       else { K.guven = kis(K.guven + (c.kod === 'yk' ? 2 : 4), 0, 100); if (c.kod !== 'yk') KY.itb(K, 1); KY.tarOyna(K, 4); KY.tepki(K, bek ? 2 : 1, `${r.ad} elendi, bayram ediyorlar.`); } }
   }
   if (Y && Y.eleme && Y.ayak !== 2 && !c.bitti && [...Y.m.flat(), ...(Y.bay || [])].includes(0)) { const o = odul(K, c.kod, Y.eleme); if (o && c.tur.length > 1) KY.isle(K, key, o); if (T.grup) { K.guven = kis(K.guven + 5, 0, 100); KY.itb(K, 1); KY.haber(K, `${c.ad} grubundan çıktık. Rakip ${rakip(c, Y)}.`); } }
-  else if (T.grup && !c.bitti && c.tur[c.i].eleme && !ic) { KY.haber(K, `${c.ad} grubundan çıkamadık.`); KY.tarOyna(K, -4, `${c.ad} vedasına üzülüyorlar.`); }
+  else if (T.grup && !c.bitti && c.tur[c.i].eleme && !ic) { const uc = K.y >= 1999 && c.kod === 'cl' && !K.kov && c.gruplar.some(x => x.includes(0) && S.tablo(x, S.grupMac(c))[2]?.i === 0); if (uc) K.uc3 = 1; KY.haber(K, uc ? `${c.ad} grubunu üçüncü bitirdik, yolumuza ${avrAd('uefa', K.y)} ile devam ediyoruz.` : `${c.ad} grubundan çıkamadık.`); KY.tarOyna(K, uc ? -1 : -4, uc ? `Şimdi gözler ${avrAd('uefa', K.y)} kupasında.` : `${c.ad} vedasına üzülüyorlar.`); }
   if (c.bitti) { const s = c.takimlar[c.sampiyon]; if (c.kod === 'yk') K.sonKupa = { l: K.l, y: K.y, u: s.ad }; else if (c.sampiyon === 0) K.avrSam = { l: K.l, y: K.y, u: K.klp }; if (c.sampiyon) KY.haber(K, `${c.ad} şampiyonu ${s.ad} oldu.`); }
 }
 const rakip = (c, T) => { const m = benim(c, T); return m ? c.takimlar[m[0] === 0 ? m[1] : m[0]].ad : ''; };
@@ -100,6 +109,6 @@ const rakip = (c, T) => { const m = benim(c, T); return m ? c.takimlar[m[0] === 
 function durumu(c) { if (c.bitti) return c.sampiyon === 0 ? 'samp' : 'yok'; const T = c.tur[c.i]; if (T.grup) return 'var'; return [...T.m.flatMap(m => [m[0], m[1]]), ...(T.bay || [])].includes(0) ? 'var' : 'yok'; }
 /* Avrupa'ya gitmek için gereken sıra (gelecek sezon) */
 const hedefler = K => ({ yok: !avrVar(K.l), ust: S.ligOz(K.l).ust, cl: clN(K.l, K.y + 1), uefa: clN(K.l, K.y + 1) + uefaN(K.l, K.y + 1), yasak: yasak(K.l, K.y + 1), clAd: avrAd('cl', K.y + 1), uefaAd: avrAd('uefa', K.y + 1) });
-const D = { yay, tumu, bagla, katilim, avrupasi, kur, sira, kapat, durumu, hedefler, odul, avrAd, YK, benim };
+const D = { ucuncu, yay, tumu, bagla, katilim, avrupasi, kur, sira, kapat, durumu, hedefler, odul, avrAd, YK, benim };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.KUPALAR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

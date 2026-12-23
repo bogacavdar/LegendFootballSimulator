@@ -20,18 +20,6 @@ let zar = Math.random; const rs = a => a[Math.floor(zar() * a.length)];
 /* ---------- açılış ---------- */
 /* Ana ekranın bir bölümü hata verirse yalnızca o bölüm görünmez, menü yine açılır */
 const bolum = f => { try { return f(); } catch (h) { console.error(h); return ''; } };
-function giris() {
-  if (iptal) { iptal(); iptal = null; } D.sz = null; Z.bitir = null; document.title = 'Legend Football Simulator';
-  kok.innerHTML = `<div class="sar gir"><button class="mrkd" id="mrk" lang="en" title="Açılış ekranı"><i>Legend</i> Football Simulator</button><h1>Ne oynamak istersin?</h1><div class="kum" style="margin-top:0">${bolum(kurGiris)}</div>
-  ${bolum(sezonGiris)}
-  ${bolum(paylasGiris)}
-  <div class="pn"><h2>Tek maç: kadronu seç</h2><p>Bir kulüp ya da milli takım al, dizilişini kur. Her bölge için şansına 5 futbolcu çıkar, birini seçersin. İstersen beğendiğin bir yılın gerçek kadrosuyla oyna.</p><div class="kum"><button class="ana" data-m="1">Bilgisayara karşı</button><button data-m="2">Arkadaşına karşı (aynı ekran)</button></div></div>
-  <div class="pn"><h2>Tek maç: turnuva kadroları</h2><p>2002 Türkiye, 1986 Arjantin... Gerçek turnuva kadroları seçimsiz, olduğu gibi oynar.</p><div class="kum"><button data-m="0">Turnuva takımı seç</button></div></div>
-  <div class="pn"><h2>Tek maç: hayal kadrosu</h2><p>Maradona ile Messi aynı takımda. Bütün dönemlerin yıldızlarından istediğini al, kendi karmanı kur.</p><div class="kum"><button id="hylB">Kadronu kur</button></div></div>
-  <label class="uzl"><input type="checkbox" ${D.uzatma ? 'checked' : ''}> Berabere biterse uzatma ve penaltılar</label>${surumDugme()}</div>`;
-  $('#hylB').onclick = hayal; bolum(sezonBagla); bolum(paylasBagla); bolum(kurBagla); $('#mrk').onclick = acilis; surumBagla(giris); $('.uzl input').onchange = v => D.uzatma = v.target.checked;
-  kok.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = +b.dataset.m; D.iki = m === 2; D.secme = m > 0; if (!m) return secim(); Z.o = [{ n: 0, ad: m === 2 ? '1. oyuncu' : 'Sen' }, { n: 1, ad: m === 2 ? '2. oyuncu' : 'Bilgisayar', yz: m === 1 }]; takimSec(0); });
-}
 
 /* Kulüp listesinin ülkeleri: altı büyük ligin ülkesi üstte, ötekiler abece sırasıyla */
 const ULK = { TR: 'Türkiye', EN: 'Birleşik Krallık', ES: 'İspanya', IT: 'İtalya', DE: 'Almanya', FR: 'Fransa' };

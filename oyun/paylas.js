@@ -17,9 +17,10 @@ function kartCiz(k) {
   yaz('Legend Football Simulator', 80, 1262, 38, '#eaeefa'); yaz(SITE.replace(/^https:..|.oyun.$/g, ''), 80, 1306, 30, '#97a4c6', 400); return c;
 }
 function paylas(k) {
-  const c = kartCiz(k), d = document.createElement('div'); d.className = 'pen'; d.innerHTML = `<div class="dar pyl" role="dialog" aria-modal="true" aria-label="Paylaş"><p class="uyari" role="status"></p><div class="kum"><button class="ana" id="pyP">Paylaş</button><button id="pyI">Resmi indir</button><button id="pyK">Kapat</button></div></div>`; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}`); $('.pyl', d).prepend(c); kok.append(d);
+  const c = kartCiz(k), d = document.createElement('div'); d.className = 'pen'; d.innerHTML = `<div class="dar pyl" role="dialog" aria-modal="true" aria-label="Paylaş"><p class="uyari" role="status"></p><div class="kum"><button class="ana" id="pyP">Paylaş</button><button id="pyW">WhatsApp'a yaz</button><button id="pyI">Resmi indir</button><button id="pyK">Kapat</button></div></div>`; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}`); $('.pyl', d).prepend(c); kok.append(d);
   c.toBlob(b => { const f = new File([b], 'legend-football.png', { type: 'image/png' }), indir = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
-    $('#pyI', d).onclick = indir; if (!navigator.canShare || !navigator.canShare({ files: [f] })) $('#pyP', d).hidden = true, $('#pyI', d).className = 'ana'; else $('#pyP', d).onclick = () => navigator.share({ files: [f], text: `${k.baslik}: ${SITE}` }).catch(h => { if (h.name !== 'AbortError') $('.uyari', d).textContent = 'Paylaşılamadı, resmi indirebilirsin.'; }); }, 'image/png');
+    $('#pyI', d).onclick = indir; if (!navigator.canShare || !navigator.canShare({ files: [f] })) $('#pyP', d).hidden = true, $('#pyI', d).className = 'ana'; else $('#pyP', d).onclick = () => navigator.share({ files: [f], text: ys }).catch(h => { if (h.name !== 'AbortError') $('.uyari', d).textContent = 'Paylaşılamadı, resmi indirebilirsin.'; }); }, 'image/png');
+  const ys = DIL.cev(k.yazi || `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}.`) + ' ' + SITE; $('#pyW', d).onclick = () => open('https://wa.me/?text=' + encodeURIComponent(ys), '_blank', 'noopener');
   $('#pyK', d).onclick = () => d.remove(); d.onclick = v => { if (v.target === d) d.remove(); };
 }
 /* Kariyerin kartı: gerçek tarih ile oyuncununki */
@@ -27,6 +28,14 @@ function karPaylas() {
   const c = KR.c, ben = c.takimlar[0], T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), s = T.findIndex(x => x.i === 0) + 1, q = document.createElement('div'); q.innerHTML = KR.y >= KARIYER.SON ? '' : tarihOzet(); const L = [...q.querySelectorAll('li')].map(x => x.textContent).filter(x => !/^Bu sezon \d+\. sıradasın/.test(x)), fark = ben.ger && ben.ger !== s;
   paylas({ ust: `${KR.klp}, ${KY.sezonAd(KR.y, KR.l)}`, baslik: L.length || fark ? 'Tarihi değiştirdim' : 'Tarihin izindeyim', sol: KR.y >= KARIYER.SON ? ['Güç', `${Math.round(ben.guc)}`] : ['Gerçekte', ben.ger ? `${ben.ger}.` : 'yoktu'], sag: ['Benimle', `${s}.`], satir: L, renk: forma(KR.klp)[0] });
 }
+
+/* Kariyerin veda kartı: bütün yolculuk tek resimde */
+function karVeda() {
+  const G = KR.gecmis, sm = G.filter(x => x.s === 1 && !x.alt).length, kp_ = G.flatMap(x => (x.kup || []).filter(q => q[1] === 'Şampiyon').map(q => [q[0], x.y])), kl = [...new Set(G.map(x => x.klp))].reverse(), iyi = G.filter(x => !x.alt).sort((a, b) => a.s - b.s)[0];
+  paylas({ ust: `${G[G.length - 1].y} - ${KR.y + 1}`, baslik: sm + kp_.length > 5 ? 'Bir efsane veda ediyor' : 'Hoşça kal futbol', sol: ['Sezon', `${G.length}`], sag: ['Kupa', `${sm + kp_.length}`], satir: [kl.slice(0, 5).join(', '), sm ? `${sm} lig şampiyonluğu` : iyi ? `En iyi lig sırası ${iyi.s}.` : '', ...Object.entries(kp_.reduce((a, [q]) => (a[q] = (a[q] || 0) + 1, a), {})).slice(0, 4).map(([a, n]) => n > 1 ? `${n} kez ${a}` : a)].filter(Boolean), renk: forma(KR.klp)[0], yazi: `${G.length} sezon, ${sm + kp_.length} kupa. Teknik direktörlük kariyerim ${kl.slice(0, 3).join(', ')} ile bitti.` });
+}
+const vedaDugme = () => KR.y >= KY.SONK && KR.gecmis.length ? '<button class="ana" id="vda">Veda kartın</button>' : '';
+document.addEventListener('click', v => { if (v.target.id === 'vda') karVeda(); });
 
 /* ---------- pano ---------- */
 async function kopyala(m, dugme) { let ok = true; try { await navigator.clipboard.writeText(m); } catch { const t = document.createElement('textarea'); t.value = m; document.body.append(t); t.select(); ok = document.execCommand('copy'); t.remove(); } const a = dugme.textContent; dugme.textContent = ok ? 'Kopyalandı' : 'Kopyalanamadı'; setTimeout(() => dugme.isConnected && (dugme.textContent = a), 1800); }
@@ -52,13 +61,21 @@ async function kodOyna(m, hata) {
 /* Herkese aynı gün aynı takım, aynı adaylar ve aynı rakip çıkar. Tek hak: ilk maçın sonucu yazılır */
 const GUNK = 'lfs-gun', gunNo = () => { const t = new Date(); return Math.floor(Date.UTC(t.getFullYear(), t.getMonth(), t.getDate()) / 864e5) - 20809; };
 const tohum = t => () => { t = t + 0x6D2B79F5 | 0; let x = Math.imul(t ^ t >>> 15, 1 | t); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
-function gunluk() {
-  const n = gunNo(), r = tohum(n * 7919 + 13), sec = L => L[Math.floor(r() * L.length)], tur = r() < .5 ? 'k' : 'm', L = TAKIM[tur].filter(t => tur === 'm' ? t[4] >= 80 : t[3] && t[4] >= 80), t = sec(L.length ? L : TAKIM[tur]), diz = sec(['4-4-2', '4-3-3', '4-2-3-1', '3-5-2', '4-1-2-1-2']);
+/* Elle seçilmiş günler: iki tarafı da herkes tanır. Sen bütün zamanların kadrosundan kurarsın, rakip o yılın takımıdır */
+const GUNT = 'k:Galatasaray|k:Real Madrid|m:Türkiye|k:Fenerbahçe|k:Milan|m:Brezilya|k:Beşiktaş|k:Barcelona|k:Liverpool|m:Arjantin|k:Trabzonspor|k:Manchester United|m:Fransa|k:Juventus|k:Bayern Münih|m:Hollanda|k:Arsenal|k:Inter|m:İtalya|k:Chelsea|k:Ajax|m:Almanya|k:Borussia Dortmund'.split('|');
+const GUNR = 'm:Türkiye:2002|k:Galatasaray:1999|k:Milan:1988|m:Brezilya:2002|k:Barcelona:2010|k:Fenerbahçe:2007|m:Fransa:1998|k:Manchester United:1998|k:Real Madrid:2001|m:Arjantin:1986|k:Beşiktaş:2002|k:Liverpool:2004|m:Hollanda:1988|k:Arsenal:2003|k:Juventus:1996|m:İspanya:2010|k:Chelsea:2004|k:Inter:2009|m:Almanya:2014|k:Porto:2003|k:Trabzonspor:1995|k:Bayern Münih:2000|m:İtalya:2006|k:Ajax:1994|k:Leicester City:2015|m:Yunanistan:2004|k:Borussia Dortmund:2012|m:Danimarka:1992|m:Türkiye:2008|k:Valencia:2000|k:Real Madrid:2016|m:Hırvatistan:1998|k:Atlético Madrid:2013|m:Arjantin:2022|k:Lazio:1999'.split('|');
+function gunEl(n) {
+  const bul = q => { const [u, a, y] = q.split(':'), t = TAKIM[u].filter(x => x[1] === a).sort((x, z) => !x[3] - !z[3] || z[4] - x[4])[0]; if (!t) return null; if (!y) return [u, t]; const x = takimYil(u, t).filter(z => z.y === +y).sort((z, w) => (/Dünya|Avrupa/.test(w.ad) ? 1 : 0) - (/Dünya|Avrupa/.test(z.ad) ? 1 : 0))[0]; return x ? [t, x] : null; };
+  const A = bul(GUNT[n % GUNT.length]); if (!A) return null; for (let i = 0; i < GUNR.length; i++) { const R = bul(GUNR[(n * 11 + 5 + i) % GUNR.length]); if (R && R[0][0] !== A[1][0]) return [...A, R]; } return null;
+}
+const gunYarim = () => { const y = YARIM.var_('tek'); return y && y.gun === gunNo() ? y : null; };
+function gunluk(n = gunNo()) {
+  const r = tohum(n * 7919 + 13), sec = L => L[Math.floor(r() * L.length)], tur = r() < .5 ? 'k' : 'm', L = TAKIM[tur].filter(t => tur === 'm' ? t[4] >= 80 : t[3] && t[4] >= 80), t = sec(L.length ? L : TAKIM[tur]), diz = sec(['4-4-2', '4-3-3', '4-2-3-1', '3-5-2', '4-1-2-1-2']);
   let R = null, ek = null; for (let i = 0; i < 400 && !R; i++) { const q = sec(TAKIM[tur]), H = q[0] !== t[0] && (tur === 'm' || q[3]) ? takimYil(tur, q) : [], Y = H.filter(x => x.g >= t[4] - 9 && x.g <= t[4] - 3); if (Y.length) R = [q, sec(Y)]; else for (const x of H) { const f = Math.abs(x.g - t[4] + 6); if (!ek || f < ek[2]) ek = [q, x, f]; } }
   R ||= ek && ek.slice(0, 2);   // o güçte rakip çıkmayan günlerde en yakın güçteki takım gelir
-  return { n, tur, t, diz, R };
+  const el = gunEl(n); return el ? { n, tur: el[0], t: el[1], diz, R: el[2] } : { n, tur, t, diz, R };
 }
-const gunGiris = () => { const g = gunluk(), k = oku(GUNK), b = k && k.n === g.n, yr = b && !k.s; return `<div class="pn"><h2>Günün kadrosu</h2><p>Bugün herkes aynı adaylardan ${e(g.t[1])} kuruyor. Rakip: ${e(g.R[0][1])} ${e(g.R[1].ad)}. Tek hakkın var, maç başlayınca harcanır.</p>${yr ? '<p class="kay1">Bugünkü maçın yarıda kaldı, hakkını kullandın.</p>' : b ? `<p class="kay1">Bugünkü sonucun: <b>${k.s[0]}-${k.s[1]}</b>${k.seri > 1 ? `, ${k.seri} gün üst üste kazandın` : ''}.</p>` : ''}<div class="kum"><button id="gunB">${b ? 'Yeniden oyna (sayılmaz)' : 'Bugünkü maça başla'}</button>${b && !yr ? '<button id="gunP">Sonucu paylaş</button>' : ''}</div></div>`; };
+const gunGiris = () => { const yy = gunYarim(); const g = gunluk(), k = oku(GUNK), b = k && k.n === g.n, yr = b && !k.s; return `<div class="pn"><h2>Günün kadrosu</h2><p>Bugün herkes aynı adaylardan ${e(g.t[1])} kuruyor. Rakip: ${e(g.R[0][1])} ${e(g.R[1].ad)}. Tek hakkın var, maç başlayınca harcanır.</p>${yr ? yy ? `<p class="kay1">Bugünkü maçın ${yy.dk}. dakikada ${yy.g.join('-')} durumda bekliyor.</p>` : '<p class="kay1">Bugünkü maçın yarıda kaldı.</p>' : b ? `<p class="kay1">Bugünkü sonucun: <b>${k.s[0]}-${k.s[1]}</b>${k.pen ? `, penaltılar ${k.pen.join('-')}` : ''}, ${k.kz ? 'kazandın' : k.s[0] === k.s[1] && !k.pen ? 'berabere' : 'kaybettin'}${k.seri > 1 ? `, ${k.seri} gün üst üste kazandın` : ''}.</p>` : ''}<div class="kum"><button id="gunB">${yy ? 'Kaldığın yerden sür' : b ? 'Yeniden oyna (sayılmaz)' : 'Bugünkü maça başla'}</button>${b && !yr ? '<button id="gunP">Sonucu paylaş</button>' : ''}</div></div>`; };
 async function gunBasla(hata) {
   const g = gunluk(); try { await havuzYukle(g.t[0]); const h = await yilKadro(g.R[0], g.R[1]); D.iki = false; D.secme = true; Z.o = [{ n: 0, ad: 'Sen', tur: g.tur, t: g.t, diz: g.diz, k: [], hazir: null }, { n: 1, ad: 'Bilgisayar', yz: true, tur: g.tur, t: g.R[0], hazir: h, sabit: true }]; Z.gun = g; await secmeBasla(); } catch (x) { console.error(x); hata('Günün kadrosu yüklenemedi. Yeniden dokun.'); }
 }
@@ -67,12 +84,8 @@ function gunBasladi() { const g = Z.gun, k = oku(GUNK); if (!g || k && k.n === g
 function gunBitti(m) {
   const g = Z.gun, k = oku(GUNK); if (!g || !Z.gunS || !k || k.n !== g.n || k.s) return; Z.gunS = 0; const s = m.tk.map(t => t.gol), kz = m.kazanan === 0; yazKayit(GUNK, { n: g.n, s, kz, pen: m.penalti ? m.penalti.g : null, seri: kz ? k.once + 1 : 0, ad: m.olay.filter(o => o.tur === 'gol' && o.t === 0).slice(0, 5).map(o => `${o.dk}' ${o.o.ad}`), guc: M.guc(D.tk[0].oyuncular, D.tk[0].ilk, D.tk[0].diz) });
 }
-function gunPaylas() { const g = gunluk(), k = oku(GUNK); paylas({ ust: `Günün kadrosu ${g.n}`, baslik: k.kz ? 'Bugün kazandım' : k.s[0] === k.s[1] ? 'Bugün yenişemedik' : 'Bugün olmadı', sol: ['Kadromun gücü', k.guc.toFixed(1)], sag: ['Skor', k.s.join('-')], satir: [`${g.t[1]} - ${g.R[0][1]} ${g.R[1].ad}`, k.pen ? `Penaltılar ${k.pen.join('-')}` : '', ...k.ad, k.seri > 1 ? `${k.seri} gün üst üste` : ''].filter(Boolean), renk: forma(g.t[1])[0] }); }
+function gunPaylas() { const g = gunluk(), k = oku(GUNK); paylas({ ust: `Günün kadrosu ${g.n}`, baslik: k.kz ? 'Bugün kazandım' : k.s[0] === k.s[1] ? 'Bugün yenişemedik' : 'Bugün olmadı', sol: ['Kadromun gücü', Math.round(k.guc)], sag: ['Skor', k.s.join('-')], yazi: `Günün maçı ${g.n}: ${g.t[1]} ile ${g.R[0][1]} ${g.R[1].ad} karşısında ${k.s.join('-')}${k.pen ? `, penaltılar ${k.pen.join('-')}` : ''}. Sıra sende.`, satir: [`${g.t[1]} - ${g.R[0][1]} ${g.R[1].ad}`, k.pen ? `Penaltılar ${k.pen.join('-')}` : '', ...k.ad, k.seri > 1 ? `${k.seri} gün üst üste` : ''].filter(Boolean), renk: forma(g.t[1])[0] }); }
 
-/* Ana ekrandaki bölümler */
-const paylasGiris = () => `<div class="ikili">${bolum(gunGiris)}${bolum(kirGiris)}</div><details class="pn kod"><summary>Arkadaşının kadro kodu mu var?</summary><p>Kodu ya da bağlantıyı yapıştır, onun kurduğu kadroya karşı oyna.</p><div class="kum"><input type="text" id="kodG" aria-label="Kadro kodu" placeholder="Kadro kodu" autocomplete="off"><button id="kodB">Kadroyu getir</button></div><p class="uyari" role="alert"></p></details>`;
-function paylasBagla() {
-  const u = m => { const k = $('.kod .uyari'); $('.kod').open = true; k.textContent = m; }; Z.gun = null; Z.gunS = 0; if ($('#gunB')) $('#gunB').onclick = v => { v.target.disabled = true; gunBasla(m => { v.target.disabled = false; u(m); }); }; if ($('#gunP')) $('#gunP').onclick = gunPaylas; if ($('#kirB')) $('#kirB').onclick = kirilma; $('#kodB').onclick = () => kodOyna($('#kodG').value, u);
-}
+function gunBagla() { const u = m => $('.uyari').textContent = m; $('#gunB').onclick = v => { v.target.disabled = true; if (gunYarim()) return tekDevam(); gunBasla(m => { v.target.disabled = false; u(m); }); }; if ($('#gunP')) $('#gunP').onclick = gunPaylas; }
 /* Bağlantıyla gelen kod: site.../#k=kod */
-const kodluGiris = () => { const m = location.hash.match(/^#k=([\w.-]+)/); if (!m) return false; history.replaceState(null, '', location.pathname); giris(); $('#kodG').value = m[1]; $('.kod').open = true; kodOyna(m[1], x => { const k = $('.kod .uyari'); if (k) k.textContent = x; }); return true; };
+const kodluGiris = () => { const m = location.hash.match(/^#k=([\w.-]+)/); if (!m) return false; history.replaceState(null, '', location.pathname); giris.acik = true; giris(); $('#kodG').value = m[1]; $('.kod').open = true; kodOyna(m[1], x => { const k = $('.kod .uyari'); if (k) k.textContent = x; }); return true; };

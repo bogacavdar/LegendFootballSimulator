@@ -116,3 +116,50 @@ R: rapor, A: Astra. Kararlar: hücumun bedeli azalır, savunma zayıflatılmaz; 
 - [x] Hatalar: yenilgiden sonra "10 maçtır yenilmiyorsun"; tam ekranda skor iki satıra bölünüyor ve düğmeler anlatımın üstüne geliyor; basın sorusu sonraki maçtan sonra da duruyor; "takımından 480 bin € geldi" para gelmiş gibi okunuyor; basın cevabında küçük harfle başlayan cümle; İngilizce açılışta üst üste binen isimler; İngilizce kariyer ekranında lig adı kesiliyor
 
 Hepsi 0.32.0 ile yapıldı. Ölçüm: Galatasaray 1999'un maç başına şutu 31'den 20'ye, gol kralı 47'den 34'e indi; Eskişehirspor'un Real Madrid'i yenmesi %0,8.
+
+## Üçüncü rapor, 0.32.0 (23.12.2026): 82/100
+
+Önceki raporlar 74 (0.20.0) ve 80 (0.27.1). Hedef 92. Tahmini beğenme oranı 10 kişide 6, hedef 9.
+
+### Aşama 1: hatalar ve ölçüm
+- [x] Geri tuşu maçı silmesin, tek maçlar da kaldığı yerden sürsün
+- [x] "5 hafta ilerle"yi durduran kart en üstte görünsün
+- [x] Karşı karşıya pozisyon "uzaktan şut" diye yazılmasın
+- [x] Karşı karşıya kalan top 8-14 metreye taşınsın; yüzde 30-40'ı gol, maç başına gol 2,5-2,9
+- [x] Yıldızlar bilinen adıyla yazılsın (Raúl, Del Piero, van der Sar)
+- [x] Parası olmayan kulüp teklif vermesin
+- [x] Ezber kuralında hücum yönü imzadan çıksın
+- [x] Taraftar, yardımcı ve anlatım skoru bilsin; tek maçta "dinlendirelim" denmesin
+- [x] İstanbul 2005 devre arasında önceki gollerin şutları görünsün
+- [x] Hayal kadrosunda "Boşları doldur" en iyileri önce koysun
+- [x] Düşük teklifte ana düğme "Reddet" olsun
+- [x] Günün maçında penaltı sonucu, "Kupası kupasını", güç yuvarlaması, ondalık virgülü, "aynı ligdesiniz", 44 piksel satır, İngilizce para yazımı
+- [ ] Sayaç ve "Bu maçı sevdin mi?" (dış hizmet gerekir, önce Boğaç'a sorulur)
+
+### Aşama 2: ilk on dakika
+- [x] "Hangi takımı tutuyorsun?" ve o takımın unutulmaz maçı
+- [x] Tek ekranlık menü, tek sarı düğme
+- [x] İlk maçta üç ipucu
+- [x] Kariyerin ilk haftasında en çok bir soru
+- [x] Kulüp renkleri ve forma çizimi (resmî arma yok)
+
+### Aşama 3: maçı izlet
+- [x] Okunur anlatım: 17 harfe bir saniye, en az 1,2 saniye
+- [x] Sahanın altında son üç olay
+- [x] Hücum, Dengeli, Kapan düğmeleri maç ekranında; taktik ekranı beklemeden açılsın
+- [x] Canlı tribün, dikey telefonda yakın kamera
+
+### Aşama 4: kararların ağırlığı
+- [x] Transfer freni: dördüncü transferden sonra istek düşer, yaşlı yıldız ucuz olmaz
+- [x] Kovulan hocayı eski takımından güçlü kulüp istemesin
+- [x] Büyük takımda doğru plan sezonda en az 6 puan getirsin
+- [x] Devre arası konuşması en az 0,4 gol fark etsin
+- [x] Güç puanı taraması: her yılın ilk 20'si
+
+### Aşama 5: geri getir
+- [x] Yirmi kırılma anı, "Tekrar dene" ve "Sıradaki an"
+- [x] Elle seçilmiş günlük maçlar
+- [x] Tek satırlık sonuç metni
+- [x] Kariyer vedası kartı
+
+0.33.0 ile yapıldı. Açık kalan: sayaç ve "Bu maçı sevdin mi?" (Boğaç'ın onayı gerekir), 1996 Trabzonspor-Fenerbahçe anı (kadro doğrulanamadı).

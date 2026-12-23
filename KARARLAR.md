@@ -253,3 +253,12 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Yaz istekleri `hikaye.js` içindeki `DLK`: her yaz en çok üç oyuncu, üçer cevap. Söz sezon içinde ölçülür, sonucu merkezde ve haberlerde yazar.
 - "5 hafta ilerle" eleme maçında yine durur; oyuncu isterse aynı düğmeyle yardımcıya bırakır.
 - Duran topta anlatım, topu kullanacak oyuncu yerini alınca yazılır. Gösterilmeyen hücumun yazısı soluk renktedir.
+- 0.33.0, ana ekran (`menu.js`): tek sarı düğme "Hemen oyna". İlk açılışta tutulan takım sorulur, ilk maç o takımın unutulmaz gecesidir. Seyrek açılan modlar "Diğer modlar" altındadır.
+- Zayıf rakip kapanır (`DUVAR`, `motor.js`, yalnızca kariyer). Yardımcı en zayıf yeri söyler. Doğru yön ve hücum sezonda en az 6 puan getirir; ölçüldü: Galatasaray 1999 80 puandan 87,5'e.
+- Karşı karşıya pozisyon maç başına yaklaşık 3, üçte biri gol. Maç başına gol 2,5 ile 2,9 arasında kalmalı.
+- Devre arasında takımın havası yazıyla anlatılır, doğru konuşma ile yanlış konuşma arası ortalama 0,4 goldür. Doğru şık hiçbir yerde işaretlenmez.
+- Bütün maçlar kaldığı dakikadan sürer. Geri tuşu maçı silmez, önce sorar.
+- Son yılların tanıdık yıldızlarının puanı `araclar/elle_puan.txt` dosyasında elle yazılır, `performans.py` uygular. Sezon bitince gözden geçirilir.
+- Aynı kulübün iki kaydı varsa `havuz_verisi.py` birleştirir (`duz_`). Roberto Carlos bu yüzden Real Madrid'de yoktu.
+- Kırılma anına kadrosu kaynaktan doğrulanmayan maç eklenmez (1996 Trabzonspor-Fenerbahçe bu yüzden yok). Adları `araclar/an_dene.js` denetler.
+- Kariyerin ilk haftasında yalnızca sponsor sorulur; teklif ve basın sonraki haftalarda gelir.

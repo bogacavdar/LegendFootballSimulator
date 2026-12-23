@@ -17,6 +17,12 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjantin...), 7-8 saniyede bir takım değişir. Üstünde oyunun adı ve "Başla" vardır; kariyer kaydı varsa "Kariyerine devam et" öne geçer. Kod `oyun/acilis.js`, takım listesi `EFSANE`.
 
 
+## Ana ekran ve ilk maç
+
+Oyun ilk açılışta tuttuğun takımı sorar ve seni o takımın unutulmaz bir gecesine, gerçek dakikasına koyar. Ana ekranda tek sarı düğme vardır: "Hemen oyna". Altında kariyer, kupa ve lig, günün maçı; kalanı "Diğer modlar" içindedir. İlk maçta üç kısa ipucu çıkar.
+
+Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna varan ya da son sezonunda kovulan menajer veda kartını paylaşır.
+
 ## İş teklifi, milli takım, basın
 
 - İş teklifi: `isIlan` ve `isYanit` (`oyun/kariyer.js`). Gelecek sezonun kulüplerinden, bütçesi seninkine yakın ya da büyük ve itibarının yettiği olanlar.

@@ -29,9 +29,22 @@ def uzat(c):
     o=c['yil'].get(str(SONYIL-1)); f=v[0]-o[0] if o else 0; yas=SONYIL+1-c['dog']; kl='KL' in c['mevki'][:1]
     d=max(1,min(3,f)) if yas<=20 else max(0,min(2,f)) if yas<=23 else 0 if yas<=(34 if kl else 30) else -1 if yas<=(37 if kl else 33) else -2
     c['yil'][b]=[max(40,min(97,v[0]+d))]+[max(12,min(98,x+d)) for x in v[1:]]
+import pathlib
+ELLE={}
+for s_ in (pathlib.Path(__file__).resolve().parent/'elle_puan.txt').read_text('utf-8').splitlines():
+    if s_.strip() and s_[0]!='#': a_,d_,x_=[i.strip() for i in s_.split('|')]; ELLE[a_,int(d_)]=[tuple(map(int,i.split(':'))) for i in x_.split()]
+def elle_(c):
+    """Son yillarin tanidik yildizlari: puani elle yazilanlar. Ozellikler ayni farkla kayar"""
+    L=ELLE.get((c['ad'],c['dog']))
+    if not L or not c['yil']: return False
+    for (y1,p1),(y2,p2) in zip(L,L[1:]):
+        for y in range(y1,y2+1):
+            v=c['yil'].get(str(y))
+            if v: d=round(p1+(p2-p1)*(y-y1)/(y2-y1))-v[0]; c['yil'][str(y)]=[v[0]+d]+[max(12,min(98,x+d)) for x in v[1:]]
+    ELLE[c['ad'],c['dog'],'ok']=1; return True
 def yukselt(c,lig):
     if c['yil']: uzat(c)
-    return yukselt_(c,lig)
+    return 0 if elle_(c) else yukselt_(c,lig)
 def yukselt_(c,lig):
     """lig: (kulup,yil)->lig kodu. Hucumcunun puani attigi gole gore cok dusukse o yil ve komsu yillar yukselir. Elle puanlananlara (guven 4) dokunmaz"""
     if c.get('guven')==4 or not c['yil'] or not set(c['mevki'])&{'SF','OOS','KNT'}: return 0

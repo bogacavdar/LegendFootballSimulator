@@ -31,6 +31,7 @@ function durum(K) {
 /* Her haftadan sonra: önceki iddia sınanır, zamanı geldiyse yeni soru seçilir */
 function sor(K) {
   const c = K.c, x = durum(K); K.bq = null; K.bson = null; K.bs ??= []; if (K.iddia) { K.iddia = 0; if (x.f <= 0) { KY.tarOyna(K, x.f ? -7 : -4, 'Büyük konuştuğun için seninle dalga geçiyorlar.'); K.bson = { t: 'Geçen haftaki iddian boşa çıktı.', e: ['taraftar kızdı'] }; } }
+  if (K.y === K.bas && c.i === 1 && !K.kov) { K.bh = 1; return K.bq = { k: 'acilis' }; }   // ilk hafta yalnızca sponsor sorulur, basın bir hafta bekler
   if (c.bitti || K.kov) return null; const ara = c.i - (K.bh ?? -9);
   for (const k in SORU) { const q = SORU[k]; if (k === 'acilis' || K.bs.includes(k) || ara < (q.on ? 3 : 5)) continue; x.p = q.ad ? q.ad(x) : null; if (q.ad ? !x.p : !q.kos(x)) continue; K.bq = { k, r: x.r, p: x.p ? x.p.id : 0 }; K.bs.push(k); K.bh = c.i; return K.bq; } return null;
 }

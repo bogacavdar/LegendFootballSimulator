@@ -37,6 +37,78 @@ const KIR = [
     t: [{ ad: 'Barcelona', k: 'ES-2016', diz: '3-4-3', on: 'Marc-André ter Stegen,Samuel Umtiti,Gerard Piqué,Javier Mascherano,Arda Turan,Sergio Busquets,André Gomes,Sergi Roberto,Neymar,Luis Suárez,Lionel Messi', cik: 'Ivan Rakitić,Andrés Iniesta,Rafael Alcântara' },
       { ad: 'Paris Saint-Germain', k: 'FR-2016', diz: '4-3-3', on: 'Kevin Trapp,Layvin Kurzawa,Thiago Emiliano da Silva,Marcos Aoás Corrêa,Thomas Meunier,Adrien Rabiot,Marco Verratti,Blaise Matuidi,Ángel Di María,Edinson Cavani,Serge Aurier', cik: 'Lucas Moura,Julian Draxler' }],
     ol: [[0, 'Luis Suárez', 3], [1, 'Layvin Kurzawa', 40, 'kendi kalesine attı'], [0, 'Lionel Messi', 50, 'penaltı'], [1, 'Edinson Cavani', 62]] },
+  { id: 'trabzon', tut: 'Trabzonspor', ruh: 0.5, ad: 'Trabzon, 1976', alt: 'Şampiyon Kulüpler Kupası, Avni Aker', dk: 61, gol: [0, 0], hak: 2, zor: 1, ev: 1,
+    oyku: 'Rakip Liverpool, o yılın sonunda Avrupa şampiyonu olacak takım. Bir saattir gol yok, tribünler taşıyor. Son yarım saat senin.', ger: 'Gerçekte Cemil Usta 62\'de penaltıyı attı, Trabzonspor Liverpool\'u 1-0 yendi.',
+    t: [{ ad: 'Trabzonspor', k: 'TR-1976', diz: '4-4-2', on: 'Şenol Güneş,Cemil Usta,Kadir Özcan,Necati Özçağlayan,Turgay Semercioğlu,Ahmet Ceyhan,Bekir Barçın,Güngör Şahinkaya,Ali Kemal Denizci,Hüseyin Tok,Necmi Perekli' },
+      { ad: 'Liverpool', k: 'EN-1976', diz: '4-4-2', on: 'Ray Clemence,Joey Jones,Emlyn Hughes,Phil Thompson,Tommy Smith,Ray Kennedy,Terry McDermott,Ian Callaghan,Steve Heighway,Kevin Keegan,John Benjamin Toshack' }], ol: [] },
+  { id: 'stamford', tut: 'Beşiktaş', ruh: 0.3, ad: 'Londra, 2003', alt: 'Şampiyonlar Ligi grup maçı, Stamford Bridge', dk: 51, gol: [2, 0], hak: 3, zor: 1, sahaR: 1,
+    oyku: 'Sergen iki tane attı, Chelsea şaşkın. Ama İlhan az önce kırmızı kart gördü. On kişiyle kırk dakika dayanman gerekiyor.', ger: 'Gerçekte Beşiktaş on kişi gol yemedi, Stamford Bridge\'den 2-0\'la döndü.',
+    t: [{ ad: 'Beşiktaş', k: 'TR-2003', diz: '4-4-2', on: 'Óscar Córdoba,İbrahim Üzülmez,Ronaldo Guiaro,Antônio Carlos Zago,Emre Aşık,Okan Koç,Tayfur Havutçu,Federico Giunti,Sergen Yalçın,Daniel Gabriel Pancu,İlhan Mansız', kir: 'İlhan Mansız' },
+      { ad: 'Chelsea', k: 'EN-2003', diz: '4-4-2', on: 'Carlo Cudicini,Wayne Bridge,Marcel Desailly,John Terry,William Gallas,Damien Duff,Claude Makelélé,Frank Lampard,Geremi Njitap,Juan Sebastián Verón,Jimmy Floyd Hasselbaink', cik: 'Celestine Babayaro,Adrian Mutu,Hernán Crespo' }],
+    ol: [[0, 'Sergen Yalçın', 24], [0, 'Sergen Yalçın', 29]] },
+  { id: 'sevilla', tut: 'Fenerbahçe', ruh: 0.7, ad: 'Sevilla, 2008', alt: 'Şampiyonlar Ligi son 16, rövanş', dk: 70, gol: [1, 3], hak: 2, uz: 1, zor: 2, sahaR: 1, ilk: [3, 2], ilkNot: 'İlk maç 3-2 kazanıldı. Bir gol atarsan maç uzar.',
+    oyku: 'İstanbul\'da 3-2 kazandın, burada 3-1 geridesin. Yirmi dakika var ve bir gol daha maçı uzatmaya götürür.', ger: 'Gerçekte Deivid 79\'da attı, Volkan üç penaltı kurtardı, Fenerbahçe çeyrek finale çıktı.',
+    t: [{ ad: 'Fenerbahçe', k: 'TR-2007', diz: '4-2-3-1', on: 'Volkan Demirel,Gökçek Vederson,Edu Dracena,Diego Lugano,Gökhan Gönül,Mehmet Aurelio,Alexsandro de Souza,Uğur Boral,Semih Şentürk,Deivid de Souza,Mateja Kežman', cik: 'Selçuk Şahin' },
+      { ad: 'Sevilla', k: 'ES-2007', diz: '4-4-2', on: 'Andrés Palop,Adriano Correia,Ivica Dragutinović,Julien Escudé,Dani Alves,Diego Capel,Seydou Keita,Christian Poulsen,Jesús Navas,Luís Fabiano,Frédéric Kanouté' }],
+    ol: [[1, 'Dani Alves', 5], [1, 'Seydou Keita', 9], [0, 'Deivid de Souza', 20], [1, 'Frédéric Kanouté', 41]] },
+  { id: 'alisamiyen', ruh: 0.8, ad: 'İstanbul, 2001', alt: 'Şampiyonlar Ligi çeyrek finali, Ali Sami Yen', dk: 45, gol: [0, 2], hak: 1, zor: 2, ev: 1,
+    oyku: 'Devre arası. Real Madrid iki farkla önde, Ali Sami Yen susmuş. Fatih ile Bülent\'in takım arkadaşları soyunma odasında seni dinliyor.', ger: 'Gerçekte Ümit, Hasan ve Jardel attı, Galatasaray 2-0\'dan 3-2 kazandı.',
+    t: [{ ad: 'Galatasaray', k: 'TR-2000', diz: '4-2-3-1', on: 'Cláudio Taffarel,Ergün Penbe,Bülent Korkmaz,Gheorghe Popescu,Fatih Akyel,Okan Buruk,Bülent Akın,Hasan Şaş,Gheorghe Hagi,Ümit Davala,Mário Jardel', cik: 'Carlos Alberto de Oliveira Capone,Suat Kaya' },
+      { ad: 'Real Madrid', k: 'ES-2000', diz: '4-4-2', on: 'Iker Casillas,Roberto Carlos,Aitor Karanka,Fernando Hierro,Míchel Salgado,Steve McManaman,Iván Helguera,Claude Makelélé,Luís Figo,Raúl González Blanco,Fernando Morientes' }],
+    ol: [[1, 'Iván Helguera', 33], [1, 'Claude Makelélé', 43]] },
+  { id: 'osaka', ruh: 0.4, ad: 'Osaka, 2002', alt: 'Dünya Kupası çeyrek finali', dk: 90, gol: [0, 0], hak: 2, uz: 1, zor: 1,
+    oyku: 'Doksan dakika bitti, gol yok. Rakip, açılışta Fransa\'yı deviren Senegal. Yarı final bir gol uzakta.', ger: 'Gerçekte İlhan Mansız 94\'te altın golü attı, Türkiye yarı finale çıktı.',
+    t: [{ ad: 'Türkiye', s: '2002-dunya-kupasi', diz: '4-4-2', on: 'Rüştü Reçber,Ergün Penbe,Alpay Özalan,Bülent Korkmaz,Fatih Akyel,Emre Belözoğlu,Tugay Kerimoğlu,Yıldıray Baştürk,Ümit Davala,Hasan Şaş,İlhan Mansız', cik: 'Hakan Şükür' },
+      { ad: 'Senegal', s: '2002-dunya-kupasi', diz: '4-4-2', on: 'Tony Sylva,Omar Daf,Lamine Diatta,Pape Malick Diop,Ferdinand Coly,Khalilou Fadiga,Salif Diao,Aliou Cissé,Papa Bouba Diop,Henri Camara,El Hadji Diouf' }], ol: [] },
+  { id: 'anfield', ruh: 1.0, ad: 'Liverpool, 2019', alt: 'Şampiyonlar Ligi yarı finali, rövanş', dk: 45, gol: [1, 0], hak: 3, uz: 1, zor: 2, ev: 1, ilk: [0, 3], ilkNot: 'İlk maç 3-0 kaybedildi. Uzatma için üç fark, tur için dört fark gerekiyor.',
+    oyku: 'Barselona\'da 3-0 yenildin, Salah ve Firmino yok. Origi erken attı, devre 1-0. İki gol daha maçı uzatır.', ger: 'Gerçekte Wijnaldum iki dakikada iki gol attı, Origi bitirdi: 4-0.',
+    t: [{ ad: 'Liverpool', k: 'EN-2018', diz: '4-3-3', on: 'Alisson,James Milner,Virgil van Dijk,Joël Matip,Trent Alexander-Arnold,Fábio Tavares,Jordan Henderson,Georginio Wijnaldum,Sadio Mané,Divock Origi,Xherdan Shaqiri', cik: 'Andrew Robertson', yok: 'Muhammed Salah,Roberto Firmino' },
+      { ad: 'Barcelona', k: 'ES-2018', diz: '4-3-3', on: 'Marc-André ter Stegen,Jordi Alba,Clément Lenglet,Gerard Piqué,Sergi Roberto,Sergio Busquets,Arturo Vidal,Ivan Rakitić,Philippe Coutinho,Luis Suárez,Lionel Messi' }],
+    ol: [[0, 'Divock Origi', 7]] },
+  { id: 'belohorizonte', ruh: 0.9, ad: 'Belo Horizonte, 2014', alt: 'Dünya Kupası yarı finali', dk: 22, gol: [0, 1], hak: 3, uz: 1, zor: 2, ev: 1,
+    oyku: 'Brezilya kendi evinde, Neymar sakat, kaptan cezalı. Müller attı, Almanya 1-0 önde. Sonraki yedi dakikayı durdurabilir misin?', ger: 'Gerçekte Almanya altı dakikada dört gol daha attı, maç 7-1 bitti.',
+    t: [{ ad: 'Brezilya', s: '2014-dunya-kupasi', diz: '4-2-3-1', on: 'Júlio César,Marcelo,Dante,David Luiz,Maicon,Luiz Gustavo,Fernandinho,Hulk,Oscar,Bernard,Fred', yok: 'Neymar,Thiago Silva' },
+      { ad: 'Almanya', s: '2014-dunya-kupasi', diz: '4-3-3', on: 'Manuel Neuer,Benedikt Höwedes,Mats Hummels,Jérôme Boateng,Philipp Lahm,Bastian Schweinsteiger,Sami Khedira,Toni Kroos,Mesut Özil,Miroslav Klose,Thomas Müller' }],
+    ol: [[1, 'Thomas Müller', 11]] },
+  { id: 'rotterdam', ruh: 1.1, ad: 'Rotterdam, 2000', alt: 'Avrupa Şampiyonası finali', dk: 88, gol: [0, 1], hak: 0, uz: 1, zor: 3,
+    oyku: 'İtalya yedek kulübesinde kol kola, kupayı bekliyor. Üç değişikliğini de yaptın. İki dakika ve uzatmalar kaldı.', ger: 'Gerçekte Wiltord 90+4\'te eşitledi, Trezeguet altın golü attı.',
+    t: [{ ad: 'Fransa', s: '2000-avrupa-sampiyonasi', diz: '4-2-3-1', on: 'Fabien Barthez,Robert Pires,Marcel Desailly,Laurent Blanc,Lilian Thuram,Didier Deschamps,Patrick Vieira,Thierry Henry,Zinedine Zidane,Sylvain Wiltord,David Trezeguet', cik: 'Bixente Lizarazu,Youri Djorkaeff,Christophe Dugarry' },
+      { ad: 'İtalya', s: '2000-avrupa-sampiyonasi', diz: '5-3-2', on: 'Francesco Toldo,Paolo Maldini,Mark Iuliano,Alessandro Nesta,Fabio Cannavaro,Gianluca Pessotto,Massimo Ambrosini,Demetrio Albertini,Alessandro Del Piero,Vincenzo Montella,Francesco Totti', cik: 'Luigi Di Biagio,Stefano Fiore,Marco Delvecchio' }],
+    ol: [[1, 'Marco Delvecchio', 55]] },
+  { id: 'doha', ruh: 1.3, ad: 'Lusail, 2022', alt: 'Dünya Kupası finali', dk: 79, gol: [0, 2], hak: 2, uz: 1, zor: 3,
+    oyku: 'Messi ve Di María attı, Fransa seksen dakikadır kaleyi bulamadı. Mbappé sahada. On dakika kaldı.', ger: 'Gerçekte Mbappé 97 saniyede iki gol attı. Maç 3-3 bitti, kupayı penaltılarla Arjantin aldı.',
+    t: [{ ad: 'Fransa', s: '2022-dunya-kupasi', diz: '4-3-3', on: 'Hugo Lloris,Eduardo Camavinga,Dayot Upamecano,Raphaël Varane,Jules Koundé,Aurélien Tchouaméni,Adrien Rabiot,Kingsley Coman,Marcus Thuram,Kylian Mbappé,Randal Kolo Muani', cik: 'Théo Hernandez,Antoine Griezmann,Olivier Giroud,Ousmane Dembélé' },
+      { ad: 'Arjantin', s: '2022-dunya-kupasi', diz: '4-4-2', on: 'Emiliano Martínez,Nicolás Tagliafico,Nicolás Otamendi,Cristian Romero,Nahuel Molina,Marcos Acuña,Enzo Fernández,Alexis Mac Allister,Rodrigo De Paul,Julián Alvarez,Lionel Messi', cik: 'Ángel Di María' }],
+    ol: [[1, 'Lionel Messi', 23, 'penaltı'], [1, 'Ángel Di María', 36]] },
+  { id: 'sarria', ruh: 0.4, ad: 'Barselona, 1982', alt: 'Dünya Kupası, ikinci tur grubu', dk: 69, gol: [2, 2], hak: 1, zor: 2,
+    oyku: 'Zico, Sócrates ve Falcão\'lu Brezilya\'ya beraberlik yetiyor, Falcão az önce eşitledi. Yarı final için bir gol lazım.', ger: 'Gerçekte Paolo Rossi 74\'te üçüncü golünü attı, İtalya kupaya kadar gitti.',
+    t: [{ ad: 'İtalya', s: '1982-dunya-kupasi', diz: '4-4-2', on: 'Dino Zoff,Antonio Cabrini,Gaetano Scirea,Giuseppe Bergomi,Claudio Gentile,Giancarlo Antognoni,Marco Tardelli,Gabriele Oriali,Bruno Conti,Francesco Graziani,Paolo Rossi', cik: 'Fulvio Collovati' },
+      { ad: 'Brezilya', s: '1982-dunya-kupasi', diz: '4-4-2', on: 'Waldir Peres,Júnior,Luizinho,Oscar,Leandro,Falcão,Toninho Cerezo,Zico,Sócrates,Éder,Serginho' }],
+    ol: [[0, 'Paolo Rossi', 5], [1, 'Sócrates', 12], [0, 'Paolo Rossi', 25], [1, 'Falcão', 68]] },
+  { id: 'sevilla82', ruh: 1.3, ad: 'Sevilla, 1982', alt: 'Dünya Kupası yarı finali', dk: 98.5, gol: [1, 3], hak: 0, uz: 1, zor: 3,
+    oyku: 'Uzatmalar. Platini ve Giresse\'li Fransa 3-1 önde. Sakat Rummenigge az önce oyuna girdi, son kozun o.', ger: 'Gerçekte Rummenigge ve Fischer eşitledi, Almanya penaltılarla finale çıktı.',
+    t: [{ ad: 'Batı Almanya', s: '1982-dunya-kupasi', diz: '4-4-2', on: 'Harald Schumacher,Bernd Förster,Karlheinz Förster,Uli Stielike,Manfred Kaltz,Karl-Heinz Rummenigge,Paul Breitner,Wolfgang Dremmler,Pierre Littbarski,Horst Hrubesch,Klaus Fischer', cik: 'Hans-Peter Briegel,Felix Magath' },
+      { ad: 'Fransa', s: '1982-dunya-kupasi', diz: '4-4-2', on: 'Jean-Luc Ettori,Maxime Bossis,Marius Trésor,Gérard Janvion,Manuel Amoros,Christian Lopez,Jean Tigana,Michel Platini,Alain Giresse,Didier Six,Dominique Rocheteau', cik: 'Bernard Genghini,Patrick Battiston' }],
+    ol: [[0, 'Pierre Littbarski', 17], [1, 'Michel Platini', 27, 'penaltı'], [1, 'Marius Trésor', 92], [1, 'Alain Giresse', 98]] },
+  { id: 'azteca', ruh: 0.4, ad: 'Meksiko, 1986', alt: 'Dünya Kupası çeyrek finali, Azteca', dk: 50, gol: [0, 0], hak: 2, uz: 1, zor: 1,
+    oyku: 'Arjantin - İngiltere, ellinci dakika, gol yok. Maradona topu istiyor.', ger: 'Gerçekte Maradona dört dakikada önce eliyle, sonra yedi kişiyi geçip attı: 2-1.',
+    t: [{ ad: 'Arjantin', s: '1986-dunya-kupasi', diz: '4-4-2', on: 'Nery Pumpido,Julio Olarticoechea,José Luis Brown,Oscar Ruggeri,José Luis Cuciuffo,Héctor Enrique,Sergio Batista,Jorge Burruchaga,Ricardo Giusti,Diego Maradona,Jorge Valdano' },
+      { ad: 'İngiltere', s: '1986-dunya-kupasi', diz: '4-4-2', on: 'Peter Shilton,Kenny Sansom,Terry Butcher,Terry Fenwick,Gary M. Stevens,Steve Hodge,Glenn Hoddle,Peter Reid,Trevor Steven,Peter Beardsley,Gary Lineker' }], ol: [] },
+  { id: 'amsterdam', ruh: 1.2, ad: 'Amsterdam, 2019', alt: 'Şampiyonlar Ligi yarı finali, rövanş', dk: 45, gol: [0, 2], hak: 2, uz: 1, zor: 3, sahaR: 1, ilk: [0, 1], ilkNot: 'İlk maç 1-0 kaybedildi. Üç gol atarsan deplasman golüyle finaldesin.',
+    oyku: 'Ajax ilk maçı kazandı, burada da 2-0 önde. Finale üç gol uzaktasın ve önünde tek bir devre var.', ger: 'Gerçekte Lucas Moura üç gol attı, sonuncusu 90+6\'da geldi.',
+    t: [{ ad: 'Tottenham Hotspur', k: 'EN-2018', diz: '4-4-2', on: 'Hugo Lloris,Danny Rose,Jan Vertonghen,Toby Alderweireld,Kieran Trippier,Dele Alli,Moussa Sissoko,Christian Eriksen,Son Heung-min,Lucas Moura,Fernando Llorente', cik: 'Victor Wanyama', yok: 'Harry Kane' },
+      { ad: 'Ajax', k: 'NL-2018', diz: '4-2-3-1', on: 'André Onana,Nicolás Tagliafico,Daley Blind,Matthijs de Ligt,Noussair Mazraoui,Frenkie de Jong,Lasse Schøne,Dušan Tadić,Donny van de Beek,Hakim Ziyech,Kasper Dolberg' }],
+    ol: [[1, 'Matthijs de Ligt', 5], [1, 'Hakim Ziyech', 35]] },
+  { id: 'lizbon', ruh: 0.9, ad: 'Lizbon, 2014', alt: 'Şampiyonlar Ligi finali', dk: 88, gol: [0, 1], hak: 0, uz: 1, zor: 3,
+    oyku: 'Atlético Madrid kupaya iki dakika uzakta. Real Madrid on iki yıldır onuncu kupasını bekliyor. Son kornerler senin.', ger: 'Gerçekte Sergio Ramos 90+3\'te kafayı vurdu, Real Madrid uzatmada 4-1 kazandı.',
+    t: [{ ad: 'Real Madrid', k: 'ES-2013', diz: '4-3-3', on: 'Iker Casillas,Marcelo Vieira,Sergio Ramos,Raphaël Varane,Dani Carvajal,Luka Modrić,Isco Suarez,Ángel Di María,Cristiano Ronaldo,Álvaro Morata,Gareth Bale', cik: 'Fábio Coentrão,Sami Khedira,Karim Benzema', yok: 'Xabi Alonso' },
+      { ad: 'Atlético Madrid', k: 'ES-2013', diz: '4-4-2', on: 'Thibaut Courtois,Toby Alderweireld,Diego Godín,Miranda,Juan Francisco Torres,Koke Resurrección,Gabriel Fernández Arenas,Tiago Mendes,José Sosa,David Villa,Adrián López Álvarez', cik: 'Filipe Luís Kasmirski,Raúl García,Diego Costa', yok: 'Arda Turan' }],
+    ol: [[1, 'Diego Godín', 36]] },
+  { id: 'bernabeu', ruh: 1.5, ad: 'Madrid, 2022', alt: 'Şampiyonlar Ligi yarı finali, rövanş', dk: 88, gol: [0, 1], hak: 2, uz: 1, zor: 3, ev: 1, ilk: [3, 4], dg: 0, ilkNot: 'İlk maç 4-3 kaybedildi. Uzatma için iki gol gerekiyor, deplasman golü kuralı artık yok.',
+    oyku: 'City toplamda iki farkla önde, tribünlerin bir kısmı çıkışa yürüyor. Rodrygo oyuna gireli yirmi dakika oldu.', ger: 'Gerçekte Rodrygo 90 ve 90+1\'de attı, Benzema uzatmada penaltıyla turu getirdi.',
+    t: [{ ad: 'Real Madrid', k: 'ES-2021', diz: '4-3-3', on: 'Thibaut Courtois,Ferland Mendy,Nacho,Éder Militão,Dani Carvajal,Eduardo Camavinga,Federico Valverde,Marco Asensio,Vinicius Júnior,Karim Benzema,Rodrygo', cik: 'Toni Kroos,Luka Modrić,Casemiro' },
+      { ad: 'Manchester City', k: 'EN-2021', diz: '4-3-3', on: 'Ederson Santana de Moraes,João Cancelo,Aymeric Laporte,Rúben Dias,Oleksandr Zinçenko,Rodri,Fernando Luiz Roza,İlkay Gündoğan,Jack Grealish,Phil Foden,Bernardo Silva', cik: 'Kyle Walker,Kevin De Bruyne,Gabriel Jesus,Riyad Mahrez' }],
+    ol: [[1, 'Riyad Mahrez', 73]] },
 ];
 const KIRK = 'lfs-kirilma', kirSkor = (m, s = m.gol) => `${s[0]}-${s[1]}`, kirDk = m => m.dk === 45 ? 'Devre arası' : `${Math.floor(m.dk) + 1}. dakika`;
 const ZORLUK = ['', 'Zor', 'Çok zor', 'Neredeyse imkânsız'];
@@ -46,16 +118,16 @@ function kirilma() {
   kok.innerHTML = `<div class="sar gir"><div class="ust"><h1>Kırılma anları</h1><button id="g">Geri</button></div><div class="kir">${KIR.map((m, i) => { const k = K[m.id]; return `<button data-i="${i}" class="${k && k.b ? 'ok' : ''}"><span class="ks"><b>${kirSkor(m)}</b><small>${kirDk(m)}</small></span><span><b>${e(m.ad)}</b><small>${e(m.t[0].ad)} - ${e(m.t[1].ad)}</small><small>${ZORLUK[m.zor]}${k ? k.b ? `, ${k.b}. denemede çevirdin` : `, ${k.d} kez denedin` : ''}</small></span></button>`; }).join('')}</div></div>`;
   $('#g').onclick = giris; kok.querySelectorAll('[data-i]').forEach(b => b.onclick = () => kirMac(KIR[+b.dataset.i])); scrollTo(0, 0);
 }
-function kirMac(m) {
+function kirMac(m, hizli) {
   kok.innerHTML = `<div class="sar gir"><p class="soluk">${e(m.alt)}</p><h1>${e(m.ad)}</h1><div class="pn sonuc kirs"><h2>${e(m.t[0].ad)} - ${e(m.t[1].ad)}</h2><b>${kirSkor(m)}</b><p>${kirDk(m)}</p></div><div class="pn"><p>${e(m.oyku)}</p><p class="soluk">${e(m.ger)}</p><p>${e(m.t[0].ad)} senin. Kadro, yedekler ve kalan değişiklik hakkı o günkü gibi. O günün havası da öyle: takımın her zamankinden inançlı, attığın her gol bu inancı büyütür.</p></div><p class="uyari" role="alert"></p><div class="kum"><button id="g">Geri</button><button class="ana" id="bas">Sahaya çık</button></div></div>`;
-  $('#g').onclick = kirilma; $('#bas').onclick = async () => { const b = $('#bas'); b.disabled = true; try { await kirKur(m); } catch (h) { console.error(h); b.disabled = false; $('.uyari').textContent = 'Kadrolar yüklenemedi. Bağlantını kontrol edip yeniden dokun.'; return; } macEkrani(); }; scrollTo(0, 0);
+  $('#g').onclick = giris; $('#bas').onclick = async () => { const b = $('#bas'); b.disabled = true; try { await kirKur(m); } catch (h) { console.error(h); b.disabled = false; $('.uyari').textContent = 'Kadrolar yüklenemedi. Bağlantını kontrol edip yeniden dokun.'; return; } macEkrani(); }; scrollTo(0, 0); if (hizli) $('#bas').click();
 }
 async function kirKur(m) {
   const ay = s => (s || '').split(',').filter(Boolean), H = await Promise.all(m.t.map(t => yilKadro([0, t.ad], { ...t, y: +(t.k || t.s).match(/\d{4}/)[0] }))), R = renkAyar(m.t.map(t => t.ad));
   D.iki = false; D.secme = false; D.tk = m.t.map((t, n) => { const L = H[n].L.map(M.oyuncu); return { ad: t.ad, tur: n ? 'Bilgisayar' : 'Senin takımın', yil: '', renk: R[n], oyuncular: L, diz: t.diz, ilk: ay(t.on).map(a => L.findIndex(p => p.ad === a)), anlayis: n && m.gol[1] > m.gol[0] ? -1 : 0, pas: 1, pres: 1, sert: 1 }; });
-  D.sz = { hava: { gece: m.id !== 'manchester', yag: false }, yazi: m.ad + '.', kural: { hak: m.hak, saha: m.ev ? 0 : -1, uzatma: !!m.uz, ...(m.ilk ? { ilk: m.ilk, dis: true, ev: 0 } : {}), durum: { ruh: m.ruh, dk: m.dk, gol: m.gol, ol: m.ol, pen: m.pen, tk: m.t.map(t => ({ cik: ay(t.cik), kir: ay(t.kir), yok: ay(t.yok) })) } },
-    geri: () => kirMac(m), taktik() {}, not: m.ilk ? 'İlk maç 4-0 bitti. Tur için 6-1 gerekiyor.' : '', devam: kirilma,
+  D.sz = { kir: m.id, hava: { gece: m.id !== 'manchester', yag: false }, yazi: m.ad + '.', kural: { hak: m.hak, saha: m.ev ? 0 : m.sahaR ? 1 : -1, uzatma: !!m.uz, ...(m.ilk ? { ilk: m.ilk, dis: m.dg !== 0, ev: m.sahaR ? 1 : 0 } : {}), durum: { ruh: m.ruh, dk: m.dk, gol: m.gol, ol: m.ol, pen: m.pen, tk: m.t.map(t => ({ cik: ay(t.cik), kir: ay(t.kir), yok: ay(t.yok) })) } },
+    geri: () => kirMac(m), taktik() {}, not: m.ilk ? m.ilkNot || 'İlk maç 4-0 bitti. Tur için 6-1 gerekiyor.' : '', devam: kirilma,
     bitti: q => { const K = oku(KIRK) || {}, k = K[m.id] || (K[m.id] = { d: 0, b: 0 }); if (!k.b) { k.d++; if (q.kazanan === 0) k.b = k.d; } yazKayit(KIRK, K); },
     sonNot: q => q.kazanan === 0 ? `Başardın. ${m.ger}` : `Bu kez olmadı. ${m.ger}`,
-    ekBtn: 'Paylaş', ekYap: q => paylas({ ust: m.ad, baslik: q.kazanan === 0 ? 'Tarihi ben yazdım' : 'Tarihe yetişemedim', sol: [kirDk(m), kirSkor(m)], sag: ['Maç sonu', `${q.tk[0].gol}-${q.tk[1].gol}`], satir: [`${m.t[0].ad} - ${m.t[1].ad}`, q.penalti ? `Penaltılar ${q.penalti.g.join('-')}` : '', ...q.olay.filter(o => o.tur === 'gol' && o.t === 0 && !m.ol.some(z => z[1] === o.o.ad && '' + z[2] === o.dk)).slice(0, 5).map(o => `${o.dk}' ${o.o.ad}`)].filter(Boolean), renk: D.tk[0].renk }) };
+    ekBtn: 'Paylaş', ekYap: q => paylas({ ust: m.ad, baslik: q.kazanan === 0 ? 'Tarihi ben yazdım' : 'Tarihe yetişemedim', sol: [kirDk(m), kirSkor(m)], sag: ['Maç sonu', `${q.tk[0].gol}-${q.tk[1].gol}`], yazi: `${m.ad}: ${kirDk(m).toLocaleLowerCase('tr')} ${kirSkor(m)} iken aldım, ${q.tk[0].gol}-${q.tk[1].gol} bitti. ${q.kazanan === 0 ? 'Sen de çevirebilir misin?' : 'Sen çevirebilir misin?'}`, satir: [`${m.t[0].ad} - ${m.t[1].ad}`, q.penalti ? `Penaltılar ${q.penalti.g.join('-')}` : '', ...q.olay.filter(o => o.tur === 'gol' && o.t === 0 && !m.ol.some(z => z[1] === o.o.ad && '' + z[2] === o.dk)).slice(0, 5).map(o => `${o.dk}' ${o.o.ad}`)].filter(Boolean), renk: D.tk[0].renk }) };
 }

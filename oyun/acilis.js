@@ -17,7 +17,7 @@ function acilis() {
   <div class="kum">${K ? `<button class="ana" id="acd">Kariyerine devam et<small>${e(K.klp)}, ${KY.sezonAd(K.y, K.l)}</small></button>` : ''}<button class="${K ? '' : 'ana'}" id="acb">${K ? 'Ana menü' : 'Başla'}</button></div>${surumDugme()}</div>
   <p class="act" aria-hidden="true"><b></b><span></span></p></main>`;
   const A = $('.acl'), P = [...kok.querySelectorAll('.aco')], T = $('.act'), yer = (q, x, y) => { q.style.left = 13 + y * .74 + '%'; q.style.top = 92 - x + '%'; };
-  surumBagla(acilis); $('#acb').onclick = giris; if (K) $('#acd').onclick = karDevam;
+  surumBagla(acilis); $('#acb').onclick = () => K || tuttugun() || (oku(MUZE) || []).length ? giris() : tutSor(1); if (K) $('#acd').onclick = karDevam;
   P.forEach((q, k) => yer(q, -4, 50 + (k - 5) * 3));   // tünelden çıkarlar
   const diz = n => { const [s, u, dz, ad] = EFSANE[n % EFSANE.length], sonra = () => setTimeout(() => A.isConnected && diz(n + 1), 7500);
     yukle(s).then(() => { if (!A.isConnected) return; A.classList.add('gec');

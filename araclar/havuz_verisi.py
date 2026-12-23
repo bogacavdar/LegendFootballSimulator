@@ -25,6 +25,13 @@ for a,b in (('Argentinos Juniors','Asociación Atlética Argentinos Juniors'),('
     q=[t for t in T if t[0]=='Q' and T[t]['tur']=='kulup' and T[t]['ad'].startswith(a)]; v=[t for t in T if t[0]=='V' and b in T[t]['ad']]
     if len(q)==1: AYNI.update({t:q[0] for t in v})
     else: print('cift kayit cozulmedi',a,[(t,T[t]['ad']) for t in q])
+# Vikipedi'de baska yazimla acilmis ayni kulup (Real Madrid Club de Fútbol, Watford F.C): noktalama ve sapka disinda ayni ad, tek aday
+def duz_(a):
+    import unicodedata; a=re.sub(r'\s*\([^)]*\)$','',a); return re.sub(r'[^a-z0-9]','',''.join(c for c in unicodedata.normalize('NFD',a.lower().replace('ı','i')) if not unicodedata.combining(c)))
+_a=collections.defaultdict(list)
+for t in T:
+    if t[0]=='Q' and T[t]['tur']=='kulup': _a[duz_(T[t]['ad'])].append(t)
+AYNI.update({t:_a[duz_(T[t]['ad'])][0] for t in T if t[0]=='V' and t not in AYNI and T[t]['tur']=='kulup' and len(_a.get(duz_(T[t]['ad']),()))==1})
 def pid(p): return int(p[1:]) if p[0]=='Q' else 10**10+int(p[1:],16)   # Vikidata numarasi olmayan oyuncu: sayfa adinin ozeti
 ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
 import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt

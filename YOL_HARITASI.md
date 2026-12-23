@@ -163,3 +163,30 @@ Hepsi 0.32.0 ile yapıldı. Ölçüm: Galatasaray 1999'un maç başına şutu 31
 - [x] Kariyer vedası kartı
 
 0.33.0 ile yapıldı. Açık kalan: sayaç ve "Bu maçı sevdin mi?" (Boğaç: "şimdilik kalsın"), 1996 Trabzonspor-Fenerbahçe anı (kadro doğrulanamadı).
+
+## Astra'nın 0.33.0 incelemesi (23.12.2026): 7,8/10
+
+Önceki 7,7 (0.30.0). Fikir 9,4, derinlik 7,6, menajerlik 8,2, arayüz 7,5, maç izleme 7,1, uzun süre 7,2. İlk on dakika 9. Uygulama Boğaç'ın onayını bekliyor.
+
+### Beş iş
+- [ ] İstatistik, ceza, kadro ve hikâye birbirini tutsun (+0,35)
+- [ ] Anlatım görüntüyle tam eşleşsin, eski cümle yeni pozisyona taşınmasın (+0,30)
+- [ ] Taktik değişikliğinin öncesi ve sonrası sayıyla gösterilsin (+0,25)
+- [ ] Hızlı ilerlemede yardımcının verdiği cevaplar yazılsın, sözlere uysun; istenirse önemli görüşmede dursun (+0,20)
+- [ ] Kariyer ekranı telefonda kısalsın (+0,15)
+
+### Hatalar
+- [ ] Kupa şampiyonluk ekranında Osimhen'e 19 gol yazdı, takımın kupada toplam golü 9
+- [ ] Kırmızı kart cezalısı İlkay veda maçında ilk 11'e konabildi
+- [ ] Kupada oynayamayacaklar listesindeki Osimhen "Sonucu gör" ile gol attı
+- [ ] 2026-27 bitince süren sezonun sırası "gerçek tarihte şampiyon" diye yazıldı
+- [ ] Kırılma anı açılırken tabela bir an 1' gösterdi
+- [ ] Anlatım tabeladan bir dakika ileride (99' iken 100'deki şut)
+- [ ] Şut sayısı istatistikte 16, taktik satırında 17
+- [ ] Kısa pas açıkken yardımcı yine kısa pas önerdi
+- [ ] "Büyük maçlara sakla" sözünden 22 maç sonra hâlâ hangi maç diye soruyor
+- [ ] Penaltıyla kazanılan maç hafta özetinde yalnızca 1-1 görünüyor
+- [ ] Kovulduktan sonra gazetede "kovmayı düşünüyor"
+- [ ] Güçler 95 ve 90 iken yardımcı "6 güç üstünüz" dedi
+- [ ] Canlı izlerken ipucu yine "Canlı izle" dedi
+- [ ] Ana ekran biten kırılma anını yeniden öneriyor

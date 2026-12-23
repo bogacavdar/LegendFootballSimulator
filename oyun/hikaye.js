@@ -51,7 +51,7 @@ const TUR = {
     bul: (K, h) => { const x = mac(K, h); if (!x || x.m[2]) return null; return K.P.filter(p => p.esk && p.esk === x.r && !p.krl && (oyn(K, p.id) || {}).o > 0).sort((a, b) => b.ov - a.ov)[0]; },
     kur: (K, p, H) => { H.x = p.esk; },
     an: [
-      (K, p, H) => ({ u: `Sıradaki rakip ${H.x}`, s: `"Orada yıllarım geçti hocam. Gol atarsam sevinmem, bunu bil." ${p.ad} eski takımına karşı oynayacak.`, c: ['Onlara neyi bıraktıklarını göster', 'Sıradan bir maç, öyle oyna', 'İstersen bu maçta dinlen'] }),
+      (K, p, H) => ({ u: `Sıradaki rakip ${H.x}`, s: `"Orada yıllarım geçti hocam. Gol atarsam sevinmem, bunu bil." ${p.ad} eski takımıyla karşılaşıyor.`, c: ['Onlara neyi bıraktıklarını göster', 'Sıradan bir maç, öyle oyna', 'İstersen bu maçta dinlen'] }),
       (K, p, H, o) => { const x = mac(K, H.b), r = x && x.m[2], bz = r ? r[x.ev ? 0 : 1] : 0, on = r ? r[x.ev ? 1 : 0] : 0; return { u: `${H.x} maçının ardından`, s: o.g > H.g ? `${p.ad} attı ve elini kaldırıp özür diledi. Deplasman tribünü bile alkışladı.` : o.o === H.o ? `${p.ad} maçı kenardan izledi, sonra eski arkadaşlarına sarıldı.` : bz > on ? `"Kazandık ama içim buruk hocam." ${p.ad} formasını eski takımına bıraktı.` : `"En çok bu maçı kazanmak istiyordum." ${p.ad} soyunma odasından en son çıktı.`, c: ['Yanına otur, bir şey söyleme', 'Artık senin evin burası', 'Geçti, gelecek haftaya bak'] }; },
     ],
     ne: (K, H) => K.c.i > H.b,

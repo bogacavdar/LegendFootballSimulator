@@ -63,7 +63,7 @@ function torenCiz(x, devam) {
 function toren(c, devam) {
   const t = c.takimlar[c.sampiyon], k = kaptan(t), lig = c.tip === 'lig', T = lig ? SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(x => x.m))[0] : null, fin = lig ? null : c.tur[c.tur.length - 1].m[0], r = fin && (fin[0] === c.sampiyon ? fin[1] : fin[0]), b1 = c.kar && c.kod !== 'mt' ? forma(t.ad) : [t.renk, '#fff'];
   const S = SZ.istatistik(c), gk = S.enGol(c.sampiyon);
-  torenCiz({ r: b1, ust: lig ? 'Şampiyon' : 'Kupa bizim', ad: t.ad, alt: c.ad, kpt: k[0], L: t.ilk.map(i => t.L[i] && t.L[i][0]).filter(Boolean), yazi: `${lig ? `${T.o} maçta ${T.p} puan, ${T.g} galibiyet.` : `Finalde ${e(c.takimlar[r].ad)} ${skorYaz(fin[0] === c.sampiyon ? fin[2] : [fin[2][1], fin[2][0]])}${skorEk(fin[2]) ? `, ${skorEk(fin[2])}` : ''}.`}${gk ? ` ${lig ? `Ligde en çok golü ${e(gk.ad)} attı: ${gk.g}.` : `Bu kupada en çok golü ${e(gk.ad)} attı: ${gk.g}.`}` : ''}` }, devam);
+  torenCiz({ r: b1, ust: lig ? 'Şampiyon' : 'Kupa bizim', ad: t.ad, alt: c.ad, kpt: k[0], L: t.ilk.map(i => t.L[i] && t.L[i][0]).filter(Boolean), yazi: `${lig ? `${T.o} maçta ${T.p} puan, ${T.g} galibiyet.` : `Final: ${e(t.ad)} ${skorYaz(fin[0] === c.sampiyon ? fin[2] : [fin[2][1], fin[2][0]])} ${e(c.takimlar[r].ad)}${skorEk(fin[2]) ? `, ${skorEk(fin[2])}` : ''}.`}${gk ? ` ${lig ? `Ligde en çok golü ${e(gk.ad)} attı: ${gk.g}.` : `Bu kupada en çok golü ${e(gk.ad)} attı: ${gk.g}.`}` : ''}` }, devam);
 }
 /* Turnuva bitince: ilk dört ve turnuvanın enleri */
 function turnuvaSonu(c, devam) {
@@ -98,6 +98,9 @@ function manset(s) {
   else if (ger && ger - s.s >= 4) { h = `${B(KR.klp)} HERKESİ ŞAŞIRTTI`; a = `Kimse bunu beklemiyordu: ligi ${s.s}. sırada bitirdi.`; }
   else if (!s.tut) { h = 'HAYAL KIRIKLIĞI'; a = `Hedef "${KY.hedefAd(s.hedef, s.n).toLocaleLowerCase('tr')}" idi, takım ${s.s}. oldu.`; }
   else { h = s.s > s.n - 6 ? `${B(KR.klp)} LİGDE KALDI` : 'HEDEF TAMAM'; a = `${KR.klp} ligi ${s.s}. sırada bitirdi.`; }
-  const [r1] = forma(KR.klp), I = [gk ? `${gk.ad} ligde ${gk.g} golle takımın en golcüsü oldu.` : '', KR.islem.filter(x => x.y === KR.y && (x.t === 'al' || x.t === 'sat')).sort((x, y) => (y.b || 0) - (x.b || 0)).slice(0, 1).map(x => `Sezonun hamlesi: ${x.ad} ${x.t === 'sat' ? `${x.klp} takımına satıldı` : 'transferi'}${x.b ? `, ${kp(x.b)}` : ''}.`)[0] || '', gt && gt.ad !== c.takimlar[c.sampiyon].ad ? `Gerçek tarihte şampiyon ${gt.ad} olmuştu.` : ''].filter(Boolean);
+  /* Sezonun hamlesi bedeline göre değil, sahadaki katkısına göre seçilir. Yoksa sezonun en farklı galibiyeti yazılır */
+  const hamle = () => { const t = c.takimlar[0], x = KR.islem.filter(x => x.y === KR.y && x.t === 'al').map(x => { const i = t.L.findIndex((o, j) => o[0] === x.ad && !t.d[j].st), d = t.d[i]; return d && d.o >= 10 ? { ad: x.ad, d, k: d.g * 2 + d.a * 1.4 + d.o * .12 + (d.n / d.o - 6.6) * 8 } : null; }).filter(x => x && x.k >= 5).sort((x, y) => y.k - x.k)[0]; return x ? x.d.g > 2 ? `Sezonun hamlesi: ${x.ad} geldi, ${x.d.o} maçta ${x.d.g} gol attı.` : `Sezonun hamlesi: ${x.ad} geldi, ${x.d.o} maçta formayı bırakmadı.` : ''; };
+  const macSec = () => { const x = c.tur.flatMap(t => t.m).filter(m => m[2] && (m[0] === 0 || m[1] === 0)).map(m => { const n = m[0] === 0 ? 0 : 1, f = m[2][n] - m[2][1 - n], r = c.takimlar[m[1 - n]]; return { f, r: r.ad, s: `${m[2][n]}-${m[2][1 - n]}`, k: f + r.guc * .08 }; }).filter(x => x.f > 1).sort((x, y) => y.k - x.k)[0]; return x ? `Sezonun maçı: ${x.r} karşısında ${x.s}.` : ''; };
+  const [r1] = forma(KR.klp), I = [gk ? `${gk.ad} ligde ${gk.g} golle takımın en golcüsü oldu.` : '', hamle() || macSec(), gt && gt.ad !== c.takimlar[c.sampiyon].ad ? `Gerçek tarihte şampiyon ${gt.ad} olmuştu.` : ''].filter(Boolean);
   return `<article class="gzt" style="--r:${r1}"><header><b>FUTBOL POSTASI</b><span>${KY.sezonAd(KR.y, KR.l)}</span></header><h1>${e(h)}</h1><p class="spt">${e(a)}</p>${I.length ? `<ul>${I.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}</article>`;
 }

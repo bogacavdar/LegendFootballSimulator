@@ -66,7 +66,7 @@ const guvenYaz = g => g >= 75 ? 'Çok memnun' : g >= 55 ? 'Memnun' : g >= 38 ? '
 const TEP = { '-3': 'Öfkeli', '-2': 'Öfkeli', '-1': 'Kırgın', 1: 'Keyifli', 2: 'Coşkulu', 3: 'Bayram ediyor' };
 const tarYaz = t => t >= 80 ? 'Coşkulu' : t >= 60 ? 'Mutlu' : t >= 42 ? 'Sakin' : t >= 25 ? 'Huzursuz' : 'Öfkeli';
 /* Son maçın havası, genel havayla çelişmeden söylenir: huzursuz tribün bir galibiyetle yumuşar, coşkulu tribün bir yenilgiyle bozulur */
-const tepYaz = () => KR.tep.v < 0 ? KR.tar >= 60 ? 'Bugünlerde canı sıkkın.' : 'Kızgın.' : KR.tar < 42 ? 'Biraz yumuşadı.' : KR.tar < 60 ? 'Keyfi yerinde.' : 'Coşkulu.';
+const tepYaz = () => KR.tep.v < 0 ? KR.tar >= 60 ? 'Bugünlerde canı sıkkın.' : KR.tar >= 42 ? 'Biraz kırgın.' : 'Kızgın.' : KR.tar < 42 ? 'Biraz yumuşadı.' : KR.tar < 60 ? 'Keyfi yerinde.' : 'Coşkulu.';
 /* Yan yana seçenek düğmeleri. O: [değer, ad] */
 const secenek = (ad, O, sec) => `<div class="kum scn" role="group" aria-label="${ad}">${O.map(([v, a]) => `<button data-${ad}="${v}" aria-pressed="${String(v) === String(sec)}" class="${String(v) === String(sec) ? 'acik' : ''}">${a}</button>`).join('')}</div>`;
 const secBag = (k, ad, f) => k.querySelectorAll(`[data-${ad}]`).forEach(b => b.onclick = () => { f(b.dataset[ad]); yenile_(); });

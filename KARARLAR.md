@@ -277,3 +277,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.35.0, hızlı ilerlerken milli takım grup maçlarını yardımcı oynatır. Elemelerin son maçı ve turnuva her zaman oyuncunundur (`kendisi`).
 - 0.35.0, forma sözü hızlı ilerlerken unutulmaz: yardımcı o oyuncuyu ilk 11'e koyar (`sozOynat`).
 - 0.35.0, yönetimin iddiası (`bahis.js`): sezonda bir kez, lig erken kopunca gelir. Kabul ya da ret tek dokunuş, ret bedelsizdir.
+- 0.36.0, yardımcının öğütleri (`rapor`): en çok üç, önem sırasıyla. Taktiğe dokunan her öğüt değiştirdiği ayarları `O` ile bildirir; önce söylenene ters düşen öğüt atılır. Yeni öğüt eklerken `k`, `n` ve `O` doldurulur.
+- 0.36.0, unvan yalnızca itibara değil, yönetilen maç sayısına da bağlıdır (`HUNV`).
+- 0.36.0, sezonun hamlesi bedele göre değil sahadaki katkıya göre seçilir.
+- 0.36.0, 4 kat hızda sıradan pas cümleleri büyük yazılmaz, yalnızca son olaylara düşer.

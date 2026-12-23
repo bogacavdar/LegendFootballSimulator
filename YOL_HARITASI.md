@@ -208,4 +208,39 @@ Astra 0.34.0'ı henüz oynamadı. Gerçek telefonda deneme yapılmadı.
 - Kariyer kaydı küçüldü: milli görevle sezon sonu 329 KB yerine yaklaşık 205 KB.
 - Dik telefonda açılış yazısı artık kalecinin üstüne binmez.
 
-Yapılmayan: maç başına karşı karşıya kalma sayısı (raporda 6,6, hedef 3 kadar) değiştirilmedi, çünkü gol ortalaması ona göre ayarlı. Gerçek telefonda deneme yapılmadı. Astra 0.35.0'ı oynamadı.
+Yapılmayan: maç başına karşı karşıya kalma sayısı (raporda 6,6, hedef 3 kadar) değiştirilmedi, çünkü gol ortalaması ona göre ayarlı. Gerçek telefonda deneme yapılmadı.
+
+## Astra'nın 0.35.0 incelemesi (23.12.2026): 7,6/10
+
+Önceki 7,8 (0.33.0). Fikir 9,4, derinlik 7,2, menajerlik 8,2, arayüz 7,7, maç izleme 6,3, uzun süre 7,6. İlk on dakika 9. Boğaç onayladı, hepsi 0.36.0 ile ele alındı.
+
+### Beş iş
+
+1. Savunma sorumlulukları, kaleci tepkisi, vuruşta beden yönü (+0,45)
+2. Yardımcı kendisiyle çelişmesin, taktik sonucunun nedenini söylesin (+0,35)
+3. Hızlı ilerlerken transfer teklifi kaybolmasın (+0,25)
+4. Hikâyeler ve sezon gazetesi gerçek katkıya baksın (+0,20)
+5. Telefonda maç öncesi sadeleşsin, kamera ve anlatım eşitlensin (+0,15)
+
+### Hatalar
+
+- Yardımcı aynı rakip için hem "öne çıkar" hem "kapanacaklar" diyor (kodda doğrulandı).
+- Sezonun hamlesi yalnızca bonservise göre seçiliyor, bir maç oynayan transfer çıkabiliyor (kodda doğrulandı).
+- "Eski takımına karşı oynayacak" denen oyuncu hızlı ilerlemede yedek kalabiliyor.
+- Teklif bildirimi geliyor, dönem kapandığı için teklif görünmüyor.
+- Taraftar "Sakin" iken altında "Kızgın." yazabiliyor.
+- 4× hızda anlatım bir an geride kalabiliyor (89. dakika), telefonda top kenardayken oyuncu kadraj dışında kalabiliyor (66. dakika).
+- Galatasaray'la dokuz maçta "Usta" unvanı: unvan itibara bağlı, büyük kulüpte yüksek başlıyor.
+- Kupa töreninde "Finalde Fenerbahçe 6 - 0" cümlesi kazananı söylemiyor.
+
+### 0.36.0'da yapılanlar
+
+- Savunma: her rakibi tek kişi tutar, boşta kalan kademeye girer ya da pas yolunu kapatır (`saha.js` `paylas`).
+- Korner: hücumcular dışarıdan koşuya kalkar; beş kişi adam tutar, ön direkte, altı pasta ve dönen topta birer kişi durur (`yonetmen.js` `kornerDiz`).
+- Kaleci yetişemeyeceği golde de topa yönelir. Şutör son adımda kaleye döner.
+- Yardımcı: en çok üç öğüt, aynı ayara iki farklı şey söyleyemez (300 rastgele kadroda çelişki sıfır). Maç sonunda değişikliğin nedeni yazılır (`neden`).
+- Hafta içi kupa varken yorgunları dinlendirme kararı.
+- Hızlı ilerleme teklifte, önemli sakatlıkta ve süresi dolan forma sözünde durur; cevapsız teklif haberlerde kalır.
+- Gazete, unvan, taraftar ve tören cümleleri düzeltildi. Telefonda öğütler tek satır, kadro ilk ekranda.
+
+Yapılmayan: gerçek telefonda deneme. Astra 0.36.0'ı oynamadı.

@@ -86,14 +86,24 @@ const SAHA = (() => {
        Takip edilen kişi saniyede birkaç kez yeniden seçilir, yer değiştirme küçüktür; diziliş bozulmaz */
     const canlan = (L, dt) => {
       const ht = top.kim ? top.kim.t : top.son; markS -= dt; const yeni = markS <= 0; if (yeni) markS = .35;
+      if (yeni && ht != null) paylas(L, ht);
       for (const p of L) { let ox = 0, oy = 0; const u = Math.hypot(p.hx - top.x, p.hy - top.y);
         if (!p.ek && !kalMi(p) && u < 45 && top.mod !== 'dur') {
-          if (ht != null && p.t !== ht) { if (yeni) { p.mrk = null; let m = 11; for (const q of L) if (q.t === ht && q !== top.kim && !kalMi(q)) { const d = Math.hypot(q.x - p.hx, q.y - p.hy); if (d < m) { m = d; p.mrk = q; } } }
-            const q = p.mrk; if (q) { const kx = p.t ? 105 : 0, a = Math.atan2(34 - q.y, kx - q.x), d = 1.7 + Math.min(3, u * .06); ox = kis((q.x + Math.cos(a) * d - p.hx) * .7, -7, 7); oy = kis((q.y + Math.sin(a) * d - p.hy) * .7, -7, 7); } }
+          if (ht != null && p.t !== ht) { const q = p.mrk; if (q) { const kx = p.t ? 105 : 0, a = Math.atan2(34 - q.y, kx - q.x), d = 1.7 + Math.min(3, u * .06); ox = kis((q.x + Math.cos(a) * d - p.hx) * .7, -7, 7); oy = kis((q.y + Math.sin(a) * d - p.hy) * .7, -7, 7); }
+            else if (p.kdm) { ox = kis((p.kdm[0] - p.hx) * .75, -8, 8); oy = kis((p.kdm[1] - p.hy) * .75, -8, 8); } }
           else if (ht === p.t) { p.mrk = null; const s = p.i * 2.4 + p.t, g = kis(1.4 - u / 45, .4, 1) * 2.6; ox = Math.sin(saat * .9 + s) * g; oy = Math.cos(saat * .7 + s * 1.7) * g; } }
         const e = Math.min(1, dt * 2.2); p.ox = (p.ox || 0) + (ox - (p.ox || 0)) * e; p.oy = (p.oy || 0) + (oy - (p.oy || 0)) * e; }
     };
     let markS = 0;
+    /* Savunmada iş bölümü: her rakibi tek kişi tutar, kaleye en yakın rakip önce. Boşta kalanın ilki topla kale arasında kademeye girer, ikincisi topa en yakın pas yolunu kapatır */
+    const paylas = (L, ht) => {
+      const D = L.filter(p => p.t !== ht && !kalMi(p)), H = L.filter(p => p.t === ht && p !== top.kim && !kalMi(p)), kx = ht ? 0 : 105; for (const p of D) p.mrk = p.kdm = null; const bos = new Set(D.filter(p => p !== pres && !p.ek));
+      H.sort((a, b) => Math.hypot(a.x - kx, a.y - 34) - Math.hypot(b.x - kx, b.y - 34)); const acik = [];
+      for (const q of H) { let e = null, m = 11; for (const p of bos) { const d = Math.hypot(q.x - p.hx, q.y - p.hy) - (p.once === q ? 1.5 : 0); if (d < m) { m = d; e = p; } } if (e) { e.mrk = e.once = q; bos.delete(e); } else acik.push(q); }
+      const uz = (p, x, y) => Math.hypot(p.hx - x, p.hy - y), yak = (x, y) => [...bos].sort((a, b) => uz(a, x, y) - uz(b, x, y))[0], ver = (x, y) => { const p = yak(x, y); if (p && uz(p, x, y) < 16) { p.kdm = [x, y]; bos.delete(p); } };
+      const m = Math.hypot(kx - top.x, 34 - top.y) || 1; if (m > 12) ver(top.x + (kx - top.x) / m * 7, top.y + (34 - top.y) / m * 7);
+      const q = acik.sort((a, b) => Math.hypot(a.x - top.x, a.y - top.y) - Math.hypot(b.x - top.x, b.y - top.y))[0]; if (q) ver(top.x + (q.x - top.x) * .6, top.y + (q.y - top.y) * .6);
+    };
     /* Savunanın aklı: sahipsiz topa en yakınlar koşar, yanından geçen pasa uzanır, dibindeki topa ayak sokar, kaleye yakınken ikinci adam da kapanır.
        Kendi görevi olan (p.ek) ve yerdeki oyuncuya karışmaz. Kimin topu kazandığını motor bilir; burada herkes elinden geleni yapar */
     const tepki = (L, c) => {
@@ -211,7 +221,7 @@ const SAHA = (() => {
     const ucCiz = (dt, g) => {
       const [w, h] = boyut(); U3.boyut(w, h); cx.clearRect(0, 0, w, h); const L = saha().map(p => { const T = mac.tk[p.t], kl = p.i === T.ilk[0]; return [p, { no: T.L[p.i].no, ad: T.L[p.i].ad, yas: T.L[p.i].yas || 25, kl, hazir: kl && Math.abs(top.x - p.x) < 34, surer: !kl && top.kim === p && top.mod === 'tasi', canli: kis(1.5 - Math.hypot(p.x - top.x, p.y - top.y) / 26, 0, 1) * (top.mod === 'dur' ? .3 : 1) }]; });
       U3.ciz({ L, hakem: HK, top, izle: cos && izle || null, tek: tek ? tek.yon : 0, ag: agS, agY, cos, sut: S.sutK == null || cos ? null : (S.sutK === 1) !== S.ters ? 0 : 105 }, dt, g);
-      for (const [p] of L) { const o = mac.tk[p.t].L[p.i]; if (mac.akt === o && !tek) { const a = U3.ekran(p.x, p.y, 0), b = U3.ekran(p.x, p.y, 2.15); if (a[2]) { cx.fillStyle = '#ffd84d'; cx.beginPath(); cx.moveTo(b[0], b[1] + 5); cx.lineTo(b[0] - 5, b[1] - 3); cx.lineTo(b[0] + 5, b[1] - 3); cx.fill(); if (a[1] < h) ad(o.kisa, a[0], a[1] + 11, w); } } if (kart && kart.p === p) { const b = U3.ekran(p.x, p.y, 2.5), n = Math.max(12, w / 60); kartCiz(b[0] - n * .4, b[1] - n * 1.2, n); } }
+      for (const [p] of L) { const o = mac.tk[p.t].L[p.i]; if (mac.akt === o && !tek) { const a = U3.ekran(p.x, p.y, 0), b = U3.ekran(p.x, p.y, 2.15); if (a[2]) { cx.fillStyle = '#ffd84d'; cx.beginPath(); cx.moveTo(b[0], b[1] + 5); cx.lineTo(b[0] - 5, b[1] - 3); cx.lineTo(b[0] + 5, b[1] - 3); cx.fill(); if (a[1] < h && a[0] > -8 && a[0] < w + 8) ad(o.kisa, a[0], a[1] + 11, w); } } if (kart && kart.p === p) { const b = U3.ekran(p.x, p.y, 2.5), n = Math.max(12, w / 60); kartCiz(b[0] - n * .4, b[1] - n * 1.2, n); } }
       if (tek) tekrarYazi(w, h); perdeCiz(w, h);
     };
     const tekrarYazi = (w, h) => { cx.fillStyle = '#000'; cx.fillRect(0, 0, w, h * .055); cx.fillRect(0, h * .945, w, h * .055 + 1); cx.font = `700 ${Math.max(15, w / 38)}px ${YZ}`; cx.textAlign = 'left'; cx.textBaseline = 'top'; cx.fillStyle = '#ffd84d'; cx.fillText('TEKRAR', w * .03, h * .08); };

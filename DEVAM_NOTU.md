@@ -26,6 +26,8 @@ Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.32.0: Astra'nın 0.30.0 bulguları bitti (YOL_HARITASI.md sonu). Astra 0.32.0'ı henüz oynamadı. Açık: alt ligler (veri indirme onayı), kaleci hareketi, gerçek telefonda deneme.
+
 0.31.0: 2026-27 sezonu (`SON` 2026, `SONK` 2036). Ligin sırası wiki tablosundan ya da maç sonuçlarından hesaplanır; 2027 puanı `performans.py` `uzat` ile yaştan tahmin edilir. Sezon bitince `veri/lig_ham` önbelleğindeki 2026-27 metinleri silinip `lig_sezon.py`, `havuz_verisi.py`, `avrupa_verisi.py`, `avrupa_gercek.js`, `yildiz_verisi.js` yeniden çalıştırılmalı. `oyun_verisi.py` 2002 kadrosundaki elle verilmiş puanları ezer, sonrasında o dosyayı geri al.
 
 0.30.0: gece ve yağmur, kariyer hikâyeleri, gerçek Avrupa katılımcıları, yaz desteği sınırı. Sıradaki: 2026-27 sezonunu gerçek veriyle eklemek (Boğaç, 23.12), sonra alt ligler, kaleci hareketi.

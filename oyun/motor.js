@@ -37,7 +37,7 @@ const KOSD = { '4-3-3': { KNT: .7 }, '3-4-3': { KNT: .68 }, '4-2-3-1': { KNT: .6
    Kapanmak zayıf takımı ayakta tutar, üstün takıma ise az şey katar. az: hücumcunun kendi kazancı, bz: rakibine verdiği, sz: savunmacının rakipten aldığı, kz: kendi kaybı */
 const ANL = { az: .17, bz: .2, bf: .02, sz: .41, sf: .028, kz: .13, kf: .012 };
 const anlA = (a, f) => a > 0 ? (a > 1 ? 1.65 : a) * ANL.az : a * (ANL.kz + kis(f, 0, 10) * ANL.kf), anlD = (a, f) => a > 0 ? (a > 1 ? 2.3 : a) * (ANL.bz - kis(f, -10, 8) * ANL.bf) : a * (ANL.sz - kis(f, 0, 10) * ANL.sf);
-const TAC = .5, KIMYA = .001, SAV = { on: .2, cs: .18, cal: .035, xg: .266, kt: .23, dr: .025, blk: .2 }, SUT = { yakin: .9, ceza: .62, yay: .2, uzak: .055 }, EV = { sut: .125, pas: .009 }, FARK = { guc: .032, zay: .05 }, YORPRES = .0015, SUTROL = { SF: .95, OOS: 1.05, KNT: 1, OS: 1, DOS: .85, BEK: .7, STP: .8 }; /* uyum 100 iken bütün özelliklere +%10 */
+const SECIM = { es: 11, k: .075, en: .8, x: .055, o: .19 }, TAC = .5, KIMYA = .001, SAV = { on: .2, cs: .18, cal: .035, xg: .29, kt: .23, dr: .025, blk: .2 }, SUT = { yakin: .9, ceza: .62, yay: .2, uzak: .055 }, EV = { sut: .125, pas: .009 }, FARK = { guc: .032, zay: .05 }, YORPRES = .0015, SUTROL = { SF: .95, OOS: 1.05, KNT: 1, OS: 1, DOS: .85, BEK: .7, STP: .8 }; /* uyum 100 iken bütün özelliklere +%10 */
 
 /* Verilen oyuncuları dizilişe en iyi yerleştirir. sabit=true: hepsi zaten sahada, yalnızca yer değiştirir. */
 function yerlestir(L, idx, diz) {
@@ -305,9 +305,15 @@ class Mac {
     };
     /* şut: u = kaleye uzaklık (m) */
     /* stil yalnızca anlatım ve görüntü içindir, gol olasılığını değiştirmez */
+    /* Rakibi kendi yarısına hapseden takım her topta vuramaz: savunma kalabalıklaşır, şut yolu kapanır. Kapanmayan şut da daha seçilmiş olur, gol sayısı değişmez */
+    const bsk = kis((A.ist.sut - 3) / Math.max(12, this.sn / 60) * 90 - SECIM.es, 0, 30);
     const sut = (o, tip, stil) => {
+      if ((tip === 'ayak' || tip === 'kafa') && stil !== 'bos' && !bire && this.r() < Math.max(Math.min(SECIM.en, bsk * SECIM.k), kis(((o.su || 0) - 1) * SECIM.o, 0, .75))) {   // çok vuran golcüye savunma ayrıca kapanır
+        const [d, m] = yakin(x, y); if (d && d !== this.kaleci(D)) { A.tac.kap = (A.tac.kap || 0) + 1; this.puan(d, .03); this.sn += 2; onem = Math.max(onem, 1);
+          adim('kap', d, kis(x + (this.r() - .3) * 3, 60, 98), kis(y + this.n() * 2, 4, 96), this.sec(tip === 'kafa' ? [`${d.kisa} herkesten önce yükseldi.`, `${d.kisa} topu uzaklaştırdı.`] : [`${d.kisa} vurdurmadı!`, `${ek(o.kisa, 'in')} önünü ${d.kisa} kapattı.`, `${d.kisa} son anda ayağını koydu!`]));
+          if (this.r() < .3) return dur('korner', t); return ver(d, x, y); } }
       const kafa = tip === 'kafa', dx = (100 - x) * 1.05, dy = (y - 50) * .68, u = Math.hypot(dx, dy), aci = kis(Math.atan2(7.3 * dx, dx * dx + dy * dy - 13) * (dx * dx + dy * dy < 13 ? -1 : 1), .05, 1.6);
-      const [d, m, kl] = yakin(x, y); let xg = tip === 'penalti' ? .77 : tip === 'frikik' ? .05 : (SAV.xg * Math.exp(-u / 8.6) + .008 + .012 * kis((u - 12) / 8, 0, 1)) * kis(.55 + aci * .95, .5, 1.15) * (bire ? 1.65 : 1) * (kafa ? .62 : 1) * (m < 2.5 ? .74 : m < 4.5 ? .88 : 1) * (1.12 - kl * .06) * (1 + eksikD * .12) * (tip === 'ayak' && Math.abs(y - 50) > 9 ? 1.28 : 1); if (tip === 'frikik' && A.guc < D.guc - 17.5) xg *= .4; if (tip !== 'penalti' && tip !== 'frikik') xg *= this.gk * (A.gol - D.gol > 2 ? .72 : A.gol - D.gol > 1 ? .9 : 1) * this.taktik(A, D) * (D.mark === o.i ? .88 : 1); xg = kis(xg, .004, .8); const bosK = stil === 'bos'; if (bosK) xg = .85;
+      const [d, m, kl] = yakin(x, y); let xg = tip === 'penalti' ? .77 : tip === 'frikik' ? .05 : (SAV.xg * Math.exp(-u / 8.6) + .008 + .012 * kis((u - 12) / 8, 0, 1)) * kis(.55 + aci * .95, .5, 1.15) * (bire ? 1.65 : 1) * (kafa ? .62 : 1) * (m < 2.5 ? .74 : m < 4.5 ? .88 : 1) * (1.12 - kl * .06) * (1 + eksikD * .12) * (tip === 'ayak' && Math.abs(y - 50) > 9 ? 1.28 : 1); if (tip === 'frikik' && A.guc < D.guc - 17.5) xg *= .4; if (tip !== 'penalti' && tip !== 'frikik') xg *= this.gk * (A.gol - D.gol > 2 ? .72 : A.gol - D.gol > 1 ? .9 : 1) * this.taktik(A, D) * (D.mark === o.i ? .88 : 1); if (tip === 'ayak' || tip === 'kafa') xg *= 1 + bsk * SECIM.x; xg = kis(xg, .004, .8); const bosK = stil === 'bos'; if (bosK) xg = .85;
       if (tip === 'ayak' && !stil && bire && u > 8 && this.r() < .22) stil = 'asirtma';
       const K = this.kaleci(D), k = K ? this.kalGuc(K) : 20, v = kafa ? this.us(o, 'k', 5) : tip === 'frikik' ? this.us(o, 'f', 2) : u > 20 && tip === 'ayak' ? this.us(o, 'u', 1) : this.ef(o, 1);
       const pg = bosK ? kis(.87 + (v - 75) * .004, .7, .96) : tip === 'penalti' ? kis(.77 + (v - 74) * .004 - (k - 74) * .005, .45, .95) : kis(xg * Math.exp((v - 80) * (tip === 'frikik' ? .05 : kafa ? .026 : u > 20 ? .022 : .012) - (k - 80) * .02), .002, .9);

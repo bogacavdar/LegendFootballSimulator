@@ -94,7 +94,7 @@ const odul = (K, kod, ne) => KY.yuv((ODUL[kod][ne] || 0) * (kod === 'yk' ? KY.bu
 function kapat(K, c) {
   if (c.kod === 'mt') return g.MILLI.kapat(K, c); const T = c.tur[c.i], m = benim(c, T), key = c.kod === 'yk' ? 'kupa' : 'avrupa'; if (!c.gir) { c.gir = 1; const o = odul(K, c.kod, 'gir'); if (o) KY.isle(K, key, o); }
   S.turBitir(c); const Y = c.tur[c.i], ic = m && benim(c, Y) && !c.bitti;
-  if (m) {
+  if (m) { K.bq = null; K.bson = null; K.dlkS = null;   // basın sorusu o haftaya aittir, kupa maçından sonra kapanır
     const ev = m[0] === 0, r = c.takimlar[ev ? m[1] : m[0]], f = (m[2][0] - m[2][1]) * (ev ? 1 : -1), o = odul(K, c.kod, f > 0 ? 'gal' : f ? '' : 'ber'), b = K.c.takimlar[0]; KY.rekor(K, r.ad, f, c.ad); if (o) KY.isle(K, key, o);
     if (ev && !T.notr) { K.dolu = kis(KY.doluluk(K, r.guc - b.guc) + (c.kod === 'cl' ? 12 : 0), 15, 100); KY.isle(K, 'bilet', K.gelir * .36 / (K.c.tur.length / 2) * K.dolu / 72 * KY.BILET[K.bilet].c * (c.kod === 'cl' ? 1.4 : c.kod === 'uefa' ? 1.1 : .7) * KY.statC(K)); }
     KY.tarOyna(K, f > 0 ? 1.5 : f ? -1 : 0);

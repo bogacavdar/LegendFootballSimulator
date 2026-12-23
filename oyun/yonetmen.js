@@ -120,7 +120,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   const duranDiz = a => { const R = hedef(a.h, null, a.x, a.y), y = yeri(a); if (a.tip === 'penalti') penDiz(R, a.h); if (a.tip === 'korner') kornerDiz(R, a.h, a.o); const uz = { serbest: 9.4, korner: 9.4, santra: 9.4, tac: 4 }[a.tip]; if (uz) for (const i in R[1 - a.h]) { const p = R[1 - a.h][i], dx = (p.x - a.x) * 1.05, dy = (p.y - a.y) * .68, m = Math.hypot(dx, dy); if (m < uz) { const kx = a.h ? -1 : 1, ux = m > 1 ? dx / m : kx, uy = m > 1 ? dy / m : 0; p.x = kis(a.x + ux * uz / 1.05, 1.5, 98.5); p.y = kis(a.y + uy * uz / .68, 2, 98); } }   // rakip kurallardaki kadar açılır
     barajDiz(R, a); R[a.o.t][a.o.i] = { x: y[2], y: y[3] }; return R; };
   async function basla(S) {
-    const a = S[0], o = a.o; let [tx, ty, ox, oy] = yeri(a); if (a.tip === 'serbest' && !sh.ucuyor() && sh.topUzak(tx, ty) < 5) { const qx = topX(), qy = topY(); if (qx > 1 && qx < 99 && qy > 1 && qy < 99) { ox += qx - tx; oy += qy - ty; tx = qx; ty = qy; } } const R = S.diz || duranDiz(a), tac = a.tip === 'tac', m = sh.uzaklik(o, ox, oy); olu = false; sh.presYok = true; mac.akt = o; ui.adim(a); gs.sah = 0;
+    const a = S[0], o = a.o; let [tx, ty, ox, oy] = yeri(a); if (a.tip === 'serbest' && !sh.ucuyor() && sh.topUzak(tx, ty) < 5) { const qx = topX(), qy = topY(); if (qx > 1 && qx < 99 && qy > 1 && qy < 99) { ox += qx - tx; oy += qy - ty; tx = qx; ty = qy; } } const R = S.diz || duranDiz(a), tac = a.tip === 'tac', m = sh.uzaklik(o, ox, oy); olu = false; sh.presYok = true; mac.akt = null; ui.adim({ sn: a.sn }); gs.sah = 0;
     const kur = () => { sh.yerlestir(R); sh.koy(tx, ty); };
     if (m > 17 || sh.topUzak(tx, ty) > 26 || a.tip === 'kale' && m > 5) await sh.kes(kur, mac.tk[a.h].renk, mac.dakikaYazi(a.sn) + "'");
     else {
@@ -128,7 +128,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
       if (tm > .3) { sh.yeniTop(tx, ty); await bekle(.3); } else sh.koy(tx, ty);
       await sh.bekleK(() => sh.uzaklik(o, ox, oy) < .9, 3500); if (sh.uzaklik(o, ox, oy) > 2.5) await sh.kes(kur, mac.tk[a.h].renk);
     }
-    vuran = o; if (tac) { sh.elde(o); await bekle(.2); } else await bekle(a.tip === 'penalti' ? 1.1 : a.tip === 'korner' ? 2.4 : a.tip === 'serbest' && Math.abs((a.h ? 0 : 100) - a.x) < 30 ? 1.4 : .1);
+    vuran = o; mac.akt = o; ui.adim(a); if (tac) { sh.elde(o); await bekle(.2); } else await bekle(a.tip === 'penalti' ? 1.1 : a.tip === 'korner' ? 2.4 : a.tip === 'serbest' && Math.abs((a.h ? 0 : 100) - a.x) < 30 ? 1.4 : .1);
   }
 
   /* Oyunun içinden pas seçimi: boştaki, öndeki ve pas yolu açık olan arkadaş aranır; geriye yalnızca baskı altında oynanır */

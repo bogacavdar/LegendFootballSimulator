@@ -107,10 +107,12 @@ R: rapor, A: Astra. Kararlar: hücumun bedeli azalır, savunma zayıflatılmaz; 
 
 Önceki puan 7,4 (0.27.1). Fikir 9,5, oynanış 7,6, menajerlik 8,2, arayüz 7,5, maç izleme 6,3, uzun süre oynatma 8,0. Denemediği: gece ve yağmur, hikâyelerde sözün geri dönmesi, yarım maç, birden çok sezon.
 
-- [ ] Anlatım topa temas, şut ve topun çıkmasıyla aynı anda gelsin, yeni pozisyon başlayınca eski yazı silinsin (+0,40)
-- [ ] Telefonda kamera: daha az tribün; kornerde kornerci, top ve kale aynı karede; şutta kale ve topun yolu görünsün
-- [ ] Kötü şutların bir kısmı pas ya da oyun kurma olsun (bir maçta 39 şut, 2,0 gol beklentisi); yardımcı şutun kalitesini de söylesin (+0,30)
-- [ ] Oyuncu bağı: sezonda birkaç oyuncunun gelişimi, isteği ve verilen söz yaz ekranında ve hızlı ilerleme özetinde görünsün (+0,25)
-- [ ] "5 hafta ilerle" özetinde her maçın skoru ve üç önemli gelişme; kupa maçlarını da oynatarak devam etme seçeneği (+0,20)
-- [ ] Maç sonunda önce yardımcının değerlendirmesi, oyuncu puanları açılır bölümde; Kulüp ekranında bölümler arası hızlı geçiş (+0,15)
-- [ ] Hatalar: yenilgiden sonra "10 maçtır yenilmiyorsun"; tam ekranda skor iki satıra bölünüyor ve düğmeler anlatımın üstüne geliyor; basın sorusu sonraki maçtan sonra da duruyor; "takımından 480 bin € geldi" para gelmiş gibi okunuyor; basın cevabında küçük harfle başlayan cümle; İngilizce açılışta üst üste binen isimler; İngilizce kariyer ekranında lig adı kesiliyor
+- [x] Anlatım topa temas, şut ve topun çıkmasıyla aynı anda gelsin, yeni pozisyon başlayınca eski yazı silinsin (+0,40)
+- [x] Telefonda kamera: daha az tribün; kornerde kornerci, top ve kale aynı karede; şutta kale ve topun yolu görünsün
+- [x] Kötü şutların bir kısmı pas ya da oyun kurma olsun (bir maçta 39 şut, 2,0 gol beklentisi); yardımcı şutun kalitesini de söylesin (+0,30)
+- [x] Oyuncu bağı: sezonda birkaç oyuncunun gelişimi, isteği ve verilen söz yaz ekranında ve hızlı ilerleme özetinde görünsün (+0,25)
+- [x] "5 hafta ilerle" özetinde her maçın skoru ve üç önemli gelişme; kupa maçlarını da oynatarak devam etme seçeneği (+0,20)
+- [x] Maç sonunda önce yardımcının değerlendirmesi, oyuncu puanları açılır bölümde; Kulüp ekranında bölümler arası hızlı geçiş (+0,15)
+- [x] Hatalar: yenilgiden sonra "10 maçtır yenilmiyorsun"; tam ekranda skor iki satıra bölünüyor ve düğmeler anlatımın üstüne geliyor; basın sorusu sonraki maçtan sonra da duruyor; "takımından 480 bin € geldi" para gelmiş gibi okunuyor; basın cevabında küçük harfle başlayan cümle; İngilizce açılışta üst üste binen isimler; İngilizce kariyer ekranında lig adı kesiliyor
+
+Hepsi 0.32.0 ile yapıldı. Ölçüm: Galatasaray 1999'un maç başına şutu 31'den 20'ye, gol kralı 47'den 34'e indi; Eskişehirspor'un Real Madrid'i yenmesi %0,8.

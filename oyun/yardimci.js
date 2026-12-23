@@ -63,6 +63,7 @@ function yorum(mac, t = 0) {
   if (T.terc === 2 && c.a[0] >= 6 && c.a[1] / c.a[0] < .3) return { m: `${c.a[0]} ara pasının ${c.a[1]} tanesi tuttu. Savunmaları hazırlıklı, sabırlı oynayalım.`, ad: 'Karışık oyna', yap: () => { T.terc = 0; } };
   if (T.yon && iy) { const k = { '-1': 0, 2: 1, 1: 2 }[T.yon], s = c.s[k] / Math.max(1, c.h[k]); if (iy[2] !== k && iy[1] / iy[0] > s + .2) return { m: `${YN[iy[2]][1]} daha verimli: ${iy[0]} atakta ${iy[1]} şut. Oraya dönelim.`, ad: 'Oraya yüklen', yap: () => { T.yon = YN[iy[2]][0]; } }; if (c.h[k] >= 5 && s >= .4) return { m: `${YN[k][1]} işliyor: ${c.h[k]} atakta ${c.s[k]} şut. Böyle devam.` }; }
   if (!T.yon && iy && iy[1] / iy[0] >= .5 && iy[1] >= 3) return { m: `${YN[iy[2]][1]} çok verimli: ${iy[0]} atakta ${iy[1]} şut. Oraya yüklenebiliriz.`, ad: 'Oraya yüklen', yap: () => { T.yon = YN[iy[2]][0]; } };
+  if (T.ist.sut >= 7 && T.ist.xg / T.ist.sut < .07) return { m: `${T.ist.sut} şut çektik, çoğu zor yerden. Kısa pasla kaleye yaklaşırsak daha iyi vururuz.`, ...(T.pas ? { ad: 'Kısa pasla oyna', yap: () => { T.pas = 0; } } : {}) };
   if (R.yor > 22 && R.yor - T.yor > 4 && T.pres < 2) return { m: 'Rakip bizden daha yorgun. Presi artırırsak hata yaparlar.', ad: 'Presi artır', yap: () => { T.pres = 2; } };
   const rs = R.tac.h.map((h, i) => [h, i]).sort((p, q) => q[0] - p[0])[0], s = T.ist.sut - R.ist.sut; if (rs[0] >= 6 && rs[0] >= .55 * R.tac.h.reduce((p, q) => p + q, 0)) return { m: `Rakip en çok ${['solundan', 'ortadan', 'sağından'][rs[1]]} geliyor: ${rs[0]} atak.` };
   return { m: s >= 4 ? 'Oyun bizde, sabırlı olursak gol gelir.' : s <= -4 ? `Rakip daha çok şut çekiyor, ${R.ist.sut}-${T.ist.sut}. Biraz daha kapanalım.` : 'Oyun başa baş gidiyor, taktiğin ne iyi ne kötü.', ...(s <= -4 && T.anlayis > -1 ? { ad: 'Biraz kapan', yap: () => { T.anlayis--; } } : {}) };
@@ -96,6 +97,7 @@ function analiz(mac, t = 0) {
   const rs = R.tac.s.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]), ts = T.tac.h.map((h, i) => [h, T.tac.s[i], i]).filter(a => a[0] >= 5).sort((a, b) => b[1] / b[0] - a[1] / a[0])[0]; let s;
   if (T.ist.ofsayt >= 4) s = `${T.ist.ofsayt} kez ofsayta düştük. Ara pasını azaltmak ya da daha sabırlı oynamak iyi gelir.`;
   else if (rs[0][0] >= 4 && rs[0][0] >= (rs[0][1] === 1 ? 4 : 1.5) * Math.max(1, rs[1][0])) s = rs[0][1] === 1 ? `Rakip ${rs[0][0]} şutunu ortadan buldu. Orta sahayı kalabalık tutalım.` : `Rakip ${rs[0][0]} şutunu ${rs[0][1] ? 'sol' : 'sağ'} kanadımızdan buldu. O bekin önüne destek koyalım.`;
+  else if (T.ist.sut >= 9 && T.ist.xg / T.ist.sut < .075) s = `${T.ist.sut} şut çektik ama çoğu zor yerdendi. Biraz daha sabırlı olup kaleye yaklaşalım.`;
   else if (T.yor > 36) s = 'Takım maçın sonunda bitti. Önümüzdeki maçta birkaç kişiyi dinlendirelim.';
   else if (T.terc === 1 && T.tac.o[0] >= 6 && T.tac.o[1] / T.tac.o[0] < .25) s = `${T.tac.o[0]} ortanın ${T.tac.o[1]} tanesi yerini buldu. Bu kadroyla yerden oynamak daha doğru.`;
   else if (T.ist.sut >= 10 && T.ist.isabet / T.ist.sut < .3) s = `${T.ist.sut} şutun yalnızca ${T.ist.isabet} tanesi kaleyi buldu. Antrenmanda bitiriciliğe bakalım.`;

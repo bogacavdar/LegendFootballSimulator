@@ -249,3 +249,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - "5 hafta ilerle" Şampiyonlar Ligi grup maçlarını kendisi oynatır, eleme turlarında durur.
 - 0.31.0 (Boğaç, 23.12): 2026-27 sezonu gerçek kadrolarla oynanır. Sezon sürdüğü için karşılaştırma ekranları kapalıdır, sıralar "şu an" diye yazılır. Kurgu 2027'de başlar. Eski kayıtlar `goc` ile taşınır.
 - Rus kulüpleri 2022'den beri UEFA'dan men; Avrupa kupalarına girmez.
+- 0.32.0: çok şut çeken takıma ve çok vuran golcüye savunma şut yolunu kapatır (`SECIM`, `motor.js`). Kapanmayan şut daha değerli sayılır, gol sayısı korunur (`SAV.xg`).
+- Yaz istekleri `hikaye.js` içindeki `DLK`: her yaz en çok üç oyuncu, üçer cevap. Söz sezon içinde ölçülür, sonucu merkezde ve haberlerde yazar.
+- "5 hafta ilerle" eleme maçında yine durur; oyuncu isterse aynı düğmeyle yardımcıya bırakır.
+- Duran topta anlatım, topu kullanacak oyuncu yerini alınca yazılır. Gösterilmeyen hücumun yazısı soluk renktedir.

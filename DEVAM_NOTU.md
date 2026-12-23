@@ -20,11 +20,13 @@ Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 ## Dünya verisi
 
 - 21 yeni lig oynanıyor (lig modu ve kariyer). `araclar/lig_sezon.py` 27 ligi okur, `araclar/havuz_verisi.py` kadroları kurar.
-- Yeni liglerde takımların en az %70'inin kadrosu olan ve 2025'e kadar kesintisiz giden yıllar alınır. Yunanistan ve Norveç 1977, İsviçre 1979, Romanya 1980, Danimarka 1986, Suudi Arabistan 2002'den başlar.
+- Yeni liglerde takımların en az %70'inin kadrosu olan ve 2026'ya kadar kesintisiz giden yıllar alınır. Yunanistan ve Norveç 1977, İsviçre 1979, Romanya 1980, Danimarka 1986, Suudi Arabistan 2002'den başlar.
 - Polonya 2001 ve 2. Bundesliga 1991 sezonlarında bir sonraki yılın takım listesi kullanılır (o yıl iki grup vardı).
 - Kalan açık: sınırın altındaki küçük kulüplerin eksik oyuncuları, öbür ülkelerin ve İngiltere, İspanya, İtalya, Fransa, Türkiye'nin alt ligleri.
 
 ## Sonraki adım
+
+0.31.0: 2026-27 sezonu (`SON` 2026, `SONK` 2036). Ligin sırası wiki tablosundan ya da maç sonuçlarından hesaplanır; 2027 puanı `performans.py` `uzat` ile yaştan tahmin edilir. Sezon bitince `veri/lig_ham` önbelleğindeki 2026-27 metinleri silinip `lig_sezon.py`, `havuz_verisi.py`, `avrupa_verisi.py`, `avrupa_gercek.js`, `yildiz_verisi.js` yeniden çalıştırılmalı. `oyun_verisi.py` 2002 kadrosundaki elle verilmiş puanları ezer, sonrasında o dosyayı geri al.
 
 0.30.0: gece ve yağmur, kariyer hikâyeleri, gerçek Avrupa katılımcıları, yaz desteği sınırı. Sıradaki: 2026-27 sezonunu gerçek veriyle eklemek (Boğaç, 23.12), sonra alt ligler, kaleci hareketi.
 

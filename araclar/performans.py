@@ -21,7 +21,18 @@ def golu(c,t,y):
     for x in c.get('sezon',()):
         if x[0]==y and x[2]==t: m+=x[3] or 0; g+=x[4] or 0
     return [m,g] if m and g<=m*1.4 else None
+SONYIL=2026   # verinin bittigi yil: suren sezon (2026-27) icin bir sonraki yilin puani yastan tahmin edilir
+def uzat(c):
+    """2027 puani: gencler son yilki artisa gore yukselir, yaslananlar duser. Yalnizca hala oynayanlar"""
+    a,b=str(SONYIL),str(SONYIL+1); v=c['yil'].get(a)
+    if not v or b in c['yil'] or not any(d[1] and not d[2] for d in c['kulup']): return
+    o=c['yil'].get(str(SONYIL-1)); f=v[0]-o[0] if o else 0; yas=SONYIL+1-c['dog']; kl='KL' in c['mevki'][:1]
+    d=max(1,min(3,f)) if yas<=20 else max(0,min(2,f)) if yas<=23 else 0 if yas<=(34 if kl else 30) else -1 if yas<=(37 if kl else 33) else -2
+    c['yil'][b]=[max(40,min(97,v[0]+d))]+[max(12,min(98,x+d)) for x in v[1:]]
 def yukselt(c,lig):
+    if c['yil']: uzat(c)
+    return yukselt_(c,lig)
+def yukselt_(c,lig):
     """lig: (kulup,yil)->lig kodu. Hucumcunun puani attigi gole gore cok dusukse o yil ve komsu yillar yukselir. Elle puanlananlara (guven 4) dokunmaz"""
     if c.get('guven')==4 or not c['yil'] or not set(c['mevki'])&{'SF','OOS','KNT'}: return 0
     ek=collections.defaultdict(float); G=collections.Counter()

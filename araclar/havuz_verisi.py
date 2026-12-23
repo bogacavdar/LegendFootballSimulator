@@ -2,7 +2,7 @@
 Satir: [ad, mevkiler, dogum, tahmin(0/1), agirlik, [[yil, ov, 6 ozellik], ...]]  (yalnizca o takimda oldugu yillar)"""
 import json,gzip,pathlib,re,collections
 K=pathlib.Path(__file__).resolve().parent.parent; V=K/'veri'; C=K/'oyun/havuz'; C.mkdir(parents=True,exist_ok=True)
-T=json.loads((V/'takimlar.json').read_text('utf-8')); BU=2026; ILK=1975   # oyunda bu yildan oncesi yok
+T=json.loads((V/'takimlar.json').read_text('utf-8')); BU=2026; AC=2027; ILK=1975   # oyunda bu yildan oncesi yok
 from importlib import util
 DUZ={'Bülent Korkmaz':['STP'],'Ümit Davala':['KNT','BEK'],'Fatih Akyel':['BEK','STP'],'Hasan Şaş':['KNT','OOS'],'Ergün Penbe':['BEK','OS','KNT']}
 B2=re.compile(r"(?:^|\s)(B|C|II|III|A2|U-?\d\d|Castilla|Atl[eè]tic|Reserves?|Amateure?|Under|Olympic|[Ww]om[ae]n.*|Youth|Primavera|Promesas|Academy|Futsal)\b\.?\s*(team)?$|\bB national|A2 national|women|[Rr]eserve|Academy|[Uu]nder-|Α2|regional")
@@ -66,7 +66,7 @@ for f in sorted((V/'oyuncular').glob('*.gz')):
             if t not in KU and t not in YED and t not in MA or not b or mac==0: continue
             if not s:   # bitis yili yazmiyor: gercek maclarinin son sezonu, o da yoksa mac sayisindan tahmin
                 q=[y for y in mm if t in mm[y]]
-                s=BU if b>=2021 else b+3 if t in MA else min(BU,max(q)+1) if q and max(q)>=b else BU if b==acik and str(BU) in c['yil'] and (mac or 0)>=28*(BU-b)*.5 else min(BU,b+max(1,round((mac or 0)/32)))
+                s=AC if b>=2021 else b+3 if t in MA else min(AC,max(q)+1) if q and max(q)>=b else AC if b==acik and str(BU) in c['yil'] and (mac or 0)>=28*(BU-b)*.5 else min(BU,b+max(1,round((mac or 0)/32)))
             if t not in MA: ARA[t].setdefault(p,[]).append([b,s,25 if mac is None else mac])
             g=G[AT.get(MA[t],t) if t in MA else t]; g[0]+=mac if mac is not None else 25
             # yaz transferi: birden cok yil varsa son yil da sayilir
@@ -96,7 +96,7 @@ for t,o in P.items():
     if k and not T[t].get('lig') and len(o)<30: continue
     g=round(sum(sorted((max(a[1] for a in r[5]) for r in o.values()),reverse=True)[:16])/16)
     D['k' if k else 'm'].append([t,kisa(T[t]['ad']) if k else MA[t],T[t].get('ulke') or '' if k else '',T[t].get('lig') or '' if k else '',g,len(o)])
-    s=f'HAVUZ("{t}",'+json.dumps(sorted(o.values(),key=lambda r:r[0]),ensure_ascii=False,separators=(',',':'))+')'; (C/f'{t}.js').write_text(s,'utf-8'); bayt+=len(s.encode())
+    s=f'HAVUZ("{t}",'+json.dumps(sorted(([*r[:5],[v for v in r[5] if v[0]<=BU]] for r in o.values() if r[5][0][0]<=BU),key=lambda r:r[0]),ensure_ascii=False,separators=(',',':'))+')'; (C/f'{t}.js').write_text(s,'utf-8'); bayt+=len(s.encode())
 for a in D.values(): a.sort(key=lambda x:(-x[4],x[1]))
 for v in D.values():
     n=collections.Counter((x[1],x[2]) for x in v)
@@ -160,14 +160,14 @@ for l,ys in LG.items():
         if l not in BUY and (len(D)<8 or len(D)<len(tk)*.7): seyrek[l].append(f'{y}:{len(D)}/{len(tk)}'); continue
         rap['takim']+=len(tk); rap['var']+=len(D); dz[l][y]={'n':len(tk),'t':G}
         (S/f'{l}-{y}.js').write_text(f'LIGYIL("{l}-{y}",'+json.dumps(D,ensure_ascii=False,separators=(',',':'))+')','utf-8')
-for l in [l for l in dz if l not in BUY]:   # kariyer kesilmesin: 2025'e kadar kesintisiz giden yillar kalir
-    y=2026
+for l in [l for l in dz if l not in BUY]:   # kariyer kesilmesin: 2026'ya kadar kesintisiz giden yillar kalir
+    y=2027
     while y-1 in dz[l]: y-=1
     for z in [z for z in dz[l] if z<y]: del dz[l][z]; (S/f'{l}-{z}.js').unlink()
     if len(dz[l])<5:
         for z in dz[l]: (S/f'{l}-{z}.js').unlink()
         del dz[l]
-    else: print('LIG',l,min(dz[l]),'2025',len(dz[l]))
+    else: print('LIG',l,min(dz[l]),'2026',len(dz[l]))
 (S/'dizin.js').write_text('LIGLER='+json.dumps(dz,ensure_ascii=False,separators=(',',':')),'utf-8')
 print('SEYREK',dict(seyrek)); print('SEZON',dict(rap),'MB',round(sum(f.stat().st_size for f in S.glob('*.js'))/1e6,1)); print('az',len(az),az[:40]); print('havuzda yok',yok.most_common(40))
 for l in dz: print(l,' '.join(f"{y%100:02}:{len(g)}/{len(LG[l][str(y)])}" for y,g in ((y,g["t"]) for y,g in dz[l].items())))

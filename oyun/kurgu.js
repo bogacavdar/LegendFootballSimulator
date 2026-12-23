@@ -1,5 +1,5 @@
 'use strict';
-/* 2025-26'dan sonrası: gerçek veri biter, dünya yaşlanarak kendi yoluna gider. Bu yıllar oyunda "kurgu" diye yazılır.
+/* 2026-27'den sonrası: gerçek veri biter, dünya yaşlanarak kendi yoluna gider. Bu yıllar oyunda "kurgu" diye yazılır.
    Her kariyerin bir tohumu vardır (K.kg). Aynı tohum aynı dünyayı verir, bu yüzden dünya kayda yazılmaz, her açılışta 2025 kadrolarından yeniden kurulur.
    Satır: [ad, no, mevkiler, yaş, güç, 6 özellik, '', doğum, kimlik, 0]. Uydurma oyuncunun kimliği -1e9'dan küçüktür */
 (function (g) {

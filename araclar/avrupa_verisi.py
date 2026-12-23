@@ -41,7 +41,7 @@ for q in P:
 S={a:max(q,key=lambda t:len(P[t])) for a,q in hv.items()}; print('\nyok',sorted(set(IST.values())-set(S)))
 DOGU={'BFC Dynamo','Carl Zeiss Jena','Magdeburg','Lokomotive Leipzig','Dynamo Dresden'}; UL={'Birleşik Krallık':'İskoçya'}
 C=B.parent/'oyun/avrupa'; C.mkdir(exist_ok=True); bayt=0
-for y in range(1975,2026):
+for y in range(1975,2027):
     D=[]
     for ad,q in S.items():
         if ad in DOGU and y>1989: continue

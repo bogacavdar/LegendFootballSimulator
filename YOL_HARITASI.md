@@ -102,3 +102,15 @@ R: rapor, A: Astra. Kararlar: hücumun bedeli azalır, savunma zayıflatılmaz; 
 - [x] Büyük takım kendiliğinden kazanmasın (R)
 - [x] Avrupa'ya altı lig dışından gerçek takımlar (R)
 - [ ] Alt ligler oynanabilsin (R): veri indirmek gerekiyor, önce Boğaç'a sorulur
+
+## Astra'nın 0.30.0 incelemesi (23.12.2026): 7,7/10
+
+Önceki puan 7,4 (0.27.1). Fikir 9,5, oynanış 7,6, menajerlik 8,2, arayüz 7,5, maç izleme 6,3, uzun süre oynatma 8,0. Denemediği: gece ve yağmur, hikâyelerde sözün geri dönmesi, yarım maç, birden çok sezon.
+
+- [ ] Anlatım topa temas, şut ve topun çıkmasıyla aynı anda gelsin, yeni pozisyon başlayınca eski yazı silinsin (+0,40)
+- [ ] Telefonda kamera: daha az tribün; kornerde kornerci, top ve kale aynı karede; şutta kale ve topun yolu görünsün
+- [ ] Kötü şutların bir kısmı pas ya da oyun kurma olsun (bir maçta 39 şut, 2,0 gol beklentisi); yardımcı şutun kalitesini de söylesin (+0,30)
+- [ ] Oyuncu bağı: sezonda birkaç oyuncunun gelişimi, isteği ve verilen söz yaz ekranında ve hızlı ilerleme özetinde görünsün (+0,25)
+- [ ] "5 hafta ilerle" özetinde her maçın skoru ve üç önemli gelişme; kupa maçlarını da oynatarak devam etme seçeneği (+0,20)
+- [ ] Maç sonunda önce yardımcının değerlendirmesi, oyuncu puanları açılır bölümde; Kulüp ekranında bölümler arası hızlı geçiş (+0,15)
+- [ ] Hatalar: yenilgiden sonra "10 maçtır yenilmiyorsun"; tam ekranda skor iki satıra bölünüyor ve düğmeler anlatımın üstüne geliyor; basın sorusu sonraki maçtan sonra da duruyor; "takımından 480 bin € geldi" para gelmiş gibi okunuyor; basın cevabında küçük harfle başlayan cümle; İngilizce açılışta üst üste binen isimler; İngilizce kariyer ekranında lig adı kesiliyor

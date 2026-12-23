@@ -77,7 +77,7 @@ Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azal
 ## Kariyer
 
 ### Zaman
-Altı büyük lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa) 1975-76'dan 2025-26'ya, 21 lig daha kadro verisinin yettiği ilk yıldan 2025'e kadar oynanır (liste `oyun/sezon.js` içindeki `LIGA`). Takvim yılında oynanan liglerde (İsveç, Norveç, Brezilya...) sezon tek yılla yazılır. Küçük liglerde takımlar 3-4 kez karşılaşır. Almanya'da 3. Lig ve 2. Lig'in ilk ikisi yükselir. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
+Altı büyük lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa) 1975-76'dan 2026-27'ye, 21 lig daha kadro verisinin yettiği ilk yıldan 2026'ya kadar oynanır (liste `oyun/sezon.js` içindeki `LIGA`). Takvim yılında oynanan liglerde (İsveç, Norveç, Brezilya...) sezon tek yılla yazılır. Küçük liglerde takımlar 3-4 kez karşılaşır. Almanya'da 3. Lig ve 2. Lig'in ilk ikisi yükselir. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
 
 ### Kupalar
 - Geçen sezonun lig sırası Avrupa biletini belirler. Oyuncunun liginde oynanan sezon, öteki liglerde gerçek sıra geçerlidir. Yerel kupayı kazanan da Avrupa'ya gider.
@@ -140,7 +140,7 @@ Geleceğin yıldızını, hemen oynayacak birini ya da ucuz fırsatı arar. Tahm
 Ruh hali sonuçlara, yıldız alım satımına ve bilet fiyatına göre değişir. Doluluğu, iç saha moralini ve yönetimin güvenini etkiler. Genel hava ile son maça tepki ayrı gösterilir: derbi, farklı skor ve kupa vedası tepkiyi belirler.
 
 ### Kurgu yıllar
-2025-26'dan sonra gerçek veri yoktur. `oyun/kurgu.js` kariyerin tohumundan 2035'e kadar aynı sonucu veren bir dünya üretir: yaşlanma, bırakma, gençler, transferler, düşme ve çıkma. Ekranda her yerde "kurgu" yazar. Dünyanın gücü 2025 dağılımına sabitlenir, kulüpler son on yıldaki ağırlığını korur. Yazın yönetim kadronun gücünü koruyacak bir liste önerir.
+2026-27'den sonra gerçek veri yoktur (2026-27'nin kendisi sürüyor, sıralar 23 Aralık 2026 günündendir, bu yüzden "gerçekte" yerine "şu an" yazar). `oyun/kurgu.js` kariyerin tohumundan 2036'ya kadar aynı sonucu veren bir dünya üretir: yaşlanma, bırakma, gençler, transferler, düşme ve çıkma. Ekranda her yerde "kurgu" yazar. Dünyanın gücü 2025 dağılımına sabitlenir, kulüpler son on yıldaki ağırlığını korur. Yazın yönetim kadronun gücünü koruyacak bir liste önerir.
 
 ### Küme düşmek
 Yönetimin güveni en az 30 ya da taraftarınki en az 60 ise takımda kalabilirsin. Alt ligin verisi varsa orada oynanır, yoksa sezon tek ekranda geçer: "Hemen dönelim" ya da "Gençlerle yeniden kur". İlk üç yükselir.
@@ -167,7 +167,7 @@ Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da
 | `oyun/yonetmen.js` | Maç sahnesinin akışı |
 | `oyun/eleme.js` | Gerçek eleme grupları (üretilen dosya) |
 | `oyun/kariyer.js` | Kariyer kuralları, ekrandan bağımsız |
-| `oyun/kurgu.js` | 2026-2035 kurgu dünyası, ekrandan bağımsız |
+| `oyun/kurgu.js` | 2027-2036 kurgu dünyası, ekrandan bağımsız |
 | `oyun/hayal.js`, `hoca.js` | Hayal kadrosu, hoca profili |
 | `oyun/kariyer_ekran.js` | Kariyer ekranları |
 | `oyun/kupa.js` | Kupa ve lig ekranları, ortak merkez ekranı, kayıt |

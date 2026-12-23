@@ -69,6 +69,15 @@ def tablo(x,ham=False,hepsi=False,ilk=False):
         sr=[k for _,k in sorted((int(n),k) for n,k in re.findall(r'\|\s*team(\d+)\s*=\s*(\w+)',b))]
         if not sr:
             o=re.search(r'\|\s*team_order\s*=\s*([^|\n]+)',b); sr=[k.strip() for k in o[1].split(',')] if o else []
+        if not sr and 'auto_generate_standings' in b:   # suren sezon: sira mac sonuclarindan hesaplanir
+            pn={k:[0,0,0,0] for k in ad}
+            for h,k,g1,g2 in re.findall(r'\|\s*match_([^\W_]+)_([^\W_]+)\s*=[^|\n\d]*(?:\[\S+\s+)?(\d+)\s*[–-]\s*(\d+)',re.sub(r'\[\[[^\]|]*\|([^\]]*)\]\]',r'\1',b)):
+                if h in pn and k in pn:
+                    g1,g2=int(g1),int(g2)
+                    for t_,x_,y_ in ((h,g1,g2),(k,g2,g1)): pn[t_][0]+=3 if x_>y_ else int(x_==y_); pn[t_][1]+=x_-y_; pn[t_][2]+=x_; pn[t_][3]+=1
+            for k,q_ in re.findall(r'\|\s*adjust_points_(\w+)\s*=\s*[−-](\d+)',b):
+                if k in pn: pn[k][0]-=int(q_)
+            sr=sorted(pn,key=lambda k:[-v for v in pn[k][:3]])
         A.append([ad[k] for k in sr if ad.get(k)])
     for b in re.findall(r'(?:\{\{\s*[Ff]b cl\d? team.*?\}\}\s*)+',x,re.S): A.append([n for q in re.split(r'\{\{\s*[Ff]b cl\d? team',b) for n in list(baglar(q))[:1]])
     for b in re.findall(r'\{\|.*?\n\|\}',x,re.S):   # duz tablo
@@ -80,7 +89,7 @@ def tablo(x,ham=False,hepsi=False,ilk=False):
     return next((a for a in A if 15<=len(a)<=24),[])
 SABLON=re.compile(r'\{\{\s*(?:Template:)?(\d{4}[–-]\d{2,4} [^{}|\n]*?table[^{}|\n]*?)\s*(?:\|[^{}]*)?\}\}',re.I)
 if __name__=='__main__':
-    AD.update(AD2); I=[(l,y) for l in AD for y in range(BAS.get(l,1975),2026)]
+    AD.update(AD2); I=[(l,y) for l in AD for y in range(BAS.get(l,1975),2027)]
     M=sayfalar([t for l,y in I for t in AD[l](y)])
     ek2=['Template:'+m for l,y in I for t in AD[l](y) for m in SABLON.findall(M[t])]; M=sayfalar(list(M)+ek2); S={}
     for l,y in I:
@@ -90,7 +99,7 @@ if __name__=='__main__':
             if v: S[l,y]=v; break
     if len(S['PL',2001])<14: S['PL',2001]=[]   # iki grupla baslayan sezon
     for l in AD2:   # tek bir sezonun tablosu okunamadiysa bir sonrakinin takimlari alinir (2. Bundesliga 1991: iki grup)
-        for y in range(2024,BAS.get(l,1975)-1,-1):
+        for y in range(2025,BAS.get(l,1975)-1,-1):
             if not S[l,y]: print('komsu yildan',l,y); S[l,y]=S[l,y+1]
     A=sorted({n for v in S.values() for n in v}); kf=H/'kimlik.json'; Q=json.loads(kf.read_text('utf-8')) if kf.exists() else {}; A0=A; A=[n for n in A if n not in Q]
     for i in range(0,len(A),50):

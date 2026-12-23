@@ -247,3 +247,5 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Yaz desteği: gerçek transferleri yönetim karşılar. Kurgu yazında en çok 5 isim desteklenir, kullanılmayan desteğin yüzde 30'u bütçeye kalır.
 - Dokunulmayan Barcelona 9 sezonda en çok 3 şampiyonluk almalı; 0.30.0'da 0, 2 ve 2.
 - "5 hafta ilerle" Şampiyonlar Ligi grup maçlarını kendisi oynatır, eleme turlarında durur.
+- 0.31.0 (Boğaç, 23.12): 2026-27 sezonu gerçek kadrolarla oynanır. Sezon sürdüğü için karşılaştırma ekranları kapalıdır, sıralar "şu an" diye yazılır. Kurgu 2027'de başlar. Eski kayıtlar `goc` ile taşınır.
+- Rus kulüpleri 2022'den beri UEFA'dan men; Avrupa kupalarına girmez.

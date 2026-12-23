@@ -59,7 +59,7 @@ Kariyer kupaları: Şampiyonlar Ligi, UEFA Kupası ve yerel kupa `oyun/kupalar.j
 
 Kariyer: yıl ve kulüp seçilir, sezonlar arka arkaya oynanır. Oyuncunun dokunmadığı her şey gerçek tarihe göre akar. Transfer, sözleşme, sponsor, antrenman, gözlemci ekibi, taraftar, yönetim hedefi ve kovulma vardır; bütçe kulübün son 10 yılına, ligin o dönemki zenginliğine ve yılın fiyatlarına bağlıdır. Kurallar `oyun/kariyer.js`, ekranlar `oyun/kariyer_ekran.js`, yıl yıl oyuncu puanları `oyun/kart/`. Ekransız deneme: `node araclar/kariyer_dene.js TR 1999 Galatasaray 5 aktif`.
 
-Gerçek sezon: Türkiye, İngiltere, İspanya, İtalya, Almanya ve Fransa ligleri 1975-76'dan 2025-26'ya, ayrıca 21 lig daha (Hollanda, Portekiz, İsviçre, İsveç, Yunanistan, Brezilya, Almanya 2. ve 3. Lig...), o sezonun takımları ve kadrolarıyla. Sezon listeleri `araclar/lig_sezon.py` ile `veri/ligler.json` dosyasına alınır, kadroları `araclar/havuz_verisi.py` hazırlar. Kontrol: `node araclar/yil_dene.js TR-1999`. Oyunda 1975 öncesi yoktur; `veri/` klasöründe eski yıllar durur.
+Gerçek sezon: Türkiye, İngiltere, İspanya, İtalya, Almanya ve Fransa ligleri 1975-76'dan 2026-27'ye, ayrıca 21 lig daha (Hollanda, Portekiz, İsviçre, İsveç, Yunanistan, Brezilya, Almanya 2. ve 3. Lig...), o sezonun takımları ve kadrolarıyla. Sezon listeleri `araclar/lig_sezon.py` ile `veri/ligler.json` dosyasına alınır, kadroları `araclar/havuz_verisi.py` hazırlar. Kontrol: `node araclar/yil_dene.js TR-1999`. Oyunda 1975 öncesi yoktur; `veri/` klasöründe eski yıllar durur.
 
 Kadro seçme modu: kulüp ya da milli takım, sonra diziliş seçilir; her bölge için o takımda o bölgede oynamış 5 futbolcudan biri alınır (11 + 5 yedek). Bilgisayara ya da aynı ekranda arkadaşına karşı. Havuzlar: `araclar/havuz_verisi.py`. 
 

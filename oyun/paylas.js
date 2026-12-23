@@ -24,8 +24,8 @@ function paylas(k) {
 }
 /* Kariyerin kartı: gerçek tarih ile oyuncununki */
 function karPaylas() {
-  const c = KR.c, ben = c.takimlar[0], T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), s = T.findIndex(x => x.i === 0) + 1, q = document.createElement('div'); q.innerHTML = tarihOzet(); const L = [...q.querySelectorAll('li')].map(x => x.textContent).filter(x => !/^Bu sezon \d+\. sıradasın/.test(x)), fark = ben.ger && ben.ger !== s;
-  paylas({ ust: `${KR.klp}, ${KY.sezonAd(KR.y, KR.l)}`, baslik: L.length || fark ? 'Tarihi değiştirdim' : 'Tarihin izindeyim', sol: ['Gerçekte', ben.ger ? `${ben.ger}.` : 'yoktu'], sag: ['Benimle', `${s}.`], satir: L, renk: forma(KR.klp)[0] });
+  const c = KR.c, ben = c.takimlar[0], T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), s = T.findIndex(x => x.i === 0) + 1, q = document.createElement('div'); q.innerHTML = KR.y >= KARIYER.SON ? '' : tarihOzet(); const L = [...q.querySelectorAll('li')].map(x => x.textContent).filter(x => !/^Bu sezon \d+\. sıradasın/.test(x)), fark = ben.ger && ben.ger !== s;
+  paylas({ ust: `${KR.klp}, ${KY.sezonAd(KR.y, KR.l)}`, baslik: L.length || fark ? 'Tarihi değiştirdim' : 'Tarihin izindeyim', sol: KR.y >= KARIYER.SON ? ['Güç', `${Math.round(ben.guc)}`] : ['Gerçekte', ben.ger ? `${ben.ger}.` : 'yoktu'], sag: ['Benimle', `${s}.`], satir: L, renk: forma(KR.klp)[0] });
 }
 
 /* ---------- pano ---------- */

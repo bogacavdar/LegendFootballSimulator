@@ -1492,7 +1492,7 @@ Kopyalanamadı	Could not copy
 Arkadaşın	Your friend
 Bu kod tanınmadı. Eksiksiz kopyaladığından emin ol.	This code was not recognised. Make sure you copied all of it.
 Günün kadrosu	Squad of the day
-Bugün herkes aynı adaylardan {0} kuruyor. Rakip: {1} {2}. Tek hakkın var.	Today everyone builds {0} from the same candidates. Opponent: {1} {2}. You get one try.
+Bugün herkes aynı adaylardan {0} kuruyor. Rakip: {1} {2}. Tek hakkın var, maç başlayınca harcanır.	Today everyone builds {0} from the same candidates. Opponent: {1} {2}. You get one try, and it is used when the match starts.
 Bugünkü sonucun:	Your result today:
 , {0} gün üst üste kazandın	, {0} days won in a row
 Yeniden oyna (sayılmaz)	Play again (doesn't count)
@@ -1827,3 +1827,15 @@ alt ligde {0}. sıra	{0o} in the lower league
 {0}. sıra	{0o}
 {0}. haftadan önce açılır	opens before week {0}
 Seçilen dil internetsiz açılışta da aynı kalıyor	Your language now stays the same when you open the game offline
+Bugünkü maçın yarıda kaldı, hakkını kullandın.	Today's match was left unfinished, so your try is used.
+Kâğıt üstünde {0} güç üstünüz. Acele etmeyelim, dengeli oynarsak kalitemiz maçı çözer.	On paper we are {0} points stronger. No need to rush, if we play balanced our quality will decide it.
+Dengeli oyna	Play balanced
+{0}, {1} takımına satıldı, {2}. {3} yönetime döndü.	{0} was sold to {1}, {2}. {3} went back to the board.
+Yeni geldi, bir sonraki transfer dönemine kadar satılamaz.	He just arrived and cannot be sold until the next transfer window.
+Değeri {0}. Bedelini yönetim ödemişti, kasana {1} girer.	Value {0}. The board paid for him, so {1} goes into your budget.
+Günün kadrosu bazı günler ana ekranı açtırmıyordu, düzeldi. Bir bölüm hata verse bile menü artık açılıyor	On some days the daily squad stopped the main screen from opening. Fixed, and one broken section can no longer block the menu
+2025 sonrası küme düşen takımlar artık senin ligindeki puan tablosuna göre belli oluyor	After 2025 the relegated teams now follow the table of your own league
+Yeni gelen oyuncu bir sonraki transfer dönemine kadar satılamıyor. Bedelini yönetimin ödediği oyuncu satılırsa para yönetime dönüyor	A new signing cannot be sold until the next transfer window. If the board paid for a player, that money goes back to the board when he is sold
+Yardımcı güçlü takıma artık yanlış yere hücum önermiyor	The assistant no longer wrongly tells a stronger team to attack
+Günün kadrosunda hakkın maç başlayınca harcanıyor	Your daily squad try is now used when the match starts
+Hayal kadrosunda seçimden sonra arama kutusu temizleniyor	The dream team search box is cleared after each pick

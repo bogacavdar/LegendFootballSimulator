@@ -37,7 +37,7 @@ function rapor(A, B, bil) {
   const sf = enIyi(a.filter(q => q.s.m === 'SF'), q => us(q.o, 'k')), rs = b.filter(q => q.s.m === 'STP'), rk = rs.reduce((t, q) => t + us(q.o, 'k'), 0) / (rs.length || 1);
   const hava = sf && rs.length && us(sf.o, 'k') - rk >= 10, ayar = (O, m, ad) => S.push({ m, ...(Object.keys(O).every(k => A[k] === O[k]) ? {} : { ad, yap: T => Object.assign(T, O) }) });
   if (hava && f > -5) ayar({ pas: 2 }, `${sf.o.ad} havada stoperlerinden çok üstün. Uzun oynayıp orta yaparsak gol buluruz.`, 'Uzun oyna');
-  if (f >= 5) ayar({ anlayis: 1 }, `Kâğıt üstünde ${kn_(f)} güç üstünüz. Üstün takıma hücum oynamak daha çok galibiyet getirir.`, 'Hücumcu oyna');
+  if (f >= 5) ayar({ anlayis: 0 }, `Kâğıt üstünde ${kn_(f)} güç üstünüz. Acele etmeyelim, dengeli oynarsak kalitemiz maçı çözer.`, 'Dengeli oyna');
   else if (f <= -5) ayar({ anlayis: -1, pas: 2, pres: 0 }, `Bizden ${kn_(-f)} güç yukarıdalar. En iyi şansımız geride beklemek ve uzun topla çıkmak.`, 'Bu planı kur');
   { const kr = T => { const L = T.ilk.slice(1).map(i => T.oyuncular[i]).filter(Boolean); return L.reduce((t, o) => t + (o.kond0 ?? 100), 0) / (L.length || 1); }, kb = kr(B); if (kb < 87 && kr(A) - kb > -4) ayar({ pres: 2, pas: 0, anlayis: Math.min(0, A.anlayis) }, `Rakip hafta içinde oynadı, ortalama kondisyonları ${kn_(kb)}. Yüksek pres yorgun takımı hataya zorlar.`, 'Presle bas'); }
   if (Math.abs(f) < 5 && !hava) S.push({ m: 'Güçler yakın. Dengeli başla, gidişe göre değiştir.' });

@@ -64,3 +64,41 @@ Raporun açık bıraktığı beş konuda raporun önerisi uygulanıyor: ses 3. a
 
 ## Yöntem
 Her aşama ayrı sürüm olarak yüklenir. Denge maddeleri ölçülmeden bitti sayılmaz. Ölçütler: Galatasaray 1999-2000 kendi haline bırakılınca 75-95 gol, ev sahibi %45-50, küçük takımın en iyi iki planı farklı ve arada en çok 3 puan, Eskişehirspor'un Real Madrid'i yenmesi en çok %1.
+
+# İkinci tur: 0.27.1 raporu (80/100) ve Astra (7,4/10), 23.12.2026
+R: rapor, A: Astra. Kararlar: hücumun bedeli azalır, savunma zayıflatılmaz; eski yılların golü gerçeğe yarı yola kadar iner; yeni gelen bir sonraki transfer döneminde satılır; yarıda kapanan maç kaldığı dakikadan açılır.
+
+## 7. Acil (0.28.0)
+- [x] Günün kadrosuna rakip bulunamayan günlerde menü açılsın, bozuk bölüm menüyü kapatmasın (R)
+- [x] 2025 sonrası düşenler oyuncunun tablosundan (A)
+- [x] Al-sat ve yönetimin aldığı yıldızı satma açığı (R)
+- [x] Yardımcı güçlü takıma hücum önermesin, 8. bölüm bitince ölçüp geri gelir (R)
+- [x] Günün kadrosunda hak maç başlayınca harcansın (R)
+- [x] Hayal kadrosunda arama temizlensin (A)
+
+## 8. Maç dengesi
+- [ ] Hücumun bedeli insin (R)
+- [ ] 3-5-2, 5-3-2, 4-4-2 gol atabilsin (R)
+- [ ] Gerideyken her şey hücuma işe yarasın (R)
+- [ ] Ezberlenen planın cezası hissedilsin (R)
+- [ ] Lig ve yıla göre gol sayısı (R)
+- [ ] Ev sahibi ve Galatasaray golü bir tık insin (R)
+
+## 9. Hata listesi
+- [ ] Rapordaki 23 madde (R), ten rengi, kırılma anlarının on birleri, turnuva güçleri (R)
+- [ ] Transfer aramasında ekran sıçraması, İngilizce lig adları (A)
+
+## 10. Heyecan
+- [ ] Yardımcıdan maç sonunda üç tespit (A)
+- [ ] Soyunma odasını oku (R)
+- [ ] Yarıda kalan maç kaldığı yerden (R)
+- [ ] Gece maçı ve yağmur (R)
+- [ ] Kaleci hareketi, kale önü çakışması, anlatım zamanlaması, sabit skor (A)
+- [ ] Kariyer boyu hikâyeler (R), verilen sözün hatırlanması (A)
+
+## 11. Uzun kariyer
+- [ ] "5 hafta ilerle" az bölünsün, sonunda özet (A)
+- [ ] Yaz desteğine sınır (A)
+- [ ] Büyük takım kendiliğinden kazanmasın (R)
+- [ ] Avrupa'ya altı lig dışından gerçek takımlar (R)
+- [ ] Alt ligler oynanabilsin (R)

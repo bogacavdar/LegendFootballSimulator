@@ -93,7 +93,7 @@ let uyanik = null; const uyanikTut = v => { if (v && navigator.wakeLock) navigat
 document.addEventListener('visibilitychange', () => { if (!document.hidden && iptal && $('.macg')) uyanikTut(true); });
 function macEkrani() {
   uyanikTut(true);
-  if (iptal) iptal(); const [A, B] = D.tk, mac = new M.Mac({ ...A, yz: false }, { ...B, yz: !D.iki }, D.sz ? D.sz.kural || { uzatma: D.sz.uzatma } : { uzatma: D.uzatma || !!(D.secme && Z.gun) }); D.mac = mac; mac.iz = true;
+  if (iptal) iptal(); const [A, B] = D.tk, mac = new M.Mac({ ...A, yz: false }, { ...B, yz: !D.iki }, D.sz ? D.sz.kural || { uzatma: D.sz.uzatma } : { uzatma: D.uzatma || !!(D.secme && Z.gun) }); D.mac = mac; mac.iz = true; if (!D.sz && D.secme && Z.gun) gunBasladi();
   let hiz = 1, kip = +localStorage.getItem('lfs-ozet') || 0, dur = false, bit = false, sk = 'kadro', metin = 'Takımlar sahada, hakem başlatmak üzere.', golMu = false, canli = localStorage.getItem('lfs-gor') === 'canli', pencere = false, sonCiz = 0, atla = false;
   const ins = D.iki ? [0, 1] : [0];   // insanın yönettiği takımlar
   document.title = `${A.ad} - ${B.ad}`; scrollTo(0, 0);

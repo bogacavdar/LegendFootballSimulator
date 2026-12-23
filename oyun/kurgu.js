@@ -51,18 +51,25 @@ function ilerlet(sd, V0, y) {
   return { V, H, SIRA, uret, sy };
 }
 /* Sezon bitince ligler arası yer değişimi bir sonraki yılın kadrolarına işlenir */
-function degis(sd, V, SIRA, y, uret, H) {
+/* LG: oyuncunun ligi biten sezonda nasıl bittiyse { l, u: sıra, k: kulübü }. Düşen ve çıkanlar o ligde bu tablodan belli olur */
+function degis(sd, V, SIRA, y, uret, H, LG) {
   const tasi = (a, b, L) => { for (const u of L) { V[b][u] = V[a][u]; delete V[a][u]; } };
-  if (V.DE && V.D2 && V.D3) { const d1 = SIRA.DE.slice(-2), c2 = SIRA.D2.slice(0, 2), d2 = SIRA.D2.slice(-2), c3 = SIRA.D3.slice(0, 2); tasi('DE', 'D2', d1); tasi('D2', 'DE', c2); tasi('D2', 'D3', d2); tasi('D3', 'D2', c3); H.d.push(['DE', d1, c2]); }
-  for (const l in V) { if (l === 'DE' || l === 'D2') continue; const k = l === 'D3' ? 3 : KY.dusen(SIRA[l].length) - (SIRA[l].length < 14 ? 1 : 0), G = g.LIGLER[l], top = new Set(Object.values(V).flatMap(x => Object.keys(x))), hv = new Map(); for (const yy of Object.keys(G)) if (+yy > 2004) for (const u in G[yy].t) if (!top.has(u)) hv.set(u, (hv.get(u) || 0) + 1);
+  if (LG && V[LG.l]) { const l = LG.l, u = LG.k, T = LG.u;
+    // kulübün bu dünyada başka yerdeyse, onun yerine ligde görünmeyen takımla yer değişir
+    if (!V[l][u]) { const y_ = Object.keys(V[l]).find(x => !T.includes(x)), es = Object.keys(V).find(x => V[x][u]); if (y_) { const a = V[l][y_]; delete V[l][y_]; if (es) { V[l][u] = V[es][u]; delete V[es][u]; V[es][y_] = a; SIRA = { ...SIRA, [es]: SIRA[es].map(x => x === u ? y_ : x) }; } else V[l][u] = a; } }
+    SIRA = { ...SIRA, [l]: [...T.filter(x => V[l][x]), ...Object.keys(V[l]).filter(x => !T.includes(x))] }; }
+  const say = l => LG && LG.l === l ? KY.dusen(LG.u.length) : 2;
+  if (V.DE && V.D2 && V.D3) { const n1 = say('DE'), n2 = say('D2'), d1 = SIRA.DE.slice(-n1), c2 = SIRA.D2.slice(0, n1), d2 = SIRA.D2.slice(-n2), c3 = SIRA.D3.slice(0, n2); tasi('DE', 'D2', d1); tasi('D2', 'DE', c2); tasi('D2', 'D3', d2); tasi('D3', 'D2', c3); H.d.push(['DE', d1, c2]); }
+  for (const l in V) { if (l === 'DE' || l === 'D2') continue; const k = l === 'D3' ? 3 : KY.dusen(SIRA[l].length) - (SIRA[l].length < 14 && !(LG && LG.l === l) ? 1 : 0), G = g.LIGLER[l], top = new Set(Object.values(V).flatMap(x => Object.keys(x))), hv = new Map(); for (const yy of Object.keys(G)) if (+yy > 2004) for (const u in G[yy].t) if (!top.has(u)) hv.set(u, (hv.get(u) || 0) + 1);
     const A = [...hv].map(([u, n]) => [u, n + zar(sd, y, u, 'c') * 12]).sort((a, b) => b[1] - a[1]).slice(0, k).map(x => x[0]), D_ = SIRA[l].filter(u => V[l][u]).slice(-A.length); if (!A.length) continue; const tb = SIRA[l].filter(u => V[l][u]).slice(-6).reduce((a, u, i, L) => a + ort(V[l][u]) / L.length, 0);
     A.forEach((u, i) => { const eski = V[l][D_[i]]; delete V[l][D_[i]]; const f = MVS.map(mv => { const yas = 18 + Math.floor(zar(sd, y, u, mv[0], n_++) * 16); return uret(l, mv, yas, Math.max(tb, capa(l, u) - 2) - 4 - Math.max(0, 24 - yas) * 1.4 + (zar(sd, y, u, n_) - .5) * 10); }); eski.sort((a, b) => b[4] - a[4]).slice(0, 3).forEach(o => { const j = f.findIndex(x => x[2][0] === o[2][0] && x[4] < o[4]); if (j >= 0) f[j] = o; }); V[l][u] = f; }); H.d.push([l, D_, A]); }
 }
 let n_ = 0;
 /* y yılının kadroları. V25: gerçek son yıl */
-function yil(y, sd, V25) {
+function yil(y, sd, V25, LG) {
+  LG ||= {}; if (ON.sd === sd) for (let k = BAS + 1; k <= y; k++) if (ON.V[k] && (ON.I || {})[k] !== JSON.stringify(LG[k - 1] || 0)) { for (let j = k; j <= SONK; j++) delete ON.V[j]; break; }
   if (ON.sd !== sd) { ON = { sd, V: { [BAS]: V25 }, S: {}, H: {} }; ON.S[BAS] = Object.fromEntries(Object.keys(V25).map(l => [l, Object.entries(g.LIGLER[l][BAS].t).sort((a, b) => a[1][1] - b[1][1]).map(x => x[0]).filter(u => V25[l][u])])); }
-  for (let k = BAS + 1; k <= y; k++) if (!ON.V[k]) { n_ = 0; const r = ilerlet(sd, ON.V[k - 1], k); degis(sd, r.V, ON.S[k - 1], k, r.uret, r.H); for (const l in r.V) for (const u in r.V[l]) nolar(r.V[l][u]); ON.D ||= Object.values(V25).flatMap(x => Object.values(x)).flat().map(o => o[4]).sort((a, b) => b - a); (ON.T ||= {})[k] = ayarla(r.V, ON.D); ON.V[k] = r.V; ON.H[k] = r.H; ON.S[k] = Object.fromEntries(Object.keys(r.V).map(l => [l, Object.keys(r.V[l]).map(u => [u, ort(r.V[l][u]) + (zar(sd, k, u, 's') - .5) * 9]).sort((a, b) => b[1] - a[1]).map(x => x[0])])); }
+  for (let k = BAS + 1; k <= y; k++) if (!ON.V[k]) { n_ = 0; const r = ilerlet(sd, ON.V[k - 1], k); degis(sd, r.V, ON.S[k - 1], k, r.uret, r.H, LG[k - 1]); (ON.I ||= {})[k] = JSON.stringify(LG[k - 1] || 0); for (const l in r.V) for (const u in r.V[l]) nolar(r.V[l][u]); ON.D ||= Object.values(V25).flatMap(x => Object.values(x)).flat().map(o => o[4]).sort((a, b) => b - a); (ON.T ||= {})[k] = ayarla(r.V, ON.D); ON.V[k] = r.V; ON.H[k] = r.H; ON.S[k] = Object.fromEntries(Object.keys(r.V).map(l => [l, Object.keys(r.V[l]).map(u => [u, ort(r.V[l][u]) + (zar(sd, k, u, 's') - .5) * 9]).sort((a, b) => b[1] - a[1]).map(x => x[0])])); }
   for (let k = BAS + 1; k <= y; k++) for (const l in ON.V[k]) dizine(l, k, ON.V[k], ON.S[k][l]); return ON.V[y];
 }
 /* Avrupa kupalarının öteki kulüpleri: ligi olanlar o yılın kadrosuyla, olmayanlar yaşlanarak gelir */

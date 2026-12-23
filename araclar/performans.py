@@ -42,6 +42,17 @@ def elle_(c):
             v=c['yil'].get(str(y))
             if v: d=round(p1+(p2-p1)*(y-y1)/(y2-y1))-v[0]; c['yil'][str(y)]=[v[0]+d]+[max(12,min(98,x+d)) for x in v[1:]]
     ELLE[c['ad'],c['dog'],'ok']=1; return True
+AD_={}
+for s_ in (pathlib.Path(__file__).resolve().parent/'elle_ad.txt').read_text('utf-8').splitlines():
+    if s_.strip() and s_[0]!='#': a_,d_=[i.strip() for i in s_.split('|')]; AD_[a_]=d_
+import re
+KUCUK_=re.compile(r"^(de|da|do|dos|das|del|di|du|la|le|van|von|der|den|ter|ten|bin|ibn|al|el|y|e|i|zu|af|of|[a-zçğıöşü]{1,3}[-'’].*|van-der-.*)$")
+def ad_duzelt(p,c):
+    """Kaynakta bozuk yazilmis adlar: once elle_ad.txt, sonra genel temizlik (parantezli yil, esittir isareti, kucuk harfle baslayan soyad)"""
+    a=AD_.get(p) or re.sub(r'\s*\(\d{4}\)$','',c['ad']).replace('=','').strip()
+    k=a.split(' ')
+    if p not in AD_ and any(w[:1].islower() and not KUCUK_.match(w) for w in k): a=' '.join(w if i and KUCUK_.match(w) else ('-'.join(q[:1].upper()+q[1:] for q in w.split('-')) if w[:1].islower() else w) for i,w in enumerate(k))
+    c['ad']=a
 def yukselt(c,lig):
     if c['yil']: uzat(c)
     return 0 if elle_(c) else yukselt_(c,lig)

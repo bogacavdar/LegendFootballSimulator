@@ -1,0 +1,13 @@
+# Vikidata numarası | doğru ad. Kaynakta bozulmuş ya da kasıtlı değiştirilmiş adlar; performans.py uygular, yeni bozuklukları araclar/denetim.js bulur
+Q344759 | Ľubomír Moravčík
+Q315806 | Jacek Bąk
+Q1459686 | Warley Silva dos Santos
+Q5698692 | Antonio Jesús Marfil Roca
+Q113103780 | Connor Gleeson
+Q10543373 | Hemaýat Kömekow
+Q5704080 | Ulises Morales
+Q15044075 | Zana Allée
+Q96634577 | Kike Saverio
+Q64358900 | El Montillano
+Q118696949 | Soma Anzai
+Q109010291 | Fathullah bin Rahmat

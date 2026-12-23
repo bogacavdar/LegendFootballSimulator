@@ -20,6 +20,8 @@ Depo kökünde çalışır. Windows'ta önce `PYTHONIOENCODING=utf-8` ayarla.
 
 Süren sezonun metni `veri/lig_ham` önbelleğinde kalır; sıraları tazelemek için o sezonun kayıtları önbellekten silinir. `oyun_verisi.py` sonrasında `oyun/kadro/2002-dunya-kupasi.js` geri alınır (elle verilmiş puanlar).
 
+5. adımdan sonrasının tamamı tek komuttur: `sh araclar/veri_yenile.sh` (yaklaşık 5 dakika, sonunda denetim yapar). Bozuk adlar `araclar/elle_ad.txt`, elle verilen puanlar `araclar/elle_puan.txt` içindedir.
+
 Yalnızca değişen adımdan sonrasını çalıştır. 1. ve 2. adım büyük ham dosyalara dayanır, bunlar depoda yoktur.
 
 ## Kurallar

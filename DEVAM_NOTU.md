@@ -26,6 +26,8 @@ Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.35.0: dördüncü raporun (0.33.0 için 83/100) maddeleri yapıldı, liste YOL_HARITASI.md sonunda. Astra 0.34.0 ve 0.35.0'ı oynamadı; Boğaç isteyince oynatılır. Yeni dosyalar: `oyun/bahis.js`, `araclar/denetim.js` (her yüklemeden önce, 15 saniye), `araclar/veri_yenile.sh` (bütün veriyi doğru sırayla üretir), `araclar/elle_ad.txt`. Açık: alt ligler (indirme onayı ister), gerçek telefonda deneme, karşı karşıya kalma sayısı.
+
 0.34.0: Astra'nın 0.33.0 bulguları (7,8/10; 14 hata, beş iş) yapıldı, liste YOL_HARITASI.md sonunda. Astra 0.34.0'ı henüz oynamadı; Boğaç isteyince oynatılır. Yeni dosyalar: `oyun/menu.js` (ana ekran), `araclar/elle_puan.txt`, `araclar/an_dene.js`. Açık: sayaç ve oylama (Boğaç: "şimdilik kalsın"), alt ligler (indirme onayı ister), gerçek telefonda deneme.
 
 0.32.0: Astra'nın 0.30.0 bulguları bitti (YOL_HARITASI.md sonu). Astra 0.32.0'ı henüz oynamadı. Açık: alt ligler (veri indirme onayı), kaleci hareketi, gerçek telefonda deneme.

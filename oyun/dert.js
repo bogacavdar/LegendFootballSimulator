@@ -57,8 +57,18 @@ function yardimci(K) {
   if (tur === 'maas') { p.mz = K.y; p.mzy = 1; return `${p.ad} zam istedi. Yardımcın "bunu hocayla yazın konuşursun" dedi, söz vermedi.`; }
   mor(K, p, iyi ? 1 : -3); return `${p.ad} gitmek istediğini söyledi. Yardımcın "bunu hocayla yazın konuşursun" dedi.`;
 }
+/* Haftalar hızlı geçerken verilen forma sözleri tutulur: süre daraldıkça söz verilen oyuncu, mevkisindeki en zayıf ismin yerine ilk 11'e girer. geri() dizilişi eski haline getirir */
+function sozOynat(K) {
+  const t = K.c.takimlar[0], h = K.c.i, N = K.c.tur.length, eski = t.ilk.slice(), ad = [], dolu = new Set();
+  for (const p of K.P) {
+    const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st); if (i < 0) continue; const d = t.d[i], dl = (K.dlk || []).find(x => x.id === p.id && x.t === 'forma' && x.c === 0); let ger = 0, kal = 99;
+    if (p.sz) { ger = (p.sz.n || SOZ_M) - ((p.mo || 0) - p.sz.o); kal = p.sz.h - h; } if (dl) { const g_ = 6 - d.o, k = Math.floor(N / 2) - h; if (g_ > 0 && k - g_ < kal - ger || ger <= 0) { ger = g_; kal = k; } }
+    if (ger <= 0 || kal > ger * 2 + 1 || d.sk || d.cz) continue; const Y = M.DIZ[t.diz]; if (t.ilk.includes(i)) { dolu.add(t.ilk.indexOf(i)); continue; }
+    const s = t.ilk.map((x, k) => ({ k, u: M.uyum(Y[k].m, { mv: p.mv }), ov: t.L[x] ? t.L[x][4] : 0 })).filter(x => !dolu.has(x.k) && x.u >= .8).sort((a, b) => b.u - a.u || a.ov - b.ov)[0]; if (!s) continue; t.ilk[s.k] = i; dolu.add(s.k); ad.push(p.ad); }
+  return ad.length ? { ad, geri: () => { t.ilk = eski; } } : null;
+}
 /* Yeni sezon: sayaçlar sıfırlanır, tutulmayan zam sözü küstürür, bırakma sözü satış listesine koyar */
 function yeniSezon(K) { K.dert = null; K.dh = -9; for (const p of K.P) { p.yd = p.mo = 0; p.sz = null; p.dh = -9; if (p.bv) { p.bv = 0; if (p.id > 0) { p.lis = 1; KY.haber(K, `Söz verdiğin gibi ${p.ad} satış listesinde.`); } } if (p.mz && p.mz < K.y) { p.mz = 0; if (p.mzy) p.mzy = 0; else kus(K, p, 'zam sözünü tutmadın'); } } }
-const D = { hafta, oku, yanit, yardimci, yeniSezon, SOZ_M };
+const D = { hafta, oku, yanit, yardimci, sozOynat, yeniSezon, SOZ_M };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.DERT = D;
 })(typeof window !== 'undefined' ? window : globalThis);

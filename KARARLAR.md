@@ -269,3 +269,11 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Yardımcı hızlı ilerlemede oyuncuyu küstürmez ve söz vermez; ne sorulduğunu ve ne dediğini yazar. Derbide durma varsayılan açıktır, oyuncu kapatabilir (`KR.drb`).
 - Kupa istatistiği oyuncunun o kupadaki kaydından gelir (`d.kx`), cezası da kupaya aittir.
 - Süren sezon (2026-27) gerçek sonuç sayılmaz.
+- 0.35.0, anlarda değişiklik: `hak` o maçın toplam hakkıdır. Gerçekte o dakikaya kadar çıkanlar haktan düşülür.
+- 0.35.0, altın gol: yalnızca o gün geçerli olan maçlarda (`ag: 1`).
+- 0.35.0, kafa golü: hedef pay %15 dolayında. Ayar `motor.js` içindeki `KAFA`, ölçüm `araclar/kafa_dene.js`.
+- 0.35.0, geri çekilmek (`GERI`): skoru korur ama bedava değildir. Her takımda en iyi seçenek olmamalı.
+- 0.35.0, turnuva eşleşmeleri gerçek ağaçla kurulur (`sezon.js` `AGAC`). Aynı kişinin iki yazımı `milli.js` `gercekSec` ile eşlenir.
+- 0.35.0, hızlı ilerlerken milli takım grup maçlarını yardımcı oynatır. Elemelerin son maçı ve turnuva her zaman oyuncunundur (`kendisi`).
+- 0.35.0, forma sözü hızlı ilerlerken unutulmaz: yardımcı o oyuncuyu ilk 11'e koyar (`sozOynat`).
+- 0.35.0, yönetimin iddiası (`bahis.js`): sezonda bir kez, lig erken kopunca gelir. Kabul ya da ret tek dokunuş, ret bedelsizdir.

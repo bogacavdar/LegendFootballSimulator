@@ -1,0 +1,10 @@
+/* Kırılma anlarını kazanma oranı ve gol yağmuru: node araclar/an_olc.js [deneme] [an kimliği]. Oyuncu skora göre oynar (geride hücum, öndeyken kapanır) */
+const fs = require('fs'), D = __dirname + '/../oyun/', M = (global.window = global, require(D + 'motor.js')), k = fs.readFileSync(D + 'kirilma.js', 'utf8'), KIR = eval(k.slice(k.indexOf('const KIR = [') + 12, k.indexOf('\n];') + 2)), O = {};
+const oku = f => O[f] ||= JSON.parse((s => s.slice(s.indexOf('{'), s.lastIndexOf('}') + 1))(fs.readFileSync(D + f, 'utf8'))), ay = s => (s || '').split(',').filter(Boolean), N = +process.argv[2] || 300; let top = 0, yag = 0, say = 0;
+for (const m of KIR) { if (process.argv[3] && process.argv[3] !== m.id) continue; let w = 0, y6 = 0, enF = [0, 0], pen = 0;
+  for (let i = 0; i < N; i++) { const tk = m.t.map((t, n) => { const L = oku(t.k ? `sezon/${t.k}.js` : `kadro/${t.s}.js`)[t.ad].map(a => M.oyuncu(a.slice(0, 8))); return { ad: t.ad, yil: '', oyuncular: L, diz: t.diz, ilk: ay(t.on).map(a => L.findIndex(p => p.ad === a)), anlayis: n && m.gol[1] > m.gol[0] ? -1 : 0, pas: 1, pres: 1, sert: 1 }; });
+    const q = new M.Mac(tk[0], tk[1], { hak: m.hak, altin: !!m.ag, saha: m.ev ? 0 : m.sahaR ? 1 : -1, uzatma: !!m.uz, ...(m.ilk ? { ilk: m.ilk, dis: m.dg !== 0, ev: m.sahaR ? 1 : 0 } : {}), durum: { ruh: m.ruh, dk: m.dk, gol: m.gol, ol: m.ol, pen: m.pen, tk: m.t.map(t => ({ cik: ay(t.cik), kir: ay(t.kir), yok: ay(t.yok) })) } });
+    q.tk.forEach(T => T.oto = true); while (!q.bitti) { const f = q.onde(); q.tk[0].anlayis = f < 0 ? 0 : f ? 1 : -1; q.ilerle(); }
+    const g = q.tk[0].gol - m.gol[0]; if (g > 5) y6++; if (g > enF[0] - m.gol[0]) enF = [q.tk[0].gol, q.tk[1].gol]; if (q.kazanan === 0) w++; if (q.penalti) pen++; }
+  say++; top += w / N; yag += y6 / N; console.log(m.id.padEnd(14), 'zor', m.zor, 'kazanma %' + (w / N * 100).toFixed(0).padStart(3), ' 6+ gol %' + (y6 / N * 100).toFixed(1), ' pen %' + (pen / N * 100).toFixed(0), ' en uç', enF.join('-')); }
+console.log('ortalama kazanma %' + (top / say * 100).toFixed(1), ' 6+ gol %' + (yag / say * 100).toFixed(2));

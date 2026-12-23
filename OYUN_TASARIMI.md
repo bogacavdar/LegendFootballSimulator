@@ -157,6 +157,8 @@ Yönetimin güveni en az 30 ya da taraftarınki en az 60 ise takımda kalabilirs
 ### Yönetim
 Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da takım küme düşerse görevden alınırsın ve başka kulüplerden teklif gelir. İtibar, gelecek teklifleri ve oyuncuların isteğini belirler.
 
+Lig erken koparsa yönetim sezonda bir kez iddia önerir: ligi yenilgisiz ya da belli bir puan farkıyla bitir, bütçen artsın. Tutmazsa güven biraz düşer.
+
 ## Yayılma
 
 - Kırılma anları: gerçek bir maçı gerçek dakikası, skoru ve kadrosuyla devralırsın. Başarırsan kayda geçer.

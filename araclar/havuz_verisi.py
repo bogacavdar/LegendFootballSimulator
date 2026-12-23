@@ -34,7 +34,7 @@ for t in T:
 AYNI.update({t:_a[duz_(T[t]['ad'])][0] for t in T if t[0]=='V' and t not in AYNI and T[t]['tur']=='kulup' and len(_a.get(duz_(T[t]['ad']),()))==1})
 def pid(p): return int(p[1:]) if p[0]=='Q' else 10**10+int(p[1:],16)   # Vikidata numarasi olmayan oyuncu: sayfa adinin ozeti
 ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
-import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt
+import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt,ad_duzelt
 LIGI={(q,int(y)):l for l,ys in json.loads((V/'ligler.json').read_text('utf-8')).items() for y,tk in ys.items() for q,_ in tk}
 YER={}   # (oyuncu,sezon) -> gercekte o sezon en cok oynadigi kulup
 GG={}; KIM={}   # (oyuncu,kulup,sezon) -> [mac,gol]; oyuncu karti icin ulke ve kulupler
@@ -57,7 +57,7 @@ for t,a in MA.items(): AT.setdefault(a,t)
 for f in sorted((V/'oyuncular').glob('*.gz')):
     for p,c in json.loads(gzip.decompress(f.read_bytes())).items():
         if c.get('kadin') or c.get('mevki_tahmin')==2: continue
-        G=collections.defaultdict(lambda:[0,set()]); yukselt(c,LIGI); mm=macli(c); acik=max((d[1] for d in c['kulup'] if d[1] and not d[2]),default=0)
+        G=collections.defaultdict(lambda:[0,set()]); ad_duzelt(p,c); yukselt(c,LIGI); mm=macli(c); acik=max((d[1] for d in c['kulup'] if d[1] and not d[2]),default=0)
         for y,k_ in mm.items():
             k_={AYNI.get(q,q):m for q,m in k_.items() if AYNI.get(q,q) in KU}
             if k_: YER[p,y]=max(k_,key=k_.get)

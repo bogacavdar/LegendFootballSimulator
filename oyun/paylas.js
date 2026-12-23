@@ -20,7 +20,7 @@ function paylas(k) {
   const c = kartCiz(k), d = document.createElement('div'); d.className = 'pen'; d.innerHTML = `<div class="dar pyl" role="dialog" aria-modal="true" aria-label="Paylaş"><p class="uyari" role="status"></p><div class="kum"><button class="ana" id="pyP">Paylaş</button><button id="pyW">WhatsApp'a yaz</button><button id="pyI">Resmi indir</button><button id="pyK">Kapat</button></div></div>`; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}`); $('.pyl', d).prepend(c); kok.append(d);
   c.toBlob(b => { const f = new File([b], 'legend-football.png', { type: 'image/png' }), indir = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     $('#pyI', d).onclick = indir; if (!navigator.canShare || !navigator.canShare({ files: [f] })) $('#pyP', d).hidden = true, $('#pyI', d).className = 'ana'; else $('#pyP', d).onclick = () => navigator.share({ files: [f], text: ys }).catch(h => { if (h.name !== 'AbortError') $('.uyari', d).textContent = 'Paylaşılamadı, resmi indirebilirsin.'; }); }, 'image/png');
-  const ys = DIL.cev(k.yazi || `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}.`) + ' ' + SITE; $('#pyW', d).onclick = () => open('https://wa.me/?text=' + encodeURIComponent(ys), '_blank', 'noopener');
+  const ys = DIL.cev(k.yazi || `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}.`) + ' ' + (k.url || SITE); $('#pyW', d).onclick = () => open('https://wa.me/?text=' + encodeURIComponent(ys), '_blank', 'noopener');
   $('#pyK', d).onclick = () => d.remove(); d.onclick = v => { if (v.target === d) d.remove(); };
 }
 /* Kariyerin kartı: gerçek tarih ile oyuncununki */
@@ -44,7 +44,7 @@ async function kopyala(m, dugme) { let ok = true; try { await navigator.clipboar
 /* s-takım-diziliş-(oyuncu izi 5 + yıl 2)x16 ya da y-takım-kadro. Oyuncu izi addan ve doğum yılından çıkar, veri yenilense de değişmez */
 const iz5 = r => { let h = 2166136261; for (const x of r[0] + r[2]) h = Math.imul(h ^ x.codePointAt(0), 16777619); return ((h >>> 0) % 60466176).toString(36).padStart(5, '0'); };
 const kadroKod = o => o.hazir ? `y-${o.t[0]}-${o.hazir.kod}` : `s-${o.t[0]}-${o.diz.replace(/-/g, '')}-${o.k.map(x => iz5(x.a.r) + (x.a.y - 1900).toString(36).padStart(2, '0')).join('')}`;
-const kodTemiz = m => { m = m.trim(); const u = m.match(/#k=([\w.-]+)/); return decodeURIComponent(u ? u[1] : m); };
+const kodTemiz = m => { m = m.trim(); const u = m.match(/#k=([\w.%-]+)/); try { return decodeURIComponent(u ? u[1] : m); } catch { return m; } };
 async function kodCoz(m) {
   const [tip, tk, a, ...ek] = kodTemiz(m).split('-'), tur = TAKIM.k.some(t => t[0] === tk) ? 'k' : 'm', t = TAKIM[tur].find(x => x[0] === tk); if (!t) return null; const o = { tur, t, k: [], ad: 'Arkadaşın' };
   if (tip === 'y') { const kd = [a, ...ek].join('-'), x = takimYil(tur, t).find(y => (y.s || y.k) === kd); if (!x) return null; o.hazir = await yilKadro(t, x); return o; }
@@ -54,6 +54,7 @@ async function kodCoz(m) {
 /* Arkadaşın koduyla gelen kadroya karşı kendi kadronu kurarsın */
 async function kodOyna(m, hata) {
   let o = null; try { o = await kodCoz(m); } catch (h) { console.error(h); } if (!o) return hata('Bu kod tanınmadı. Eksiksiz kopyaladığından emin ol.');
+  const g_ = o.hazir ? (L => { const q = M.otoDiz(L); return M.guc(L, q.ilk, q.diz); })(o.hazir.L.map(M.oyuncu)) : o.k.slice(0, 11).reduce((a, x) => a + x.a.ov, 0) / 11; o.ark = { ad: `${o.t[1]}${o.hazir ? ' ' + o.hazir.ad : ''}`, g: Math.round(g_) };
   D.iki = false; D.secme = true; Z.o = [{ n: 0, ad: 'Sen' }, { ...o, n: 1, yz: true, sabit: true }]; takimSec(0);
 }
 
@@ -87,5 +88,9 @@ function gunBitti(m) {
 function gunPaylas() { const g = gunluk(), k = oku(GUNK); paylas({ ust: `Günün kadrosu ${g.n}`, baslik: k.kz ? 'Bugün kazandım' : k.s[0] === k.s[1] ? 'Bugün yenişemedik' : 'Bugün olmadı', sol: ['Kadromun gücü', Math.round(k.guc)], sag: ['Skor', k.s.join('-')], yazi: `Günün maçı ${g.n}: ${g.t[1]} ile ${g.R[0][1]} ${g.R[1].ad} karşısında ${k.s.join('-')}${k.pen ? `, penaltılar ${k.pen.join('-')}` : ''}. Sıra sende.`, satir: [`${g.t[1]} - ${g.R[0][1]} ${g.R[1].ad}`, k.pen ? `Penaltılar ${k.pen.join('-')}` : '', ...k.ad, k.seri > 1 ? `${k.seri} gün üst üste` : ''].filter(Boolean), renk: forma(g.t[1])[0] }); }
 
 function gunBagla() { const u = m => $('.uyari').textContent = m; $('#gunB').onclick = v => { v.target.disabled = true; if (gunYarim()) return tekDevam(); gunBasla(m => { v.target.disabled = false; u(m); }); }; if ($('#gunP')) $('#gunP').onclick = gunPaylas; }
-/* Bağlantıyla gelen kod: site.../#k=kod */
-const kodluGiris = () => { const m = location.hash.match(/^#k=([\w.-]+)/); if (!m) return false; history.replaceState(null, '', location.pathname); giris.acik = true; giris(); $('#kodG').value = m[1]; $('.kod').open = true; kodOyna(m[1], x => { const k = $('.kod .uyari'); if (k) k.textContent = x; }); return true; };
+/* Bağlantıyla gelen: site.../#k=kadro kodu ya da #a=an-gol-gol-kazandı (arkadaşının kırılma anı sonucu) */
+const anKod = (m, q) => `${SITE}#a=${m.id}-${q.tk[0].gol}-${q.tk[1].gol}-${q.kazanan === 0 ? 1 : 0}`;
+const kodluGiris = () => {
+  const m = location.hash.match(/^#([ka])=(.*)/); if (!m) return false; history.replaceState(null, '', location.pathname); const olmadi = () => mesaj('Bağlantı açılmadı', 'Bağlantı eksik kopyalanmış olabilir. Arkadaşından yeniden göndermesini iste.');
+  if (m[1] === 'a') { const [id, a, b, w] = m[2].split('-'), an = KIR.find(x => x.id === id); if (!an) { giris(); olmadi(); return true; } kirMac(an, 0, /^\d{1,2}$/.test(a) && /^\d{1,2}$/.test(b) ? { s: `${+a}-${+b}`, k: w === '1' } : null); return true; }
+  giris(); kodOyna(m[2], olmadi); return true; };

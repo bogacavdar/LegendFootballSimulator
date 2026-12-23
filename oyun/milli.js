@@ -65,11 +65,17 @@ function elemeKur(K, R, forma, gr) {
   const T_ = m.c.tur.length; m.c.h = KP.yay(T_ === 6 ? [.12, .2, .38, .5, .66, .8] : m.c.tur.map((_, i) => .08 + .76 * i / Math.max(1, T_ - 1)), N, dolu);
 }
 /* ---------- turnuva ---------- */
+/* Gerçek kadronun H'deki sıraları. İki dosyada adı farklı yazılmış kişi (Emre Belözoğlu, Emre Belözoglu) özelliklerinden, mevkisinden ve doğum yılından tanınır, kadroya iki kez girmez */
+function gercekSec(H, L, y) {
+  const ad = new Map(H.map((r, i) => [r[0], i])), sec = [], al = L.slice(0, 26), adlar = new Set(al.map(o => o[0]));
+  for (const o of al) { let i = ad.get(o[0]); if (i == null) { i = H.findIndex((r, n) => !adlar.has(r[0]) && !sec.includes(n) && r[1][0] === o[2][0] && Math.abs(r[2] - (y - o[3])) <= 1 && r[4].every((v, k) => Math.abs(v - o[5][k]) <= 2)); if (i < 0) { H.push([o[0], o[2], y - o[3], o[4], o[5], o[1]]); i = H.length - 1; } } H[i][5] = o[1]; if (!sec.includes(i)) sec.push(i); }
+  return sec;
+}
 /* KD: turnuva dosyası { ülke: [satır] } */
 function turnuvaKur(K, KD, forma) {
   const m = K.mt, D = g.DIZIN.find(d => d[0] === m.tr.s), ben = icinde(D[2], m.u); let U = Object.keys(D[2]).filter(u => KD[u]);
   if (ben && !m.el) {   // kadroya dokunmadıysan gerçekte gidenler gider
-    const ad = new Map(m.H.map((r, i) => [r[0], i])); m.sec = []; for (const o of KD[ben].slice(0, 26)) { let i = ad.get(o[0]); if (i == null) { m.H.push([o[0], o[2], m.tr.y - o[3], o[4], o[5], o[1]]); i = m.H.length - 1; } else m.H[i][5] = o[1]; if (!m.sec.includes(i)) m.sec.push(i); } if (m.sec.length < 18 || !m.sec.some(i => m.H[i][1].includes('KL'))) m.sec = oto(m.H, m.sec); }
+    m.sec = gercekSec(m.H, KD[ben], m.tr.y); if (m.sec.length < 18 || !m.sec.some(i => m.H[i][1].includes('KL'))) m.sec = oto(m.H, m.sec); }
   const SR = Object.keys(D[2]).filter(u => KD[u] && !(D[0].startsWith('1992-avrupa') && u === 'FR Yugoslavia' && ben !== u)); let yr = ben; if (!SR.includes('FR Yugoslavia')) U = U.filter(u => SR.includes(u));
   if (ben) U = U.filter(u => u !== ben); else { const ay = U.filter(u => konf[adDuz(u)] === konf[m.u]), z = (ay.length ? ay : U).sort((a, b) => D[2][a] - D[2][b])[0]; U = U.filter(u => u !== z); m.yer = adDuz(z); yr = z; }
   const tk = [kendi(K, forma), ...U.map(u => S.takim({ ad: adDuz(u), alt: m.tr.ad, renk: forma(adDuz(u)), L: KD[u].map(o => [...o.slice(0, 7), 0, '']) }))], c = S.kupaKur(m.tr.ad, tk, SR.map(u => u === yr ? 0 : U.indexOf(u) + (U.includes(u) ? 1 : 0))), n = tk.filter(t => t.guc > tk[0].guc).length + 1;
@@ -85,7 +91,8 @@ const itb = KY.itb;
 function ortak(K, c, f) { const t = c.takimlar[0], b = K.c && K.c.takimlar[0]; if (!b) return; t.L.forEach((o, j) => { if (t.d[j].st) return; const p = K.P.find(q => q.ad === o[0] && Math.abs(K.y + 1 - q.dog - o[3]) <= 1); if (!p) return; const i = b.L.findIndex((x, n) => x[10] === p.id && !b.d[n].st); if (i >= 0) f(t.d[j], b.d[i], p); }); }
 /* Milli maçtan önce: kulüpte sakat ya da yorgun olan milli takıma da öyle gider */
 const esitle = (K, c) => { if (c.bitti || c.es === c.i || !c.eleme && c.i) return; c.es = c.i; ortak(K, c, (d, b) => { d.sk = c.eleme ? b.sk : Math.max(d.sk, b.sk); d.k = Math.min(d.k, b.k); }); };
-function kapat(K, c) {
+function kapat(K, c) { kapat_(K, c); KP.ozetle(K, c); }
+function kapat_(K, c) {
   const m = K.mt, T = c.tur[c.i], mac = KP.benim(c, T); if (mac && c.eleme) { const ev = mac[0] === 0, f = (mac[2][0] - mac[2][1]) * (ev ? 1 : -1), r = c.takimlar[ev ? mac[1] : mac[0]]; m.guven = kis(m.guven + (f > 0 ? 5 : f ? (r.guc > c.takimlar[0].guc + 2 ? -2 : -7) : 0), 0, 100); }
   if (mac && c.eleme) ortak(K, c, (d, b, p) => { if (d.sk > b.sk) { b.sk = d.sk; KY.haber(K, `${p.ad} milli maçta sakatlandı, ${d.sk} maç yok.`); } b.k = Math.min(b.k, d.k); });
   if (c.eleme && c.i === c.tur.length - 1) { T.m.forEach(x => x[2] || S.simule(c, x)); c.i++; c.bitti = true; const s = S.tablo(c.gruplar[0], c.tur.flatMap(t => t.m)).findIndex(x => x.i === 0) + 1; m.sira = s;
@@ -113,6 +120,6 @@ function kadroKur(K, sec) {
 }
 const acik = m => !(m.as === 'turnuva' && m.c && (m.c.i > 0 || m.c.tur[0].m.some(x => x[2])));   // turnuva başlayınca kadro kilitlenir
 const birak = K => { const m = K.mt; KY.haber(K, `${m.u} Milli Takımı görevini bıraktın.`); if (m.as === 'eleme' || m.as === 'turnuva' || m.as === 'hazir') itb(K, -3); K.mt = null; };
-const D = { esitle, konf, kod, turnuva, donemGuc, gercekGrup, havuzYil, yeter, oto, adaylar, goreve, sezonAc, elemeAday, elemeKur, turnuvaKur, hedefYaz, kapat, kapanis, bitirEleme, kadroKur, acik, birak };
+const D = { esitle, konf, kod, turnuva, donemGuc, gercekGrup, gercekSec, icinde, havuzYil, yeter, oto, adaylar, goreve, sezonAc, elemeAday, elemeKur, turnuvaKur, hedefYaz, kapat, kapanis, bitirEleme, kadroKur, acik, birak };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.MILLI = D;
 })(typeof window !== 'undefined' ? window : globalThis);

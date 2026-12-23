@@ -194,3 +194,18 @@ Hepsi 0.32.0 ile yapıldı. Ölçüm: Galatasaray 1999'un maç başına şutu 31
 Yapılırken bulunan ek hata: şut sayısı maç ilerledikçe azalıyordu (ilk çeyrekte 4,3, son çeyrekte 3,1). Yorulan savunma artık boşluk bırakıyor, çeyrekler birbirine yakın.
 
 Astra 0.34.0'ı henüz oynamadı. Gerçek telefonda deneme yapılmadı.
+
+## Dördüncü rapor (23.12.2026, sürüm 0.33.0): 83/100
+
+Önceki 82 (0.32.0). Hepsi 0.35.0 ile ele alındı.
+
+- Anlar: değişiklik hakkı toplam sayılır, gerçekte çıkan oyuncular haktan düşer. Altın gol kuralı olan dört maçta (Kopenhag, Barselona, Osaka, Rotterdam) uygulanır. Gol yağmuru ve kolay dönüş törpülendi: ortalama kazanma %30, zorluk yazıları ölçümden gelir.
+- Kafa golü payı %14-17. Asistler iki duran topçuya dağılır.
+- Dünya Kupası ve Avrupa Şampiyonası eleme eşleşmeleri gerçek ağaca göre (`AGAC`), 26 turnuvada denendi.
+- Kadro: aynı kişinin iki yazımı birleştirildi, bozuk adlar ve eski gol krallarının puanları düzeltildi, kaptan adları veriyle eşleştirildi.
+- "5 hafta ilerle" milli takım elemelerini de oynar, forma sözlerini yardımcı tutar.
+- Yeni: yönetimin iddiası, an bağlantısı (`#a=`), final töreni, tek komutluk denetim (`node araclar/denetim.js`).
+- Kariyer kaydı küçüldü: milli görevle sezon sonu 329 KB yerine yaklaşık 205 KB.
+- Dik telefonda açılış yazısı artık kalecinin üstüne binmez.
+
+Yapılmayan: maç başına karşı karşıya kalma sayısı (raporda 6,6, hedef 3 kadar) değiştirilmedi, çünkü gol ortalaması ona göre ayarlı. Gerçek telefonda deneme yapılmadı. Astra 0.35.0'ı oynamadı.

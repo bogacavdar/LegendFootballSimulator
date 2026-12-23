@@ -26,7 +26,7 @@ Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-0.26.0: 6. aşama bitti (kurgu yıllar, küme düşünce kalma, hoca profili, rakip huyu, hayal kadrosu). Sırada yalnızca İngilizce (0.27.0) var. Göndermede git'in kendi toparlaması takılırsa: `git -c maintenance.auto=false -c gc.auto=0 commit/push`. Kurgu denemesi: `araclar/kariyer_dene.js TR 2025 <kulüp> 7 pasif`. Liste YOL_HARITASI.md. Yeni veri dosyası `oyun/kimlik/` (oyuncu geçmişi). Sıra: `havuz_verisi.py`, `avrupa_verisi.py`, `oyun_verisi.py`; her biri 1-2 dakika.
+0.26.0: 6. aşama bitti (kurgu yıllar, küme düşünce kalma, hoca profili, rakip huyu, hayal kadrosu). 0.27.0: İngilizce bitti, yol haritası tamamlandı. Göndermede git'in kendi toparlaması takılırsa: `git -c maintenance.auto=false -c gc.auto=0 commit/push`. Kurgu denemesi: `araclar/kariyer_dene.js TR 2025 <kulüp> 7 pasif`. Liste YOL_HARITASI.md. Yeni veri dosyası `oyun/kimlik/` (oyuncu geçmişi). Sıra: `havuz_verisi.py`, `avrupa_verisi.py`, `oyun_verisi.py`; her biri 1-2 dakika.
 
 0.20.0 yayında: Astra'nın 7,6 verdiği turdaki beş iş yapıldı. Astra yeniden oynadı: 7,3. İlk iş dev takımların aşırı baskınlığı, liste KARARLAR.md sonunda. Kalan adaylar: devre arasında doğru şıkkın belli olması, ceza sahasında üst üste binen toplar, gece ve yağmur, ses.
 
@@ -133,3 +133,5 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 `efsane-kadro-dene` skill'inde. Yükleme: `efsane-kadro-yayinla`.
 - 0.25.0: `oyun/kirilma.js` (kırılma anları, `ruh` inanç katsayısı; motorda `ay.durum`), `oyun/paylas.js` (resim, kadro kodu, günün kadrosu), `oyun/rehber.js` (nasıl oynanır, ipucu, kurulum), `oyun/sw.js` ve `manifest.webmanifest` (internetsiz oynama).
 - Canlı görünüm: `saha.js` içindeki `canlan` topsuz oyuncuyu hareket ettirir (yalnız görüntü, sonucu etkilemez). Yeni hareketler `bekle`, `yanS`, `belde`, `surY/surO/surH` `araclar/futbolcu3b/yap.py` içinde. Model değişince `sahne3b.js` içindeki `futbolcu.glb?v=` sayısı artırılır, yoksa tarayıcı eski modeli açar.
+
+İngilizce: oyun Türkçe yazılır, `oyun/dil.js` ekrana çıkarken çevirir. Yeni metinden sonra `node --expose-internals araclar/ceviri/cikar.js` eksikleri yazar, karşılıkları `araclar/ceviri/en.tsv` (ülke ve kulüp adları `adlar.txt`) içine eklenir, `python araclar/ceviri/kur.py` `oyun/dil_en.js` dosyasını kurar. Tarayıcıda çevrilmeyenler `DIL.eksik` içindedir.

@@ -16,4 +16,4 @@ description: Legend Football Simulator'a yeni bir özellik eklerken ya da var ol
 - **Kayıt:** kariyer nesnesine yeni alan eklenirse varsayılanını `tamamla` içine yaz, yoksa eski kayıtlar bozulur.
 - **Oyuncu satırı:** lig satırında 8 ve 9. sıralar motora aittir, kimlik 10, doğum yılı 11. sıradadır. Ham kadro satırını motora verirken ilk 6 alanı al.
 - **Gerçek tarih:** oyuncunun dokunmadığı futbolcu gerçek kulübünde kalır. Dokunduğu futbolcu `K.dis` içinde tutulur.
-- **Yazı:** kısa ve açık Türkçe. Oyuncuya teknik terim gösterme.
+- **Yazı:** kısa ve açık Türkçe. Oyuncuya teknik terim gösterme. Her yeni metnin İngilizcesini `araclar/ceviri/en.tsv` içine ekle, `kur.py` çalıştır.

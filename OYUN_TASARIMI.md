@@ -30,6 +30,10 @@ Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjanti
 - İki kez kırılan oyuncu mutsuz olur (`p.mut`): morali her hafta düşer, yazın kulüplerden daha kolay teklif alır.
 - Sürüm `oyun/surum.js` içindeki `SURUM` listesinin ilk satırıdır.
 
+## Dil
+
+`oyun/dil.js` ekrandaki Türkçe yazıyı görünmeden önce İngilizceye çevirir, sözlük `oyun/dil_en.js` (kaynağı `araclar/ceviri/`). Türkçe seçiliyken hiçbir şey yapmaz.
+
 ## Maç görünümü
 
 `oyun/saha.js` tek döngüyle hareketi ve çizimi yapar. Canlı görünümü üç boyutlu olarak `oyun/uc/sahne3b.js` çizer: tek gövde, beş gerçekçi yüz, 35 kadar hareket, ayrı kaleci hareketleri, yayın kamerası, golde yakın plan ve tekrar. `oyun/yonetmen.js` motorun hücum adımlarını kesintisiz sahneye çevirir: ileride topu alacak oyuncular önceden koşar, topu süren oyuncu alıcı yetişene kadar ilerler, şut ile sonucu tek harekettir. `sh.topaUzak` ve `sh.uzaklik` yerinde olmayan oyuncunun kafa vurmasını engeller. Toplar varsayılandır, iki görünüm aynı hareketi kullanır. Canlıda yayın kamerası topu izler, gol tekrar oynar (`S.tekrar`, son kareler `bant` içinde). Kamera geçişi `S.kes`. Değişiklikten sonra `araclar/sahne_dene.js` çalıştırılır: kafa vuruşları x 88'in gerisine düşmemeli, vuruş anında topa uzaklık 1 metreyi geçmemeli. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.

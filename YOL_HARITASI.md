@@ -53,7 +53,7 @@ Raporun açık bıraktığı beş konuda raporun önerisi uygulanıyor: ses 3. a
 - [x] İlk üç dakikada yol gösterme (R)
 - [x] Telefona kurulsun, internetsiz açılsın, maçta ekran kararmasın (R)
 - [x] Günün kadrosu ve kadro kodu (R)
-- [ ] İngilizce (R), 0.27.0
+- [x] İngilizce (R), 0.27.0
 
 ## 6. Kariyer bitmesin
 - [x] 2026 sonrası kurgu sezonlar (R)

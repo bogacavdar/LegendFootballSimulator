@@ -237,3 +237,4 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 2026'dan sonrası kurgudur ve öyle yazar. Dünya kariyerin tohumundan üretilir, kayda yalnızca tohum yazılır.
 - Küme düşen hoca güven varsa kalır. Maradona ile Messi'yi aynı takımda oynatmak yalnızca tek maçtaki hayal kadrosundadır.
 - Rakip hocanın huyu, takımı rakibinden 8 puandan fazla güçlüyse etki etmez; Eskişehirspor'un Real Madrid'i yenmesi böylece %1'in altında kalır.
+- İngilizce sürüm ayrı bir oyun değildir: kurallar ve kayıtlar Türkçe kalır, yalnızca ekrandaki yazı çevrilir. İlk açılışta dil tarayıcıdan seçilir, düğmeyle değişir, kayıt bozulmaz.

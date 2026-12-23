@@ -1,0 +1,200 @@
+İspanya|Spain
+Almanya|Germany
+İtalya|Italy
+Birleşik Krallık|United Kingdom
+Fransa|France
+Hollanda|Netherlands
+Türkiye|Turkey
+Brezilya|Brazil
+Portekiz|Portugal
+Arjantin|Argentina
+Monako|Monaco
+Suudi Arabistan|Saudi Arabia
+Belçika|Belgium
+Danimarka|Denmark
+Meksika|Mexico
+Ukrayna|Ukraine
+Hırvatistan|Croatia
+Sırbistan|Serbia
+Amerika Birleşik Devletleri|United States
+Yunanistan|Greece
+Rusya|Russia
+İsviçre|Switzerland
+Çekya|Czechia
+Japonya|Japan
+Katar|Qatar
+Avusturya|Austria
+Bulgaristan|Bulgaria
+İsveç|Sweden
+Romanya|Romania
+Birleşik Arap Emirlikleri|United Arab Emirates
+Kolombiya|Colombia
+Şili|Chile
+Polonya|Poland
+Mısır|Egypt
+Norveç|Norway
+Çin Halk Cumhuriyeti|China
+Çin|China
+Kanada|Canada
+Kıbrıs|Cyprus
+Gürcistan|Georgia
+Çekoslovakya|Czechoslovakia
+Tunus|Tunisia
+Macaristan|Hungary
+İsrail|Israel
+İran|Iran
+Slovakya|Slovakia
+Galler|Wales
+Ekvador|Ecuador
+Kosta Rika|Costa Rica
+Finlandiya|Finland
+Güney Afrika|South Africa
+Slovenya|Slovenia
+Güney Kore|South Korea
+Kuzey Kore|North Korea
+Avustralya|Australia
+Fildişi Sahili|Ivory Coast
+Kamerun|Cameroon
+Bolivya|Bolivia
+Fas|Morocco
+Bosna Hersek|Bosnia and Herzegovina
+Azerbaycan|Azerbaijan
+Karadağ|Montenegro
+Cezayir|Algeria
+Özbekistan|Uzbekistan
+Kuveyt|Kuwait
+Malezya|Malaysia
+İrlanda|Ireland
+Kuzey İrlanda|Northern Ireland
+İskoçya|Scotland
+İngiltere|England
+Letonya|Latvia
+Litvanya|Lithuania
+Estonya|Estonia
+Kuzey Makedonya|North Macedonia
+Kazakistan|Kazakhstan
+İzlanda|Iceland
+Kongo Demokratik Cumhuriyeti|DR Congo
+Kongo|Congo
+Arnavutluk|Albania
+Yeni Zelanda|New Zealand
+Irak|Iraq
+Ermenistan|Armenia
+Tayland|Thailand
+Lihtenştayn|Liechtenstein
+Bahreyn|Bahrain
+Gana|Ghana
+Faroe Adaları|Faroe Islands
+Hindistan|India
+Endonezya|Indonesia
+Ürdün|Jordan
+Lüksemburg|Luxembourg
+Singapur|Singapore
+Lübnan|Lebanon
+Nijerya|Nigeria
+Kosova|Kosovo
+Sovyet Sosyalist Cumhuriyetler Birliği|Soviet Union
+Sovyetler Birliği|Soviet Union
+Tacikistan|Tajikistan
+Türkmenistan|Turkmenistan
+Cebelitarık|Gibraltar
+Zambiya|Zambia
+Jamaika|Jamaica
+Trinidad ve Tobago|Trinidad and Tobago
+Tanzanya|Tanzania
+Bangladeş|Bangladesh
+Umman|Oman
+Suriye|Syria
+Kırgızistan|Kyrgyzstan
+Filipinler|Philippines
+Etiyopya|Ethiopia
+Gine|Guinea
+Gine-Bissau|Guinea-Bissau
+Ekvator Ginesi|Equatorial Guinea
+Nikaragua|Nicaragua
+Ruanda|Rwanda
+Maldivler|Maldives
+Moritanya|Mauritania
+Kamboçya|Cambodia
+Botsvana|Botswana
+Dominik Cumhuriyeti|Dominican Republic
+Mozambik|Mozambique
+Zimbabve|Zimbabwe
+Filistin|Palestine
+Malavi|Malawi
+Papua Yeni Gine|Papua New Guinea
+Rus İmparatorluğu|Russian Empire
+Antigua ve Barbuda|Antigua and Barbuda
+Liberya|Liberia
+Tayvan|Taiwan
+Moğolistan|Mongolia
+Batı Almanya|West Germany
+Doğu Almanya|East Germany
+Sırbistan-Karadağ|Serbia and Montenegro
+Yugoslavya|Yugoslavia
+Komorlar|Comoros
+Madagaskar|Madagascar
+Namibya|Namibia
+Nijer|Niger
+Gambiya|Gambia
+Küba|Cuba
+Dünya Kupası|World Cup
+Avrupa Şampiyonası|European Championship
+Afrika Uluslar Kupası|Africa Cup of Nations
+Asya Kupası|Asian Cup
+Altın Kupa|Gold Cup
+Milletler Ligi|Nations League
+Konferans Ligi|Conference League
+Şampiyonlar Ligi|Champions League
+Avrupa Ligi|Europa League
+UEFA Kupası|UEFA Cup
+Şampiyon Kulüpler Kupası|European Cup
+Bayern Münih|Bayern Munich
+Marsilya|Marseille
+Sporting Lizbon|Sporting CP
+Dinamo Kiev|Dynamo Kyiv
+Kızılyıldız|Red Star Belgrade
+Spartak Moskova|Spartak Moscow
+Sparta Prag|Sparta Prague
+Slavia Prag|Slavia Prague
+Dukla Prag|Dukla Prague
+AEK Atina|AEK Athens
+CSKA Moskova|CSKA Moscow
+Lokomotiv Moskova|Lokomotiv Moscow
+Dinamo Moskova|Dynamo Moscow
+Torpedo Moskova|Torpedo Moscow
+CSKA Sofya|CSKA Sofia
+Levski Sofya|Levski Sofia
+Steaua Bükreş|Steaua Bucharest
+Dinamo Bükreş|Dinamo Bucharest
+Rapid Bükreş|Rapid Bucharest
+Şahtar Donetsk|Shakhtar Donetsk
+Kopenhag|Copenhagen
+Legia Varşova|Legia Warsaw
+Dinamo Tiflis|Dinamo Tbilisi
+Karabağ|Qarabağ
+Türkiye Ligi|Turkish League
+Almanya 2. Ligi|German 2nd Division
+Almanya 3. Ligi|German 3rd Division
+Ligi|League
+Kupası|Cup
+Katalonya|Catalonia
+Surinam|Suriname
+Orta Afrika Cumhuriyeti|Central African Republic
+Saint Kitts ve Nevis|Saint Kitts and Nevis
+Afganistan|Afghanistan
+Çad|Chad
+Porto Riko|Puerto Rico
+Saint Vincent ve Grenadinler|Saint Vincent and the Grenadines
+Solomon Adaları|Solomon Islands
+Doğu Timor|East Timor
+Somali|Somalia
+Esvatini|Eswatini
+Makao|Macau
+Eritre|Eritrea
+Turks ve Caicos Adaları|Turks and Caicos Islands
+Butan|Bhutan
+São Tomé ve Príncipe|São Tomé and Príncipe
+Bahamalar|Bahamas
+Seyşeller|Seychelles
+Güney Sudan|South Sudan

@@ -1,0 +1,47 @@
+'use strict';
+/* Dil. Oyun Türkçe yazılır; İngilizcede ekrana çıkan her yazı burada çevrilir, kurallar ve kayıtlar Türkçe kalır.
+   Tablo dil_en.js içindedir (araclar/ceviri). Eksik kalanlar DIL.eksik kümesinde toplanır. */
+const DIL = (() => {
+  let d = 'tr'; try { d = localStorage.getItem('lfs-dil') || ([...(navigator.languages || []), navigator.language].some(x => /^tr/i.test(x)) ? 'tr' : 'en'); } catch { }
+  const D = { d, en: d === 'en', eksik: new Set(), sec(x) { try { localStorage.setItem('lfs-dil', x); } catch { } location.reload(); }, cev: s => s, var_: () => true };
+  if (!D.en) return D;
+  document.write('<script src="dil_en.js"><\/script>'); document.documentElement.lang = 'en';
+  const TAM = new Map(), KAL = [], ON = new Map(), kac = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), MV = { KL: 'GK', STP: 'CB', BEK: 'FB', DOS: 'DM', OS: 'CM', OOS: 'AM', KNT: 'W', SF: 'ST' };
+  let AD, hazir = 0, ust = ''; const AD_ = { has: q => { const a = q.replace(AD, ''); return a !== q && harf(a) < 3; } };
+  const kur = () => { hazir = 1; for (const [t, e] of DIL_AD) TAM.set(t, e); for (const [t, e] of DIL_EN) if (/\{\d/.test(t)) { const n = [], p = t.split(/\{(\d)\}/), r = p.map((x, i) => i % 2 ? (n.push(x), e.includes(`{${x}o}`) || /^\. \p{Ll}/u.test(p[i + 1]) ? '(\\d+)' : t.includes(`Rakip: {${x - 1}} {${x}}`) ? '(\\d.*?)' : '(.*?)') : kac(x)).join('').replace(/^((?:\(\.\*\?\))+) /, '(?:$1 )?').replace(/ ((?:\(\.\*\?\))+)$/, '(?: $1)?'), l = p.filter((_, i) => !(i % 2)); KAL.push({ r: new RegExp(`^${r}$`, 's'), n, e, a: l.slice().sort((a, b) => b.length - a.length)[0].trim(), u: l.join('').replace(/[^\p{L}]/gu, '').length }); } else TAM.set(t, e);
+    KAL.sort((a, b) => b.u - a.u); AD = new RegExp(`(?<![\\p{L}\\d])(${DIL_AD.map(x => x[0]).sort((a, b) => b.length - a.length).map(kac).join('|')})(?![\\p{L}])`, 'gu'); };
+  const sira = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'), eksiz = s => s.replace(/^(.+)['’](?:n?[ıiuü]n|y?[ıiuü]|[yn]?[ae]|n?[dt][ae]n?|y?l[ae])$/u, '$1');
+  const harf = s => s.replace(/[^\p{L}]/gu, '').length;
+  const ters = q => { const b = q[0].toLocaleUpperCase('tr'); return (b === q[0] ? q[0].toLocaleLowerCase('tr') : b) + q.slice(1); };
+  const bul = q => { for (const x of KAL) if (q.includes(x.a)) { const m = q.match(x.r); if (m) return [x, m]; } return null; };
+  /* Aynı kalıbın küçük harfle başlayan, noktalı ya da virgüllü yazılışı da denenir. Dönen: [kalıp, eşleşme, düzeltme] */
+  const guclu = q => { const h = harf(q), n = q[0] === q[0].toLocaleUpperCase('tr'); for (const [v, f] of [[q, x => x], [ters(q), x => (n ? x[0].toUpperCase() : x[0].toLowerCase()) + x.slice(1)], [q + '.', x => x.replace(/\.$/, '')], [q.includes(', ') ? q : ', ' + q, x => x.replace(/^, /, '')]]) { const c = bul(v); if (c && (c[0].u >= h * .5 || c[0].u > 12)) return [...c, f]; } return null; };
+  /* Parça tek başına güvenle çevrilebiliyor mu */
+  const iyi = q => { if (!/\p{L}{2}/u.test(q) || TAM.has(q) || TAM.has(ters(q)) || TAM.has(', ' + q)) return true; return !!guclu(q); };
+  const ic = (s, k) => {
+    if (!/\p{L}{2}/u.test(s)) return s; const bas = s.match(/^\s*/)[0], son = s.slice(bas.length).match(/\s*$/)[0], q = s.slice(bas.length, s.length - son.length).replace(/\s+/g, ' '), t = TAM.get(q); if (t != null) return bas + t + son; if (/[:.,!?)]$/.test(q) && TAM.has(q.slice(0, -1))) return bas + TAM.get(q.slice(0, -1)) + q.slice(-1) + son;
+    if (TAM.has(', ' + q)) return bas + TAM.get(', ' + q).slice(2) + son;
+    const B = q[0].toLocaleUpperCase('tr') + q.slice(1); if (B !== q && TAM.has(B)) { const v = TAM.get(B); return bas + v[0].toLowerCase() + v.slice(1) + son; }
+    const g = k < 7 ? guclu(q) : null, c = !g && k < 7 ? bul(q) : null;
+    const yer = ([x, m]) => x.e.trim().replace(/\{(\d)(o?)\}/g, (_, i, o) => { const v = m[x.n.indexOf(i) + 1] ?? ''; return o && /^\d+$/.test(v) ? sira(+v) : ic(eksiz(v), k + 1); }).replace(/ {2,}/g, ' ').trim();
+    if (g) return bas + g[2](yer(g)) + son;
+    if (k < 7 && /[^.][.:!]$/.test(q) && iyi(q.slice(0, -1))) return bas + ic(q.slice(0, -1), k + 1) + q.slice(-1) + son;
+    if (k < 7) { const P = q.split(/(?<=[.!?:]["”]?) (?=[\p{Lu}\d"“%])/u); if (P.length > 1) return bas + P.map(x => ic(x, k + 1)).join(' ') + son; }
+    const V = q.split(/(, |: | \/ | \| | - |\()/); if (k < 7 && V.length > 1 && V.every(iyi)) return bas + V.map(x => ic(x, k + 1)).join('') + son;
+    if (c && !AD_.has(q)) return bas + yer(c) + son;
+    if (k < 7) { const P = V; if (P.length > 1) return bas + P.map(x => ic(x, k + 1)).join('') + son; }
+    const a = q.replace(AD, x => TAM.get(x)); if (a === q && /[ğışİĞŞ]|\b(ve|bir|için|ile|maç|gol)\b/.test(q)) D.eksik.add(q + (q === ust ? '' : ' <- ' + ust)); return bas + a + son;
+  };
+  const bicim = s => s.replace(/%(\d+)-(\d+)/g, '$1-$2%').replace(/%(\d+(?:[.,]\d+)?)/g, '$1%').replace(/(\d),(\d{1,2})(?!\d)/g, '$1.$2').replace(/(\d) bin €/g, '$1k €').replace(/(?<![\d.,\/-])1 (seasons|goals|points|weeks|players|years|cups|titles|wins|losses|draws|attacks|shots|offers|days|assists|yellows|picks|places|changes|runners-up)\b/g, (_, x) => '1 ' + (x === 'runners-up' ? 'runner-up' : x === 'losses' ? 'loss' : x.slice(0, -1))).replace(/(?<![\d.,\/-])1 matches\b/g, '1 match').replace(/(?<![\d.,\/-])1 (more )?matches\b/g, '1 $1match').replace(/(?<![\p{L}\d])(KL|STP|BEK|DOS|OS|OOS|KNT|SF)(?![\p{L}])/gu, x => MV[x]);
+  D.cev = s => { if (typeof s !== 'string' || !s) return s; let o = ON.get(s); if (o == null) { if (!hazir) kur(); ust = s.trim(); o = bicim(ic(s, 0)); if (ON.size > 6000) ON.clear(); ON.set(s, o); } return o; };
+  D.var_ = s => { if (!hazir) kur(); return TAM.has(s); };
+  /* Ekrana eklenen her yazı boyanmadan önce çevrilir */
+  const TB = { O: 'P', G: 'W', B: 'D', M: 'L', P: 'Pts' }, yaz = new WeakMap(), OZ = ['aria-label', 'placeholder', 'title', 'alt'];
+  const metin = n => { const v = n.nodeValue; if (yaz.get(n) === v || !v.trim()) return; const p = n.parentNode; if (p && TB[v] && (p.nodeName === 'TH' || p.nodeName === 'I' && p.className === v)) { yaz.set(n, TB[v]); return void (n.nodeValue = TB[v]); } if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; if (p && p.nodeName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', p.textContent.trim()); const o = D.cev(v); yaz.set(n, o); if (o !== v) n.nodeValue = o; };
+  const oz = el => { for (const a of OZ) { const v = el.getAttribute(a); if (v) { const o = D.cev(v), k = 'dil' + a; if (el[k] !== v && o !== v) { el[k] = o; el.setAttribute(a, o); } } } };
+  const gez = n => { if (n.nodeType === 3) return metin(n); if (n.nodeType !== 1) return; oz(n); for (const e of n.querySelectorAll('[aria-label],[placeholder],[title],[alt]')) oz(e); const w = document.createTreeWalker(n, 4); let t; while ((t = w.nextNode())) metin(t); };
+  const ob = new MutationObserver(L => { for (const m of L) if (m.type === 'childList') m.addedNodes.forEach(gez); else if (m.type === 'characterData') metin(m.target); else oz(m.target); ob.takeRecords(); });
+  ob.observe(document.documentElement, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: OZ });
+  for (const f of ['fillText', 'strokeText', 'measureText']) { const e = CanvasRenderingContext2D.prototype[f]; CanvasRenderingContext2D.prototype[f] = function (s, ...a) { return e.call(this, D.cev(s), ...a); }; }
+  return D;
+})();

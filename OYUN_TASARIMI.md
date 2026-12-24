@@ -85,8 +85,10 @@ Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azal
 ### Zaman
 Altı büyük lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa) 1975-76'dan 2026-27'ye, 21 lig daha kadro verisinin yettiği ilk yıldan 2026'ya kadar oynanır (liste `oyun/sezon.js` içindeki `LIGA`). Takvim yılında oynanan liglerde (İsveç, Norveç, Brezilya...) sezon tek yılla yazılır. Ligler o sezonun gerçek takım sayısıyla kurulur; kaydı bulunamayan yerleri tamamlama oyuncuları doldurur. Küçük liglerde takımlar 3-4 kez karşılaşır. Almanya'da 3. Lig ve 2. Lig'in ilk ikisi yükselir. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
 
+Kendi liginin tablosu senin kariyerinden sürer: düşen düşer, kalan kalır, gerçekte ne olduğuna bakılmaz. Takım sayısı gerçekteki gibi kalsın diye yukarıdan ya da aşağıdan yalnızca gereken kadar kulüp oynatılır (`K.lg`). Öteki liglerde gerçek tarih akar.
+
 ### Kupalar
-- Geçen sezonun lig sırası Avrupa biletini belirler. Oyuncunun liginde oynanan sezon, öteki liglerde gerçek sıra geçerlidir. Yerel kupayı kazanan da Avrupa'ya gider.
+- Geçen sezonun lig sırası Avrupa biletini belirler. Oyuncunun liginde oynanan sezon, öteki liglerde gerçek sıra geçerlidir. Yerel kupayı kazanan da Avrupa'ya gider. UEFA Kupası'nı kazanan 2015'ten önce yeniden UEFA Kupası'na, sonrasında Şampiyonlar Ligi'ne gider (`ueSahip`). Büyük liglerin yıl yıl kontenjanı `CLN` içindedir.
 - Şampiyonlar Ligi: 1992'ye kadar 32 takımlı eleme, sonra gruplar (16, 24, 32 takım). UEFA Kupası (2009'dan sonra Avrupa Ligi): 32 takımlı eleme. Finaller tek maç, öteki eleme turları iki maçlı.
 - Yerel kupa: ligdeki takımlar, tek maçlı, her turda yeni kura.
 - Kupa maçı lig haftasının arasına girer. Yorgunluk, sakatlık ve ceza ligle ortaktır, bu yüzden kadro derinliği önemlidir.
@@ -123,7 +125,7 @@ Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büy
 `oyun/basari.js`. Başarımlar kariyerler arasında kalır (`lfs-bas`), yenisi için `B` tablosuna satır eklemek yeter. Rekorlar kariyere aittir.
 
 ### Transfer
-- Yaz dönemi ligin ilk 5 haftasında da sürer, ara dönem sezon ortasında bir haftadır.
+- Yaz dönemi ligin ilk 5 haftasında da sürer, ara dönem sezon ortasında dört haftadır (kısa liglerde orantılı). "5 hafta ilerle" dönem açılınca ve son haftasında durur.
 - Önce kulüple bedel, sonra oyuncuyla maaş ve süre. Üç ret görüşmeyi bitirir.
 - Oyuncunun isteği: menajer itibarı, takımın gücü, ilk 11 şansı.
 - Kadro 15 ile 32 kişi arasındadır, en az bir kaleci bulunur.
@@ -194,6 +196,8 @@ Lig erken koparsa yönetim sezonda bir kez iddia önerir: ligi yenilgisiz ya da 
 | `oyun/kariyer.js` | Kariyer kuralları, ekrandan bağımsız |
 | `oyun/kurgu.js` | 2027-2036 kurgu dünyası, ekrandan bağımsız |
 | `oyun/hayal.js`, `hoca.js` | Hayal kadrosu, hoca profili |
+| `oyun/antrenman.js` | Çalışma programları ve gelişme, ekrandan bağımsız |
+| `oyun/kulup.js`, `oyun/kulup/<LİG>.js` | Kulüp sayfası ve verisi: hocalar, kupalar, stat, kuruluş |
 | `oyun/kariyer_ekran.js` | Kariyer ekranları |
 | `oyun/kupa.js` | Kupa ve lig ekranları, ortak merkez ekranı, kayıt |
 | `oyun/secme.js` | Ana ekran ve kadro seçme |

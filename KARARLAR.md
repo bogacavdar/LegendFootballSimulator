@@ -316,3 +316,5 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.40.0, telefonda alttaki çubukta en çok sekiz sekme olur. Puan, fikstür ve istatistik tek "Lig" sekmesindedir.
 - 0.40.0, kariyerde ekran kulübün renklerini giyer. Renkler `kariyer_ekran.js` içindeki listeden gelir; listede olmayan kulübe oyun adından bir renk seçer.
 - 0.40.0, yardımcının maç yorumu yalnızca maçta gerçekten olanı söyler; sayılarla çelişen cümle yazılmaz.
+- 0.40.0, oyuncunun ligi kendi tablosuyla sürer: kariyerde düşen kulüp gerçekte kalmış olsa da ertesi yıl ligde yoktur, kalan da yerindedir. Öteki ligler gerçek tarihi izler. Kariyere dokunan her değişiklikten sonra `kariyer_dene.js` "DENET: hata yok" yazmalı.
+- 0.40.0, ara transfer dönemi dört haftadır. Kazanılan UEFA Kupası 2015'ten beri Şampiyonlar Ligi bileti verir.

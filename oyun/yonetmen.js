@@ -227,6 +227,9 @@ const YONETMEN = (sh, mac, hedef, ui) => {
       if (kopuk || !bag && sh.topUzak(a.x, a.y) > 16 || uz / n > 15) await kesDk(kur, a); else if (bag) await pas(S, bas);
       else if (v0 && v0.t !== a.h && a.o.t === a.h && sh.topaUzak(a.o) < 16) await kap(S, bas);
       else { hiz(S, bas, .6); if (!v0) { const e = await topla(a.o, a.h); if (e && e !== a.o && a.o) await ver(a.o, a.x, a.y); } else if (v0 !== a.o) { const m = sh.topaUzak(a.o), tb = kis(m / 14, .25, 1.1); sh.vur(v0, a.x, a.y, tb * 1000, { kim: a.o, ay: .3, gec: .15 }); await bekle(tb + .15); } mac.akt = a.o; ui.adim(a); } }
+    /* Hızlı akan bölümden önemli ana girerken top oyuncunun ayağında kısa süre ilerler: kamera yerleşir, göz topu bulur, pozisyon ondan sonra başlar */
+    if (atladi && !tam && !vuran && S[bas + 1]) { const v = sh.tasiyan(); if (v) { const s0 = sh.an(); let e = -9; await sh.bekleK(() => { const n = sh.an(); if (n - e > .5 && sh.tasiyan()) { e = n; const p = sh.yer(v), yn = v.t ? -1 : 1; sh.sur(v, p.x + yn * 1.6, p.y + (S[bas + 1].y - p.y) * .04, 2.6); } return n - s0 > 1 && sh.oturdu(); }, 1600); } }
+    atladi = false;
     let havada = false; for (let i = bas + 1; i < S.length; i++) { const q = S[i], o = S[i - 1]; if (q.itme && q.tip !== 'pas' && q.tip !== 'orta') itele(q.itme);
       if (q.vurus) { sh.sutK = q.h; await sut(S, i, havada); sh.sutK = null; havada = false; i++; continue; } havada = false;
       if (q.kc || q.kk) { await kaleciyle(S, i); continue; }
@@ -296,6 +299,6 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   const taciAt = async (v, x, y, tb, o, z = 0, hv = null) => { sh.bak(v, x, y, .9); await bekle(.22); sh.poz(v, 'tac', 1.05); await bekle(.45); sh.ucur(x, y, tb * 1000, { kim: o, yay: .5 + tb * .5, z, hv }); };
   /* kip 0: kısa özet (goller ve büyük fırsatlar, yaklaşık 4 dakika), 1: geniş özet, 2: tüm maç.
      Kısa özette önemsiz hücumların yarısı oynatılmaz, saat ilerler; top oyunda kalır */
-  let say = 0, gorOnce = false; const oynat = (h, kip = 0) => { sh.sutK = null; h.goruldu = true; if (kip === 2) return an(h, true); if (h.onem >= (kip ? 1 : 2) || h.adim[0].tip === 'korner' && (kip || olu && gorOnce || h.adim.some(a => a.vurus)) || h.onem && olu && h.adim[0].tip === 'serbest' && h.adim.some(a => a.vurus)) { say = 0; gorOnce = true; return an(h); } h.goruldu = gorOnce = false; if (!kip && !olu && say++ % 2) return null; return gecis(h); };
+  let say = 0, gorOnce = false, atladi = false; const oynat = (h, kip = 0) => { sh.sutK = null; h.goruldu = true; if (kip === 2) ui.hizli && ui.hizli(false); if (kip === 2) return an(h, true); if (h.onem >= (kip ? 1 : 2) || h.adim[0].tip === 'korner' && (kip || olu && gorOnce || h.adim.some(a => a.vurus)) || h.onem && olu && h.adim[0].tip === 'serbest' && h.adim.some(a => a.vurus)) { say = 0; gorOnce = true; ui.hizli && ui.hizli(false); return an(h); } atladi = true; ui.hizli && ui.hizli(true); h.goruldu = gorOnce = false; if (!kip && !olu && say++ % 2) return null; return gecis(h); };
   return { an, gecis, oynat };
 };

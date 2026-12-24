@@ -18,6 +18,8 @@ function acilis() {
   <p class="act" aria-hidden="true"><b></b><span></span></p></main>`;
   const A = $('.acl'), P = [...kok.querySelectorAll('.aco')], T = $('.act'), yer = (q, x, y) => { q.style.left = 13 + y * .74 + '%'; q.style.top = 92 - x + '%'; };
   surumBagla(acilis); $('#acb').onclick = () => K || tuttugun() || (oku(MUZE) || []).length ? giris() : tutSor(1); if (K) $('#acd').onclick = karDevam;
+  /* Saha başlığın hemen üstünde biter: kaleci yazının altında kalmaz */
+  const Y = $('.acy'), ust = () => A.style.setProperty('--ab', Math.round(A.getBoundingClientRect().bottom - $('h1', Y).getBoundingClientRect().top - 2) + 'px'); ust(); if (window.ResizeObserver) new ResizeObserver(() => A.isConnected && ust()).observe(Y);
   P.forEach((q, k) => yer(q, -4, 50 + (k - 5) * 3));   // tünelden çıkarlar
   const diz = n => { const [s, u, dz, ad] = EFSANE[n % EFSANE.length], sonra = () => setTimeout(() => A.isConnected && diz(n + 1), 7500);
     yukle(s).then(() => { if (!A.isConnected) return; A.classList.add('gec');

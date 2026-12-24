@@ -4265,3 +4265,380 @@ Dışarı çıkan şutta kale ekranda kalıyor, anlatım geride kalmıyor, özet
 Bir kanada yüklenince ataklar tek yerden gelmiyor, alt liglerde isabetli şut arttı	Attacking down one side no longer sends every attack there, and lower divisions have more shots on target
 Aynı yıl iki takımda görünen oyuncular, yanlış yaşlar ve dönemine uymayan 113 kulüp adı düzeltildi	Fixed players listed at two clubs in the same year, wrong ages, and 113 club names that did not match their era
 Hayal kadrosunda gücü 72 ve üstü olan oyuncular da aranınca bulunuyor	Dream team search now also finds players rated 72 and above
+"Hazırım ama adımı tahtada göremiyorum. {0} hafta oldu."	"I'm ready but I can't see my name on the board. It has been {0} weeks."
+Yakında göreceksin, söz	You will see it soon, I promise
+Adını tahtaya sen yazdıracaksın, çalış	You have to put your name there yourself, work for it
+Adını başka bir tahtaya yazdıralım	Let's put your name on another board
+"{0} haftadır yalnızca antrenman yapıyorum. Benim yerimde oynayandan geri değilim."	"I have only trained for {0} weeks. I am no worse than whoever plays in my place."
+Haklısın, sana maç vereceğim	You're right, I will give you games
+Bunu bana antrenmanda kanıtla	Prove that to me in training
+Yerin burası değilse kulüp bakalım	If this isn't your place, let's look for a club
+"Oynamadıkça form tutamıyorum. {0} haftadır bir dakika bile almadım."	"I can't keep my form without playing. I haven't had a single minute for {0} weeks."
+O dakikaları alacaksın, söz	You will get those minutes, I promise
+Önce antrenmanda formunu göster	Show me your form in training first
+Dakika bulacağın bir kulüp arayalım	Let's find a club where you get minutes
+"{0} haftadır bekliyorum hocam. Bana ne düşündüğünü açıkça söyle."	"I have been waiting for {0} weeks, boss. Tell me plainly what you think of me."
+Sana güveniyorum, oynayacaksın	I trust you, you will play
+Daha iyisini görmem gerek	I need to see better from you
+Seni düşünmüyorum, kulüp bulalım	You're not in my plans, let's find you a club
+"Maç günü forma giymeyi özledim. {0} hafta uzun bir süre."	"I miss putting on the shirt on match day. {0} weeks is a long time."
+Formanı hazırla, sıran geliyor	Get your shirt ready, your turn is coming
+Özlüyorsan antrenmanda göster	If you miss it, show it in training
+O formayı başka yerde giyebilirsin	You can wear a shirt somewhere else
+"Geçen sezon {0} maçında şampiyonluk golünü ben attım. Şimdi {1} haftadır kenarda oturuyorum."	"Last season I scored the title-winning goal against {0}. Now I have sat out for {1} weeks."
+"Bu sezon {0} maçında şampiyonluk golünü ben attım. Şimdi {1} haftadır kenarda oturuyorum."	"This season I scored the title-winning goal against {0}. Now I have sat out for {1} weeks."
+"{0} sezonunda {1} maçında şampiyonluk golünü ben attım. Şimdi {2} haftadır kenarda oturuyorum."	"In {0} I scored the title-winning goal against {1}. Now I have sat out for {2} weeks."
+O golü unutmadım, söz veriyorum oynayacaksın	I haven't forgotten that goal, you will play, I promise
+O gol geride kaldı, formayı antrenmanda kazan	That goal is in the past, win your place in training
+Burada sıran zor gelir, sana kulüp bulalım	Your turn will be hard to come by here, let's find you a club
+"{0} kupa finalinde galibiyet golünü ben attım. {1} haftadır sahada yokum."	"{0} I scored the winning goal in the cup final. I haven't been on the pitch for {1} weeks."
+Büyük maçların oyuncususun, oynayacaksın	You are a big-game player, you will play
+Final bitti, formayı antrenmanda kazan	The final is over, win your place in training
+Başka kulüpte daha çok oynarsın, bakalım	You would play more at another club, let's look
+"Geçen sezon {0} golle gol kralı oldum. {1} haftadır neden kenardayım?"	"Last season I was the league's top scorer with {0} goals. Why have I been out for {1} weeks?"
+"Bu sezon {0} golle gol kralı oldum. {1} haftadır neden kenardayım?"	"This season I was the league's top scorer with {0} goals. Why have I been out for {1} weeks?"
+"{0} sezonunda {1} golle gol kralı oldum. {2} haftadır neden kenardayım?"	"In {0} I was the league's top scorer with {1} goals. Why have I been out for {2} weeks?"
+Gollerine ihtiyacım var, söz, oynayacaksın	I need your goals, you will play, I promise
+Eski goller yetmez, antrenmanda göster	Old goals aren't enough, show me in training
+İsteyen çok olur, sana kulüp bulalım	Plenty will want you, let's find you a club
+"{0} kupayı kaptan olarak ben kaldırdım. {1} haftadır sahaya çıkmadım."	"{0} I lifted the cup as captain. I haven't been on the pitch for {1} weeks."
+Takımın sana ihtiyacı var, söz, oynayacaksın	The team needs you, you will play, I promise
+Kaptan da formayı antrenmanda kazanır	A captain earns his place in training too
+Gitmek istersen sana kulüp bulalım	If you want to go, let's find you a club
+"{0} oynayacağıma söz vermiştin, tutmadın. {1} haftadır yine bekliyorum."	"{0} you promised I would play and broke it. I have been waiting again for {1} weeks."
+Bu kez sözümü tutacağım, oynayacaksın	This time I will keep my word, you will play
+Söz vermiyorum, formayı antrenmanda kazan	No promises, win your place in training
+Haklısın, sana oynayacağın bir kulüp bulalım	You're right, let's find you a club where you play
+"{0} bana verdiğin sözü tuttun, o yüzden yine sana geldim. {1} haftadır oynamıyorum."	"{0} you kept your promise to me, so I came to you again. I haven't played for {1} weeks."
+Yine söz veriyorum, oynayacaksın	I promise again, you will play
+Bu kez söz yok, antrenmanda kazan	No promise this time, earn it in training
+Açık konuşayım, sana kulüp bulsak iyi olur	Frankly, we'd better find you a club
+"{0} şampiyon olurken {1} maçta sahadaydım. {2} haftadır seyirciyim."	"{0} I was on the pitch for {1} matches when we won the title. I have been a spectator for {2} weeks."
+O takımın parçasıydın, yine oynayacaksın	You were part of that team, you will play again
+Yeni sezon, yeni yarış. Antrenmanda kazan	New season, new race. Earn it in training
+Oynamak istiyorsan sana kulüp bulalım	If you want to play, let's find you a club
+"Yazın {0} beni istedi, bırakmadın. {1} haftadır da oynatmıyorsun."	"In the summer {0} wanted me and you didn't let me go. You haven't played me for {1} weeks either."
+Seni oynatmak için tuttum, söz veriyorum	I kept you to play you, I promise
+Tuttum ama formayı sen kazanacaksın	I kept you, but you have to earn the shirt
+Haklısın, bu kez sana kulüp bulalım	You're right, this time let's find you a club
+"Geçen sezon {0} golle takımın en golcüsüydüm. {1} haftadır kenardayım."	"I was the team's top scorer last season with {0} goals. I have been out for {1} weeks."
+Yine gollerini istiyorum, oynayacaksın	I want your goals again, you will play
+O goller geçen yıldı, antrenmanda kazan	Those goals were last year, earn it in training
+Golcü arayan kulüp çok, birini bulalım	Many clubs need a scorer, let's find one
+"Bu kulübün altyapısından çıktım. {0} haftadır arkadaşlarımı kenardan izliyorum."	"I came through this club's academy. I have been watching my friends from the side for {0} weeks."
+Sen bu kulübün çocuğusun, oynayacaksın	You are a child of this club, you will play
+Altyapıdan çıkmak yetmez, antrenmanda kazan	Coming from the academy isn't enough, earn it in training
+Başka yerde oynayıp büyümen daha iyi olur	Playing and growing elsewhere would be better for you
+"Geçen sezon {0} lig maçında oynadım. Şimdi {1} haftadır sıram gelmiyor."	"I played {0} league matches last season. Now my turn hasn't come for {1} weeks."
+Sıran gelecek, söz veriyorum	Your turn will come, I promise
+Rakiplerin öne geçti, antrenmanda geri kazan	Others moved ahead of you, win it back in training
+Oynamak istiyorsan yeni bir kulüp bakalım	If you want to play, let's look for a new club
+"{0} sezondur birlikte çalışıyoruz hocam. {1} haftadır neden oynamadığımı bilmek istiyorum."	"We have worked together for {0} seasons, boss. I want to know why I haven't played for {1} weeks."
+Beni tanırsın, söz verdim mi oynarsın	You know me, when I promise, you play
+Beni tanırsın, formayı çalışan alır	You know me, whoever works gets the shirt
+Belki de yeni bir kulübün zamanı geldi	Maybe it is time for a new club
+"Menajerim maaşımın düşük kaldığını söylüyor. Ben de aynı fikirdeyim."	"My agent says my wages are too low. I agree with him."
+Menajerine söyle, yıllık {0} veriyorum	Tell your agent I'm giving you {0} a year
+Menajerin yazın gelsin, konuşalım	Let your agent come in the summer, we'll talk
+Menajerin sözleşmeyi bir daha okusun	Your agent should read the contract again
+"Sahada verdiğimin karşılığını almıyorum. Yeni bir maaş istiyorum."	"I'm not paid for what I give on the pitch. I want a new wage."
+Tamam, yıllık {0}	Fine, {0} a year
+Şimdi değil, yazın	Not now, in the summer
+Hayır, imzan duruyor	No, your signature still stands
+"Bu takımın en iyilerindenim ama maaşım öyle değil."	"I'm one of the best in this team but my wages don't show it."
+Seni kırmam, yıllık {0} olsun	I won't let you down, {0} a year
+Sezon sonunu bekleyelim	Let's wait for the end of the season
+Maaş konusu kapalı	The subject of wages is closed
+"Geçen sezon {0} maçında şampiyonluk golünü attım. Maaşım bunun çok altında."	"Last season I scored the title-winning goal against {0}. My wages are far below that."
+"Bu sezon {0} maçında şampiyonluk golünü attım. Maaşım bunun çok altında."	"This season I scored the title-winning goal against {0}. My wages are far below that."
+"{0} sezonunda {1} maçında şampiyonluk golünü attım. Maaşım bunun çok altında."	"In {0} I scored the title-winning goal against {1}. My wages are far below that."
+O golün karşılığı var, yıllık {0} olsun	That goal has its reward, {0} a year
+Yazı bekle, o zaman konuşuruz	Wait for the summer, we'll talk then
+Sözleşmeni golden önce de biliyordun	You knew your contract before the goal
+"{0} kupa finalini benim golümle kazandık. Bunun karşılığını istiyorum."	"{0} we won the cup final with my goal. I want something in return."
+Hak ettin, yıllık {0} olsun	You earned it, {0} a year
+Sezon bitsin, masaya otururuz	When the season ends we'll sit down
+Bir gol sözleşmeyi değiştirmez	One goal doesn't change a contract
+"Geçen sezon {0} golle gol kralı oldum. Gol kralı bu paraya oynamaz."	"Last season I was the league's top scorer with {0} goals. A top scorer doesn't play for this money."
+"Bu sezon {0} golle gol kralı oldum. Gol kralı bu paraya oynamaz."	"This season I was the league's top scorer with {0} goals. A top scorer doesn't play for this money."
+"{0} sezonunda {1} golle gol kralı oldum. Gol kralı bu paraya oynamaz."	"In {0} I was the league's top scorer with {1} goals. A top scorer doesn't play for this money."
+Gol kralına yıllık {0} yakışır	{0} a year suits a top scorer
+Yazın konuşalım, sen gollerine bak	Let's talk in the summer, you focus on your goals
+Sözleşmende gol krallığı yazmıyor	Your contract says nothing about top scorers
+"{0} kupayı kaptan olarak ben kaldırdım. Maaşım bunu göstermiyor."	"{0} I lifted the cup as captain. My wages don't show it."
+Kaptanın hakkı, yıllık {0} olsun	The captain deserves it, {0} a year
+Yaza kadar sabret, konuşacağız	Be patient until summer, we'll talk
+Kaptan sözleşmesine de örnek olur	A captain sets an example with his contract too
+"{0} şampiyon olurken {1} maç oynadım. Şampiyon takımın oyuncusu gibi kazanmak istiyorum."	"{0} I played {1} matches when we won the title. I want to be paid like a champion."
+Doğru söylüyorsun, yıllık {0} olsun	You're right, {0} a year
+Bu işi yaza bırakalım	Let's leave this for the summer
+Sözleşmen sürüyor, ona uy	Your contract is running, stick to it
+"{0} bana verdiğin sözü tuttun. Şimdi maaşım için de sözünü istiyorum."	"{0} you kept your promise to me. Now I want your word on my wages."
+Söz değil imza: yıllık {0}	Not my word, my signature: {0} a year
+Söz veriyorum, yazın konuşuruz	I promise, we'll talk in the summer
+Bu konuda söz veremem, sözleşmen var	I can't promise that, you have a contract
+"Geçen sezon {0} golle takımın en golcüsüydüm. Zam istiyorum."	"I was the team's top scorer last season with {0} goals. I want a raise."
+Gollerinin karşılığı, yıllık {0} olsun	The reward for your goals, {0} a year
+Gollerine devam et, yazın konuşuruz	Keep scoring, we'll talk in the summer
+Golcünün de sözleşmesi vardır	Scorers have contracts too
+"Altyapıdan çıktım ama maaşım hâlâ düşük. Benim gücümdekiler daha çok kazanıyor."	"I came through the academy but my wages are still low. Players of my level earn more."
+Artık büyüdün, yıllık {0} olsun	You've grown up, {0} a year
+Acele etme, yazın konuşuruz	Don't rush, we'll talk in the summer
+Kulübün sana verdiklerini unutma, sözleşmen var	Don't forget what the club gave you, you have a contract
+"Geçen sezon {0} lig maçında oynadım. Bu kadar oynayan biri daha çok kazanmalı."	"I played {0} league matches last season. Someone who plays this much should earn more."
+Emeğinin karşılığı, yıllık {0} olsun	The reward for your work, {0} a year
+Bu sezonu da oyna, yazın bakarız	Play this season too, we'll see in the summer
+Oynamak zaten işin, sözleşmen belli	Playing is your job, your contract is clear
+"{0} sezondur seninleyim. Yeni gelenler benden çok kazanıyor olmasın?"	"I have been with you for {0} seasons. The newcomers don't earn more than me, do they?"
+Sadakatin karşılığı, yıllık {0} olsun	The reward for your loyalty, {0} a year
+Beni tanırsın, yazın çözeriz	You know me, we'll solve it in the summer
+Herkesin sözleşmesi kendine	Everyone has his own contract
+"Kariyerimde bir basamak yukarı çıkmak istiyorum hocam. Burası bana küçük gelmeye başladı."	"I want to take a step up in my career, boss. This place is starting to feel small."
+O basamağı yazın çıkarsın, iyi teklif gelirse	You'll take that step in the summer if a good offer comes
+Kulübü seninle büyüteceğim, kal	I will make the club grow with you, stay
+Sözleşmen burada, sen de buradasın	Your contract is here and so are you
+"Büyük maçlarda oynamak istiyorum. Burada o maçlar az."	"I want to play in big matches. There are few of them here."
+Yazın büyük bir kulüp gelirse yolunu kesmem	If a big club comes in the summer I won't stand in your way
+O maçlara seninle çıkacağız, takım senin	We'll get to those matches with you, the team is yours
+Büyük maç istiyorsan burada kazan	If you want big matches, win them here
+"Geçen sezon {0} maçında şampiyonluk golünü attım. Artık daha büyük bir kulüpte oynamak istiyorum."	"Last season I scored the title-winning goal against {0}. Now I want to play for a bigger club."
+"Bu sezon {0} maçında şampiyonluk golünü attım. Artık daha büyük bir kulüpte oynamak istiyorum."	"This season I scored the title-winning goal against {0}. Now I want to play for a bigger club."
+"{0} sezonunda {1} maçında şampiyonluk golünü attım. Artık daha büyük bir kulüpte oynamak istiyorum."	"In {0} I scored the title-winning goal against {1}. Now I want to play for a bigger club."
+O golün hatırına, yazın iyi teklif gelirse git	For that goal, you can go in the summer if a good offer comes
+Yeni goller için takımı etrafında kuruyorum	I'm building the team around you for new goals
+O golü atan oyuncuyu bırakmam	I won't let go of the man who scored that goal
+"{0} kupa finalinde galibiyet golünü attım. Kendimi daha büyük bir kulüpte denemek istiyorum."	"{0} I scored the winning goal in the cup final. I want to test myself at a bigger club."
+Yazın iyi bir teklif gelirse önünü açarım	If a good offer comes in the summer I'll open the way
+Sıradaki kupayı senin etrafında kazanacağız	We'll win the next cup around you
+Kupayı burada kazandın, burada kalıyorsun	You won the cup here, you're staying here
+"Geçen sezon {0} golle gol kralı oldum. Daha büyük bir kulüpte oynama zamanım geldi."	"Last season I was the league's top scorer with {0} goals. It's time for me to play at a bigger club."
+"Bu sezon {0} golle gol kralı oldum. Daha büyük bir kulüpte oynama zamanım geldi."	"This season I was the league's top scorer with {0} goals. It's time for me to play at a bigger club."
+"{0} sezonunda {1} golle gol kralı oldum. Daha büyük bir kulüpte oynama zamanım geldi."	"In {0} I was the league's top scorer with {1} goals. It's time for me to play at a bigger club."
+Hak ettin, yazın iyi teklife izin veririm	You earned it, I'll allow a good offer in the summer
+Hücumu senin üstüne kuruyorum, kal	I'm building the attack on you, stay
+Gol kralımı kimseye vermem	I won't give my top scorer to anyone
+"{0} kupayı kaptan olarak kaldırdım. Burada yapacağımı yaptım, daha büyük bir kulüp istiyorum."	"{0} I lifted the cup as captain. I have done my job here, I want a bigger club."
+Yazın iyi bir teklif gelirse elini sıkarım	If a good offer comes in the summer I'll shake your hand
+Takımı kaptanının etrafında kuruyorum	I'm building the team around its captain
+Kaptan gemiyi bırakmaz	A captain doesn't abandon ship
+"{0} seninle şampiyon oldum. Şimdi daha büyük bir kulüpte denemek istiyorum."	"{0} I won the title with you. Now I want to try a bigger club."
+Yazın iyi teklif gelirse yolun açık	If a good offer comes in the summer the way is open
+Yeni şampiyonluğu seninle kuracağım	I will build the next title with you
+Şampiyon kadroyu dağıtmam	I won't break up a title-winning squad
+"{0} bana verdiğin sözü tuttun. Bir şey daha isteyeceğim: daha büyük bir kulübe gitmeme izin ver."	"{0} you kept your promise to me. I'll ask for one more thing: let me go to a bigger club."
+Bu sözü de veriyorum, yazın iyi teklifle gidersin	I promise that too, you can leave for a good offer in the summer
+Bir sözüm daha var: takım senin etrafında	I have one more promise: the team is around you
+Bu kez olmaz, kalıyorsun	Not this time, you're staying
+"Geçen sezon {0} golle takımın en golcüsüydüm. Daha büyük bir kulüpte de atarım."	"I was the team's top scorer last season with {0} goals. I'd score at a bigger club too."
+Yazın iyi bir teklif gelirse dene	If a good offer comes in the summer, try it
+Bütün toplar sana gelecek, kal	Every ball will come to you, stay
+O goller bana lazım, gitmiyorsun	I need those goals, you're not going
+"Bu kulübün altyapısından çıktım. Şimdi daha büyük bir kulüpte oynamak istiyorum."	"I came through this club's academy. Now I want to play for a bigger club."
+Yazın iyi teklif gelirse seni gururla uğurlarım	If a good offer comes in the summer I'll see you off with pride
+Kendi çocuğumuzun etrafında takım kuruyorum	I'm building a team around our own child
+Daha buraya borcun var, kalıyorsun	You still owe this place, you're staying
+"Geçen sezon {0} lig maçında oynadım. Kendimi daha büyük bir kulübe hazır hissediyorum."	"I played {0} league matches last season. I feel ready for a bigger club."
+Yazın iyi bir teklif gelirse konuşuruz, gidersin	If a good offer comes in the summer we'll talk and you'll go
+Hazırsın, o yüzden takımı sana kuruyorum	You are ready, that's why I'm building the team for you
+Hazır oyuncumu satmam	I don't sell a player who is ready
+"{0} sezondur seninle çalışıyorum. Bir kez de daha büyük bir kulüpte oynamak istiyorum."	"I have worked with you for {0} seasons. For once I want to play at a bigger club."
+Emeğin var, yazın iyi teklife izin veririm	You've put in the work, I'll allow a good offer in the summer
+Bu işi seninle bitireceğim, takım senin	I will finish this job with you, the team is yours
+Onca yıldan sonra seni bırakmam	I won't let you go after all these years
+"Sabahları tesise gelmek istemiyorum hocam. Beni bırak."	"I don't want to come to training in the mornings, boss. Let me go."
+Yaza kadar dayan, iyi teklif gelirse gidersin	Hold on until summer, you can go if a good offer comes
+Seni bu takımın merkezi yapacağım	I will make you the centre of this team
+İstesen de istemesen de buradasın	You're here whether you like it or not
+"Yeni bir başlangıca ihtiyacım var. Burada olmuyor."	"I need a fresh start. It isn't working here."
+Yazın iyi bir teklifle yeniden başlarsın	You'll start again in the summer with a good offer
+Yeni başlangıcı burada, senin etrafında yapalım	Let's make the fresh start here, around you
+Başlangıç da son da burada	The start and the end are both here
+"Bunu söylemek kolay değil ama gitmek istiyorum."	"This isn't easy to say but I want to leave."
+Açık sözlüsün, yazın iyi teklife izin veririm	You're honest, I'll allow a good offer in the summer
+Kal, planımın merkezinde sen varsın	Stay, you're at the centre of my plan
+Dinledim, cevabım hayır	I listened, and my answer is no
+"Uzun süre düşündüm hocam. Bu takımda yolun sonuna geldim."	"I thought about it for a long time, boss. I've come to the end of the road at this team."
+Yolun açık, yazın iyi teklif gelirse gidersin	The way is open, you can go if a good offer comes in the summer
+Bu yol daha yeni başlıyor, takım senin etrafında	This road is only starting, the team is around you
+Yolun sonunu sözleşmen belirler	Your contract decides where the road ends
+"Burada yüzüm gülmüyor. Transferime izin vermeni istiyorum."	"I don't smile here any more. I want you to allow my transfer."
+Yazın iyi bir teklif gelirse izin veririm	If a good offer comes in the summer I'll allow it
+Yüzünü güldüreceğim, takımı etrafında kuruyorum	I'll make you smile, I'm building the team around you
+İzin yok, işine bak	No permission, get on with your work
+"Soyunma odasında kendimi yabancı hissediyorum. Gitmem ikimiz için de iyi olur."	"I feel like a stranger in the dressing room. My leaving would be good for both of us."
+Olabilir, yazın iyi teklife bakarız	Maybe, we'll look at a good offer in the summer
+O soyunma odasının lideri sen olacaksın	You will be the leader of that dressing room
+Benim için iyi olmaz, kalıyorsun	It wouldn't be good for me, you're staying
+"Sana kızgın değilim ama başka bir forma giymek istiyorum."	"I'm not angry with you but I want to wear another shirt."
+Yazın iyi bir teklif gelirse giyersin	You'll wear it if a good offer comes in the summer
+Bu formayı takımın yıldızı olarak giyeceksin	You'll wear this shirt as the star of the team
+Bu formayı giymeye devam edeceksin	You'll keep wearing this shirt
+"Aklım artık burada değil hocam. Ayrılmamın yolunu aç."	"My mind isn't here any more, boss. Open the way for me to leave."
+Yazın iyi teklif gelirse o yol açık	If a good offer comes in the summer that way is open
+Aklını geri alacağım, planım senin üstüne	I'll win your mind back, my plan is built on you
+Yol kapalı, aklını maça ver	The way is closed, put your mind on the match
+"Yazın {0} beni istedi, gitmeme izin vermedin. Aklım hâlâ orada."	"In the summer {0} wanted me and you didn't let me go. My mind is still there."
+Bu yaz iyi bir teklif gelirse bırakırım	If a good offer comes this summer I'll let you go
+Seni takımı etrafında kurmak için tuttum	I kept you to build the team around you
+O kapı kapandı, burada kalıyorsun	That door is closed, you're staying here
+"{0} oynayacağıma söz verdin, tutmadın. Artık gitmek istiyorum."	"{0} you promised I would play and you broke it. Now I want to leave."
+Haklısın, yazın iyi teklif gelirse git	You're right, go if a good offer comes in the summer
+Bir şans daha ver, takım senin etrafında	Give me one more chance, the team is around you
+Kızgınsın ama kalıyorsun	You're angry but you're staying
+"Zam için yazı bekle demiştin, yaz geçti. Ayrılmak istiyorum."	"You told me to wait until summer for a raise, and summer has passed. I want to leave."
+Yerin sağlam, takımı etrafında kuruyorum	Your place is safe, I'm building the team around you
+Para için kimseyi bırakmam	I don't let anyone go over money
+"Geçen sezon {0} maçında şampiyonluk golünü attım. Şimdi burada mutsuzum, gitmek istiyorum."	"Last season I scored the title-winning goal against {0}. Now I'm unhappy here and I want to leave."
+"Bu sezon {0} maçında şampiyonluk golünü attım. Şimdi burada mutsuzum, gitmek istiyorum."	"This season I scored the title-winning goal against {0}. Now I'm unhappy here and I want to leave."
+"{0} sezonunda {1} maçında şampiyonluk golünü attım. Şimdi burada mutsuzum, gitmek istiyorum."	"In {0} I scored the title-winning goal against {1}. Now I'm unhappy here and I want to leave."
+O golü unutmam, yazın iyi teklifle gidersin	I won't forget that goal, you'll leave for a good offer in the summer
+O günlere dönelim, takım senin etrafında	Let's go back to those days, the team is around you
+Taraftar o golü unutmadı, kalıyorsun	The fans haven't forgotten that goal, you're staying
+"Geçen sezon {0} golle gol kralı oldum. Burada artık mutlu değilim."	"Last season I was the league's top scorer with {0} goals. I'm not happy here any more."
+"Bu sezon {0} golle gol kralı oldum. Burada artık mutlu değilim."	"This season I was the league's top scorer with {0} goals. I'm not happy here any more."
+"{0} sezonunda {1} golle gol kralı oldum. Burada artık mutlu değilim."	"In {0} I was the league's top scorer with {1} goals. I'm not happy here any more."
+Yazın iyi bir teklif gelirse bırakırım, söz	I'll let you go if a good offer comes in the summer, I promise
+Hücum yine senin üstüne kurulacak	The attack will be built on you again
+Gol kralımı mutsuz da olsa satmam	I won't sell my top scorer even if he's unhappy
+"{0} bu takımla kupa kaldırdım, kaptandım. Şimdi ayrılmak istiyorum."	"{0} I lifted a cup with this team, I was the captain. Now I want to leave."
+Kaptana yakışır biçimde yazın gidersin	You'll leave in the summer as a captain should
+Takım yine senin etrafında kurulacak	The team will be built around you again
+Kaptan zor günde kalır	A captain stays in hard times
+"{0} şampiyon olduk ama bugün burada mutlu değilim. Ayrılmak istiyorum."	"{0} we won the title but today I'm not happy here. I want to leave."
+Yazın iyi teklif gelirse seni tutmam	If a good offer comes in the summer I won't hold you
+O takımı senin etrafında yeniden kuruyorum	I'm rebuilding that team around you
+Şampiyonlar kaçmaz, kalıyorsun	Champions don't run, you're staying
+"Altyapıdan beri bu kulüpteyim ama mutlu değilim. Gitmek istiyorum."	"I've been at this club since the academy but I'm not happy. I want to leave."
+Yazın iyi bir teklif gelirse yolun açık olsun	If a good offer comes in the summer, go with my blessing
+Burası senin evin, takım da senin olacak	This is your home, and the team will be yours too
+Evden kaçılmaz, kalıyorsun	You don't run away from home, you're staying
+"{0} sezondur seninle çalışıyorum hocam. Artık burada mutlu değilim."	"I have worked with you for {0} seasons, boss. I'm not happy here any more."
+Emeğine saygım var, yazın iyi teklifle git	I respect your work, leave for a good offer in the summer
+Onca yıldan sonra takımı sana kuruyorum	After all these years I'm building the team for you
+Bu da geçer, kalıyorsun	This will pass too, you're staying
+"Geçen sezon {0} lig maçında oynadım, bugün burada mutlu değilim. Ayrılmak istiyorum."	"I played {0} league matches last season, today I'm not happy here. I want to leave."
+Yazın iyi bir teklif gelirse seni bırakırım	I'll release you if a good offer comes in the summer
+Yine vazgeçilmezim olacaksın, kal	You'll be indispensable again, stay
+Sana ihtiyacım var, olmaz	I need you, no
+"Yaz boyunca düşündüm. Bu sezonun sonunda futbolu bırakıyorum hocam."	"I thought about it all summer. I'm retiring at the end of this season, boss."
+Son sezonunda seni her hafta sahada istiyorum	In your last season I want you on the pitch every week
+Son sezonunda seni büyük maçlara saklayacağım	In your last season I'll save you for the big matches
+Bırakacağın güne kadar formayı yine kazanman gerek	Until the day you stop, you have to win your place again
+"Vücudum artık yeter diyor. Bu son sezonum, hakkıyla bitirmek istiyorum."	"My body says enough. This is my last season and I want to finish it properly."
+Bitirene kadar her hafta sahada olacaksın	Until you finish, you'll be on the pitch every week
+Vücudunu koruruz, seni büyük maçlara saklayacağım	We'll protect your body, I'll save you for the big matches
+Hakkıyla bitirmek için formayı yine kazanman gerek	To finish properly you have to win your place again
+"Geçen sezon {0} maçında şampiyonluk golünü attım. Bu benim son sezonum hocam, önce sen bil."	"Last season I scored the title-winning goal against {0}. This is my last season, boss, you should know first."
+"Bu sezon {0} maçında şampiyonluk golünü attım. Bu benim son sezonum hocam, önce sen bil."	"This season I scored the title-winning goal against {0}. This is my last season, boss, you should know first."
+"{0} sezonunda {1} maçında şampiyonluk golünü attım. Bu benim son sezonum hocam, önce sen bil."	"In {0} I scored the title-winning goal against {1}. This is my last season, boss, you should know first."
+O golü atan adam son sezonunda her hafta sahada olacak	The man who scored that goal will be on the pitch every week in his last season
+O golü unutmadım. Seni büyük maçlara saklayacağım	I haven't forgotten that goal. I'll save you for the big matches
+Kararına saygım var ama formayı yine kazanman gerek	I respect your decision but you have to win your place again
+"{0} kupa finalini benim golümle kazandık. Bundan güzelini yaşamam, bu son sezonum."	"{0} we won the cup final with my goal. It won't get better than that, this is my last season."
+Bir kez daha yaşarsın, her hafta sahada olacaksın	You'll live it once more, you'll be on the pitch every week
+Final oyuncususun, seni büyük maçlara saklayacağım	You're a player for finals, I'll save you for the big matches
+Güzel bir son için formayı yine kazanman gerek	For a good ending you have to win your place again
+"Geçen sezon {0} golle gol kralı oldum. Zirveye yakınken bırakmak istiyorum, bu son sezonum."	"Last season I was the league's top scorer with {0} goals. I want to stop near the top, this is my last season."
+"Bu sezon {0} golle gol kralı oldum. Zirveye yakınken bırakmak istiyorum, bu son sezonum."	"This season I was the league's top scorer with {0} goals. I want to stop near the top, this is my last season."
+"{0} sezonunda {1} golle gol kralı oldum. Zirveye yakınken bırakmak istiyorum, bu son sezonum."	"In {0} I was the league's top scorer with {1} goals. I want to stop near the top, this is my last season."
+Gollerin sürsün, her hafta sahada olacaksın	Keep scoring, you'll be on the pitch every week
+Seni büyük maçlara saklayacağım, golün orada lazım	I'll save you for the big matches, that's where I need your goals
+"{0} kupayı kaptan olarak kaldırdım. Bu son sezonum hocam, takıma söylemeden sana geldim."	"{0} I lifted the cup as captain. This is my last season, boss, I came to you before telling the team."
+Kaptan son sezonunda her hafta sahada olacak	The captain will be on the pitch every week in his last season
+Kaptanı büyük maçlara saklayacağım	I'll save the captain for the big matches
+Kaptan da olsan formayı yine kazanman gerek	Even as captain you have to win your place again
+"{0} oynayacağıma söz verip tutmamıştın. Kırgın değilim, ama bu benim son sezonum."	"{0} you promised I would play and didn't keep it. I hold no grudge, but this is my last season."
+Bu kez tutacağım: her hafta sahada olacaksın	This time I'll keep it: you'll be on the pitch every week
+Seni büyük maçlara saklayacağım, bu kez gerçekten	I'll save you for the big matches, and this time I mean it
+Haklısın, ama formayı yine kazanman gerek	You're right, but you have to win your place again
+"{0} bana verdiğin sözü tuttun. O yüzden ilk sana söylüyorum, bu benim son sezonum."	"{0} you kept your promise to me. That's why I'm telling you first, this is my last season."
+Bir söz daha: her hafta sahada olacaksın	One more promise: you'll be on the pitch every week
+Teşekkür ederim. Ama formayı yine kazanman gerek	Thank you. But you have to win your place again
+"{0} seninle şampiyon oldum. Bu benim son sezonum hocam, iyi bitirmek istiyorum."	"{0} I won the title with you. This is my last season, boss, and I want to finish well."
+İyi bitireceğiz, her hafta sahada olacaksın	We'll finish well, you'll be on the pitch every week
+Bir şampiyonluk daha için seni büyük maçlara saklayacağım	I'll save you for the big matches, for one more title
+İyi bitirmek için formayı yine kazanman gerek	To finish well you have to win your place again
+"Bu kulübün altyapısından çıktım, burada bitirmek istiyorum. Bu benim son sezonum."	"I came through this club's academy and I want to finish here. This is my last season."
+Kendi evinde, her hafta sahada olacaksın	In your own home, you'll be on the pitch every week
+Seni büyük maçlara saklayacağım, tribün seni orada görsün	I'll save you for the big matches, let the crowd see you there
+Evin burası ama formayı yine kazanman gerek	This is your home, but you have to win your place again
+"{0} sezondur birlikteyiz hocam. Bu benim sonuncum, senden duysunlar istedim."	"We have been together for {0} seasons, boss. This is my last, I wanted them to hear it from you."
+O zaman her hafta sahada olacaksın	Then you'll be on the pitch every week
+Yılların hatırına seni büyük maçlara saklayacağım	For all those years, I'll save you for the big matches
+Beni tanırsın, formayı yine kazanman gerek	You know me, you have to win your place again
+"{0} oynayacağıma söz vermiştin ama {1} maçta kaldım. Bu yıl ne diyorsun?"	"{0} you promised I would play but I was left with {1} matches. What do you say this year?"
+"{0} oynayacağıma söz vermiştin ama hiç oynamadım. Bu yıl ne diyorsun?"	"{0} you promised I would play but I never did. What do you say this year?"
+Bu kez sözümü tutacağım, bu yıl oynayacaksın	This time I'll keep my word, you will play this year
+Söz vermiyorum, formayı kazanman gerek	No promises, you have to win your place
+"{0} bana verdiğin sözü tuttun. Bu yıl daha çok oynamak istiyorum."	"{0} you kept your promise to me. I want to play more this year."
+Yine söz, bu yıl oynayacaksın	I promise again, you will play this year
+Bu kez söz yok, formayı kazanman gerek	No promise this time, you have to win your place
+Daha çok oynayacağın bir kulüp bulalım	Let's find you a club where you play more
+"Geçen sezon {0} maç oynadım. Altyapısından çıktığım kulüpte forma giymek istiyorum."	"I played {0} matches last season. I want to wear the shirt of the club whose academy I came through."
+"Geçen sezon hiç oynamadım. Altyapısından çıktığım kulüpte forma giymek istiyorum."	"I didn't play at all last season. I want to wear the shirt of the club whose academy I came through."
+Kendi çocuğumuzsun, bu yıl oynayacaksın	You're our own child, you will play this year
+Altyapı yetmez, formayı kazanman gerek	The academy isn't enough, you have to win your place
+Büyümen için oynayacağın bir kulüp bulalım	Let's find a club where you play and grow
+"{0} sezondur seninleyim. Geçen sezon {1} maç oynadım, bu yıl daha çoğunu istiyorum."	"I have been with you for {0} seasons. I played {1} matches last season and I want more this year."
+"{0} sezondur seninleyim. Geçen sezon hiç oynamadım, bu yıl formayı istiyorum."	"I have been with you for {0} seasons. I didn't play at all last season and I want the shirt this year."
+Sabrının karşılığı, bu yıl oynayacaksın	The reward for your patience, you will play this year
+Beni tanırsın, formayı kazanman gerek	You know me, you have to win your place
+Belki de sana oynayacağın bir kulüp bulmalıyız	Maybe we should find you a club where you play
+"{0} şampiyonluk golünü ben attım, toplam {1} gol. Bu yıl {2} gol atacağım, yaz bir kenara."	"{0} I scored the title-winning goal, {1} goals in total. This year I'll score {2}, write it down."
+Yenisi için takım sana oynayacak	The team will play for you to get another
+O gol takımın golüydü. Önce takım, sonra gol	That goal was the team's goal. Team first, then goals
+"{0} gol kralı oldum. Bu yıl {1} gol atacağım, yaz bir kenara."	"{0} I was the league's top scorer. This year I'll score {1} goals, write it down."
+Tacını koru, takım sana oynayacak	Keep your crown, the team will play for you
+Taç güzel ama önce takım, sonra gol	The crown is nice but team first, then goals
+Gol kralından daha fazlasını isterim	I want more than a top scorer's tally
+"{0} kupayı kaptan olarak kaldırdım. Bana kalan yıllar belli, bir kez daha istiyorum."	"{0} I lifted the cup as captain. I don't have many years left and I want it once more."
+Bu yıl bir daha kaldıracağız	We'll lift it again this year
+Adım adım gideceğiz kaptan	Step by step, captain
+"{0} şampiyon olduk. Bana kalan yıllar belli, o günü bir kez daha yaşamak istiyorum."	"{0} we won the title. I don't have many years left and I want to live that day once more."
+Bu yıl yine kaldıracağız	We'll lift it once more this year
+Adım adım gideceğiz, yine oluruz	Step by step, we'll get there again
+"{0} kupa finalini benim golümle kazandık. Bir final daha oynamadan gitmek istemiyorum."	"{0} we won the cup final with my goal. I don't want to leave without playing one more final."
+{0} sezonunda	In {0}
+"{0} için de seni aramıştım, bugün oynuyor. Şimdi sırada {1} var, {2} yaşında."	"I called you about {0} too, and he plays today. Next is {1}, he is {2}."
+"{0} bizim altyapıdan çıktı, {1} yaşında. Hazır olduğunu düşünüyorum, ona bir maç ver."	"{0} came through our academy, he is {1}. I think he is ready, give him a match."
+Sana güvenirim, ilk fırsatta oynatacağım	I trust you, I'll play him at the first chance
+Öncekinde de haklıydın. Önce benimle antrenmana çıksın	You were right last time. Let him train with me first
+Herkesin zamanı ayrı. Bunun için daha erken	Everyone has his own time. It's too early for this one
+Kendi çocuğumuzu ilk fırsatta oynatacağım	I'll play our own boy at the first chance
+Bir şartı var	He has one condition
+"Şimdiki takımımda oynayamıyorum. Buraya kenarda oturmak için gelmem, düzenli oynamak istiyorum."	"I can't get a game at my current club. I won't come here to sit on the bench, I want to play regularly."
+"Bu yaşta maç yapmam gerek. Düzenli oynayacağıma söz verirsen imzalarım."	"I need matches at this age. If you promise I'll play regularly, I'll sign."
+"İlk 11 oyuncusuyum. Düzenli oynayacağıma söz verirsen imzalarım."	"I'm a first-team player. If you promise I'll play regularly, I'll sign."
+"Bu yaşta uzun imza atmak istemiyorum. Bir yıllık yapalım, sonra bakarız."	"I don't want a long contract at this age. Let's make it one year, then we'll see."
+"Önce bu takımı tanımak istiyorum. Yalnızca bir yıllık imza atarım."	"I want to get to know this team first. I'll only sign for one year."
+"{0} takımı da beni istiyor. Maaşımı biraz artırırsan seni seçerim."	"{0} want me too. If you raise my wages a little, I'll choose you."
+Sözleşmesi {0} yazında biter.	His contract ends in the summer of {0}.
+Söz veremem, formayı kazanırsın	I can't promise, you'll have to earn your place
+Tamam, bir yıl olsun	Fine, one year it is
+{0} yıldan azı olmaz	Nothing less than {0} years
+Artırıyorum: {0}	I'll raise it: {0}
+Teklifim değişmez: {0}	My offer stands: {0}
+Şartını kabul etmediğin için vazgeçti. Görüşmeyi kesti.	He pulled out because you didn't accept his condition. He broke off the talks.
+Soldan {0} atakta şut bulamadık.	We got no shots from {0} attacks down the left.
+Ortadan {0} atakta şut bulamadık.	We got no shots from {0} attacks through the middle.
+Sağdan {0} atakta şut bulamadık.	We got no shots from {0} attacks down the right.
+Hiç atak kuramadık.	We had no attacks.
+Değişiklikten önce	Before the change
+Devre arasından sonra	After half-time
+{0} sonra	After {0}
+Karşılaştırmak için atak sayısı az.	There are too few attacks to compare.
+Değişiklikten sonra atak başına daha çok şut bulduk.	After the change we had more shots per attack.
+Değişiklikten sonra atak başına daha az şut bulduk.	After the change we had fewer shots per attack.
+Değişiklikten sonra atak başına şut sayısı pek değişmedi.	Shots per attack hardly changed after the change.
+Bu ataklardan hiç şut çıkmadı.	None of these attacks led to a shot.
+Yönleri karşılaştırmak için atak sayısı az.	There are too few attacks to compare the sides.
+Atak başına en çok şutu soldan bulduk.	We had the most shots per attack from the left.
+Atak başına en çok şutu ortadan bulduk.	We had the most shots per attack through the middle.
+Atak başına en çok şutu sağdan bulduk.	We had the most shots per attack from the right.
+Atak başına en az şutu soldan bulduk.	We had the fewest shots per attack from the left.
+Atak başına en az şutu ortadan bulduk.	We had the fewest shots per attack through the middle.
+Atak başına en az şutu sağdan bulduk.	We had the fewest shots per attack from the right.
+Yönler arasında belirgin bir fark yoktu.	There was no clear difference between the sides.
+Oyuncular geçmişini hatırlıyor. Şampiyonluk golünü atan, gol kralı olan ya da sözünü tuttuğun oyuncu seninle farklı konuşuyor	Players remember their past. A title-winning scorer, a top scorer or a player you kept your promise to talks to you differently
+Maç sonunda taktiğin etkisi yazıyor: hangi yönden kaç atak, kaç şut çıktı	After the match you see what your tactics did: how many attacks and shots came from each side
+Bazı oyuncular imzadan önce tek bir şart koyuyor: düzenli oynamak, bir yıllık sözleşme ya da başka kulübün ilgisine karşı daha iyi maaş	Some players set one condition before signing: regular matches, a one-year contract, or better wages because another club is interested

@@ -26,7 +26,7 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
-0.43.1: Astra (8,1/10) ve ana oturumun 0.43.0 bulguları düzeltildi. Yapılmayan Astra önerileri: geçmişe bağlı oyuncu hikâyeleri, taktiğin etkisini maç sonunda daha açık göstermek, transferde karşı teklif ve oyuncu şartı. Açık sapma: La Liga gol kralı 32 (gerçek 26), ceza sahası içi şut payı %64,5.
+0.43.1: Astra (8,1/10) ve ana oturumun 0.43.0 bulguları düzeltildi. Kalan üç Astra önerisi 0.44.0 ile yapıldı (geçmişe bağlı konuşmalar, taktik özeti, transferde tek şart). Transfer şartlarının uzun kariyere etkisi ölçülmedi. Açık sapma: La Liga gol kralı 32 (gerçek 26), ceza sahası içi şut payı %64,5.
 
 0.43.0: maç motoru (`KONTRA`, `KURF`, `FARK`, `perde`). Kalan sapmalar: Süper Lig şampiyonu 71 puan (gerçek 77), La Liga gol kralı 31 (gerçek 26), forveti 90 savunması 60 takım %46 kaybediyor (hedef 40-44), ceza sahası içi şut payı %65 (gerçek 57-60).
 

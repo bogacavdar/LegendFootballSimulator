@@ -812,7 +812,7 @@ Bilet fiyatı	Ticket price
 {0} Mutlu taraftar iç sahada takımını ateşler.	{0} Happy fans lift the team at home.
 Haberler	News
 Kariyerin{0}	Your career{0}
-Sponsor: {0}, sezonda {1}{2}{3}.	Sponsor: {0}, {1} per season{2}{3}.
+Sponsor: {0}, sezonda {1}{2}{3}.	Sponsor: {0}, per season {1}{2}{3}.
 , galibiyet başına {0}	, {0} per win
 , şampiyonlukta {0}, ilk üçte {1}	, {0} for the title, {1} for the top three
 Son tepki:	Latest reaction:
@@ -2826,3 +2826,206 @@ Taraftar geçen sezonu hatırlıyor: şampiyonluktan sonra coşkulu, kötü sezo
 Değişiklik yaparken çıkan ve giren oyuncunun gücü, kondisyonu ve kartı yan yana. Hazırlıktan geri dönünce yaptıkların kaybolmuyor. Sonuca git her yerde maçın sonuna götürüyor	When you make a change you see both players' rating, condition and cards side by side. Going back from match preparation keeps your changes. Skip to the result now always goes to the final whistle
 Almanya 2. Ligi {0}	German 2nd Division {0}
 Almanya 3. Ligi {0}	German 3rd Division {0}
+Sezon başlıyor.	The season is about to start.
+Hedef:	Target:
+sezon bitti	season over
+Yardımcın:	Your assistant:
+İş teklifi var	You have a job offer
+{0}. sıra, {1} puan	{0o}, {1} points
+{0}. sıra, {1} puan, {2} puan öndesin	{0o}, {1} points, {2} clear at the top
+{0}. sıra, {1} puan, averajla öndesin	{0o}, {1} points, ahead on goal difference
+{0}. sıra, {1} puan, lidere {2} puan	{0o}, {1} points, {2} behind the leaders
+{0}. sıra, {1} puan, lider averajla önde	{0o}, {1} points, behind on goal difference
+{0}. sıra, {1} puan, {2}. sıraya {3} puan	{0o}, {1} points, {3} off {2o} place
+{0}. sıra, {1} puan, {2}. sırayla puanın eşit	{0o}, {1} points, level with {2o} place
+{0}. sıra, {1} puan, kurtuluşa {2} puan	{0o}, {1} points, {2} from safety
+{0}. sıra, {1} puan, kurtuluşla puanın eşit	{0o}, {1} points, level with safety
+{0}. sıra, {1} puan, düşme hattının {2} puan üstünde	{0o}, {1} points, {2} above the drop zone
+{0}. sıra, {1} puan, düşme hattıyla puanın eşit	{0o}, {1} points, level with the drop zone
+İlk 11'den {0} eksiğimiz var. {1} yok, yerine {2} oynayacak.	We are missing {0} of the starting XI. {1} is out, {2} plays instead.
+{0} ve {1} yok. Yerlerine {2} ve {3} oynayacak.	{0} and {1} are out. {2} and {3} play instead.
+{0} sakat, yerine {1} oynayacak.	{0} is injured, {1} plays instead.
+{0} cezalı, yerine {1} oynayacak.	{0} is suspended, {1} plays instead.
+{0} sakat, yerine {1} oynayacak. Gücü {2} puan daha düşük.	{0} is injured, {1} plays instead. He is rated {2} lower.
+{0} cezalı, yerine {1} oynayacak. Gücü {2} puan daha düşük.	{0} is suspended, {1} plays instead. He is rated {2} lower.
+{0} oyuncumuz yorgun, en çok da {1}. Değiştirmeyi düşün.	{0} of our players are tired, {1} most of all. Think about resting them.
+Son beş maçta {0} gol yedik. Savunma böyle taşımıyor.	We conceded {0} goals in the last five matches. The defence is not holding up.
+Son beş maçta yalnızca {0} gol atabildik.	We scored only {0} goals in the last five matches.
+Beş maçtır gol atamıyoruz.	We have not scored for five matches.
+{0} maçtır kazanamıyoruz.	We have not won for {0} matches.
+{0} mutsuz, aklı gitmekte. Kadro sekmesinden yeni sözleşme önerebilirsin.	{0} is unhappy and wants to leave. You can offer him a new contract in the Squad tab.
+{0} yazın bedelsiz gidebilir, sözleşmesi bitiyor.	{0} can leave for free in the summer, his contract is running out.
+En zayıf yerimiz {0}. {1} oynuyor, gücü {2}.	Our weakest spot is {0}. {1} plays there, rated {2}.
+İlk 11 tam, herkes hazır.	The starting XI is complete and everyone is ready.
+{0} ({1}) yorgun, kondisyonu {2}. {3} ({4}) dinç.	{0} ({1}) is tired, fitness {2}. {3} ({4}) is fresh.
+{0} ({1}) son {2} maçta gol atamadı, ortalaması {3}. {4} ({5}) hazır.	{0} ({1}) has not scored in the last {2} matches, average rating {3}. {4} ({5}) is ready.
+{0} ({1}) son {2} maçta {3} ortalamada kaldı, takımınki {4}. {5} ({6}) hazır.	{0} ({1}) averaged only {3} in the last {2} matches, the team averaged {4}. {5} ({6}) is ready.
+Son {0} maçta {1} gol yedik.	We conceded {1} goals in the last {0} matches.
+Son {0} maçta yalnızca {1} gol attık.	We scored only {1} goals in the last {0} matches.
+Son {0} maçta gol atamadık.	We did not score in the last {0} matches.
+{0} kalsın	Keep {0}
+Daha temkinli başla	Start more cautiously
+Daha hücumcu başla	Start more attacking
+Aynen devam	Carry on as is
+{0} ilk 11'de, {1} yedekte.	{0} starts, {1} is on the bench.
+{0} formayı koruyor.	{0} keeps his place.
+{0} bu hafta dinleniyor, yerine {1} oynayacak.	{0} rests this week, {1} plays instead.
+{0} yorgun da olsa oynayacak.	{0} will play even though he is tired.
+Aynı oyunla devam ediyoruz.	We carry on with the same approach.
+Takım bundan sonra daha temkinli başlayacak.	The team will start more cautiously from now on.
+Takım bundan sonra daha hücumcu başlayacak.	The team will start more attacking from now on.
+Temkinli başladığımız {0} maçta {1} gol yedik.	We conceded {1} goals in the {0} matches we started cautiously.
+Hücumcu başladığımız {0} maçta {1} gol attık.	We scored {1} goals in the {0} matches we started more attacking.
+Aynı oyunla {0} maçta {1} gol yedik.	With the same approach we conceded {1} goals in {0} matches.
+Aynı oyunla {0} maçta {1} gol attık.	With the same approach we scored {1} goals in {0} matches.
+{0} dinlendi, kondisyonu şimdi {1}.	{0} rested, his fitness is now {1}.
+{0} dinlenmeden oynadı ve sakatlandı.	{0} played without rest and got injured.
+{0} dinlenmeden {1} maç daha oynadı.	{0} played {1} more matches without rest.
+{0} hiç oynayamadı.	{0} did not get to play.
+{0} o günden beri {1} maçta {2} gol attı.	{0} has scored {2} goals in {1} matches since then.
+{0} o günden beri {1} maçta {2} ortalamayla oynadı.	{0} has averaged {2} in {1} matches since then.
+{0} maç oynandı.	{0} matches played.
+Sırada {0} derbisi var.	The derby against {0} is next.
+Aynı hafta {0} derbisi de var.	There is also the derby against {0} the same week.
+Derbiyi yardımcım yönetsin, 5 hafta ilerle	Let my assistant handle the derby, advance 5 weeks
+Ara transfer dönemi açıldı	The winter transfer window is open
+Ara transfer dönemi açıldı, {0} hafta sonra kapanıyor.	The winter transfer window is open and closes in {0} weeks.
+Ara transfer dönemi sıradaki maçtan sonra kapanıyor. Transfer yapacaksan şimdi yap.	The winter window closes after the next match. If you want to make transfers, do it now.
+Kar yağışı yüzünden {0} - {1} maçı ertelendi, {2}. haftada oynandı.	{0} - {1} was postponed because of snow and was played in week {2}.
+Tarayıcın kayda izin vermiyor, sayfayı kapatırsan ilerlemen silinir.	Your browser does not allow saving, so your progress will be lost if you close the page.
+1. oyuncu:	Player 1:
+1. oyuncu: Son maçın,	Player 1: Your last match,
+2. oyuncu: Son maçın,	Player 2: Your last match,
+Sezon sonunda göreve başlarsın. Sözünü duyan yönetim ve taraftar sana kırılır.	You start when the season ends. The board and the fans will be hurt when they hear about it.
+Bu sezon derbide üstün olan sendin.	You had the better of this derby this season.
+Mutsuz, gitmek istiyor.	Unhappy and wants to leave.
+Yeni sözleşme ya da düzenli forma onu geri kazandırabilir.	A new contract or regular football could win him back.
+Morali {0} ama aklı gitmekte.	His morale is {0}, but he is thinking of leaving.
+Gelir ve gider	Income and costs
+Transfer bütçen	Your transfer budget
+Yönetimin verdiği	From the board
+Stat, personel, vergi	Stadium, staff, tax
+Gözlemciler	Scouts
+Tesis	Facilities
+Bu sezon	This season
+girdi,	came in,
+çıktı.	went out.
+girdi, henüz çıkan yok.	came in, nothing has gone out yet.
+Kasada {0} var.	You have {0} in the bank.
+Geçen sezondan {0} kalmıştı.	{0} was left from last season.
+Gelir	Income
+Gider	Expenses
+Henüz yok.	None yet.
+Son hafta	Last week
+Sezon sonu tahmini	End of season estimate
+Bu gidişle kasada kalan. Lig ödülü, kupa geliri ve transfer hariç.	What will be left at this rate, not counting the league prize, cup income and transfers.
+Tribünlerin %{0}'{1} doluydu, gişe geliri {2}.	The ground was {0}% full, gate receipts {2}.
+Son iç saha maçın, {0}: Tribünlerin %{1}'{2} doluydu, gişe geliri {3}.	Your last home match, {0}: the ground was {1}% full, gate receipts {3}.
+Bir lig maçı yaklaşık {0} getirir, tribünlerin %{1}'{2} dolar.	A league match brings in about {0} and fills {1}% of the ground.
+Taraftar her hafta biraz ısınır.	The fans warm to you a little every week.
+Taraftar her hafta biraz soğur.	The fans cool on you a little every week.
+Taraftarın havasını değiştirmez.	It does not change the mood of the fans.
+Mutlu taraftar iç sahada takımını ateşler.	Happy fans drive your team on at home.
+KUPA PENALTILARLA GELDİ	CUP WON ON PENALTIES
+KUPA UZATMADA GELDİ	CUP WON IN EXTRA TIME
+FİNALDE {0} GOL, BİR KUPA	{0} GOALS IN THE FINAL, ONE CUP
+TEK GOL KUPAYI GETİRDİ	ONE GOAL WINS THE CUP
+KUPA {0} MÜZESİNDE	{0} WIN THE CUP
+{0} finalinde {1} ile {2}-{3} berabere kalındı, penaltılar {4}-{5} bitti.	The {0} final against {1} ended {2}-{3}, the penalties {4}-{5}.
+{0} finali {1} karşısında {2}-{3} kazanıldı.	The {0} final against {1} was won {2}-{3}.
+Goller: {0}	Goals: {0}
+{0} kupada {1} maçta {2} gol attı, {3} gol yedi.	{0} scored {2} and conceded {3} in {1} cup matches.
+{0} kupada {1} maçta {2} gol attı, hiç gol yemedi.	{0} scored {2} in {1} cup matches and conceded none.
+{0} YENİ HOCASINI BULDU	{0} FIND THEIR NEW MANAGER
+Yeni teknik direktör, kâğıt üstünde ligin {0}. gücü olan takımı devraldı.	On paper, the new manager takes over the number {0} side in the league.
+Geçen sezon {0} ile yolları ayrılan teknik direktör sözleşmeyi imzaladı.	The manager who parted ways with {0} last season has signed.
+Geçen sezon {0} takımını çalıştıran teknik direktör sözleşmeyi imzaladı.	The manager who coached {0} last season has signed.
+Geçen sezon {0} ile şampiyon olan teknik direktör sözleşmeyi imzaladı.	The manager who won the title with {0} last season has signed.
+Geçen sezonu {0} ile {1}. sırada bitiren teknik direktör sözleşmeyi imzaladı.	The manager who finished {1o} with {0} last season has signed.
+Transfer için {0} bütçesi var.	The transfer budget is {0}.
+İlk maç {0} karşısında, içeride.	The first match is at home against {0}.
+İlk maç {0} karşısında, deplasmanda.	The first match is away against {0}.
+{0} AVRUPA YOLUNDA	{0} ARE OFF TO EUROPE
+Geçen sezonun şampiyonu bu yıl {0} maçlarına çıkıyor.	Last season's champions play in the {0} this year.
+Geçen sezonu {0}. sırada bitiren takım bu yıl {1} maçlarına çıkıyor.	After finishing {0o} last season, the team plays in the {1} this year.
+İlk rakip {0}.	The first opponent is {0}.
+{0} MAÇTA {1} PUAN YETMEDİ	{1} POINTS FROM {0} MATCHES WERE NOT ENOUGH
+{0} ligde {1}. sıradaydı, yönetim teknik direktörle yollarını ayırdı.	{0} were {1o} in the league. The board has parted ways with the manager.
+Son beş maçta tek galibiyet geldi.	Only one win came in the last five matches.
+Son beş maçta galibiyet gelmedi.	There was no win in the last five matches.
+{0} PUAN KURTARMAYA YETMEDİ	{0} POINTS WERE NOT ENOUGH TO STAY UP
+{0} PUAN FARKLA KÜME DÜŞTÜ	RELEGATED BY {0} POINTS
+TEK PUANLA KÜME DÜŞTÜ	RELEGATED BY A SINGLE POINT
+AVERAJLA KÜME DÜŞTÜ	RELEGATED ON GOAL DIFFERENCE
+{0} {1}. sırada küme düştü, kurtuluş {2} puan uzaktaydı.	{0} went down in {1o} place, {2} points from safety.
+{0} ligi {1}. sırada bitirdi, {2} maçta {3} puan topladı.	{0} finished {1o} with {3} points from {2} matches.
+{0}. SIRA YETMEDİ	{0o} PLACE WAS NOT ENOUGH
+KUPA TEK PUANLA KAÇTI	TITLE MISSED BY A SINGLE POINT
+{0} maçta {1} puan topladılar, şehir sabaha kadar uyumadı.	They took {1} points from {0} matches and the city did not sleep.
+ALT LİGDE {0} PUANLA ŞAMPİYON	LOWER LEAGUE CHAMPIONS WITH {0} POINTS
+{0} GERİ DÖNDÜ	{0} ARE BACK
+{0} gelecek sezon yeniden birinci ligde.	{0} are back in the top flight next season.
+Alt ligi {0} puanla {1}. sırada bitirdi, gelecek sezon yeniden birinci ligde.	They finished {1o} in the lower league with {0} points and are back in the top flight next season.
+ÇEKOSLOVAKYA KUPASI {0} MÜZESİNDE	{0} WIN THE CZECHOSLOVAKIA CUP
+YUGOSLAVYA KUPASI {0} MÜZESİNDE	{0} WIN THE YUGOSLAVIA CUP
+SOVYETLER BİRLİĞİ KUPASI {0} MÜZESİNDE	{0} WIN THE SOVIET UNION CUP
+TÜRKİYE KUPASI {0} MÜZESİNDE	{0} WIN THE TURKISH CUP
+FA CUP {0} MÜZESİNDE	{0} WIN THE FA CUP
+KRAL KUPASI {0} MÜZESİNDE	{0} WIN THE KING'S CUP
+İTALYA KUPASI {0} MÜZESİNDE	{0} WIN THE COPPA ITALIA
+ALMANYA KUPASI {0} MÜZESİNDE	{0} WIN THE DFB-POKAL
+FRANSA KUPASI {0} MÜZESİNDE	{0} WIN THE COUPE DE FRANCE
+HOLLANDA KUPASI {0} MÜZESİNDE	{0} WIN THE KNVB CUP
+PORTEKİZ KUPASI {0} MÜZESİNDE	{0} WIN THE TAÇA DE PORTUGAL
+BELÇİKA KUPASI {0} MÜZESİNDE	{0} WIN THE BELGIAN CUP
+İSKOÇYA KUPASI {0} MÜZESİNDE	{0} WIN THE SCOTTISH CUP
+YUNANİSTAN KUPASI {0} MÜZESİNDE	{0} WIN THE GREEK CUP
+İSVİÇRE KUPASI {0} MÜZESİNDE	{0} WIN THE SWISS CUP
+AVUSTURYA KUPASI {0} MÜZESİNDE	{0} WIN THE AUSTRIAN CUP
+İSVEÇ KUPASI {0} MÜZESİNDE	{0} WIN THE SWEDISH CUP
+NORVEÇ KUPASI {0} MÜZESİNDE	{0} WIN THE NORWEGIAN CUP
+DANİMARKA KUPASI {0} MÜZESİNDE	{0} WIN THE DANISH CUP
+POLONYA KUPASI {0} MÜZESİNDE	{0} WIN THE POLISH CUP
+ÇEKYA KUPASI {0} MÜZESİNDE	{0} WIN THE CZECH CUP
+ROMANYA KUPASI {0} MÜZESİNDE	{0} WIN THE ROMANIAN CUP
+SIRBİSTAN KUPASI {0} MÜZESİNDE	{0} WIN THE SERBIAN CUP
+HIRVATİSTAN KUPASI {0} MÜZESİNDE	{0} WIN THE CROATIAN CUP
+RUSYA KUPASI {0} MÜZESİNDE	{0} WIN THE RUSSIAN CUP
+UKRAYNA KUPASI {0} MÜZESİNDE	{0} WIN THE UKRAINIAN CUP
+BREZİLYA KUPASI {0} MÜZESİNDE	{0} WIN THE COPA DO BRASIL
+ŞAMPİYON KULÜPLER KUPASI {0} MÜZESİNDE	{0} WIN THE EUROPEAN CUP
+ŞAMPİYONLAR LİGİ {0} MÜZESİNDE	{0} WIN THE CHAMPIONS LEAGUE
+UEFA KUPASI {0} MÜZESİNDE	{0} WIN THE UEFA CUP
+AVRUPA LİGİ {0} MÜZESİNDE	{0} WIN THE EUROPA LEAGUE
+İngiltere Ligi {0}	English League {0}
+İspanya Ligi {0}	Spanish League {0}
+İtalya Ligi {0}	Italian League {0}
+Almanya Ligi {0}	German League {0}
+Fransa Ligi {0}	French League {0}
+Hollanda Ligi {0}	Dutch League {0}
+Portekiz Ligi {0}	Portuguese League {0}
+Belçika Ligi {0}	Belgian League {0}
+İskoçya Ligi {0}	Scottish League {0}
+Yunanistan Ligi {0}	Greek League {0}
+İsviçre Ligi {0}	Swiss League {0}
+Avusturya Ligi {0}	Austrian League {0}
+İsveç Ligi {0}	Swedish League {0}
+Norveç Ligi {0}	Norwegian League {0}
+Danimarka Ligi {0}	Danish League {0}
+Polonya Ligi {0}	Polish League {0}
+Çekoslovakya Ligi {0}	Czechoslovak League {0}
+Çekya Ligi {0}	Czech League {0}
+Romanya Ligi {0}	Romanian League {0}
+Yugoslavya Ligi {0}	Yugoslav League {0}
+Sırbistan Ligi {0}	Serbian League {0}
+Hırvatistan Ligi {0}	Croatian League {0}
+Sovyetler Birliği Ligi {0}	Soviet League {0}
+Rusya Ligi {0}	Russian League {0}
+Ukrayna Ligi {0}	Ukrainian League {0}
+Brezilya Ligi {0}	Brazilian League {0}
+Suudi Arabistan Ligi {0}	Saudi League {0}
+ortalama {0}	average {0}
+{0} derbileri:	{0} derbies:
+HEDEF TAMAM	TARGET MET
+Yönetimin geri aldığı	Taken back by the board
+Geçen sezondan {0} borç kalmıştı.	A debt of {0} was left from last season.

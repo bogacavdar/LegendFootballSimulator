@@ -105,10 +105,12 @@ const yilEki = y => { const n = y % 10, t = y % 100; return n ? ['', 'de', 'de',
 const aralik = (s, a, b) => s.milli || SZ.sezonAd(b, s.l).length === 4 ? a === b ? `${a}` : `${a}-${b}` : `${a}-${b + 1}`;
 
 /* Şehir adı kulüp adıyla karışır (Roma), İngilizcesi "Roma şehri" satırından gelir. Kariyerde büyüttüğün stat burada da büyür */
-const sehir = a => DIL.en && DIL.var_(`${a} şehri`) ? DIL.cev(`${a} şehri`) : a, yeri = (s, n) => s.kar && !s.milli && KR.klp === s.ad && KR.ts && KR.ts.stat > KR.ts.b0 ? Math.round(n * KY.statC(KR) / 10) * 10 : n;
+const sehir = a => SZ.kulupYer(DIL.en && DIL.var_(`${a} şehri`) ? DIL.cev(`${a} şehri`) : a), yeri = (s, n) => s.kar && !s.milli && KR.klp === s.ad && KR.ts && KR.ts.stat > KR.ts.b0 ? Math.round(n * KY.statC(KR) / 10) * 10 : n;
+/* O yıl başka adla oynayan kulübün bilinen adı ya da eski adı */
+const otekiAd = s => { const y = s.y, a = SZ.kulAd(s.ad, y), L = SZ.kulAdlar(s.ad); if (!y || L.length < 2) return ''; if (a !== s.ad && SZ.kulAd(s.ad, 2099) === s.ad) return `Bugünkü adı: ${SZ.kulupYer(e(s.ad))}`; const E = []; for (let k = y - 1; k >= 1975; k--) { const x = SZ.kulAd(s.ad, k); if (x !== a && !E.includes(x)) E.push(x); } const V = E.filter(x => x !== s.ad || SZ.kulAd(s.ad, 1975) === x); return V.length ? `Eski adı: ${V.map(x => SZ.kulupYer(e(x))).join(', ')}` : ''; };
 function kimlik(s, K) {
   const V = s.V || {}, t = s.t, st = (V.st || []).filter(x => x[1] <= s.y && (!x[2] || x[2] >= s.y)).pop(), k = V.k && V.k <= s.y ? `${V.k}'${yilEki(V.k)} kuruldu` : '', G = s.c && s.c.tip === 'lig' ? s.c.takimlar.filter(x => x.guc > t.guc).length + 1 : 0, v = n => Math.round(n);
-  const yer = s.milli ? 'Milli takım' : V.s ? e(sehir(V.s)) : t.yil ? `${t.yil} kadrosu` : '', S = [yer && `<p class="klb">${yer}</p>`, k && !s.milli && `<p>${k}</p>`, st && `<p><span>${e(st[0])}</span>${st[3] ? `, <span class="klw">${sayi(yeri(s, st[3]))} kişilik</span>` : ''}</p>`].filter(Boolean);
+  const yer = s.milli ? 'Milli takım' : V.s ? e(sehir(V.s)) : t.yil ? `${t.yil} kadrosu` : '', oteki = s.milli ? '' : otekiAd(s), S = [yer && `<p class="klb">${yer}</p>`, oteki && `<p>${oteki}</p>`, k && !s.milli && `<p>${k}</p>`, st && `<p><span>${e(SZ.kulupYer(st[0]))}</span>${st[3] ? `, <span class="klw">${sayi(yeri(s, st[3]))} kişilik</span>` : ''}</p>`].filter(Boolean);
   return `<section class="klk${S.length || s.yuk ? '' : ' klz'}">${formaSvg(...forma(s.ad), '')}<div class="kly">${t.insan != null ? `<p class="klm">${s.hoca === 'Sen' ? 'Senin takımın' : e(s.hoca)}</p>` : ''}${S.join('')}</div>${K ? `<ul class="kln"><li><b>${v(K.g)}</b><span>Güç</span></li><li><b>${v(K.h.sav)}</b><span>Savunma</span></li><li><b>${v(K.h.ort)}</b><span>Orta saha</span></li><li><b>${v(K.h.huc)}</b><span>Hücum</span></li></ul>` : ''}${K && G ? `<p class="klr">${G === 1 ? 'Kâğıt üstünde ligin en güçlüsü.' : `Kâğıt üstünde ligin ${G}. gücü.`}</p>` : ''}</section>`;
 }
 /* Kupa kulüpte sezonun son hocasına, milli takımda o yılın ilk hocasına yazılır: kulüp hocayı sezon içinde, milli takım turnuvadan sonra değiştirir. Sezon içindeki değişimin günü bilinmez, sezon ilerledikçe görünür (iki hocada ikincisi yarı sezonda) */
@@ -197,5 +199,19 @@ const klbBul = v => v.target.closest && v.target.closest('[data-klb]');
 document.addEventListener('click', v => { const x = klbBul(v); if (x) kulupAc(x.dataset.klb, x.dataset.kli); });
 document.addEventListener('keydown', v => { const x = (v.key === 'Enter' || v.key === ' ') && klbBul(v); if (x && x === v.target && !/^(BUTTON|A|INPUT)$/.test(x.nodeName)) { v.preventDefault(); kulupAc(x.dataset.klb, x.dataset.kli); } });
 /* Ekrandaki yarışma buradan bilinir. Kariyerde biten her yarış o anda kayda geçer */
-const merkez0 = merkez; merkez = function (c) { SON = c; merkez0(c); if (c.kar && kulupYaz(KR)) karKaydet(); };
+const merkez0 = merkez; merkez = function (c) { SON = c; YR = c; merkez0(c); if (c.kar && kulupYaz(KR)) karKaydet(); };
+
+/* ---------- kulübün o yılki adı ---------- */
+/* Ekrana çıkan her kulüp adı, ekrandaki sezonun adıyla yazılır (SEZON.donemYaz). Kayıt ve veri oyundaki adla kalır. Yıl: açık sezon kutusu, yoksa süren yarışma, yoksa açılan kariyer. Ana ekranda yıl yoktur */
+let YR = null, KR0 = null; const giris0 = giris; giris = Object.assign(function (...a) { YR = null; KR0 = KR; return giris0(...a); }, giris0);
+const ekranYil = () => { const k = document.getElementById('sy'); if (k && +k.value) return +k.value; if (YR) return YR.kar ? KR && KR.y : YR.yl || null; return KR && KR !== KR0 ? KR.y : null; }, yazAd = s => SZ.donemYaz(s, ekranYil());
+window.ekranYil = ekranYil;
+if (DIL.en) { const cev0 = DIL.cev; DIL.cev = s => cev0(yazAd(s)); }
+else {
+  const OZ_ = ['aria-label', 'placeholder', 'title', 'alt'], metin = n => { const v = n.nodeValue; if (!v || !v.trim()) return; const p = n.parentNode; if (p && /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return; const o = yazAd(v); if (o === v) return; if (p && p.nodeName === 'OPTION' && !p.hasAttribute('value')) p.setAttribute('value', p.textContent.trim()); n.nodeValue = o; }, oz = d => { for (const a of OZ_) { const v = d.getAttribute(a); if (v) { const o = yazAd(v); if (o !== v) d.setAttribute(a, o); } } };
+  const gez = n => { if (n.nodeType === 3) return metin(n); if (n.nodeType !== 1) return; oz(n); for (const d of n.querySelectorAll('[aria-label],[placeholder],[title],[alt]')) oz(d); const w = document.createTreeWalker(n, 4); let t; while ((t = w.nextNode())) metin(t); };
+  const ob = new MutationObserver(L => { for (const m of L) if (m.type === 'childList') m.addedNodes.forEach(gez); else if (m.type === 'characterData') metin(m.target); else oz(m.target); ob.takeRecords(); });
+  ob.observe(document.documentElement, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: OZ_ });
+  for (const f of ['fillText', 'strokeText', 'measureText']) { const c0 = CanvasRenderingContext2D.prototype[f]; CanvasRenderingContext2D.prototype[f] = function (s, ...a) { return c0.call(this, yazAd(s), ...a); }; }
+}
 })();

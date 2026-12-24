@@ -51,7 +51,7 @@ for y in range(1975,2027):
         if min(sum(m in a[2][1] for a in A) for m in ('STP','SF'))<1: continue
         for u,v,r,p,_ in A:
             no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(2,99) if n not in dolu); dolu.add(no)
-            K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'',r[2],pid(p),0])
+            K_.append([r[0],no,r[1],y+1-r[2],v[1],v[2:],'',r[2],pid(p),0])
         ul='Doğu Almanya' if ad in DOGU else UL.get(T[q].get('ulke'),T[q].get('ulke') or ''); D.append((ad,ul,round(sum(sorted((k[4] for k in K_),reverse=True)[:11])/11),K_))
     D.sort(key=lambda d:-d[2]); n=collections.Counter(); R={}
     for ad,ul,g,k in D:

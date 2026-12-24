@@ -5,7 +5,7 @@ self.addEventListener('install', v => { v.waitUntil(caches.open(AD).then(async c
 self.addEventListener('activate', v => v.waitUntil(caches.keys().then(L => Promise.all(L.filter(k => k.startsWith('lfs-') && k !== AD).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', v => {
   const u = new URL(v.request.url); if (v.request.method !== 'GET' || u.origin !== location.origin || v.request.headers.has('range')) return;
-  const agir = /\/(kadro|havuz|sezon|avrupa|kart|kimlik|ses|uc)\//.test(u.pathname) && !/dizin\.js$|sahne3b\.js$/.test(u.pathname);
+  const agir = /\/(kadro|havuz|sezon|avrupa|kart|kimlik|kulup|ses|uc)\//.test(u.pathname) && !/dizin\.js$|sahne3b\.js$/.test(u.pathname);
   v.respondWith(caches.open(AD).then(async c => {
     /* no-cache: site "değişmedi" demeden saklanan kullanılmaz, yoksa güncelleme anında eski ve yeni kod karışır */
     const al = () => (agir ? fetch(v.request) : fetch(v.request.mode === 'navigate' ? v.request.url : v.request, { cache: 'no-cache' })).then(y => { if (y.status === 200) c.put(v.request, y.clone()); return y; });

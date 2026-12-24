@@ -34,7 +34,7 @@ function bilet(K) {
 function katilim(K, V) {
   KY.uydur(K, V); const cl = [], uefa = [], y = K.y, L0 = new Set(K.c ? K.c.takimlar.map(t => t.ad) : []);
   for (const l in V) { if (yasak(l, y) || !(S.BUYUK.includes(l) || l === K.l && avrVar(l))) continue;   // öteki ülkelerin temsilcileri AV'den gelir
-    const biz = l === K.l && !!K.sonSira && K.sonSira.l === l && K.sonSira.y === y - 1, var_ = u => l === K.l && L0.size ? L0.has(u) : V[l][u] && V[l][u].length >= 15 || l === K.l && u === K.klp;
+    const biz = l === K.l && !!K.sonSira && K.sonSira.l === l && K.sonSira.y === y - 1, var_ = u => l === K.l && L0.size ? L0.has(u) && !(K.altG && u === K.klp) : V[l][u] && V[l][u].length >= 15 || l === K.l && u === K.klp;
     const b = biletler(l, y, siraBul(K, l).filter(var_), K.sonKupa && K.sonKupa.l === l && K.sonKupa.y === y - 1 ? K.sonKupa.u : null, sahip(K, l, y), biz); b.cl.forEach(u => cl.push([l, u])); b.uefa.forEach(u => uefa.push([l, u])); }
   return { cl, uefa };
 }

@@ -176,10 +176,11 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   /* ---- hakem ---- */
   const VARAD = { ofsayt: 'Ofsayt kontrolü', el: 'Elle oynama kontrolü', faul: 'Faul kontrolü', pen: 'Penaltı kontrolü' }, NDAD = { ofsayt: 'Ofsayt', el: 'Elle oynama', faul: 'Hücum faulü', pen: 'Temas yok' };
   /* Ağlara giden ama henüz sayılmayan top. Bayrak kalktıysa kimse sevinmez; kalkmadıysa sevinç başlar, sonra VAR ya da yardımcı hakem araya girer */
+  const dagil = q => sh.hedefle(hedef(1 - q.h, null, q.h ? 30 : 70, 50));   // gol yok: sevinen de yerine döner
   async function golDegil(S, i) {
-    const r = S[i], o = r.o; await bekle(.35); tekB = null; sh.sutK = null; sh.presYok = true; sh.hedefle(hedef(1 - r.h, null, r.h ? 30 : 70, 50));
+    const r = S[i], o = r.o; await bekle(.35); tekB = null; sh.sutK = null; sh.presYok = true; dagil(r);
     if (r.byr) { sh.hakemPoz('duduk', 1.6, r.h ? 60 : 40, 50); ui.duduk(); await bekle(.35); sh.poz(o, 'uzul', 1.6); await bekle(.6); sh.odak(r.h, 1.2); return bekle(1.15); }
-    ui.sevin(r); await bekle(r.gec ? 1.7 : 2); tekB = sh.kesit(sonSut - 2.6, sonSut + 1.9); if (r.gec) { sh.bayrak(r.h, 3.4); sh.hakemPoz('duduk', 1.6, r.h ? 60 : 40, 50); ui.duduk(); sh.odak(r.h, 1.4); await bekle(1.35); }
+    ui.sevin(r); await bekle(r.gec ? 1.7 : 2); tekB = sh.kesit(sonSut - 2.6, sonSut + 1.9); if (r.gec) { sh.bayrak(r.h, 3.4); sh.hakemPoz('duduk', 1.6, r.h ? 60 : 40, 50); ui.duduk(); sh.odak(r.h, 1.4); await bekle(.5); dagil(r); sh.poz(o, 'uzul', 1.6); await bekle(.85); }
   }
   /* Golden önce topsuz faul: iten rakibine yanaşır, iter */
   const itele = async ([p, k]) => { const y = sh.yer(p); if (sh.uzaklik(k, y.x, y.y) > 2.2) sh.sur(k, y.x + (k.t ? .9 : -.9), y.y + 1.2, 7.5); await sh.bekleK(() => { const b = sh.yer(k); return sh.uzaklik(p, b.x, b.y) < 1.9; }, 1400); if (!sh.yerde(p)) sh.it(p, k); };
@@ -187,7 +188,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     const q = S[i], nd = q.k === 'pen' ? 'pen' : q.nd, hizli = sh.hiz > 3; sh.presYok = true; mac.akt = null; ui.adim(q); sh.hakemPoz('kulak', 2.6); sh.odak('h', 1.9); sh.tabela('VAR', VARAD[nd]); await bekle(1.7);
     if (nd === 'ofsayt' && olc) { await sh.donuk(olc); olc = null; }
     else { const s = nd === 'pen' ? sh.an() - 1.1 : sonSut + 1, B = hizli ? [] : sh.kesit(s - (nd === 'pen' ? 2.8 : 3.4), s); if (B.length > 30) await sh.anTekrar(B); else await bekle(1.3); }
-    sh.hakemPoz('varG', 2.4); sh.odak('h', 60); await bekle(1.5); sh.tabela('VAR', nd === 'pen' ? (q.ok ? 'PENALTI' : 'PENALTI YOK') : q.ok ? 'GOL GEÇERLİ' : 'GOL İPTAL', q.ok ? '#1d9a54' : '#d92f2f'); await sh.karar(); sh.odak('h', 0); sh.tabela();
+    sh.hakemPoz('varG', 2.4); sh.odak('h', 60); await bekle(1.5); sh.tabela('VAR', nd === 'pen' ? (q.ok ? 'PENALTI' : 'PENALTI YOK') : q.ok ? 'GOL GEÇERLİ' : 'GOL İPTAL', q.ok ? '#1d9a54' : '#d92f2f'); if (!q.ok && nd !== 'pen') { dagil(q); if (q.o && !sh.yerde(q.o)) sh.poz(q.o, 'uzul', 1.8); } await sh.karar(); sh.odak('h', 0); sh.tabela();
   }
   async function iptalEt(S, i) {
     const q = S[i]; sh.presYok = true; mac.akt = q.o; const ciz = async () => { if (!q.vr && olc && q.nd === 'ofsayt') { const o = olc; olc = null; await sh.donuk(o, 4.4, { hata: q.hata }); } }; if (!q.hata) await ciz();

@@ -297,3 +297,18 @@ Boğaç'ın iki isteği: futbol gerçekteki gibi işlesin (her mevki kendi özel
 - **Uzun kariyer:** Konyaspor 2003 iyi yönetilince 20 sezonda 8. sıradan şampiyonluğa oynayan takıma çıkıyor (kariyer başına 1,4 şampiyonluk, Şampiyonlar Ligi kupası 0,05). Dokunulmayınca orta sırada kalıyor.
 - **Kadrolar:** 27 ligde eksik takım kalmadı (390 takım-sezon eksikti). 1.202 oyuncunun kaydı tamamlandı, 1.391 yeni oyuncu eklendi, 3.273 tamamlama oyuncusu üretildi.
 - **Sahne:** `sahne_dene.js` ile 28 maçta 1.500'ü aşkın pasta bayraksız ofsayt 3, ceza sahasından geri dönme 2, yakınında kimse yokken engellenen şut 0, bekleme maç başına 0,1-0,4.
+
+## 0.39.0'da yapılanlar (24.12.2026)
+
+Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, Atlético Madrid 2008-09, Türkiye ile Euro 2008) ve bulduğu 28 eksiği düzelttirdi.
+
+- **Yerleşim önerisi:** yanlış mevkideki oyuncuyu 200 denemenin 200'ünde buldu, önerilen yerleşim takımın gücünü ortalama 2,3 puan artırdı. En iyi on birde 480 denemede hiç konuşmadı.
+- **Taraf:** 10.709 bek ve kanat oyuncusunun tarafı işlendi. Ters tarafta oynayanlar %49'dan %5'e indi. Gol ve şut sayısı değişmedi.
+- **Maç notları:** mevki ortalamaları 6,69 ile 6,80 arasında (önce 6,52 ile 7,04). Sezonun ilk onunda ön libero 3,4'ten 0,7'ye indi, santrfor 0,2'den 2,2'ye çıktı.
+- **Yedek seçimi:** boşalan yere kendi mevkisinin oyuncusu %67 yerine %78 giriyor, yabancı oyuncu %3,6'dan %1,1'e indi.
+- **Vurmak yerine pas:** maç başına 4'ten 0,6'ya indi; yalnızca arkadaşının yeri belirgin iyiyse.
+- **Güç dengesi:** aynı kaldı (10.500 maç): güç farkı 0-3 iken güçlü %39, 9-12 iken %55, 18'in üstünde %87 kazanıyor.
+- **Kavga:** aynı takımdan iki kırmızı %6,4'ten %1,9'a indi, kavga sıklığı aynı.
+- **Anlatım:** aynı atakta aynı adın art arda yazılması maç başına 21'den 0'a yakına indi.
+- **Kariyer:** iş teklifinde kulüp özeti, kovulan hocaya bir kademe aşağıdan teklif, geçen sezonu hatırlayan taraftar, yaşa göre sözleşme süresi.
+- **Ekran:** cevap bekleyen konuşma maç kartının üstünde, değişiklik panelinde iki oyuncu yan yana, "Sonuca git" 18 denemenin 18'inde maçın sonuna gitti.

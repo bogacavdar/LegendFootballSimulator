@@ -31,12 +31,11 @@ function durum(K) {
 /* Her haftadan sonra: önceki iddia sınanır, zamanı geldiyse yeni soru seçilir */
 function sor(K) {
   const c = K.c, x = durum(K); K.bq = null; K.bson = null; K.bs ??= []; if (K.iddia) { K.iddia = 0; if (x.f <= 0) { KY.tarOyna(K, x.f ? -7 : -4, 'Büyük konuştuğun için seninle dalga geçiyorlar.'); K.bson = { t: 'Geçen haftaki iddian boşa çıktı.', e: ['taraftar kızdı'] }; } }
-  if (K.y === K.bas && c.i === 1 && !K.kov) { K.bh = 1; return K.bq = { k: 'acilis' }; }   // ilk hafta yalnızca sponsor sorulur, basın bir hafta bekler
   if (c.bitti || K.kov) return null; const ara = c.i - (K.bh ?? -9);
   for (const k in SORU) { const q = SORU[k]; if (k === 'acilis' || K.bs.includes(k) || ara < (q.on ? 3 : 5)) continue; x.p = q.ad ? q.ad(x) : null; if (q.ad ? !x.p : !q.kos(x)) continue; K.bq = { k, r: x.r, p: x.p ? x.p.id : 0 }; K.bs.push(k); K.bh = c.i; return K.bq; } return null;
 }
 /* Ekrandaki soru: { s, c: [cevap] } */
-function oku(K) { const b = K.bq, q = b && SORU[b.k]; if (!q) return null; const p = b.p ? K.P.find(x => x.id === b.p) : null; if (b.p && !p || b.k === 'soylenti' && !K.isT.length) return K.bq = null; return { s: typeof q.s === 'function' ? q.s({ r: b.r, p, K }) : q.s, c: q.c.map(x => x[0]) }; }
+function oku(K) { const b = K.bq, q = b && SORU[b.k]; if (!q || b.k === 'acilis' && K.c && K.c.i) return null;   /* sezon açılış sorusu yalnızca ilk maçtan önce */ const p = b.p ? K.P.find(x => x.id === b.p) : null; if (b.p && !p || b.k === 'soylenti' && !K.isT.length) return K.bq = null; return { s: typeof q.s === 'function' ? q.s({ r: b.r, p, K }) : q.s, c: q.c.map(x => x[0]) }; }
 const YAZ = [['m', 'takım morali'], ['o', 'oyuncunun morali'], ['t', 'taraftar'], ['g', 'yönetim'], ['i', 'itibarın']];
 function yanit(K, i) {
   const b = K.bq, [, f, son] = SORU[b.k].c[i], t = K.c.takimlar[0], e = YAZ.filter(([a]) => f[a]).map(([a, y]) => `${y} ${f[a] > 0 ? '+' : ''}${f[a]}`); if (e[0]) e[0] = e[0][0].toLocaleUpperCase('tr') + e[0].slice(1);

@@ -17,6 +17,7 @@ Depo kökünde çalışır. Windows'ta önce `PYTHONIOENCODING=utf-8` ayarla.
 | 5 | `araclar/havuz_verisi.py` | `oyun/havuz/`, `oyun/sezon/`, `oyun/kart/`, `oyun/kimlik/` (yaklaşık 2 dakika). Eksik kadroları tamamlama oyuncusuyla 18 kişiye çıkarır; `veri/lig_adlari.json` sezonların gerçek takım listesidir |
 | 6 | `araclar/avrupa_verisi.py` | `oyun/avrupa/` (kariyerdeki yabancı kupa rakipleri, yaklaşık 1 dakika) |
 | 6b | `node araclar/avrupa_gercek.js`, sonra `node araclar/yildiz_verisi.js` | Avrupa'ya hak kazananlar ve hayal kadrosu dizini |
+| 6c | `node araclar/taraf_verisi.js` | `veri/taraf.tsv` ve `araclar/elle_taraf.txt` dosyalarından `oyun/taraf.js` (sol ve sağ bek, kanat). Tarafı bilinmeyene tahmin yazılmaz |
 | 6 | `araclar/oyun_verisi.py` | `oyun/kadro/`, turnuva kadroları |
 
 Süren sezonun metni `veri/lig_ham` önbelleğinde kalır; sıraları tazelemek için o sezonun kayıtları önbellekten silinir. `oyun_verisi.py` sonrasında `oyun/kadro/2002-dunya-kupasi.js` geri alınır (elle verilmiş puanlar).

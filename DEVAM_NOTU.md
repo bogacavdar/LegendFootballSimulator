@@ -26,6 +26,8 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.39.0: Claude'un kendi oynadığı kariyerde (Beşiktaş 2003, Basel, Atlético Madrid) bulduğu 28 eksik düzeltildi: yardımcının yerleşim önerisi, bek ve kanat tarafı, maç notları, yedek seçimi, iş teklifi özeti, taraftar hafızası. Ayrıntı ve ölçümler YOL_HARITASI.md sonunda. Sırada: Astra'nın ve Claude'un 0.39.0 raporlarının bulguları, sonra alt ligler (indirme onayı ister) ve gerçek telefonda deneme.
+
 0.38.1: Boğaç'ın 1977-78 kariyerinde gördüğü eksikler: ligler gerçek takım sayısıyla kuruluyor, kadrolar maç kadrolarından tamamlandı, yedeksiz takım kalmadı, uzak serbest vuruşlar ceza sahasına geliyor. Ayrıntı ve ölçümler YOL_HARITASI.md sonunda. Sırada: Claude'un ve Astra'nın oynayıp yazdığı raporların bulguları (Boğaç istedi), sonra alt ligler (indirme onayı ister) ve gerçek telefonda deneme.
 
 0.38.0: maç motoru role ve özelliğe göre yeniden kuruldu, her olay gerçekteki sıklığında çıkıyor, VAR, ofsayt çizgisi, itiraz kartı, derbi kavgası ve kar ertelemesi geldi.
@@ -153,6 +155,14 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - Kariyer: `tamKadro` (en az 20 kişi), `cagir` (oynayabilecek 16 kişi kalmazsa altyapıdan çağırır), `onar` (eski kaydı bir kez tamamlar, `K.kd`).
 - Oyuncu dosyalarının adresinde sürüm vardır (`veriYolu`, `VERI`, `oyun.js`). Veri değişince `VERI` artar; servis çalışanı eski sürümü siler, bağlantı yoksa eldekini açar.
 - Eski kayıt denemesi: `KAYIT=<kayıt.json> node araclar/kariyer_dene.js ...`.
+
+### Taraf, not, yedek (0.39.0)
+- Taraf: `veri/taraf.tsv` ve `araclar/elle_taraf.txt` -> `node araclar/taraf_verisi.js` -> `oyun/taraf.js`. Motorda `o.trf` ('L', 'R', 'B', ''), uyum `M.yerUy(yer, oyuncu)`. Dizilişte `y < 50` sol taraftır. Ekrandaki ad `mevAd`, `mvKod`, `mvTrf` (`secme.js`).
+- Taraf kimlikle bulunur. Kimliği olmayan listelerde (hayal kadrosu, tek maç, turnuva) taraf henüz yoktur, oyuncu iki tarafta da cezasız oynar.
+- Not: `motor.js` `NOT` ve `puan`. Pas ve kesmede ödül, o yerdeki sıradan oyuncunun başarı olasılığına göredir.
+- Yedek: `sezon.js` `eksikDoldur` bütün boşlukları birlikte dağıtır.
+- Yardımcının yerleşimi: `yardimci.js` `yer`. Eldeki en iyi dağılımı arar, kazanç küçükse susar.
+- İlerlemeyi durduran kart: `kariyer_ekran.js` ve `gorev_ekran.js`; aynı konu bir kez durdurur.
 
 ### Sahne kuralları (0.38.0, 0.38.1)
 - **0.38.3 (24.12.2026):** Şampiyonlar Ligi grubunu üçüncü bitirip UEFA Kupası'na geçince maç açılmıyor, kariyer kilitleniyordu (0.35.0'dan beri). Neden: `kupalar.js` `ozetle()` elenenlerin kadrosunu kısaltıyor, `ucuncu()` da üçüncüleri o kısa kadroyla taşıyordu. Artık `K.uc3` varken kısaltılmaz, geçen takımlar kopyadır, eski kayıtları `tamla()` onarır. Bu yol yalnızca ekrandan (`merkez`) çağrıldığı için ekransız denemeler görmemişti: `kariyer_dene.js` ve `tirman_dene.js` artık `ucuncu()` yolundan da geçiyor. Ekrandan çağrılan her iş ekransız denemede de olmalı. Beklenmedik hatada oyuncuya pencere çıkar (`rehber.js` `hataKutu`), `sw.js` kod dosyalarını `no-cache` ile alır.

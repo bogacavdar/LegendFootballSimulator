@@ -1,0 +1,19 @@
+/* Anlatımda ad tekrarını sayar: art arda iki satır aynı oyuncunun adıyla başlıyor mu. node araclar/anlatim_dene.js [maç] [LİG-YIL,...]
+   İki yer ayrı sayılır: izlenen hücumda alt alta gelen satırlar, bir de izlenmeyen şutun tek satırı (oyun.js: "Tekke vurdu. " + sonraki adımın yazısı). MOTOR=<dosya> başka motorla, HEPSI=1 bütün kalıpları yazar */
+const fs = require('fs'), path = require('path'), O = __dirname + '/../oyun/'; const LY = {}; global.LIGYIL = (k, d) => LY[k] = d; const M = require(process.env.MOTOR ? path.resolve(process.env.MOTOR) : O + 'motor.js');
+const N = +process.argv[2] || 200, LG = (process.argv[3] || 'TR-2005,EN-2015,ES-2011,IT-1999,DE-2022').split(','), KT = {};
+for (const k of LG) { (0, eval)(fs.readFileSync(O + `sezon/${k}.js`, 'utf8')); KT[k] = Object.keys(LY[k]).filter(u => LY[k][u].length > 13).map(u => { const L = LY[k][u].map(a => M.oyuncu(a.slice(0, 8))), o = M.otoDiz(L); return { ad: u, yil: +k.slice(3), oyuncular: L, diz: o.diz, ilk: o.ilk }; }); }
+const s = { satir: 0, ad: 0, ayni: 0, once: 0, uc: 0, tek: 0, tekN: 0, bos: 0 }, KL = {}, TK = {}, IK = {}, ON = {}, UZ = [], ek = (H, k) => H[k] = (H[k] || 0) + 1;
+for (let n = 0; n < N; n++) { const lg = LG[n % LG.length], T = KT[lg], a = n * 7 % T.length, b = (a + 1 + n * 3 % (T.length - 1)) % T.length, m = new M.Mac(T[a], T[b], { saha: 0, lg: lg.slice(0, 2), tohum: 1000 + n, derbi: n % 10 === 0 }); let k = 0, son = null, ust = 0;
+  const L = m.tk.flatMap(t => t.L), bas = z => { let e = null, u = 0; for (const o of L) for (const ad of [o.kisa, o.ad]) if (ad.length > u && z.startsWith(ad) && !/[\p{L}]/u.test(z[ad.length] || ' ')) { e = o; u = ad.length; } return e; };
+  /* Kalıp: adlar yerine 0 (satırı açan oyuncu) ve A (öbürleri) */
+  const kal = (z, o) => { let y = z; for (const q of [...L].sort((p, r) => r.ad.length - p.ad.length)) for (const ad of [q.ad, q.kisa]) if (y.includes(ad)) y = y.split(ad).join(q === o ? '{0}' : '{A}'); return y.replace(/['’]\p{L}+/gu, "'x").replace(/\{0\}/g, 'X').replace(/\{A\}/g, 'Y').replace(/\d+/g, '#'); };
+  while (!m.bitti && k++ < 5000) { const h = m.ilerle(); if (!h || !h.adim) { son = null; continue; } let ilk = true;
+    h.adim.forEach((q, i) => { const z = q.metin; if (/undefined|null|NaN|\{\d\}/.test(z || '')) s.bos++; if (!z) return; s.satir++; const o = bas(z); if (o) s.ad++; if (z.length > 78) UZ.push(z);
+      if (o && son && son.o === o) { if (ilk) { s.once++; ek(ON, `${kal(son.z, o)}  >>  ${kal(z, o)}`); } else { s.ayni++; ust++; if (ust > 1) s.uc++; ek(KL, `${q.tip}: ${kal(son.z, o)}  >>  ${kal(z, o)}`); ek(IK, `${q.tip}: ${kal(z, o)}`); } } else ust = 0; son = { o, z }; ilk = false; });
+    if (h.onem < 2) { const i = h.adim.findLastIndex(q => q.vurus), r = h.adim[i + 1]; if (i >= 0 && r) { s.tekN++; const o = h.adim[i].o; if (bas(r.metin || '') === o) { s.tek++; ek(TK, `X vurdu. ${kal(r.metin, o)}`); } } } } }
+const yaz = (H, n) => Object.entries(H).sort((a, b) => b[1] - a[1]).slice(0, process.env.HEPSI ? 999 : n).forEach(([k, v]) => console.log(`${(v / N).toFixed(3).padStart(8)}  ${k}`));
+console.log(`${N} maç | yazılı satır maç başına ${(s.satir / N).toFixed(1)}, adla başlayan ${(s.ad / N).toFixed(1)}`);
+console.log(`aynı hücumda art arda aynı adla başlayan satır: maç başına ${(s.ayni / N).toFixed(2)} (üç ve fazlası üst üste ${(s.uc / N).toFixed(2)}) | bir önceki hücumun son satırıyla ${(s.once / N).toFixed(2)}`); yaz(KL, 25); console.log('  ikinci satıra göre'); yaz(IK, 60); console.log('  bir önceki hücumun son satırıyla'); yaz(ON, 25);
+console.log(`izlenmeyen şutun satırında ad iki kez: maç başına ${(s.tek / N).toFixed(2)} (${(s.tekN / N).toFixed(1)} satırda)`); yaz(TK, 15);
+if (s.bos) console.log(`BOZUK SATIR (undefined, null, NaN): ${s.bos}`); if (UZ.length) console.log(`78 harften uzun satır: ${UZ.length}, örnek: ${UZ.sort((a, b) => b.length - a.length).slice(0, 3).join(' | ')}`);

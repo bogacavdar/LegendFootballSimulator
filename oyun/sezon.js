@@ -87,15 +87,22 @@ function hazir(t, c) {
   const don = f => { const s = t.L.map((_, i) => i).filter(i => !t.d[i].st && (t.d[i].sk || cezaK(c, t.d[i]).cz) && f(i)).sort((a, b) => (cezaK(c, t.d[a]).cz * 20 + t.d[a].sk) - (cezaK(c, t.d[b]).cz * 20 + t.d[b].sk))[0]; if (s == null) return false; const d = t.d[s]; if (d.sk) d.k = Math.min(d.k, 60); d.sk = cezaK(c, d).cz = 0; return true; };
   if (!u().some(kl)) don(kl); while (u().length < Math.min(13, t.d.filter(d => !d.st).length) && don(() => true)); return u();
 }
+/* Sakatın ve cezalının boşalttığı yerlere yedek. Önce o yerin adamı (komşu mevkinin adamı ancak 12 güç daha iyiyse onun önüne geçer): kendi mevkisi, orta alanda uyumu .95 ve üstü olan komşu mevki de (ofansif orta sahanın orta sahada oynaması gibi). Yoksa en uygunu; yabancı (.90 altı) ancak başka kimse kalmayınca girer.
+   Birden çok eksik varsa hepsi birlikte dağıtılır: D[küme] o yerleri dolduran en iyi dağılımdır. Menajerin yerleştirdiği sağlam oyuncular yerinde kalır */
+function eksikDoldur(L, ilk, diz) {
+  const S = M.DIZ[diz], E = ilk.map((i, k) => i < 0 ? k : -1).filter(k => k >= 0), n = 1 << E.length; if (n < 2) return ilk; let D = Array(n); D[0] = [0, null];
+  L.forEach((o, j) => { if (ilk.includes(j)) return; const V = E.map(k => { const u = M.uyum(S[k].m, o); return 1e6 + (u >= .95 ? 12 : u < .9 ? -1e3 : 0) + o.ov * M.yerUy(S[k], o); }), Z = D.slice(); for (let q = 0; q < n; q++) if (D[q]) for (let b = 0; b < V.length; b++) if (!(q >> b & 1)) { const h = q | 1 << b, v = D[q][0] + V[b]; if (!Z[h] || v > Z[h][0]) Z[h] = [v, [E[b], j, D[q][1]]]; } D = Z; });
+  const r = ilk.slice(); for (let z = D.filter(Boolean).sort((a, b) => b[0] - a[0])[0][1]; z; z = z[2]) r[z[0]] = z[1]; return r;
+}
 function kadro(c, ti, ev) {
   const t = c.takimlar[ti], id = hazir(t, c), oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && (c.tip === 'lig' || c.kar && !c.tur[c.i].notr) ? 2 + (t.sey || 0) : 0), 15, 92) }; });
   let diz = t.diz, ilk; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
   if (t.insan == null) { const o = M.otoDiz(yor); diz = o.diz; ilk = o.ilk; }
-  else { ilk = t.ilk.map(i => id.indexOf(i)); const S = M.DIZ[diz]; ilk.forEach((i, k) => { if (i >= 0) return; let e = -1, v = -1; yor.forEach((o, j) => { if (ilk.includes(j)) return; const p = o.ov * M.uyum(S[k].m, o); if (p > v) { v = p; e = j; } }); ilk[k] = e; }); }
+  else ilk = eksikDoldur(yor, t.ilk.map(i => id.indexOf(i)), diz);
   return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz };
 }
 /* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil) */
-function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K[a]; }
+function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => i < 0 ? -1 : K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K[a]; }
 
 /* ---------- maç sonucu ---------- */
 function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fikstür satırı

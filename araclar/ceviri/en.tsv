@@ -338,7 +338,6 @@ Basına "buradayım" demiştin, gidersen itibarın düşer.	You told the press "
 {0} takımına söz verdin, gitmezsen itibarın düşer.	You promised {0}, so your reputation will drop if you don't go.
 {0}, gücü {1}{2}	{0}, rating {1}{2}
 , söz verdin	, you promised
-{0} takımına geçiyorsun. Onaylamak için yeniden dokun	You are moving to {0}. Tap again to confirm
 Yeni kulübüne gidiyorsun	Travelling to your new club
 Hayal kadrosu	Dream team
 Futbolcular yükleniyor.	Loading players.
@@ -581,12 +580,13 @@ Her galibiyet {0}	{0} per win
 Son maça kızgın.	Angry about the last match.
 Son maçla coştu.	Thrilled by the last match.
 Gözlemcinden yeni rapor var, Transfer sekmesinde.	There is a new scout report in the Transfers tab.
-{0} transfer dönemi açık. {1}{2}	The {0} transfer window is open. {1}{2}
+Yaz transfer dönemi açık. {0}{1}	The summer transfer window is open. {0}{1}
+Ara transfer dönemi açık. {0}{1}	The winter transfer window is open. {0}{1}
 Yaz	Summer
 Ara	Winter
 {0} hafta sonra kapanır.	Closes in {0} weeks.
 Sıradaki maçı oynayınca kapanır.	Closes when you play the next match.
-Oyuncuların için {0} teklif var.	There are {0} offers for your players.
+Oyuncuların için {0} teklif var.	Offers for your players: {0}.
 Kupa senin!	The cup is yours!
 Şampiyon {0}. Sen: {1}.	Winners: {0}. You: {1}.
 Sırada: {0}, {1}. lig haftasından önce.{2}	Next: {0}, before league week {1}.{2}
@@ -2703,3 +2703,177 @@ Bir şey ters gitti	Something went wrong
 Kaydın duruyor. Sayfayı yenileyip yeniden dene. Yine olursa bu yazıyı kopyalayıp oyunu sana gönderene ilet.	Your save is safe. Reload the page and try again. If it happens again, copy this text and pass it to whoever sent you the game.
 Sayfayı yenile	Reload the page
 Yazıyı kopyala	Copy the text
+Gol yok	No goals
+Kupayı yardımcım yönetsin, 5 hafta ilerle	Let my assistant handle the cup, advance 5 weeks
+Milli maçı yardımcım yönetsin, 5 hafta ilerle	Let my assistant run the national match, advance 5 weeks
+Oyuncuların için {0} teklif var	Offers for your players: {0}
+Bütçe	Budget
+Kadro gücü	Squad strength
+Geçen sezon gerçekte	Last season in reality
+{0}. sıra, {1}	Position {0}, {1}
+Yönetimin beklentisi	Board expects
+İmzala	Sign
+Geçen sezonun keyfi sürüyor, yeni sezonu iple çekiyorlar.	They are still enjoying last season and can't wait for the new one.
+Geçen sezonu unutmadılar, yeni sezona huzursuz giriyorlar.	They haven't forgotten last season and start the new one restless.
+Teklifin çok düşük kaldı, bedeli {0} yaptılar. {1} hakkın kaldı.	Your bid was far too low, so they raised the fee to {0}. Attempts left: {1}.
+{0} Milli Takımı artık senin	The {0} national team is yours now
+{0} seni bekliyor. Kadroyu Milli takım sekmesinden sen seçersin.	{0} is waiting. You pick the squad in the National team tab.
+Kadroyu seç	Pick the squad
+Sonra	Later
+Sol bek	Left-back
+Sağ bek	Right-back
+Sol kanat	Left winger
+Sağ kanat	Right winger
+{0} kaleye geçsin	Move {0} to goal
+Kaleye {0} geçsin	Move {0} to goal
+Kaleye {0} girsin	Bring in {0} in goal
+{0} stopere geçsin	Move {0} to centre-back
+Stopere {0} geçsin	Move {0} to centre-back
+Stopere {0} girsin	Bring in {0} at centre-back
+{0} sol beke geçsin	Move {0} to left-back
+Sol beke {0} geçsin	Move {0} to left-back
+Sol beke {0} girsin	Bring in {0} at left-back
+{0} sağ beke geçsin	Move {0} to right-back
+Sağ beke {0} geçsin	Move {0} to right-back
+Sağ beke {0} girsin	Bring in {0} at right-back
+{0} ön liberoya geçsin	Move {0} to defensive midfield
+Ön liberoya {0} geçsin	Move {0} to defensive midfield
+Ön liberoya {0} girsin	Bring in {0} in defensive midfield
+{0} orta sahaya geçsin	Move {0} to central midfield
+Orta sahaya {0} geçsin	Move {0} to central midfield
+Orta sahaya {0} girsin	Bring in {0} in central midfield
+{0} forvet arkasına geçsin	Move {0} behind the striker
+Forvet arkasına {0} geçsin	Move {0} behind the striker
+Forvet arkasına {0} girsin	Bring in {0} behind the striker
+{0} sol kanada geçsin	Move {0} to the left wing
+Sol kanada {0} geçsin	Move {0} to the left wing
+Sol kanada {0} girsin	Bring in {0} on the left wing
+{0} sağ kanada geçsin	Move {0} to the right wing
+Sağ kanada {0} geçsin	Move {0} to the right wing
+Sağ kanada {0} girsin	Bring in {0} on the right wing
+{0} forvete geçsin	Move {0} up front
+Forvete {0} geçsin	Move {0} up front
+Forvete {0} girsin	Bring in {0} up front
+{0} yanlış yerde	{0} is out of position
+{0} oyuncu yanlış yerde	{0} players out of position
+{0} başka yerde daha iyi	{0} is better elsewhere
+{0} oynamalı	{0} should play
+Daha iyi bir yerleşim var	There is a better line-up
+Kadroda boş yer var	There is an empty position
+{0} yerinde değil: asıl gücü {1}, orada {2}.	{0} is out of position: rated {1}, but only {2} there.
+{0} yerinde değil ama bu dizilişte elimizde daha iyisi yok.	{0} is out of position, but we have nobody better for this formation.
+{0} yeni yerinde daha iyi: şimdi {1}, orada {2}.	{0} is better in the new position: {1} now, {2} there.
+{0} yorgun, kondisyonu {1}.	{0} is tired, fitness {1}.
+Yedekteki {0} ({1}) takımı güçlendirir.	{0} ({1}) on the bench would make the team stronger.
+Böyle dizilirsek daha güçlüyüz.	We are stronger lined up like this.
+{0} yedek kalsın.	{0} drops to the bench.
+{0} oyuncunun yeri değişecek, takım gücü {1} yerine {2} olacak.	{0} players change position, and the team rating goes from {1} to {2}.
+Böyle diz	Line up like this
+Sarı kartlı	On a yellow card
+{0} dizilişine geçtin	You switched to a {0}
+Temiz oynamaya geçtin	You asked for clean tackling
+Müdahalede normale döndün	You went back to normal tackling
+Sert oynamaya geçtin	You asked for hard tackling
+{0} yakın markaja alındı	{0} was put under close marking
+Yakın markajı bıraktın	You dropped the close marking
+{0} yerine {1} girdi	{1} came on for {0}
+{0} girdi	{0} came on
+Devre arasında	At half-time
+Uzatmadan önce	Before extra time
+Uzatmanın arasında	Between the halves of extra time
+{0} dakika, not {1}.	{0} minutes, rating {1}.
+Kısa sürdü, etkisi görülmedi.	It was too short to show an effect.
+Hiç orta deneyemedik.	We did not manage a single cross.
+Hiç ara pası deneyemedik.	We did not manage a single through ball.
+{0} dizildik	We lined up in a {0}
+çok geride bekledik	sat very deep
+geride bekledik	sat back
+dengeli oynadık	played balanced
+hücuma çıktık	attacked
+her şeyimizle hücum ettik	threw everything forward
+Şutlar {0}-{1}, goller {2}-{3}.	Shots {0}-{1}, goals {2}-{3}.
+{0}. dakikadan beri {1}: {2} atak, {3}.{4}	Since minute {0}, {1}: {2} attacks, {3}.{4}
+{0}. dakikadan beri orta: {1}.	Crosses since minute {0}: {1}.
+{0}. dakikadan beri savunmanın arkasına {1} pas denendi{2}.	Since minute {0}, {1} passes tried behind the defence{2}.
+orta açtık	crossed a lot
+ara pası denedik	tried through balls
+Yanından adam ayırmayalım, ötekilere biraz boşluk kalır	Let's stay tight on him, the others get a little room
+Markaj: {0}, tutan {1}. Önde ona {2} pas atıldı, {3}. {4}.	Marking: {0}, marked by {1}. Passes played to him up front: {2}, {3}. {4}.
+Markaj: {0}, tutan {1}. Önde ona hiç pas atılmadı. {2}.	Marking: {0}, marked by {1}. No passes were played to him up front. {2}.
+Markaj: {0}. Önde ona {1} pas atıldı, {2}. {3}.	Marking: {0}. Passes played to him up front: {1}, {2}. {3}.
+Önde ona hiç pas atılmadı.	No passes were played to him up front.
+Yine de {0} şut çekti	He still had {0} shots
+Vuruşu dışarıda.	His shot is wide.
+Hatalı pas.	He gives it away.
+Pası ayarlayamadı.	He misjudges the pass.
+Pası kötü, top {0}.	Poor pass, the ball goes to {0}.
+Yine {0} pası kesti.	{0} cuts out the pass again.
+Yine {0} araya girdi, top taçta.	{0} steps in again, throw-in.
+Yine {0} taca attı.	{0} puts it out for a throw-in again.
+Kaleciyle karşı karşıya...	One on one with the keeper...
+Uzaktan deniyor!	He tries from distance!
+Çok uzaktan vurdu!	He shoots from way out!
+Şutunu çekti!	He lets fly!
+Vuruyor!	He shoots!
+Kıl payı kaçırdı!	He misses by a whisker!
+İnanılmaz bir gol kaçırdı!	He misses an incredible chance!
+Ortaladı...	He crosses...
+Orta, {0} bekliyor...	The cross comes in, {0} is waiting...
+Çalımı attı, ilerliyor.	He beats his man and moves on.
+Adamını geçti.	He gets past his man.
+{0} geçti!	He goes past {0}!
+Hızıyla {0} geride bıraktı!	He leaves {0} behind with his pace!
+Kanattan kaçtı!	He is away down the wing!
+Topu sürüyor.	He carries the ball.
+Boşluğu gördü, ilerliyor.	He sees the space and drives forward.
+Kaleye gidiyor!	He is through on goal!
+Pas vermedi, top dışarıda! {0} bomboştu.	He didn't pass and it's wide! {0} was all alone.
+Önünü {0} kapattı.	{0} closes him down.
+Frikik baraja çarptı.	The free kick hits the wall.
+Harika bir ara pası! {0} savunmanın arkasında!	A lovely through ball! {0} is behind the defence!
+Geriye çıkardı, {0}!	He cuts it back for {0}!
+Yerden çevirdi, {0} geliyor!	He squares it low, {0} arrives!
+Kalecinin üstünden aşırtıyor...	He chips the keeper...
+Topu ağlara gönderdi!	He puts the ball in the net!
+Topu ağlara yolladı ama bayrak havada!	He puts it in the net, but the flag is up!
+Vurmadı, daha müsait {0} gördü!	He doesn't shoot, he sees {0} in a better place!
+Bencil davranmadı, top {0}!	He is unselfish, the ball goes to {0}!
+Vurmak yerine pas verdi, {0} araya girdi.	He passes instead of shooting, {0} cuts it out.
+Üst direği dövdü!	He hits the crossbar!
+Kaleciyi çalımladı, kale boş!	He beats the keeper, the net is empty!
+KALECİYİ DE GEÇTİ!	HE GOES ROUND THE KEEPER!
+Ortası {0} döndü.	His cross comes back off {0}.
+Ofsaytta.	He is offside.
+Ceza sahasında düştü, hakem devam dedi! Tekrarda temas görünüyor.	He goes down in the box, the referee waves play on! Replays show contact.
+Ceza sahasında düştü, hakem devam dedi.	He goes down in the box, the referee waves play on.
+Uzun topunu {0} karşıladı.	{0} deals with his long ball.
+Uzun top, {0} indirdi.	Long ball, {0} brings it down.
+Savunmanın arkasına uzun top! {0} kaçtı!	Long ball over the top! {0} is away!
+Kalecinin önde olduğunu gördü, ORTA SAHADAN vuruyor!	He sees the keeper off his line and shoots FROM HALFWAY!
+Gelişine vurdu, vole!	He hits it first time, volley!
+Yarım vole!	On the half-volley!
+Röveşata deniyor!	He tries an overhead kick!
+Sırtını döndü, RÖVEŞATA!	Back to goal, OVERHEAD KICK!
+Pası kesti.	He cuts out the pass.
+Pası kornere çeldi.	He turns the pass behind for a corner.
+Ortayı kesti, korner.	He blocks the cross, corner.
+Ortayı taca çeldi.	He blocks the cross, throw-in.
+Ortaya izin vermedi.	He does not allow the cross.
+Ortanın önüne geçti, topu aldı.	He steps in front of the cross and takes the ball.
+Araya girdi, top taçta.	He steps in, throw-in.
+Taca attı.	He puts it out for a throw-in.
+Uzaklaştırdı.	He clears.
+Çıktı, ortayı aldı.	He comes out and claims the cross.
+Kornere çeldi.	He turns it behind for a corner.
+İnanılmaz çıkardı!	An incredible save!
+Topa sahip oldu.	He holds the ball.
+Kurtardı.	He saves.
+Araya girdi.	He blocks it.
+Yardımcın yanlış mevkide oynayan oyuncuyu görüyor, en iyi yerleşimi nedeniyle birlikte öneriyor ve tek dokunuşla kuruyor	Your assistant spots players out of position, suggests the best line-up with the reason and sets it with one tap
+Sol ve sağ taraf geldi: 10.709 bek ve kanat oyuncusu kendi tarafında oynuyor. Kartında Sol bek, listede BEK sol gibi yazıyor	Left and right have arrived: 10,709 full-backs and wingers now play on their own side, and their card says so
+Maç notları yeniden kuruldu: gol, asist ve zor kurtarış öne çıkıyor, çok pas yapmak tek başına not getirmiyor	Match ratings were rebuilt: goals, assists and hard saves stand out, and passing a lot earns nothing on its own
+Sakat ya da cezalı oyuncunun yerine önce o mevkinin oyuncusu giriyor	An injured or banned player is replaced first by someone who plays that position
+Cevap bekleyen konuşma maç kartının üstünde. 5 hafta ilerle düğmesi kupa haftasında da ekranda kalıyor, aynı konu için ilerlemeyi bir kez kesiyor	A question waiting for your answer sits above the match card. Advance 5 weeks stays on screen in cup weeks too and stops only once for the same matter
+İş teklifini imzalamadan önce ligi, kadroyu, bütçeyi ve beklentiyi görüyorsun. Kovulan hocaya bir kademe aşağıdaki kulüplerden teklif geliyor	Before you sign a job offer you see the league, the squad, the budget and the expectations. A sacked manager gets offers from clubs one level down
+Taraftar geçen sezonu hatırlıyor: şampiyonluktan sonra coşkulu, kötü sezondan sonra huzursuz başlıyor	Fans remember last season: they start excited after a title and restless after a bad year
+Değişiklik yaparken çıkan ve giren oyuncunun gücü, kondisyonu ve kartı yan yana. Hazırlıktan geri dönünce yaptıkların kaybolmuyor. Sonuca git her yerde maçın sonuna götürüyor	When you make a change you see both players' rating, condition and cards side by side. Going back from match preparation keeps your changes. Skip to the result now always goes to the final whistle

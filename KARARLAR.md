@@ -301,3 +301,11 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.38.1, eski kayıt bir kez onarılır, süren sezonun takımları değiştirilmez.
 - 0.38.1, kimse ofsaytta beklemez, topu ayağında bekletmez, dokunmadan topu geçip gitmez. Geçilen savunmacı bir sonraki pas bitene kadar geride kalır.
 - 0.38.1, 2019'dan önceki maçlarda kale vuruşu ceza sahasının dışına çıkmak zorundadır (o günün kuralı).
+- 0.38.2, oyuncu dosyaları değişince `oyun.js` içindeki `VERI` artar; yoksa eski cihazlar sakladığı dosyayı kullanır.
+- 0.39.0, bek ve kanadın tarafı vardır (`oyun/taraf.js`). Ters tarafta bek .95, kanat .98 uyumla oynar (`M.yerUy`). Tarafı bilinmeyene ceza verilmez, tahmin yazılmaz. Kural bilgisayarın takımlarına da aynıdır.
+- 0.39.0, maç notu beklentiye göredir (`NOT`): pas ve top kesme, sıradan oyuncunun aynı yerdeki başarısıyla karşılaştırılır. Topa çok dokunmak not getirmez. Not ayarı değişince `araclar/not_dene.js` ile mevki ortalamalarına bakılır.
+- 0.39.0, yardımcı yerleşimi eldeki en iyi dağılımla karşılaştırır; kazanç belirgin değilse susar.
+- 0.39.0, ilerlemeyi durduran kart maç kartının üstündedir. Aynı konu için bir kez durulur.
+- 0.39.0, kovulan hocaya bir kademe aşağıdan teklif gelir (`kademe`, `isTeklif`), en az iki, en çok dört. İmzadan önce kulübün özeti açılır.
+- 0.39.0, taraftarın havası biten sezondan yenisine taşınır (`tarHavasi`), haftalar geçtikçe ligdeki yere göre değişir.
+- 0.39.0, sözleşme 32 yaşında en çok iki, 34 yaşında bir yıldır (`enCokYil`).

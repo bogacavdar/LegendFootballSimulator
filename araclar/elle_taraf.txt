@@ -1,0 +1,9 @@
+# Kaynak yazılarda tarafı geçmeyen, tarafı kesin bilinen oyuncular. kimlik taraf(L/R/LR) ad
+465956 R Phil Neal
+446163 L Filip Daems
+606105 L Antonio de la Cruz
+1996640 R Juan Sol
+313474 L Hasan Şaş
+358414 R Carles Rexach
+104414736 L Nico Williams
+44858 L Bernd Hölzenbein

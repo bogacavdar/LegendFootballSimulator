@@ -28,6 +28,9 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 | Eski kayıt açılıyor mu | `KAYIT=<kayıt.json> node araclar/kariyer_dene.js TR 1977 Eskişehirspor 3 pasif` |
 | Gol dağılımı ve gol krallığı | `node araclar/gol_dene.js TR-1999 EN-2017` (maç başına 2,5-2,9 gol, kral çoğunlukla 25-40) |
 | Maç dengesi | `node araclar/denge.js Galatasaray 6` |
+| Maç notları mevkiye göre dengeli mi | `node araclar/not_dene.js` (her mevkinin ortalaması 6,6-6,9, güçle bağıntı artı) |
+| Bek ve kanat tarafı | `node araclar/taraf_dene.js` (ters tarafta kalan %10'un altında) |
+| Anlatımda ad tekrarı | `node araclar/anlatim_dene.js 200` |
 
 `aktif` alım satım yapan, `pasif` hiç dokunmayan menajerdir. Kulüp o yıl ligde yoksa betik hata verir, bu oyun hatası değildir.
 

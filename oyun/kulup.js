@@ -70,7 +70,7 @@ function dunyadan(ad, c) {
 function durum(ad, i) {
   const kar = !!(SON && SON.kar), Y = !SON ? [] : kar ? [KR.c, ...KUPALAR.tumu(KR)] : [SON]; let c = null, n = -1, t = null;
   for (const q of Y) { const T = q.takimlar; n = i != null && T[i] && T[i].ad === ad ? +i : T.findIndex(x => x.ad === ad); if (n >= 0) { c = q; t = T[n]; break; } }
-  if (!t || t.oz) { const q = dunyadan(ad, c); if (q && t) q.L.forEach((o, j) => { const k = t.L.findIndex(x => o[10] ? x[10] === o[10] : x[0] === o[0]); if (k >= 0) q.d[j].kx = t.d[k].kx; q.eks = 1; }); t = q || t; } if (!t) return null;
+  if (!t || t.oz) { const q = dunyadan(ad, c); if (q && t) q.L.forEach((o, j) => { const k = t.L.findIndex(x => o[10] > 0 ? x[10] === o[10] : x[0] === o[0]); if (k >= 0) q.d[j].kx = t.d[k].kx; q.eks = 1; }); t = q || t; } if (!t) return null;
   const milli = !!c && (kar ? c.kod === 'mt' : c.lg === 'X'), y = kar ? KR.y + (milli ? 1 : 0) : c.yl || 0, l = milli ? '' : kar ? c === KR.c ? KR.l : ligi(ad, KR.y) : y ? c.lg : '', ben = new Set();
   if (kar && milli) { if (KR.mt && KR.mt.u === ad) for (let k = KR.mt.bas + 1; k <= y; k++) ben.add(k); for (const m of KR.mil || []) if (m.u === ad) ben.add(m.y); } else if (kar) { for (const g of KR.gecmis) if (g.klp === ad) ben.add(g.y); if (KR.klp === ad) ben.add(KR.y); } else if (y && t.insan != null) ben.add(y);
   return { ad, c, i: n, t, kar, milli, y, l, ben, hoca: t.insan != null && c.takimlar.filter(x => x.insan != null).length > 1 ? t.insan : 'Sen' };
@@ -181,7 +181,8 @@ function kulupAc(ad, i) {
   };
   /* Üstte başka pencere açıkken Escape onundur */
   const tus = v => { if (v.key === 'Escape' && ustte()) { v.stopPropagation(); kapat(); } }, goz = new MutationObserver(() => { const u = ustte(); if (u && altta) ciz(); altta = !u; });
-  function kapat() { goz.disconnect(); d.remove(); removeEventListener('keydown', tus, true); if (once && once.isConnected && once !== document.body) once.focus({ preventScroll: true }); }
+  /* Odak dokunulan satıra döner. Arada ekran yeniden çizildiyse takımın yeni satırına */
+  function kapat() { goz.disconnect(); d.remove(); removeEventListener('keydown', tus, true); const q = once && once.isConnected ? once : [...document.querySelectorAll('[data-klb]')].find(x => x.dataset.klb === ad); if (q && q !== document.body) q.focus({ preventScroll: true }); }
   document.body.append(d); ciz(); $('.kpt', ic).focus({ preventScroll: true }); addEventListener('keydown', tus, true); d.onclick = v => { if (v.target === d) kapat(); }; goz.observe(document.body, { childList: true });
   const yeni = () => d.isConnected && ciz(); if (V === undefined) getir(s0).then(v => { V = v; yeni(); });
   /* Elenmiş takımın kadrosu için gereken dosya, yeniden açılan oyunda yüklü olmayabilir */

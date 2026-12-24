@@ -4664,3 +4664,10 @@ Uzatma için bir, tur için iki gol gerekiyor.	You need one goal for extra time 
 {0} bonservissiz geldi, {1}.	{0} joined as a free agent, {1}.
 Günün maçı {0}: {1} ile {2} {3} karşısında {4}. Sıra sende.	Match of the day {0}: {4} with {1} against {2} {3}. Your turn.
 Günün maçı {0}: {1} ile {2} {3} karşısında {4}, penaltılar {5}. Sıra sende.	Match of the day {0}: {4} with {1} against {2} {3}, penalties {5}. Your turn.
+“5 hafta ilerle” sakat ve cezalılardan sonra oyuncuyu yabancı yerde bırakmıyor	"Play 5 weeks" no longer leaves a player out of position after injuries and suspensions
+Tarihî rövanşlarda not skora göre değişiyor: tur için kaç gol gerektiğini gösteriyor	In historic second legs the note follows the score and shows how many goals you need
+Yönetim hedefi koyarken geçen sezonun sırasını da sayıyor. Seninle kupa kazanan oyuncu bunu hatırlıyor	The board's target now takes last season's finish into account. Players who won a cup with you remember it
+Lig puan eşitliğinde ikili averaj ve sarı kart sınırı ülkeye ve yıla göre	Head-to-head records and yellow card limits now follow the country and the year
+Kornerden gelen şutlar ayrı yazılıyor, yönlerin toplamı maçın şutunu tutuyor	Shots from corners are listed separately, so the totals by side match the match total
+Telefonda yan yana adlar birleşmiyor, İngilizcede yarım kalan cümleler düzeldi	Names side by side no longer run together on phones, and half-translated English sentences are fixed
+ikili averajla	on head-to-head

@@ -320,6 +320,8 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.40.0, ara transfer dönemi dört haftadır. Kazanılan UEFA Kupası 2015'ten beri Şampiyonlar Ligi bileti verir.
 - 0.40.0 (Boğaç, 24.12): dışarı çıkan top çizgiyi geçtikten sonra en az bir saniye görünür. Ofsayt ve VAR kararı normal hızda en az dört saniye kalır, dokununca geçilir.
 - 0.40.0, büyük güç farkının etkisi lig toplamlarına göre ayarlıdır (şampiyonun puanı ve averajı). Farkla ilgili bir katsayıyı değiştiren önce `kariyer_lig_dene.js` ile altı ligi ölçer.
+- 0.40.2, yönetim yeni hocaya ilk sezonunda sabırlıdır (`sabir`, `ilkYil`): kaçan hedefin bedeli %40 azalır. Düşme hattında bu yetmez. Ölçü: Konyaspor 2003-04, 12 sezon, iyi yönetimde kariyerlerin %40 kadarı kovulmayla biter.
+- 0.40.2, yönetim, taraftar ve basın bir maçtan ne bekleyeceğini motorun kendi oranlarından bilir (`KARIYER.macBek`). Yarıda bırakılan sezonun kalan maçları da aynı orandan çekilir (`BEKG`). Motorun dengesine dokunan her değişiklikten sonra `araclar/oran_dene.js` "uygun" yazmalı.
 - 0.40.0, takımın dizilişi oyuncuları kadar dönemine de bağlıdır (`yilPay`). Eşit güçte hiçbir diziliş ötekilerden üstün olmamalı: `dizilis_dene.js esit`, en çok 0,1 puan.
 - 0.40.0, gerçek şampiyon yalnızca `SEZON.sampiyonu(l, y)` ile alınır. Play-off'lu ve unvanı geri alınan sezonlar `SAMPX` içindedir.
 - 0.40.0, duran top antrenmanı kimin kullandığını ve vuruşun kalitesini değiştirir, takımın gol toplamına hazır artı eklemez.

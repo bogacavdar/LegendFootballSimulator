@@ -25,6 +25,7 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 | Lig tabloları gerçeğe benziyor mu | `node araclar/lig_dene.js ES-2011 45` |
 | Şampiyonlar Ligi'nde kim nereye kadar gidiyor | `node araclar/sl_dene.js 60` |
 | Küçük kulüple uzun kariyer | `node araclar/tirman_dene.js TR 2003 Konyaspor 20 usta 280` ve `pasif` |
+| Kariyerin beklentileri motoru tutuyor mu | `node araclar/oran_dene.js 60` (sonda "uygun" yazmalı; motorun dengesi değişince ilk bu çalışır) |
 | Eski kayıt açılıyor mu | `KAYIT=<kayıt.json> node araclar/kariyer_dene.js TR 1977 Eskişehirspor 3 pasif` |
 | Gol dağılımı ve gol krallığı | `node araclar/gol_dene.js TR-1999 EN-2017` (maç başına 2,5-2,9 gol, kral çoğunlukla 25-40) |
 | Maç dengesi | `node araclar/denge.js Galatasaray 6` |

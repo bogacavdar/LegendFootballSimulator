@@ -25,7 +25,7 @@ const kis = KY.kis;
 /* Son lig maçından sonraki durum */
 function durum(K) {
   const c = K.c, h = c.i - 1, m = h >= 0 && c.tur[h].m.filter(x => x[0] === 0 || x[1] === 0).pop(), T = S.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), s = T.findIndex(x => x.i === 0), x = { K, n: c.takimlar.length, s: s + 1, seri: T[s].f.join(''), or: c.i / c.tur.length, f: 0, bek: 0, r: '' };
-  if (m && m[2]) { const ev = m[0] === 0, r = c.takimlar[ev ? m[1] : m[0]]; x.f = (m[2][0] - m[2][1]) * (ev ? 1 : -1); x.r = r.ad; x.bek = kis((c.takimlar[0].guc - r.guc) * .035 + (ev ? .12 : -.12), -.9, .9); }
+  if (m && m[2]) { const ev = m[0] === 0, r = c.takimlar[ev ? m[1] : m[0]]; x.f = (m[2][0] - m[2][1]) * (ev ? 1 : -1); x.r = r.ad; x.bek = KY.macBek(c.takimlar[0].guc - r.guc, ev); }
   const t = c.takimlar[0], b = t.L.map((o, i) => ({ id: o[10], g: t.d[i].st ? 0 : t.d[i].g })).sort((p, q) => q.g - p.g)[0]; const og = K.bgol; x.gol = b && b.g >= 7 && !(og && og.id === b.id && og.g >= b.g) ? K.P.find(p => p.id === b.id) : null; K.bgol = b ? { id: b.id, g: b.g } : null; return x;   // gol atmadığı hafta golcülüğü sorulmaz
 }
 /* Her haftadan sonra: önceki iddia sınanır, zamanı geldiyse yeni soru seçilir */

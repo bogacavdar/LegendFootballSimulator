@@ -166,7 +166,7 @@ def kadro(t,y,alt=0):
     for a in A:
         if a[0]>0 and (a[3],y) not in ALIN and (len(L)<(18 if a[0]<=5 else 15) or 'KL' in a[2][1] and kl()<2): L.append(a); ALIN.add((a[3],y))
     return L
-VAR=set()   # (oyuncu,yil): o sezon bir lig takiminin kadrosunda. Alt lig ayni oyuncuyu bir daha almaz
+VAR=set()   # (oyuncu,yil): o sezon bir lig takiminin kadrosunda. Alt ligler ve ikinci takimlar ayni oyuncuyu bir daha almaz
 ALIN=set()   # bosluk dolduran oyuncu ayni sezonda ikinci bir kulube yazilmaz
 f_=V/'lig_adlari.json'; ADL=json.loads(f_.read_text('utf-8')) if f_.exists() else {}   # oyundaki lig takimi adi -> kimlik: ayni ad iki ayri kulube verilmez, eski kayitlardaki ad degismez
 def lig_ad(q):
@@ -178,11 +178,16 @@ def lig_ad(q):
 BUY=('TR','EN','ES','IT','DE','FR')
 # ---- once gercek kadrolar, sonra eksik yerlere tamamlama oyunculari
 HAM={}
-for l,ys in sorted(LG.items(),key=lambda x:x[0] in ALT):
-    for y,tk in ys.items():
-        if int(y)>=ILK:
-            X=HAM[l,int(y)]=[]
-            for i,(q,ad) in enumerate(tk): L=kadro(q,int(y),l in ALT) if q in P else []; X.append((i,q,ad,L)); VAR.update((a[3],int(y)) for a in L)
+# Ikinci takimlar (Bayern II) en son kurulur: o yil baska bir kadroda olan oyuncu asil kulubunde kalir, ikinci takimda bir daha gorunmez
+for ikinci in (0,1):
+    for l,ys in sorted(LG.items(),key=lambda x:x[0] in ALT):
+        for y,tk in ys.items():
+            if int(y)<ILK: continue
+            X=HAM.setdefault((l,int(y)),[])
+            for i,(q,ad) in enumerate(tk):
+                if (q in YED and l not in ALT)!=bool(ikinci): continue
+                L=kadro(q,int(y),l in ALT or ikinci) if q in P else []; X.append((i,q,ad,L)); VAR.update((a[3],int(y)) for a in L)
+            X.sort(key=lambda a:a[0])
 def ort11(v): v=sorted(v,reverse=True)[:11]; return sum(v)/len(v)
 gercek=lambda L: len(L)>=14 and any('KL' in a[2][1] for a in L)
 NOKTA=collections.defaultdict(list)   # lig -> [(yil, siradaki yeri 0-1, ilk 11 gucu)]
@@ -253,7 +258,7 @@ for l,ys in LG.items():
             L=L+tamamla(l,y,q,i,len(tk),L,(q,'alt') if l in ALT else q); dolu=set(); K_=[]
             for u,v,r,p,_ in sorted(L,key=lambda a:-(a[1][1]+a[4]/10)):
                 no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(2,99) if n not in dolu); dolu.add(no)
-                K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'' if u<2 else str(v[0]),r[2],pid(p),int(ILKK.get(p)==q),*(GG.get((p,q,y)) or ())]); KUL.add(p); rap['oyuncu']+=1; rap['yakin']+=u>1
+                K_.append([r[0],no,r[1],y+1-r[2],v[1],v[2:],'' if u<2 else str(v[0]),r[2],pid(p),int(ILKK.get(p)==q),*(GG.get((p,q,y)) or ())]); KUL.add(p); rap['oyuncu']+=1; rap['yakin']+=u>1
             n=lig_ad(q); D[n]=K_; G[n]=[round(ort11([k[4] for k in K_])),i+1]
         rap['takim']+=len(tk); rap['var']+=len(D); dz[l][y]={'n':len(tk),'t':G}
         (S/f'{l}-{y}.js').write_text(f'LIGYIL("{l}-{y}",'+json.dumps(D,ensure_ascii=False,separators=(',',':'))+')','utf-8')

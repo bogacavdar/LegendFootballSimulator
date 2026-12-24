@@ -57,6 +57,53 @@ function fikstur(ids, cift) {
   for (let h = 0; h < n - 1; h++) { const m = []; for (let i = 0; i < n / 2; i++) { const x = a[i], y = a[n - 1 - i]; if (x >= 0 && y >= 0) m.push((i ? i % 2 : h % 2) ? [y, x, null] : [x, y, null]); } T.push(m); a.splice(1, 0, a.pop()); }
   const R = []; for (let k = 0; k < (cift === true ? 2 : cift || 1); k++) R.push(...T.map(m => m.map(([x, y]) => k % 2 ? [y, x, null] : [x, y, null]))); return R;
 }
+/* ---------- kulübün o yılki adı ---------- */
+/* Kulübün oyundaki adı kimliğidir: kayıtlar, renkler, veri dosyaları hep onu kullanır. Ekranda sezonun yılındaki adı görünür. Satır: "oyundaki ad:yıl=ad,yıl=ad", o yıl dahil o ada kadar. Boş ad oyundaki addır, son yıldan sonrası da öyle. 2100: her yıl.
+   Kaynak o sezonların Vikipedi lig sayfalarındaki yazılış, emin olunmayan yazılmadı. Yalnızca sponsor adı değişenler alınmadı */
+const DONEM = Object.fromEntries(`
+  İstanbul Başakşehir:2013=İstanbul Büyükşehir Belediyespor|Ankaraspor:2003=Büyükşehir Belediye Ankaraspor,2013=,2019=Osmanlıspor|Hacettepe:2007=Gençlerbirliği OFTAŞ|Akhisar Belediyespor:2017=,2100=Akhisarspor|Erzurumspor F.K.:2021=Büyükşehir Belediye Erzurumspor|
+  Gaziantep:2016=Gaziantep Büyükşehir Belediyespor,2018=Gazişehir Gaziantep|Bodrum:2022=Bodrumspor|İstanbul Güngörenspor:2009=Güngören Belediyespor|Siirtspor:2000=Siirt Jetpaspor|Yimpaş Yozgatspor:2001=,2100=Yozgatspor|
+  Dardanel Spor:2100=Çanakkale Dardanelspor|Zonguldak Kömürspor:2000=Zonguldakspor|Aydınspor 1923:2005=Aydınspor|Salzburg:2004=Austria Salzburg|Linz:1990=VÖEST Linz,1992=Stahl Linz,2100=FC Linz|
+  SKN St. Pölten:1993=VSE St. Pölten|FC Wacker Innsbruck:2006=Wacker Tirol|Kärnten:1995=Austria Klagenfurt|Genk:1987=Winterslag|Beerschot:1998=Germinal Ekeren,2010=Germinal Beerschot|
+  Waasland-Beveren:2021=,2100=SK Beveren|Royal Excel Mouscron:2015=Mouscron-Péruwelz|Zuid-West-Vlaanderen:2100=Racing Harelbeke|RWDM Brussels:2100=RWD Molenbeek|Club Athletico Paranaense:2018=Atlético Paranaense|
+  Grêmio Barueri Futebol:2009=,2010=Grêmio Prudente|Zbrojovka Brno:1991=,1998=Boby Brno|Viktoria Plzeň:1988=Škoda Plzeň|Zlín:1995=Svit Zlín,2001=,2008=Tescoma Zlín,2014=,2021=Fastav Zlín,2022=Trinity Zlín|SFC Opava:1997=Kaučuk Opava|
+  Příbram:1997=,1999=Dukla Příbram,2006=Marila Příbram|1. FC Slovácko:2003=Synot|Hvězda Cheb:1989=RH Cheb,2100=Union Cheb|KFC Uerdingen 05:1994=Bayer 05 Uerdingen|SpVgg Greuther Fürth:1995=SpVgg Fürth|
+  Paderborn 07:1984=TuS Schloß Neuhaus|Remscheid:1986=BV Lüttringhausen|Rot Weiss Ahlen:2005=LR Ahlen|Lokomotive Leipzig:2003=VfB Leipzig|SCC Berlin:2100=SC Charlottenburg|
+  Nordsjælland:2002=Farum BK|Sønderjyske Fodbold:2001=Haderslev FK|Leyton Orient:1986=Orient|Chester City:1982=Chester|Espanyol:1993=Español|
+  Deportivo de A Coruña:2025=Deportivo La Coruña|Real Madrid Castilla:1990=Castilla,1996=Real Madrid B|Atlético Madrid B:1989=Atlético Madrileño|Barcelona Atlètic:1990=,2007=Barcelona B,2009=,2021=Barcelona B|Real Zaragoza B:1990=Deportivo Aragón|
+  Puertollano:1990=Calvo Sotelo|Dinamo Zagreb:1991=,1998=Croatia Zagreb|NK Inter Zaprešić:2002=Inker Zaprešić|NK Varteks:2009=,2100=Varaždin|NK Istra 1961:2004=Pula 1856,2006=Pula|
+  AZ Alkmaar:1985=AZ '67|ADO Den Haag:1991=FC Den Haag|Dordrecht:1988=DS '79,1991=SVV/Dordrecht '90,2001=Dordrecht '90|PEC Zwolle:1981=,1989=PEC Zwolle '82,2011=FC Zwolle|Odds:2012=Odd Grenland|
+  GKS Tychy:1994=,1996=Sokół Tychy|Wisła Płock:1999=Petrochemia Płock,2001=Orlen Płock|LKS Nieciecza:2015=Termalica Bruk-Bet Nieciecza,2100=Bruk-Bet Termalica Nieciecza|B-SAD:2019=Belenenses SAD|Steaua Bükreş:2016=,2100=FCSB|
+  U Craiova 1948:2011=FC Universitatea Craiova,2100=FCU 1948 Craiova|Progresul București:1993=,2006=Național București|Caracal:1994=Electroputere Craiova,2100=Extensiv Craiova|Astra Giurgiu:2011=Astra Ploiești|CSM Unirea Alba Iulia:2004=Apulum Alba Iulia|
+  CS Mioveni:2007=Dacia Mioveni|CSM Politehnica Iași:2015=CSMS Iași|Politehnica Timișoara:2001=,2003=Politehnica AEK Timișoara|Bihor Oradea:2001=,2003=FC Oradea|Daco-Getica:2017=Juventus București|
+  CS Inter Ilfov:2021=Academica Clinceni|Smederevo 1924:2003=Sartid,2100=Smederevo|Radnički 1923:2001=Radnički Kragujevac|Spartak Subotica:2008=,2012=Spartak Zlatibor Voda|Mladost Novi Sad:2022=Mladost GAT|
+  Zorya Luhansk:1989=Zaria Voroshilovgrad,1994=Zorya-MALS Luhansk|Krylia Sovetov Samara:1990=Krylia Sovetov Kuybyshev|Zimbru Chișinău:1990=Nistru Kishinev|Akhmat Grozny:2016=Terek Grozny|Spartak Vladikavkaz:1994=,1995=Spartak-Alania Vladikavkaz,2002=Alania Vladikavkaz,2003=Spartak-Alania Vladikavkaz,2100=Alania Vladikavkaz|
+  Rostov:2002=Rostselmash|Ural Yekaterinburg:1996=Uralmash Yekaterinburg|Tyumen:1995=Dynamo-Gazovik Tyumen|Luch-Energiya Vladivostok:1993=Luch Vladivostok|Nizhny Novgorod:2021=,2025=Pari Nizhny Novgorod|
+  Zirka Kropyvnytskyi:2003=Zirka Kirovohrad|Arsenal Kyiv:1995=CSKA-Borysfen Kyiv,2000=CSKA Kyiv|Mariupol:2001=Metalurh Mariupol,2016=Illichivets Mariupol|Hoverla Uzhhorod:2009=Zakarpattia Uzhhorod|Oleksandriya:2001=Polihraftekhnika Oleksandriya|
+  Stal Kamianske:2015=Stal Dniprodzerzhynsk|Metalist 1925 Kharkiv:2008=FC Kharkiv|Vorskla Poltava:2002=,2004=Vorskla-Naftohaz Poltava|Ars et Labor Ferrara:2024=SPAL|Livorno 1915:2020=Livorno|
+  Treviso 1993:2008=Treviso|Elista:2100=Uralan Elista|Leon Saturn:2100=Saturn Ramenskoye|AlzanoCene:2100=Alzano Virescit|Gümüşhanespor:2100=Gümüşhane Doğanspor|
+  Racing Club de France Football:1986=,1988=Matra Racing|R. Jet Wavre:1987=Racing Jet Bruxelles|Boldklubben:2100=B 1909|DSV Leoben:1984=Donawitzer SV Alpine|Benešov:1994=Švarc Benešov|
+  MKE Kırıkkalespor:1980=Kırıkkalespor|Bayern Munich II:2100=Bayern Münih II|SV Werder Bremen II:2100=Werder Bremen II`.replace(/\n\s*/g, '').split('|').map(s => { const i = s.indexOf(':'); return [s.slice(0, i), s.slice(i + 1).split(',').map(x => x.split('=')).map(([y, ad]) => [+y, ad])]; }));
+/* Yıl bilinmiyorsa yalnızca her yıl geçerli olan ad kullanılır */
+const kulAd = (u, y) => { const L = DONEM[u]; if (!L) return u; const x = y ? L.find(x => y <= x[0]) : L.length < 2 && L[0][0] === 2100 && L[0]; return x && x[1] || u; };
+/* Kulübün oyundaki adı ve bilinen bütün öteki adları: arama hepsini dener */
+const kulAdlar = u => [...new Set([u, ...(DONEM[u] || []).map(x => x[1]).filter(Boolean)])];
+/* Türkçe ek yeni ada uyar: Başakşehir'i -> Belediyespor'u */
+const ekUydur = (ad, k) => {
+  const s = ad.split(/[ /-]/).pop().replace(/^II$/, 'iki').replace(/.*(\d)$/, (_, n) => ['doksan', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz'][n]).toLocaleLowerCase('tr').normalize('NFC'), V = s.match(/[aeıioöuüáéíóúăâîěý]/g), h = V ? V[V.length - 1] : 'e', unlu = !V || /[aeıioöuüáéíóúăâîěý]$/.test(s), kalin = /[aıouáóúăâ]/.test(h), a = kalin ? 'a' : 'e', i = /[oóuú]/.test(h) ? 'u' : /[öü]/.test(h) ? 'ü' : kalin ? 'ı' : 'i', t = !unlu && /[fstkçşhp]$/.test(s) ? 't' : 'd';
+  if (/^y?[ıiuü]$/.test(k)) return (unlu ? 'y' : '') + i; if (/^n?[ıiuü]n$/.test(k)) return (unlu ? 'n' : '') + i + 'n'; if (/^y?[ae]$/.test(k)) return (unlu ? 'y' : '') + a; if (/^y?l[ae]$/.test(k)) return (unlu ? 'y' : '') + 'l' + a;
+  const m = k.match(/^[dt][ae](n|ki)?$/); return m ? t + a + (m[1] || '') : /^l[ıiuü]$/.test(k) ? 'l' + i : k;
+};
+/* Yazının içindeki kulüp adlarını o yılki adına çevirir. Adı içinde başka kulübün adı geçen kulüpler (Rostov, SKA Rostov-on-Don) ve çevrilmiş adlar olduğu gibi kalır. Şehir ve stat adına kulupYer'in koyduğu görünmez işaret onları korur */
+let donemR = null; const BUYUK_ = {}, kac = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), isaret = '\u2060';
+const donemKur = () => {
+  const K = Object.keys(DONEM), kok = new RegExp(`(?<![\\p{L}\\d])(${K.map(kac).join('|')})(?![\\p{L}])`, 'u'), H = new Set(K); for (const u of K) for (const x of DONEM[u]) if (x[1]) H.add(x[1]);
+  const bak = u => { if (!DONEM[u] && kok.test(u)) H.add(u); }; for (const l in g.LIGLER || {}) for (const y in g.LIGLER[l]) for (const u in g.LIGLER[l][y].t) bak(u); if (g.TAKIM) for (const t of g.TAKIM.k) bak(t[1]);
+  for (const u of [...H]) if (u.length > 3) for (const b of [u.toLocaleUpperCase('tr'), u.toUpperCase()]) if (b !== u && !H.has(b)) { H.add(b); if (DONEM[u]) BUYUK_[b] = u; }
+  return donemR = new RegExp(`(?<![\\p{L}\\d])(${[...H].sort((a, b) => b.length - a.length).map(kac).join('|')})(?![\\p{L}${isaret}]| şehri)(?:(['’])(\\p{L}+))?`, 'gu'); };
+const donemYaz = (s, y) => typeof s !== 'string' || s.length < 3 ? s : s.replace(donemR || donemKur(), (q, u, k, ek) => { const b = BUYUK_[u], a = b || u, ad = kulAd(a, y); if (ad === a) return q; const s = ad + (k ? k + ekUydur(ad, b ? ek.toLocaleLowerCase('tr') : ek) : ''); return b ? s.toLocaleUpperCase('tr') : s; });
+const kulupYer = s => s.replace(donemR || donemKur(), (q, u, k, ek) => u + isaret + (k ? k + ek : ''));
+
 /* O yılın kuralları. c.yl: yıl, c.lg: lig (X: uluslararası). Galibiyet eskiden 2 puandı, değişiklik hakkı 1995'e kadar 2, 2020'ye kadar 3'tü */
 const UCPUAN = { EN: 1981, TR: 1987, IT: 1994, FR: 1994, X: 1994 };
 const hakY = c => !c.yl ? 5 : c.yl < 1995 ? 2 : c.yl < 2020 ? 3 : 5, puanY = c => c.yl && c.yl < (UCPUAN[c.lg] || 1995) ? 2 : 3;
@@ -204,6 +251,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { sampiyonu, cezaK, hakY, puanY, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { sampiyonu, cezaK, hakY, puanY, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

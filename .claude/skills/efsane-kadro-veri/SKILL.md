@@ -35,3 +35,8 @@ Yalnızca değişen adımdan sonrasını çalıştır. 1. ve 2. adım büyük ha
 - Hazır oyun puanı (EA/FIFA) kullanma. Kaynağı ve lisansı `README.md` içinde tut.
 
 Sonunda: `node araclar/yil_dene.js TR-1999` ve `node araclar/havuz_dene.js`.
+
+## Kulüp ve İngilizce ad ekleri
+
+- Boş hoca ve stadı tamamlar, dolu satıra dokunmaz: `python -I -X utf8 araclar/kulup_verisi.py <veri> <önbellek> yama`. Aracı baştan çalıştırma, elle düzeltilen kulüpler bozulur.
+- Yabancı adların İngilizce yazımı `oyun/dil_ad.js`, üreten `araclar/ad_en.py`. Yalnızca İngilizcede yüklenir, veri ve kayıt değişmez.

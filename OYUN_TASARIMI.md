@@ -107,6 +107,8 @@ Tutarlar içeride 2020 fiyatıyla tutulur, ekranda o yılın fiyatına çevrilir
 
 Giderler: maaşlar, transfer, gözlemci ekibi, tazminat, tesis yatırımı, stat ve personel (`giderPay`, kulüp büyüdükçe artar). Yaz başında kasada kalan paranın bir bölümünü yönetim alır: küçük kulüpte dörtte bir, devlerde çoğu (`kasaPay`).
 
+Gelir ve gider sayfası (`kasaSayfa`, `kariyer_ekran.js`): masadaki "Transfer bütçesi" kutusuna basınca açılır. Solda gelir, sağda gider kalemleri aynı ölçekte çubuklarla, altında son hafta, sezon sonu tahmini ve bilet fiyatının etkisi. İç sahadaki maçtan sonra tribünün doluluğu ve gişe geliri de yazar. Tahmin formülleri (`biletTah`, `kasaTahmin`) `kariyer.js` `hafta()` ile aynıdır, birlikte değişir.
+
 ### Tesisler ve altyapı
 - `K.ts`: stat (bilet geliri), altyapı (gençlerin kalitesi), antrenman tesisi (gelişme hızı). Her biri 0-5 seviye, başlangıç kulübün büyüklüğüne bağlı.
 - Her yaz `gencler` 2-3 genç üretir. Adlar `oyun/ad.js` (üreten: `araclar/ad_verisi.js`), kimlik eksi sayıdır. `pot` gizli tavandır, ekranda hocanın tahmini `th` görünür. `buyu` ile büyürler, oynayan daha hızlı.
@@ -130,14 +132,26 @@ Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büy
 Transfer döneminde yedekte kalan ya da genç oyuncular kiralanabilir: küçük bir bedel ve maaşının yarısı. Sezon bitince döner. Kendi oyuncunu da kiraya verebilirsin; gençler gelişmiş döner. Ezeli rakiple kiralık olmaz.
 
 ### Antrenman
-| Seçenek | Etki |
+İki karar var: haftanın yükü bütün takıma, program tek tek oyuncuya verilir (`oyun/antrenman.js`, ekranda Antrenman sekmesi).
+
+| Haftanın yükü | Etki |
 | --- | --- |
 | Dengeli | Yavaş gelişme |
 | Dinlenme | Kondisyon ve moral yükselir, gelişme durur |
 | Yoğun | Hızlı gelişme, yorgunluk |
-| Gençlere özel | 22 yaş ve altı hızla gelişir |
+| Gençlere özel | 21 yaş ve altı hızla gelişir |
 
-Bir oyuncu gerçek gücünün en çok 4 üstüne çıkar. 30 yaşından sonra bu fark her yıl azalır.
+| Oyuncunun programı | Etki |
+| --- | --- |
+| Genel | Bütün özellikler birlikte, yavaş |
+| Tek özellik | Yalnızca o özellik, daha hızlı. Mevkisinin ana özelliği daha zor yükselir |
+| Duran top | Frikik, korner ve penaltı; özellikler bekler |
+| Yeni mevki | Yakın bir mevkiyi 10-20 haftada öğrenir |
+| Dinlensin | Çabuk toparlanır, gelişmez |
+
+- Hazır güç artısı yoktur: çalışılan özellik artar, güç mevkinin ağırlıklarıyla ondan çıkar. Maça çıkan oyuncu daha hızlı gelişir.
+- Oyuncu gerçek gücünün en çok 4, tek özellikte en çok 8 üstüne çıkar. 30 yaşından sonra özellik artmaz, kazanılan her yaz azalır; duran top ve yeni mevki öğrenilir.
+- Yardımcı her oyuncuya bir program önerir ve nedenini söyler, hepsi tek düğmeyle uygulanır.
 
 ### Gözlemci ekibi
 Geleceğin yıldızını, hemen oynayacak birini ya da ucuz fırsatı arar. Tahmin, oyuncunun gerçek kariyerindeki sonraki 6 yıla dayanır. Büyük ekip daha sık rapor verir ve daha az yanılır.
@@ -150,6 +164,9 @@ Ruh hali sonuçlara, yıldız alım satımına ve bilet fiyatına göre değişi
 
 ### Küme düşmek
 Yönetimin güveni en az 30 ya da taraftarınki en az 60 ise takımda kalabilirsin. Alt ligin verisi varsa orada oynanır, yoksa sezon tek ekranda geçer: "Hemen dönelim" ya da "Gençlerle yeniden kur". İlk üç yükselir.
+
+### Kulüp profili
+Puan tablosunda, fikstürde ya da maç kartında bir takıma basınca açılır (`oyun/kulup.js`, veri `oyun/kulup/<LİG>.js`). Kimlik (şehir, kuruluş, stat), teknik direktör ve öncekiler, bu sezon, kadro, başarılar, son on sezon. Sayfa oyunun o gününü gösterir, ileride olacakları bilmez: kariyerin başladığı yıla kadar gerçek tarih, sonrası kariyerde olanlardır (`KR.ksm`). Bilinmeyen bilgi yazılmaz, bölüm görünmez.
 
 ### Hoca profili ve rakip hocalar
 `oyun/hoca.js` kariyerin özetidir, oyunu etkilemez. Rakip hocaların huyu (denge, hücum, inat, kumar, temkin) kulüp ve yıla göre sabittir, yardımcı maçtan önce söyler. Kendinden çok zayıf rakibe karşı huy etki etmez.

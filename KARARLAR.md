@@ -309,3 +309,10 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.39.0, kovulan hocaya bir kademe aşağıdan teklif gelir (`kademe`, `isTeklif`), en az iki, en çok dört. İmzadan önce kulübün özeti açılır.
 - 0.39.0, taraftarın havası biten sezondan yenisine taşınır (`tarHavasi`), haftalar geçtikçe ligdeki yere göre değişir.
 - 0.39.0, sözleşme 32 yaşında en çok iki, 34 yaşında bir yıldır (`enCokYil`).
+- 0.40.0 (Boğaç, 24.12): takıma basınca tam bir kulüp sayfası açılır: başarıları, kadrosu, teknik direktörü, stadı, son on sezonu. Küçük bir kart yetmez. Sayfa yalnızca oyunun o gününe kadar olanı gösterir.
+- 0.40.0 (Boğaç, 24.12): antrenman yalnızca takımın yükü değildir, her oyuncunun neye çalışacağı seçilir. Çalışma özelliği artırır, güce hazır artı eklenmez. Toplam gelişme eski düzeyinde kalır.
+- 0.40.0 (Boğaç, 24.12): gelir ve gider kalem kalem görünür, bilet geliri maçtan sonra yazar.
+- 0.40.0, ekranda yaş sezonun başladığı yıla göre yazılır (`yasG`), kuralların içindeki yaş sezonun bittiği yıla göredir.
+- 0.40.0, telefonda alttaki çubukta en çok sekiz sekme olur. Puan, fikstür ve istatistik tek "Lig" sekmesindedir.
+- 0.40.0, kariyerde ekran kulübün renklerini giyer. Renkler `kariyer_ekran.js` içindeki listeden gelir; listede olmayan kulübe oyun adından bir renk seçer.
+- 0.40.0, yardımcının maç yorumu yalnızca maçta gerçekten olanı söyler; sayılarla çelişen cümle yazılmaz.

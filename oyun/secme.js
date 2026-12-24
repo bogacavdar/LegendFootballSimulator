@@ -60,7 +60,7 @@ function takimSec(n) {
 /* Takımın kadrosu bulunan yılları, yeniden eskiye: kulüpte lig sezonları, milli takımda turnuvalar */
 function takimYil(tur, t) {
   if (tur === 'm') return DIZIN.filter(d => d[2][t[1]]).map(d => ({ s: d[0], y: +d[1].slice(0, 4), ad: d[1], g: d[2][t[1]] }));
-  const R = []; for (const l in LIGLER) if (l === t[3] || (ULK[l] || (l === 'SC' ? ULK.EN : SEZON.LIGA[l][1])) === t[2]) for (const y in LIGLER[l]) { const x = LIGLER[l][y].t[t[1]]; if (x) R.push({ k: `${l}-${y}`, y: +y, ad: SEZON.sezonAd(+y, l) + (l[1] > '0' && l[1] < '9' ? `, ${LIG[l]} Lig` : ''), g: x[0], r: x[1] }); } return R.sort((a, b) => b.y - a.y);
+  const R = []; for (const l in LIGLER) if (l === t[3] || (ULK[SEZON.birinci(l)] || (l === 'SC' ? ULK.EN : SEZON.LIGA[l][1])) === t[2]) for (const y in LIGLER[l]) { const x = LIGLER[l][y].t[t[1]]; if (x) R.push({ k: `${l}-${y}`, y: +y, ad: SEZON.sezonAd(+y, l) + (l[1] > '0' && l[1] < '9' ? `, ${LIG[l]} Lig` : ''), g: x[0], r: x[1] }); } return R.sort((a, b) => b.y - a.y);
 }
 async function yilKadro(t, x) {
   if (x.s) await Promise.all([yukle(x.s), tarafYukle()]); else await ligYukle(x.k); const L = x.s ? KD[x.s][t[1]] : LY[x.k][t[1]];

@@ -13,7 +13,7 @@ function siradakiAn(son) {
 }
 /* Unutulmaz maçı yazılmamış takım: ligde en iyi bitirdiği sezon, o yılın en yakın rakibine karşı */
 async function enIyiYil(t) {
-  const Y = takimYil('k', t).filter(x => x.r && x.k).sort((a, b) => a.r - b.r || b.y - a.y)[0]; if (!Y) return false; const [l, y] = [Y.k.slice(0, 2), Y.k.slice(3)], R = Object.entries(LIGLER[l][y].t).filter(([a]) => a !== t[1]).sort((a, b) => Math.abs(a[1][1] - Y.r) - Math.abs(b[1][1] - Y.r))[0]; if (!R) return false;
+  const Y = takimYil('k', t).filter(x => x.r && x.k).sort((a, b) => !!SEZON.ligOz(a.k.slice(0, 2)).ust - !!SEZON.ligOz(b.k.slice(0, 2)).ust || a.r - b.r || b.y - a.y)[0]; if (!Y) return false; const [l, y] = [Y.k.slice(0, 2), Y.k.slice(3)], R = Object.entries(LIGLER[l][y].t).filter(([a]) => a !== t[1]).sort((a, b) => Math.abs(a[1][1] - Y.r) - Math.abs(b[1][1] - Y.r))[0]; if (!R) return false;
   const H = await Promise.all([t[1], R[0]].map(a => yilKadro([0, a], Y))), r = renkAyar([t[1], R[0]]); D.iki = false; D.secme = false; D.sz = null;
   D.tk = H.map((h, n) => { const L = h.L.map(M.oyuncu), o = M.otoDiz(L, Y.y); return { ad: n ? R[0] : t[1], tur: n ? 'Bilgisayar' : 'Senin takımın', yil: Y.ad, renk: r[n], oyuncular: L, diz: o.diz, ilk: o.ilk, anlayis: 0, pas: 1, pres: 1, sert: 1 }; }); return true;
 }

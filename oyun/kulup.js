@@ -8,12 +8,13 @@ const VK = {}, YOL = {}; let SON = null, YER = null, AVD = {};   /* SON: ekranda
 /* ---------- veri ---------- */
 window.KULUP = (kod, d) => { VK[kod] = d; };
 const veriAl = kod => YOL[kod] ||= new Promise(ok => { const x = document.createElement('script'), bit = () => { x.remove(); if (!VK[kod]) YOL[kod] = null; ok(); }; x.src = veriYolu(`kulup/${kod}.js`); x.onload = x.onerror = bit; document.head.append(x); });
-const UST = l => l !== 'D2' && l !== 'D3', yerleri = ad => { if (!YER) { YER = {}; for (const l in LIGLER) for (const y in LIGLER[l]) if (!LIGLER[l][y].kurgu) for (const u in LIGLER[l][y].t) ((YER[u] ||= {})[l] ||= []).push(+y); } return YER[ad] || {}; };
+/* Ligin kaçıncı basamak olduğu: birinci ligler 1, alt ligler kodundaki sayı (E2, D3) */
+const KAT = l => +l[1] || 1, UST = l => KAT(l) < 2, zincir = l => SZ.ZINCIR.find(z => z.includes(l)) || [l], yerleri = ad => { if (!YER) { YER = {}; for (const l in LIGLER) for (const y in LIGLER[l]) if (!LIGLER[l][y].kurgu) for (const u in LIGLER[l][y].t) ((YER[u] ||= {})[l] ||= []).push(+y); } return YER[ad] || {}; };
 const ligi = (ad, y) => Object.keys(LIGLER).find(l => LIGLER[l][y] && LIGLER[l][y].t[ad]) || '';
 /* Kaydının durabileceği dosyalar: oynadığı lig, o yıla en yakın öteki ligleri, sonra Avrupa */
 function dosyalar(s) {
   if (!s.y) return []; if (s.milli) return ['ULKE']; const Y = yerleri(s.ad), uz = l => Math.min(...Y[l].map(k => Math.abs(k - s.y)));
-  return [...new Set([...Object.keys(Y).sort((a, b) => (b === s.l) - (a === s.l) || uz(a) - uz(b)).map(l => UST(l) ? l : 'DE'), 'AV'])];
+  return [...new Set([...Object.keys(Y).sort((a, b) => (b === s.l) - (a === s.l) || uz(a) - uz(b)).map(l => SZ.birinci(l)), 'AV'])];
 }
 /* Ülkelerin turnuva dosyalarındaki eski adı da tanınır (Batı Almanya) */
 const satiri = (s, T) => T[s.ad] || (s.milli ? T[Object.keys(MILLI.konf).find(u => MILLI.icinde({ [s.ad]: 1 }, u))] : null);
@@ -36,23 +37,23 @@ const yazili = y => { const S = (KR.ksm || []).find(x => x.y === y) || {}, g = K
 const ulkesi_ = l => l && SZ.LIGA[l] ? SZ.LIGA[l][1] : '', kariyerde = (s, y) => s.kar && y >= KR.bas + (s.milli ? 1 : 0);
 
 /* ---------- kupalar ---------- */
-const KSIRA = ['l', 'k', 'cl', 'ue', 'kg', 'kf', 'd2', 'd3', 'dk', 'av', 'ka', 'af', 'as'], KAD = { l: 'Lig şampiyonluğu', kg: 'Kupa Galipleri Kupası', kf: 'Konferans Ligi', dk: 'Dünya Kupası', av: 'Avrupa Şampiyonası', ka: 'Copa América', af: 'Afrika Uluslar Kupası', as: 'Asya Kupası' };
+const KSIRA = ['l', 'k', 'cl', 'ue', 'kg', 'kf', 'd2', 'd3', 'dk', 'av', 'ka', 'af', 'as'], KAD = { l: 'Lig şampiyonluğu', kg: 'Kupa Galipleri Kupası', kf: 'Konferans Ligi', d2: '2. lig şampiyonluğu', d3: '3. lig şampiyonluğu', dk: 'Dünya Kupası', av: 'Avrupa Şampiyonası', ka: 'Copa América', af: 'Afrika Uluslar Kupası', as: 'Asya Kupası' };
 const avrupa = (k, y) => KUPALAR.avrAd(k === 'cl' ? 'cl' : 'uefa', y), yerel = (l, y) => { if (!l) return 'Yerel kupa'; const o = SZ.ligOz(l).eski; return o && y < o[0] ? `${o[1]} Kupası` : SZ.LIGA[l][2]; };
-const kupaAd = (s, k, y) => k === 'k' ? yerel(s.l, y) : k === 'cl' || k === 'ue' ? avrupa(k, y) : k === 'd2' || k === 'd3' ? SZ.ligAd(k.toUpperCase(), y) : KAD[k], yilAd = (s, y, k) => s.milli ? String(y) : SZ.sezonAd(y, k === 'cl' || k === 'ue' || k === 'kg' || k === 'kf' ? '' : s.l);
+const kupaAd = (s, k, y) => k === 'k' ? yerel(s.l, y) : k === 'cl' || k === 'ue' ? avrupa(k, y) : KAD[k], yilAd = (s, y, k) => s.milli ? String(y) : SZ.sezonAd(y, k === 'cl' || k === 'ue' || k === 'kg' || k === 'kf' ? '' : s.l);
 /* Kulüp o kupayı o yıl aldı mı */
 function aldi(s, k, y) {
   const ad = s.ad, b = s.V && s.V.b || {}, lig_ = k === 'l' || k === 'd2' || k === 'd3', birinci = l => !!LIGLER[l] && SZ.sampiyonu(l, y) === ad;
-  const gercek = y < s.y && (k === 'l' ? (b.l || []).includes(y) || Object.keys(LIGLER).some(l => UST(l) && birinci(l)) : lig_ ? birinci(k.toUpperCase()) : (b[k] || []).includes(y));
+  const gercek = y < s.y && (k === 'l' ? (b.l || []).includes(y) || Object.keys(LIGLER).some(l => UST(l) && birinci(l)) : lig_ ? Object.keys(yerleri(ad)).some(l => 'd' + KAT(l) === k && birinci(l)) : (b[k] || []).includes(y));
   if (!kariyerde(s, y)) return gercek; const K = yazili(y), g = K.g, bos = gercek && !s.ben.has(y), yarim = !!g && g.son === 'Görevden alındı';
   if (s.milli) return K.mt && K.mt[0] === k ? K.mt[1] === ad : bos; const gl = ligi(ad, y);
-  if (lig_) { if ((UST(K.l) ? 'l' : K.l.toLowerCase()) === k) { if (K.u && K.u.includes(ad)) return K.u[0] === ad; if (!K.u && g && g.sam === ad) return true; } return bos && gl !== K.l; }
+  if (lig_) { if ((UST(K.l) ? 'l' : 'd' + KAT(K.l)) === k) { if (K.u && K.u.includes(ad)) return K.u[0] === ad; if (!K.u && g && g.sam === ad) return true; } return bos && gl !== K.l; }
   const benim = q => !!g && (g.kup || []).some(([a, d]) => a === q && d === 'Şampiyon');
   if (k === 'k') return (K.k || !yarim) && (K.u && K.u.includes(ad) || ulkesi_(gl || s.l) === ulkesi_(K.l)) ? K.k ? K.k === ad : !!g && g.klp === ad && benim(yerel(g.l, y)) : bos;
   if (k !== 'cl' && k !== 'ue') return bos; const q = avrupa(k, y); if (K[k]) return K[k] === ad; return g && !yarim && (g.kup || []).some(x => x[0] === q) ? g.klp === ad && benim(q) : bos;
 }
 function kupalari(s) {
-  const b = s.V && s.V.b || {}, R = {}, kr = s.kar ? Array.from({ length: s.y - KR.bas + 1 }, (_, n) => KR.bas + n) : [], tek = !s.kar && s.c && s.c.bitti && s.c.sampiyon === s.i ? s.milli ? MTUR(s.c.ad.toLocaleLowerCase('tr').replace('ü', 'u')) : UST(s.l) ? 'l' : s.l.toLowerCase() : '';
-  for (const k of s.milli ? KSIRA.slice(8) : KSIRA.slice(0, 8)) { const L = k === 'l' ? Object.keys(yerleri(s.ad)).filter(UST) : k === 'd2' || k === 'd3' ? [k.toUpperCase()] : [], Y = new Set([...(b[k] || []), ...L.flatMap(l => yerleri(s.ad)[l] || []), ...(L.length ? kr.filter(y => y > KY.SON) : []), ...kr]), O = [...Y].filter(y => y <= s.y && aldi(s, k, y)); if (tek === k) O.push(s.y); if (O.length) R[k] = O.sort((a, b) => a - b); }
+  const b = s.V && s.V.b || {}, R = {}, kr = s.kar ? Array.from({ length: s.y - KR.bas + 1 }, (_, n) => KR.bas + n) : [], tek = !s.kar && s.c && s.c.bitti && s.c.sampiyon === s.i ? s.milli ? MTUR(s.c.ad.toLocaleLowerCase('tr').replace('ü', 'u')) : UST(s.l) ? 'l' : 'd' + KAT(s.l) : '';
+  for (const k of s.milli ? KSIRA.slice(8) : KSIRA.slice(0, 8)) { const L = k === 'l' ? Object.keys(yerleri(s.ad)).filter(UST) : Object.keys(yerleri(s.ad)).filter(l => 'd' + KAT(l) === k), Y = new Set([...(b[k] || []), ...L.flatMap(l => yerleri(s.ad)[l] || []), ...(L.length ? kr.filter(y => y > KY.SON) : []), ...kr]), O = [...Y].filter(y => y <= s.y && aldi(s, k, y)); if (tek === k) O.push(s.y); if (O.length) R[k] = O.sort((a, b) => a - b); }
   return R;
 }
 const SAY = ['', 'bir', 'iki', 'üç', 'dört', 'beş', 'altı', 'yedi', 'sekiz', 'dokuz', 'on'], say = n => SAY[n] || String(n), basla = q => q[0].toLocaleUpperCase('tr') + q.slice(1);
@@ -157,7 +158,7 @@ function basariBolum(s) {
 const YILDIZ = 'M0-9.5 2.8-3.9 9-2.9 4.6 1.5 5.6 7.7 0 4.8-5.6 7.7-4.6 1.5-9-2.9-2.8-3.9z';
 function onBolum(s) {
   if (!s.y || s.milli || !s.l) return ''; const X = []; for (let y = s.y - 10; y < s.y; y++) { const r = sirasi(s, y); if (r !== undefined) X.push({ y, r }); } const V = X.filter(x => x.r); if (V.length < 2) return '';
-  const kac = r => UST(r.l) ? 1 : +r.l[1], var_ = k => V.some(x => kac(x.r) === k), boy = k => Math.max(...X.map(x => { const S = (LIGLER[k > 1 ? 'D' + k : UST(s.l) ? s.l : 'DE'] || {})[x.y]; return S ? Math.max(S.n, Object.keys(S.t).length) : 0; }), ...V.filter(x => kac(x.r) === k).map(x => x.r.s)), kat = [1, 2, 3].filter(k => var_(k) || k === 2 && var_(1) && var_(3)).map(k => ({ k, n: boy(k) })); let N = 0; for (const q of kat) { q.b = N; N += q.n; }
+  const kac = r => KAT(r.l), zn = zincir(s.l), var_ = k => V.some(x => kac(x.r) === k), boy = k => Math.max(...X.map(x => { const S = (LIGLER[zn[k - 1]] || {})[x.y]; return S ? Math.max(S.n, Object.keys(S.t).length) : 0; }), ...V.filter(x => kac(x.r) === k).map(x => x.r.s)), kat = [1, 2, 3].filter(k => var_(k) || k === 2 && var_(1) && var_(3)).map(k => ({ k, n: boy(k) })); let N = 0; for (const q of kat) { q.b = N; N += q.n; }
   const cok = kat.length > 1, W = 340, H = cok ? 164 : 132, a = cok ? 44 : 32, b = 14, u = 14, d = 24, ge = (W - a - b) / Math.max(1, X.length - 1), xs = n => a + n * ge, ys = v => u + (v - 1) * (H - u - d) / Math.max(1, N - 1), yer = r => ys(r.s + kat.find(q => q.k === kac(r)).b), oku = x => x.r ? `${kac(x.r) > 1 ? `${kac(x.r)}. ligde ` : ''}${x.r.s}. sıra${x.r.s === 1 ? ', şampiyon' : ''}` : x.r === 0 ? 'kaydı yok' : 'ligde yoktu';
   let yol = '', el = 0; X.forEach((x, n) => { if (x.r) yol += `${el ? 'L' : 'M'}${xs(n).toFixed(1)} ${yer(x.r).toFixed(1)}`; el = x.r ? 1 : 0; }); const yazi = (x, y, t, son) => `<text x="${x}" y="${y}"${son ? ' text-anchor="end"' : ''}>${t}</text>`;
   return `<section class="pn kly_"><h3>Son ${say(X.length)} sezon</h3><p class="kl_s" aria-live="polite"></p><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Ligdeki sıraları"><path class="cz" d="${[1, N, ...kat.slice(1).map(q => q.b + .5)].map(v => `M${a} ${ys(v).toFixed(1)}H${W - b}`).join('')}"/>${cok ? kat.map(q => yazi(a - 10, ys(q.b + (q.n + 1) / 2) + 4, `${q.k}. lig`, 1)).join('') : yazi(a - 10, ys(1) + 4, inci(1), 1) + yazi(a - 10, ys(N) + 4, inci(N), 1)}<path class="se" d=""/><path class="yl" d="${yol}"/>${X.map((x, n) => `<g data-n="${n}" data-t="${yilAd(s, x.y)}|${oku(x)}" role="button" tabindex="-1" aria-label="${yilAd(s, x.y)}: ${oku(x)}"><rect x="${xs(n) - ge / 2}" y="0" width="${ge}" height="${H - 4}"/>${x.r ? x.r.s === 1 ? `<path class="sm" transform="translate(${xs(n)} ${yer(x.r)})" d="${YILDIZ}"/>` : `<circle cx="${xs(n)}" cy="${yer(x.r)}" r="4.5"/>` : `<path class="bo" d="M${xs(n) - 3} ${ys(N)}h6"/>`}</g>`).join('')}${yazi(a - 6, H - 4, yilAd(s, X[0].y))}${yazi(W - 4, H - 4, yilAd(s, X[X.length - 1].y), 1)}</svg></section>`;

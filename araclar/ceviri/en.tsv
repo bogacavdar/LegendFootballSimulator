@@ -4671,3 +4671,13 @@ Lig puan eşitliğinde ikili averaj ve sarı kart sınırı ülkeye ve yıla gö
 Kornerden gelen şutlar ayrı yazılıyor, yönlerin toplamı maçın şutunu tutuyor	Shots from corners are listed separately, so the totals by side match the match total
 Telefonda yan yana adlar birleşmiyor, İngilizcede yarım kalan cümleler düzeldi	Names side by side no longer run together on phones, and half-translated English sentences are fixed
 ikili averajla	on head-to-head
+Play-off	Play-offs
+Play-off elemesi	Play-off eliminator
+Şampiyon {0}'ne yükselir. Son bilet için {1}. ile {2}. arasındakiler play-off oynar.	The champions are promoted to {0}. Places {1} to {2} go into the play-offs for the last promotion spot.
+İlk iki takım {0}'ne yükselir. Son bilet için {1}. ile {2}. arasındakiler play-off oynar.	The top two are promoted to {0}. Places {1} to {2} go into the play-offs for the last promotion spot.
+İlk üç takım {0}'ne yükselir. Son bilet için {1}. ile {2}. arasındakiler play-off oynar.	The top three are promoted to {0}. Places {1} to {2} go into the play-offs for the last promotion spot.
+İlk iki takım {0}'ne yükselir. Son bilet için {1}. ile {2}. arasındakiler ve üst ligden bir takım play-off oynar.	The top two are promoted to {0}. Places {1} to {2} and one team from the division above go into the play-offs for the last spot.
+Play-off'u {0} kazandı ve {1}'ne çıktı.	{0} won the play-offs and are promoted to {1}.
+Play-off'u {0} kazandı ve {1}'nde kaldı.	{0} won the play-offs and stay in {1}.
+Play-off'u kazandık! Finalde {0} yenildi, {1}'ne çıkıyoruz.	We won the play-offs! {0} were beaten in the final and we are going up to {1}.
+Play-off'un galibi: {0}.	Play-off winners: {0}.

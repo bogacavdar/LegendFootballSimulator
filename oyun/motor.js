@@ -194,7 +194,7 @@ class Mac {
     const L = T.oyuncular.map((o, i) => ({ ...o, i, t: n, kond: o.kond0 ?? 100, mor: kis((o.mor0 ?? 55) + this.n() * 5, o.mor0 == null ? 40 : 15, o.mor0 == null ? 70 : 92), form: kis(this.n() * .028, -.07, .07), not: 6.4, gol: 0, asist: 0, sari: 0, kirmizi: false, sakat: false, sahada: false, cikti: false, girdi: null, dk: 0 }));
     const o = T.diz && T.ilk ? T : otoDiz(L);
     const R = { ad: T.ad, renk: T.renk, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yon: T.yon ?? 0, terc: T.terc ?? 0, mark: T.mark ?? -1, ezb: 0, tz: T.tz || null, yor: 0, yz: T.yz !== false, huy: T.huy || '', deg: 0, gol: 0,
-      ist: { sut: 0, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 }, tac: { h: [0, 0, 0], s: [0, 0, 0], o: [0, 0], ob: {}, a: [0, 0], m: [0, 0, 0], mi: -1 } };
+      ist: { sut: 0, ksut: 0 /* kornerle başlayan hücumdaki şutlar */, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 }, tac: { h: [0, 0, 0], s: [0, 0, 0], o: [0, 0], ob: {}, a: [0, 0], m: [0, 0, 0], mi: -1 } };
     R.ilk.forEach(i => { if (i >= 0) L[i].sahada = true; }); this.kimyaKur(R); R.guc = guc(L, R.ilk, R.diz); this.yorul(R);
     return R;
   }
@@ -364,7 +364,7 @@ class Mac {
   /* ---- hücum: topu kapan takım, kaybedene ya da bitirene kadar ---- */
   hucum() {
     const b0 = this.bas; let t = b0 ? b0.t : this.top; const A = this.tk[t], D = this.tk[1 - t], S = []; let onem = 0, x, y, c, sonPas = null, bire = false, bitti = false, benc = null, sxg = 0, yk = 0; const bsn = this.sn;
-    this.top = t; this.bas = null;
+    this.top = t; this.bas = null; this.sutB = A.ist.sut;
     /* Anlatım: bir önceki satır aynı oyuncunun adıyla başlıyorsa ya da onun vuruşuysa yeni satır adsız kurulur ("Tekke aldı." "Çok uzaktan vurdu!") */
     let soz = '', vrn = null; const once = this.sonSoz || '', ayni = (z, o, l = soz) => { for (const q of [o, c, sonPas, vrn]) if (q) { const a = basAd(z, q); if (a && (q === vrn || basAd(l, q))) return a; } return ''; };
     const adsiz = (z, o) => { const a = ayni(z, o), k = a && z.slice(a.length).replace(/^['’]\p{L}+/u, '').replace(/^,?\s+/, ''); return k ? (k[0] === 'i' ? 'İ' : k[0].toUpperCase()) + k.slice(1) : z; };
@@ -662,7 +662,7 @@ class Mac {
   }
   /* Hücum bitti: yönü ve topla geçen süreyi yazar */
   hucumSon(S, A, bsn, onem, t) { this.cek = null;
-    { const L = S.filter(a => a.o && a.o.t === t && (t ? 100 - a.x : a.x) > 66 && a.tip !== 'penalti' && a.tip !== 'gol'), q = L.filter(a => !a.vurus).sort((p, r) => Math.abs(r.y - 50) - Math.abs(p.y - 50))[0] || L[0]; if (q && S[0].tip !== 'korner') { const y = t ? 100 - q.y : q.y, k = yer3(y); A.tac.h[k]++; A.yg = (A.yg || YIG.ol).map((v, i) => v + ((i === k) - v) * YIG.sig); A.tac.s[k] += S.filter(a => a.vurus).length; } }
+    { const L = S.filter(a => a.o && a.o.t === t && (t ? 100 - a.x : a.x) > 66 && a.tip !== 'penalti' && a.tip !== 'gol'), q = L.filter(a => !a.vurus).sort((p, r) => Math.abs(r.y - 50) - Math.abs(p.y - 50))[0] || L[0]; const st = A.ist.sut - this.sutB; /* iptal edilen gol şut sayılmaz */ if (S[0].tip === 'korner') A.ist.ksut = (A.ist.ksut || 0) + st; else if (q) { const y = t ? 100 - q.y : q.y, k = yer3(y); A.tac.h[k]++; A.yg = (A.yg || YIG.ol).map((v, i) => v + ((i === k) - v) * YIG.sig); A.tac.s[k] += st; } }
     A.ist.top += this.sn - bsn; return { adim: S, onem, t };
   }
 }

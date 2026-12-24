@@ -321,6 +321,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.40.0 (Boğaç, 24.12): dışarı çıkan top çizgiyi geçtikten sonra en az bir saniye görünür. Ofsayt ve VAR kararı normal hızda en az dört saniye kalır, dokununca geçilir.
 - 0.40.0, büyük güç farkının etkisi lig toplamlarına göre ayarlıdır (şampiyonun puanı ve averajı). Farkla ilgili bir katsayıyı değiştiren önce `kariyer_lig_dene.js` ile altı ligi ölçer.
 - 0.40.2, yönetim yeni hocaya ilk sezonunda sabırlıdır (`sabir`, `ilkYil`): kaçan hedefin bedeli %40 azalır. Düşme hattında bu yetmez. Ölçü: Konyaspor 2003-04, 12 sezon, iyi yönetimde kariyerlerin %40 kadarı kovulmayla biter.
+- 0.42.0, alt ligler E2, E3, I2, S2, F2, T2. Bir sezon, kulüplerin en az %70'inin kadrosu gerçekse alınır. İspanya, İtalya, Fransa ve Türkiye 3. ligleri bu yüzden yok. İkinci takımlar yükselemez.
 - 0.41.0, Boğaç genç defteri, kariyer albümü, ezeli rakip hoca, haftanın kulübü, spiker ve alt ligleri onayladı. Rakip hoca kurgudur, gerçek kişi adına söz yazılmaz. Haftanın kulübünde sunucu ve sıralama yoktur.
 - 0.41.0, spiker 1x hızda her olayda, 2x hızda büyük olaylarda konuşur, 4x hızda susar. Yalnızca Türkçedir. İptal golde karar açıklanınca konuşur.
 - 0.40.4, kadro seçme ekranı 0.40.0 ile bozuk yayınlandı. Bu yüzden her yüklemeden önce `araclar/ekran_dene.js` koşulur ve "Ekranlar temiz." yazmadan yüklenmez.

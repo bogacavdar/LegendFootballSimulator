@@ -312,3 +312,47 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - **Anlatım:** aynı atakta aynı adın art arda yazılması maç başına 21'den 0'a yakına indi.
 - **Kariyer:** iş teklifinde kulüp özeti, kovulan hocaya bir kademe aşağıdan teklif, geçen sezonu hatırlayan taraftar, yaşa göre sözleşme süresi.
 - **Ekran:** cevap bekleyen konuşma maç kartının üstünde, değişiklik panelinde iki oyuncu yan yana, "Sonuca git" 18 denemenin 18'inde maçın sonuna gitti.
+
+## 0.40.0'da yapılanlar (24.12.2026)
+
+0.39.0'ı üç kişi oynadı: Boğaç, Astra (7,6/10) ve Claude (84/100). Bulguların hepsi yapıldı.
+
+**Boğaç'ın bulguları**
+- [x] **Kendi kalesine gol:** gollerin %4-5'inden %3'üne indi (gerçekte %3). Olasılık savunmacının o maçtaki savunmacılara göre farkına bakar, lig düzeyi oranı değiştirmez. Aynı maçta iki tane 1.450 maçta bir. On yeni cümle. Ölçüm `araclar/kendi_dene.js`.
+- [x] **Kulüp sayfası:** takıma her yerde basılır. Hocası ve önceki hocalar, stadı, kuruluşu, kupaları, bu sezonu, kadrosu, son on sezonu. 1.286 kulübün verisi `oyun/kulup/` içinde. Yalnızca o güne kadar olanı gösterir, kariyerde kazanılanlar da sayılır.
+- [x] **Antrenman:** her oyuncuya ayrı çalışma (şut, pas, dripling, savunma, fizik, duran top, yeni mevki). Sezonluk gelişme herkes "Genel"de kalınca eskisinin %94'ü, yardımcının önerileriyle %117'si.
+- [x] **Gelir ve gider:** kalem kalem, son hafta ayrı, sezon sonu tahmini ve bilet fiyatı. Gişe geliri maç kartında yazar.
+- [x] **Dışarı çıkan top:** çizgiyi geçtikten sonra kendi hızıyla yuvarlanır, kamera peşinden gider. Çizgiden sonra göründüğü en kısa süre 0,25 > 1,13 saniye, aldığı yol 7,5 > 14 metre (50 maç).
+- [x] **Ofsayt:** çizgi normal hızda 4,4, hızlıda 2,8 saniye kalır. İptal, geçerli ve VAR kararı da en az 4 (hızlıda 2,5) saniye. Dokununca ya da "Devam" ile geçilir.
+
+**Maç ve denge** (önce > sonra, yanında gerçek ya da hedef)
+- [x] **Büyük fark:** 15-18 puan farkta güçlünün kazanması %75 > %64 (70), 22 üstünde %93 > %72 (78). Şampiyonun maç başı averajı 1,72 > 1,39 (1,1-1,45), puanı 2,27 > 2,23 (2,1-2,3).
+- [x] **Uzun oyun:** Atlético 2008-09'da Forlán 38 maçta 55 > 28 gol. Uygun kadroda (iyi savunma, iyi forvet, zayıf orta saha) uzun oyun hâlâ en iyi seçim: puan 1,85'ten 1,93'e, hızlı forvetle 1,83'ten 2,05'e.
+- [x] **Gol krallığı:** kralın ortalaması 34 > 27,5 gol, en çok 50 > 36. Golcü santrforun asisti 2 > 4, golcü kanadın golü 5,5 > 7,5.
+- [x] **Diziliş:** her takım döneminin dizilişine yakın oynar (`yilPay`). 1986-92'de 4-4-2 %54, 2021 sonrası 4-2-3-1 %44. Eşit güçte dizilişler arası puan farkı en çok 0,09 (önce 0,25). Ölçüm `araclar/dizilis_dene.js`.
+- [x] **Hayal kadrosu:** 95'lik kadro 90'lığa karşı 1.000 maçta 282 galibiyet, 446 yenilgi > 426 galibiyet, 321 yenilgi.
+- [x] Korneri en iyi kafacı kullanmaz. Kaleci atılınca, değişiklik hakkı varsa, yedek kaleci girer.
+
+**Kariyer**
+- [x] Lig kendi tablosuyla sürer: düşen düşer, kalan kalır.
+- [x] Yaşlar sezonun başladığı yıla göre. Ara transfer dört hafta. Derbide durma kupada da çalışır. Moral ve mutsuzluk aynı kartta çelişmez.
+- [x] UEFA Kupası kazanan ancak 2015'ten sonra Şampiyonlar Ligi'ne gider.
+- [x] Hızlı ilerlerken gerçek kararlar sorulur.
+- [x] 2027 ve sonrasında da çalışırken iş teklifi gelir.
+- [x] Şampiyonu play-off ile belirlenen ya da unvanı geri alınan 49 sezonda gerçek şampiyon yazar.
+
+**Lig verisi**
+- [x] 26 sezonda eksik ya da yanlış takım düzeldi: Bologna 2008-09, Bodø/Glimt, Waasland-Beveren, VfB Mödling, B 1893, Rusya 1992, Almanya ikinci ligi 1991-92, Polonya 2001-02. Türkiye 2018-19 sıralaması düzeldi.
+
+**Yardımcı, maç öncesi, görüntü**
+- [x] Yardımcının yorumu maçta olanla çelişmez: 720 maçta 0 çelişki (eski metinlerde 240 maçta 90 kadar).
+- [x] Değişiklik panelinde iki oyuncu yan yana, saha kapanmaz. Kariyer dışında da sağ ve sol bek ayrılır. İlk açılıştaki maç en az 20 dakika sürer.
+- [x] Maç öncesinde iki takımın hatları yan yana.
+- [x] Telefonda dik ekranda saha görüntünün %64'ünden %80'ini kaplar; kaleye 20 metre kala kale karelerin %26 > %88'inde kadrajda. Kalecinin eli topa en çok 23 cm uzak (127 kurtarış). Korner golünün tekrarı golü gösterir, anlatım yazısı topla aynı anda. Gol olmayan top artık kalenin içinden geçmez.
+
+**Son sürümde ölçülenler**
+- 2.100 maç (2015-16, beş büyük lig; yanında gerçek): gol 2,66 (2,71), şut 25,9 (25,2), isabet 8,6 (8,6), korner 10,4 (10,2), doğrudan frikik 1,05 (1,2), penaltı 0,30 (0,29), sarı 4,2 (4,1), kırmızı 0,22 (0,24), ofsayt 4,3 (4,7), taç 46 (42), pas 890 (880), isabeti %74 (78), kendi kalesine %2,8 (3). Ev sahibi, beraberlik, deplasman %43, 29, 28 (45, 26, 29). Uzak kalanlar: karşı karşıya şut 1,5 (2-3), orta 28 (38), frikikten gelişen gol 0,26 (0,40).
+- Hatlar (attığı, yediği, maç başına): düz takım 1,31-1,18; forveti 90 savunması 60 olan 2,07-2,27; tersi 1,18-0,84; orta sahası 90 olan 1,77-1,11 ve 18'e 10 şut.
+- Ön libero 90 / 60: rakibin şutu 11,3 / 14,2, karşı karşıyası 0,38 / 0,95.
+- Doğru değişiklik yakın maçta galibiyeti %22'den %36'ya, yanlış mevkiye yapılan %23'e çıkarır. Yıldızı iyi stoperle tutmak golünü 0,52'den 0,38'e indirir. 8 puan güçlü rakibe kapanıp kontra oynamak galibiyeti %17'den %30'a, 14 puan güçlüye %9'dan %14'e çıkarır.
+- Konyaspor 2003, 12 sezon: iyi yönetilince ortalama sıra 9,5'ten 4,3'e, küme düşme 0,17; dokunulmayınca küme düşme 1,57. Kovulma %33.

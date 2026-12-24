@@ -42,7 +42,7 @@ Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna va
 
 ## Maç görünümü
 
-`oyun/saha.js` tek döngüyle hareketi ve çizimi yapar. Canlı görünümü üç boyutlu olarak `oyun/uc/sahne3b.js` çizer: tek gövde, beş gerçekçi yüz, 35 kadar hareket, ayrı kaleci hareketleri, yayın kamerası, golde yakın plan ve tekrar. `oyun/yonetmen.js` motorun hücum adımlarını kesintisiz sahneye çevirir: ileride topu alacak oyuncular önceden koşar, topu süren oyuncu alıcı yetişene kadar ilerler, şut ile sonucu tek harekettir. `sh.topaUzak` ve `sh.uzaklik` yerinde olmayan oyuncunun kafa vurmasını engeller. Toplar varsayılandır, iki görünüm aynı hareketi kullanır. Canlıda yayın kamerası topu izler, gol tekrar oynar (`S.tekrar`, son kareler `bant` içinde). Kamera geçişi `S.kes`. Değişiklikten sonra `araclar/sahne_dene.js` çalıştırılır: kafa vuruşları x 88'in gerisine düşmemeli, vuruş anında topa uzaklık 1 metreyi geçmemeli. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.
+`oyun/saha.js` tek döngüyle hareketi ve çizimi yapar. Canlı görünümü üç boyutlu olarak `oyun/uc/sahne3b.js` çizer: tek gövde, beş gerçekçi yüz, 35 kadar hareket, ayrı kaleci hareketleri, yayın kamerası, golde yakın plan ve tekrar. `oyun/yonetmen.js` motorun hücum adımlarını kesintisiz sahneye çevirir: ileride topu alacak oyuncular önceden koşar, topu süren oyuncu alıcı yetişene kadar ilerler, şut ile sonucu tek harekettir. `sh.topaUzak` ve `sh.uzaklik` yerinde olmayan oyuncunun kafa vurmasını engeller. Toplar varsayılandır, iki görünüm aynı hareketi kullanır. Canlıda yayın kamerası topu izler, gol tekrar oynar (`S.tekrar`, son kareler `bant` içinde). Kamera geçişi `S.kes`. Dışarı çıkan top çizgiden sonra kendi hızıyla yuvarlanır (`sh.disarida`), ofsayt ve VAR kararı `sh.karar` süresince ekranda kalır. Değişiklikten sonra `araclar/sahne_dene.js` çalıştırılır: kafa vuruşları x 88'in gerisine düşmemeli, vuruş anında topa uzaklık 1 metreyi geçmemeli. Ten ve saç rengi verimizde olmadığı için bütün oyuncularda aynıdır.
 
 ## Modlar
 
@@ -78,7 +78,7 @@ Penaltı serisinde ilk beş atıcıyı oyuncu sıralar, atışlar tek tek izleni
 
 ### Denge
 
-Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azalan getirisi motordadır. Kadro farkı sonuca eşiksiz, kademeli yansır; hatlar birbirine karşı değerlendirilir. Her mevki kendi özelliğiyle oynar: savunmacı kademeye girer, orta saha kilit pas atar, kanat hızla kaçar, forvet bitirir. Savunmadan uzun top orta sahayı atlayan ayrı bir yoldur.
+Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azalan getirisi motordadır. Kadro farkı sonuca eşiksiz, kademeli yansır; hatlar birbirine karşı değerlendirilir. Bilgisayarın yönettiği takımlar döneminin dizilişine yakın oynar (`yilPay`). Her mevki kendi özelliğiyle oynar: savunmacı kademeye girer, orta saha kilit pas atar, kanat hızla kaçar, forvet bitirir. Savunmadan uzun top orta sahayı atlayan ayrı bir yoldur.
 
 ## Kariyer
 

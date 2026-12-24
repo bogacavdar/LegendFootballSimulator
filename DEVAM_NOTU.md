@@ -26,6 +26,8 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.40.0: üç raporun bulguları (Boğaç, Astra 7,6/10, Claude 84/100) düzeltildi: kulüp sayfası, oyuncu oyuncu antrenman, gelir-gider sayfası, kendi kalesine gol oranı, dışarı çıkan top, ofsayt ekranı, büyük farkta güç dengesi, uzun oyun, döneme göre diziliş, ligde süreklilik, 26 sezonda eksik takımlar. Ayrıntı ve ölçümler YOL_HARITASI.md sonunda. Yeni dosyalar: `oyun/kulup.js` (kulüp sayfası), `oyun/kulup/` (hoca, kupa, stat, şehir; üreten `araclar/kulup_verisi.py`), `oyun/antrenman.js`. Sırada: topu almaya geri gelen forvet (Messi santrfor oynayınca 38 maçta 45 adam geçiyor, kanattaki Ronaldinho 179), alt ligler (indirme onayı ister), gerçek telefonda deneme.
+
 0.39.0: Claude'un kendi oynadığı kariyerde (Beşiktaş 2003, Basel, Atlético Madrid) bulduğu 28 eksik düzeltildi: yardımcının yerleşim önerisi, bek ve kanat tarafı, maç notları, yedek seçimi, iş teklifi özeti, taraftar hafızası. Ayrıntı ve ölçümler YOL_HARITASI.md sonunda. Sırada: Astra'nın ve Claude'un 0.39.0 raporlarının bulguları, sonra alt ligler (indirme onayı ister) ve gerçek telefonda deneme.
 
 0.38.1: Boğaç'ın 1977-78 kariyerinde gördüğü eksikler: ligler gerçek takım sayısıyla kuruluyor, kadrolar maç kadrolarından tamamlandı, yedeksiz takım kalmadı, uzak serbest vuruşlar ceza sahasına geliyor. Ayrıntı ve ölçümler YOL_HARITASI.md sonunda. Sırada: Claude'un ve Astra'nın oynayıp yazdığı raporların bulguları (Boğaç istedi), sonra alt ligler (indirme onayı ister) ve gerçek telefonda deneme.

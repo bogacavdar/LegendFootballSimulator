@@ -318,3 +318,9 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.40.0, yardımcının maç yorumu yalnızca maçta gerçekten olanı söyler; sayılarla çelişen cümle yazılmaz.
 - 0.40.0, oyuncunun ligi kendi tablosuyla sürer: kariyerde düşen kulüp gerçekte kalmış olsa da ertesi yıl ligde yoktur, kalan da yerindedir. Öteki ligler gerçek tarihi izler. Kariyere dokunan her değişiklikten sonra `kariyer_dene.js` "DENET: hata yok" yazmalı.
 - 0.40.0, ara transfer dönemi dört haftadır. Kazanılan UEFA Kupası 2015'ten beri Şampiyonlar Ligi bileti verir.
+- 0.40.0 (Boğaç, 24.12): dışarı çıkan top çizgiyi geçtikten sonra en az bir saniye görünür. Ofsayt ve VAR kararı normal hızda en az dört saniye kalır, dokununca geçilir.
+- 0.40.0, büyük güç farkının etkisi lig toplamlarına göre ayarlıdır (şampiyonun puanı ve averajı). Farkla ilgili bir katsayıyı değiştiren önce `kariyer_lig_dene.js` ile altı ligi ölçer.
+- 0.40.0, takımın dizilişi oyuncuları kadar dönemine de bağlıdır (`yilPay`). Eşit güçte hiçbir diziliş ötekilerden üstün olmamalı: `dizilis_dene.js esit`, en çok 0,1 puan.
+- 0.40.0, gerçek şampiyon yalnızca `SEZON.sampiyonu(l, y)` ile alınır. Play-off'lu ve unvanı geri alınan sezonlar `SAMPX` içindedir.
+- 0.40.0, duran top antrenmanı kimin kullandığını ve vuruşun kalitesini değiştirir, takımın gol toplamına hazır artı eklemez.
+- 0.40.0, lig sezonunun takım listesi `araclar/lig_sezon.py` ile sezonun kendi sayfasındaki puan tablosundan kurulur. Kulüp adının ekranda nasıl yazılacağı `veri/lig_adlari.json` içindedir.

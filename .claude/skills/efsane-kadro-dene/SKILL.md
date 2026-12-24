@@ -30,6 +30,11 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 | Maç dengesi | `node araclar/denge.js Galatasaray 6` |
 | Maç notları mevkiye göre dengeli mi | `node araclar/not_dene.js` (her mevkinin ortalaması 6,6-6,9, güçle bağıntı artı) |
 | Bek ve kanat tarafı | `node araclar/taraf_dene.js` (ters tarafta kalan %10'un altında) |
+| Kendi kalesine gol | `node araclar/kendi_dene.js 700 TR-2015,ES-2008` (gollerin yaklaşık %3'ü) |
+| Dizilişler dengeli mi, döneme uyuyor mu | `node araclar/dizilis_dene.js esit` ve `donem` |
+| Kariyerdeki lig gerçeğe benziyor mu | `node araclar/kariyer_lig_dene.js ES-2008,TR-1999 3` (şampiyonun averajı, gol kralı) |
+| Gol ve asistin oyunculara dağılımı | `node araclar/pay_dene.js ES-2008 "Atlético Madrid" 1000 pas` |
+| Motor ayarını denemek | `AYAR='{"FARK":{"guc":0.12}}' node araclar/guc_dene.js 40` (dosyaya dokunmaz) |
 | Anlatımda ad tekrarı | `node araclar/anlatim_dene.js 200` |
 
 `aktif` alım satım yapan, `pasif` hiç dokunmayan menajerdir. Kulüp o yıl ligde yoksa betik hata verir, bu oyun hatası değildir.

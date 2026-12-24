@@ -110,7 +110,7 @@ const SOZ = {
   suskun: { ov: .4, ates: .1, azar: -.8, sakin: 1 }, yikik: { ov: .3, ates: -.4, azar: -1, sakin: 1 }, uyusuk: { ov: -1, ates: .3, azar: 1, sakin: -.4 }, kizgin: { ov: -.8, ates: 1, azar: -.2, sakin: .2 },
 };
 /* Savunmanın en zayıf yeri, ona karşı oynayanın hücum yönü olarak: -1 sol, 2 orta, 1 sağ */
-const zayif = (L, ilk, diz) => { const G = { '-1': [], 2: [], 1: [] }; DIZ[diz].forEach((s, k) => { const o = L[ilk[k]]; if (o && s.m !== 'KL' && s.x < 34) G[s.y > 66 ? -1 : s.y < 34 ? 1 : 2].push(o.ov * uyum(s.m, o)); }); return +Object.keys(G).filter(k => G[k].length).map(k => [k, G[k].reduce((a, b) => a + b, 0) / G[k].length]).sort((a, b) => a[1] - b[1])[0][0]; };
+const zayif = (L, ilk, diz) => { const G = { '-1': [], 2: [], 1: [] }; DIZ[diz].forEach((s, k) => { const o = L[ilk[k]]; if (o && s.m !== 'KL' && s.x < 34) G[s.y > 66 ? -1 : s.y < 34 ? 1 : 2].push(o.ov * uyum(s.m, o)); }); return +Object.keys(G).filter(k => G[k].length).map(k => [k, G[k].reduce((a, b) => a + b, 0) / G[k].length]).sort((a, b) => a[1] - b[1]).concat([[2]])[0][0]; };
 /* Yorulan savunma son bölgede boşluk bırakır; şut ve gol maçın sonuna doğru azalmaz. es: etkisiz yorgunluk */
 /* Kafa golleri: gerçekte gollerin altıda biri kafayla gelir. xg: kafa vuruşu, ayak: ayakla vuruş çarpanı, orta: ortanın adamını bulması, dt: aynısı duran topta, stp: duran topta stoperin payı */
 const KAFA = { orta: .4, dt: .3, stp: 0 };

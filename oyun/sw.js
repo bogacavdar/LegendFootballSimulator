@@ -7,7 +7,8 @@ self.addEventListener('fetch', v => {
   const u = new URL(v.request.url); if (v.request.method !== 'GET' || u.origin !== location.origin || v.request.headers.has('range')) return;
   const agir = /\/(kadro|havuz|sezon|avrupa|kart|kimlik|ses|uc)\//.test(u.pathname) && !/dizin\.js$|sahne3b\.js$/.test(u.pathname);
   v.respondWith(caches.open(AD).then(async c => {
-    const al = () => fetch(v.request).then(y => { if (y.status === 200) c.put(v.request, y.clone()); return y; });
+    /* no-cache: site "değişmedi" demeden saklanan kullanılmaz, yoksa güncelleme anında eski ve yeni kod karışır */
+    const al = () => (agir ? fetch(v.request) : fetch(v.request.mode === 'navigate' ? v.request.url : v.request, { cache: 'no-cache' })).then(y => { if (y.status === 200) c.put(v.request, y.clone()); return y; });
     if (agir) {
       const s = await c.match(v.request), sr = u.searchParams.has('v'); if (s) { if (!sr) v.waitUntil(al().catch(() => {})); return s; }
       try { const y = await al(); if (sr && y.status === 200) v.waitUntil(c.keys(v.request, { ignoreSearch: true }).then(K => Promise.all(K.filter(k => k.url !== v.request.url).map(k => c.delete(k))))); return y; }

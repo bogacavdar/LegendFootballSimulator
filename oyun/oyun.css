@@ -245,3 +245,4 @@ td[data-oz]::before{content:attr(data-oz);display:block;font-size:10px;line-heig
 .tkw{position:relative;height:0;z-index:3}.tkw button{position:absolute;right:10px;bottom:10px;min-height:44px;background:#0b1326e6;border-color:var(--vurgu)}.macg.tam .tkw{position:absolute;right:calc(8px + env(safe-area-inset-right));top:50%}
 /* Telefonda maça çıkma düğmesi hep altta durur, kupa eşleşmeleri alt alta dizilir */
 @media(max-width:560px){.hzr{padding-bottom:84px}.hzr>.ust #bas{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;min-height:52px;box-shadow:0 -6px 18px 6px var(--zemin)}.hzr .one{bottom:72px}.agac{flex-direction:column;overflow-x:visible}.agac>div{min-width:0;width:100%}}
+.hty{max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.4;padding:10px;border-radius:4px;background:#0006;user-select:text}

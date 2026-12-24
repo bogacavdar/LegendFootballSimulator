@@ -17,6 +17,15 @@ const IPK = 'lfs-ipucu', ipucu = (a, m) => { const G = oku(IPK) || {}; return G[
 document.addEventListener('click', v => { const b = v.target.closest && v.target.closest('[data-ipc]'); if (!b) return; const G = oku(IPK) || {}; G[b.dataset.ipc] = 1; yazKayit(IPK, G); b.parentNode.remove(); });
 const KIPUC = { kkad: 'Bir oyuncuya dokununca kartı açılır: geçmişi, sözleşmesi, satışı ve kiralığı oradadır.', ktra: 'Mevki seçersen o mevkideki kendi oyuncuların da yazar. Teklif verince kulüp hemen cevap verir.', kkup: 'Avrupa ve yerel kupa maçların lig haftalarının arasına kendiliğinden girer.', kmil: 'İtibarın büyüdükçe milli takımlardan teklif gelir.', kkul: 'Gerçek tarihle farkın burada birikir. Tesislere para koyarsan gençler daha çabuk gelişir.' };
 
+/* ---------- beklenmedik hata ---------- */
+/* Oyun sessizce takılmaz: oyuncu ne olduğunu ve ne yapacağını görür. Yalnızca programın kendi hataları, bir kez */
+let hataG = 0; const hataKutu = h => {
+  if (hataG || !(h instanceof TypeError || h instanceof ReferenceError || h instanceof RangeError) || /fetch|import|load failed|network/i.test(h.message)) return; hataG = 1;
+  const yz = `Legend Football Simulator ${SURUM[0][0]}\n${String(h.stack || h.message).replace(/https?:\/\/[^\s)]*\//g, '').slice(0, 600)}`;
+  kutu(`<h2>Bir şey ters gitti</h2><p>Kaydın duruyor. Sayfayı yenileyip yeniden dene. Yine olursa bu yazıyı kopyalayıp oyunu sana gönderene ilet.</p><pre class="hty"></pre><div class="kum"><button class="ana" id="htY">Sayfayı yenile</button><button id="htK">Yazıyı kopyala</button></div>`, d => { $('.hty', d).textContent = yz; $('#htY', d).onclick = () => location.reload(); $('#htK', d).onclick = v => kopyala(yz, v.target); });
+};
+addEventListener('error', v => hataKutu(v.error)); addEventListener('unhandledrejection', v => hataKutu(v.reason));
+
 /* ---------- uygulama olarak kurma ve internetsiz oynama ---------- */
 let kurIste = null; addEventListener('beforeinstallprompt', v => { v.preventDefault(); kurIste = v; const b = $('#kurB'); if (b) b.hidden = false; });
 const kurGiris = () => `<button id="rhbB">Nasıl oynanır?</button><button id="kurB" ${kurIste ? '' : 'hidden'}>Telefona ya da bilgisayara kur</button>`;

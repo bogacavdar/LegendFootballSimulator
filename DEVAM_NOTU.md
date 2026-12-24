@@ -155,6 +155,7 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - Eski kayıt denemesi: `KAYIT=<kayıt.json> node araclar/kariyer_dene.js ...`.
 
 ### Sahne kuralları (0.38.0, 0.38.1)
+- **0.38.3 (24.12.2026):** Şampiyonlar Ligi grubunu üçüncü bitirip UEFA Kupası'na geçince maç açılmıyor, kariyer kilitleniyordu (0.35.0'dan beri). Neden: `kupalar.js` `ozetle()` elenenlerin kadrosunu kısaltıyor, `ucuncu()` da üçüncüleri o kısa kadroyla taşıyordu. Artık `K.uc3` varken kısaltılmaz, geçen takımlar kopyadır, eski kayıtları `tamla()` onarır. Bu yol yalnızca ekrandan (`merkez`) çağrıldığı için ekransız denemeler görmemişti: `kariyer_dene.js` ve `tirman_dene.js` artık `ucuncu()` yolundan da geçiyor. Ekrandan çağrılan her iş ekransız denemede de olmalı. Beklenmedik hatada oyuncuya pencere çıkar (`rehber.js` `hataKutu`), `sw.js` kod dosyalarını `no-cache` ile alır.
 
 - Pasın alıcısı ofsayt çizgisini pas çıkmadan geçmez: `saha.js` `hT`/`hz`, `yonetmen.js` `arka`, `oyun.js` `hedef` son satırı.
 - Dönen top için düşeceği yere koşulur (`duser`), topu ayağında tutan ilerler (`sh.bosta`), topsuz çalım ve şut olmaz (`ver`).

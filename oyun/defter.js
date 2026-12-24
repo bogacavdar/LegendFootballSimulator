@@ -144,7 +144,7 @@ const ALBB = 8000, NE = { g: 2, v: 2, r: 2 };
 function albYaz(K, t, m, a) { if (!m) return; const A = K.alb ||= [], S_ = A.filter(x => x[0] === K.y && x[1] === t); if ((t === 'r' ? A : S_).some(x => x[1] === t && x[2] === m)) return; if (S_.length >= NE[t]) A.splice(A.indexOf(S_[t === 'g' ? 1 : 0]), 1); A.push(a ? [K.y, t, m, a] : [K.y, t, m]); let n = JSON.stringify(A).length; for (const x of A) { if (n <= ALBB) break; if (x[3]) { n -= x[3].length + 3; x.length = 3; } } while (n > ALBB) { n -= JSON.stringify(A[0]).length + 1; A.shift(); } }
 /* Manşeti saklanmamış eski sezonun başlığı bilinen sonuçtan yazılır */
 function albManset(x) {
-  const B = u => x.l === 'TR' ? u.toLocaleUpperCase('tr') : u.toUpperCase(), k = (x.kup || []).filter(q => q[1] === 'Şampiyon'); if (x.son === 'Görevden alındı') return 'YOLLAR AYRILDI'; if (x.alt) return x.son === 'Yükseldi' ? `${B(x.klp)} GERİ DÖNDÜ` : 'BİR YIL DAHA ALT LİGDE';
+  const B = u => SEZON.birinci(x.l) === 'TR' ? u.toLocaleUpperCase('tr') : u.toUpperCase(), k = (x.kup || []).filter(q => q[1] === 'Şampiyon'); if (x.son === 'Görevden alındı') return 'YOLLAR AYRILDI'; if (x.alt) return x.son === 'Yükseldi' ? `${B(x.klp)} GERİ DÖNDÜ` : 'BİR YIL DAHA ALT LİGDE';
   return x.s === 1 ? k.length ? 'ÇİFTE ZAFER' : `${B(x.klp)} ŞAMPİYON` : k.length ? `KUPA ${B(x.klp)} MÜZESİNDE` : x.son === 'Küme düştü' ? 'ACI VEDA' : x.s === 2 ? 'KUPANIN KIYISINDAN DÖNÜLDÜ' : x.ger && x.ger - x.s >= 4 ? `${B(x.klp)} HERKESİ ŞAŞIRTTI` : '';
 }
 /* Albümün sayfaları, yeniden eskiye: { y, l, klp, s, n, ger, m: manşet, a, kup, not: [[tür, yazı]], son, sur: süren sezon } */

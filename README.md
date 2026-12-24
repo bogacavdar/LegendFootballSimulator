@@ -49,6 +49,7 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 - Kulüp sayfaları (teknik direktörler, kupalar, stat, şehir, kuruluş): İngilizce [Vikipedi](https://www.wikipedia.org) (CC BY-SA 4.0) ve [Wikidata](https://www.wikidata.org) (CC0). `oyun/kulup/` da CC BY-SA 4.0 ile paylaşılır
 - Kaydı bulunamayan yerlerdeki "tamamlama oyuncuları" gerçek kişi değildir, kartlarında yazar
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı
+- Maç spikeri: [ElevenLabs](https://elevenlabs.io) konuşma modeli (eleven_v4_turbo), hazır ses "Daniel", ücretli abonelikle üretildi. Cümleler ve üretim: araclar/spiker_uret.ps1
 
 ## Oyun
 

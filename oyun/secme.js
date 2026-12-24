@@ -2,7 +2,7 @@
 /* Kadro seçme modu: tür (kulüp / milli takım) -> takım -> ya diziliş ve her bölge için 5 adaydan biri (11 + 5 yedek), ya da istenen yılın gerçek kadrosu */
 const HV = {}, U_ = M.uyum;
 window.HAVUZ = (s, d) => HV[s] = d;
-const havuzYukle = s => HV[s] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = `havuz/${s}.js`; x.onload = ok; x.onerror = no; document.head.append(x); });
+const havuzYukle = s => HV[s] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = veriYolu(`havuz/${s}.js`); x.onload = ok; x.onerror = no; document.head.append(x); });
 const LIG = Object.fromEntries(Object.entries(SEZON.LIGA).map(([l, x]) => [l, x[0]])), BLIG = Object.fromEntries(SEZON.BUYUK.map(l => [l, LIG[l]]));   // bütün ligler, altı büyük lig
 /* Lig seçim kutusu: büyükler üstte, ötekiler abece sırasıyla */
 const ligSecenek = s => { const L = Object.keys(LIGLER), o = l => `<option value="${l}" ${l === s ? 'selected' : ''}>${LIG[l]} Ligi</option>`; return L.filter(l => BLIG[l]).map(o).join('') + L.filter(l => !BLIG[l]).sort((a, b) => LIG[a].localeCompare(LIG[b], 'tr')).map(o).join(''); };

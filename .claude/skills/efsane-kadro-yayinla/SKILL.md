@@ -7,6 +7,7 @@ description: Legend Football Simulator'da biten bir geliştirmeyi GitHub'a yükl
 
 1. `efsane-kadro-dene` skill'indeki ilgili denemeleri yap. Hata varsa yükleme.
    `node araclar/denetim.js` her yüklemeden önce çalışır, "Denetim temiz." demeden yükleme.
+   Oyuncu dosyaları (`oyun/sezon`, `kart`, `kimlik`, `havuz`, `avrupa`, `kadro`) değiştiyse `oyun/oyun.js` içindeki `VERI` sayısını artır. Yoksa oyunu daha önce açmış cihazlar sakladığı eski dosyayı kullanır; denetim bunu söyler.
    Sonra `oyun/surum.js` listesinin başına yeni sürümü ekle: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar.
 2. Belgeleri güncelle:
    - `DEVAM_NOTU.md`: nerede kaldık, sıradaki iş, bilinen sınırlar

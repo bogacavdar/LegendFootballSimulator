@@ -40,7 +40,7 @@ function sezonKur(tip) {
 /* ---------- gerçek lig sezonu ---------- */
 const szn = SEZON.sezonAd, LY = {};
 window.LIGYIL = (k, d) => LY[k] = d;
-const ligYukle = k => LY[k] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = `sezon/${k}.js`; x.onload = ok; x.onerror = no; document.head.append(x); });
+const ligYukle = k => LY[k] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = veriYolu(`sezon/${k}.js`); x.onload = ok; x.onerror = no; document.head.append(x); });
 function yilTakim(n, not = '') {
   const S = LIGLER[AY.sl][AY.sy], var_ = Object.keys(S.t).length;
   kok.innerHTML = `<div class="sar gir"><p class="soluk">${AY.iki ? `${n + 1}. oyuncu, ` : ''}${SZ.ligAd(AY.sl, AY.sy)} ${szn(AY.sy, AY.sl)}</p><h1>Takımını seç</h1>${not ? `<p class="uyari">${e(not)}</p>` : ''}<div class="pn"><div class="liste uzn">${Object.entries(S.t).filter(([u]) => !(n && AY.tb[0] === u)).sort((a, b) => a[1][1] - b[1][1]).map(([u, [g, r]]) => `<button data-u="${e(u)}"><span>${e(u)} <small class="soluk">${AY.sy === KARIYER.SON ? 'şu an' : 'gerçekte'} ${r}.</small></span><span class="soluk">gücü ${g}</span></button>`).join('')}</div>${var_ < S.n ? `<p class="kck soluk" style="margin-top:8px">O sezonun ${S.n} takımından ${var_} tanesinin kadrosu bulunabildi. Lig bu takımlarla oynanır.</p>` : ''}</div><p class="uyari" role="alert"></p><div class="kum"><button id="g">Geri</button></div></div>`;

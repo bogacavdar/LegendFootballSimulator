@@ -23,4 +23,4 @@ const kurGiris = () => `<button id="rhbB">Nasıl oynanır?</button><button id="k
 const kurBagla = () => { $('#rhbB').onclick = rehber; $('#kurB').onclick = async () => { if (!kurIste) return; kurIste.prompt(); await kurIste.userChoice; kurIste = null; const b = $('#kurB'); if (b) b.hidden = true; }; };
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 /* Kariyerin bu ve gelecek yılı arkada indirilir, bağlantı kopsa da sezon devam eder */
-let onY = 0; const onIndir = y => { if (onY === y || !navigator.serviceWorker || !navigator.serviceWorker.controller) return; onY = y; setTimeout(async () => { for (const l in LIGLER) for (const q of [y, y + 1]) if (q <= KY.SON && LIGLER[l][q]) await fetch(`sezon/${l}-${q}.js`).catch(() => {}); }, 8000); };
+let onY = 0; const onIndir = y => { if (onY === y || !navigator.serviceWorker || !navigator.serviceWorker.controller) return; onY = y; setTimeout(async () => { for (const l in LIGLER) for (const q of [y, y + 1]) if (q <= KY.SON && LIGLER[l][q]) await fetch(veriYolu(`sezon/${l}-${q}.js`)).catch(() => {}); }, 8000); };

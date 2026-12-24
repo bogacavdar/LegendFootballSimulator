@@ -223,12 +223,12 @@ function cagir(K) {
 }
 /* 0.38.1'den önceki kayıtlar: o yılın sonradan bulunan gerçek oyuncuları takıma eklenir, kadro tamamlanır. Bir kez çalışır */
 function onar(K, V) {
-  if (!K || K.kd) return false; K.kd = 1; if (!K.c || K.c.bitti || K.kov || K.asama || kurguMu(K.y)) return true; const yeni = K.gecmis.every(x => x.klp !== K.klp), sat = new Set((K.islem || []).filter(x => x.t === 'sat').map(x => x.ad)), kd = new Set((K.kira || []).map(x => x.p.id)), Y = [];
+  if (!K || K.kd === 2) return false; K.kd = 2; if (!K.c || K.c.bitti || K.kov || K.asama || kurguMu(K.y)) return true; const yeni = K.gecmis.every(x => x.klp !== K.klp), sat = new Set((K.islem || []).filter(x => x.t === 'sat').map(x => x.ad)), kd = new Set((K.kira || []).map(x => x.p.id)), Y = [];
   for (const o of evi(K, V) || []) if (K.P.length < 26 && o[8] > 0 && (yeni || o[8] >= 1e10 && !dolgu(o[8])) && !K.P.some(p => p.id === o[8] || p.ad === o[0]) && !K.dis[o[8]] && !K.alinmaz[o[8]] && !kd.has(o[8]) && !sat.has(o[0])) { const P = yeniP(K, o); K.P.push(P); takimaKat(K, P); Y.push(P); }
   for (const P of tamKadro(K, Object.values(V[K.l] || {}).flat())) { takimaKat(K, P); Y.push(P); }
   /* yeni gelenlerin maaşını gelir karşılar, kulübün büyüklüğü tam kadroya göre yenilenir */
   K.gelir = yuv(K.gelir + Y.reduce((a, p) => a + p.maas, 0) * 1.06); K.boy = Math.max(K.boy, boyBul(K.l, K.klp, K.y, (((g.LIGLER || {})[K.l] || {})[K.y] || { t: {} }).t[K.klp]?.[0] || 0));
-  if (Y.length) haber(K, `Kadro kayıtları tamamlandı. Takımına katılanlar: ${Y.map(p => p.ad).join(', ')}.`); cagir(K); return true;
+  if (Y.length) haber(K, `Kadro kayıtları tamamlandı. Takımına katılanlar: ${Y.map(p => p.ad).join(', ')}. İlk 11'ini yeniden kurabilirsin.`); cagir(K); return true;
 }
 /* Kendi yetiştirdiğin oyuncu tavanına doğru büyür, düzenli oynayan daha hızlı. 31'den sonra geriler */
 const buyu = (ov, pot, yas, mac) => yas >= 34 ? ov - 3 : yas >= 31 ? ov - 1 : yas > 28 || ov >= pot ? ov : Math.min(pot, ov + Math.max(1, Math.round((pot - ov) * (mac >= 14 ? .36 : mac >= 5 ? .28 : .2) * (.8 + Math.random() * .4))));
@@ -288,7 +288,7 @@ function kulupKur(K, V, l, u) {   // yeni işe başlarken
   for (const id in K.dis) if (K.dis[id].klp === u) { const d = K.dis[id]; if (!K.P.some(p => p.id === +id)) K.P.push(yeniP(K, [d.ad, 0, d.mv, 0, d.ov, d.oz, '', d.dog, +id])); delete K.dis[id]; }
   K.boy = boyBul(l, u, K.y, (((g.LIGLER || {})[l] || {})[K.y] || { t: {} }).t[u]?.[0] || guc11(V[l][u])); K.kira = []; K.ts = tesisBas(K); tamKadro(K, Object.values(V[l]).flat()); K.gelir = yuv(maasTop(K) * 1.06); K.para = 0; K.mali = {}; isle(K, 'yonetim', butce(K.boy, l, K.y, u));
 }
-function baslat(V, y, l, u, gercek, forma) { const K = { v: 1, kd: 1, y, bas: y, itibar: 0, dis: {}, alinmaz: {}, islem: [], gecmis: [], gercek }; K.P = []; K.itibar = Math.round(kis((guc11(V[l][u]) - 60) * 2.2 + 25, 20, 80)); kulupKur(K, V, l, u); ligBasla(K, V, forma); return K; }
+function baslat(V, y, l, u, gercek, forma) { const K = { v: 1, kd: 2, y, bas: y, itibar: 0, dis: {}, alinmaz: {}, islem: [], gecmis: [], gercek }; K.P = []; K.itibar = Math.round(kis((guc11(V[l][u]) - 60) * 2.2 + 25, 20, 80)); kulupKur(K, V, l, u); ligBasla(K, V, forma); return K; }
 
 /* Her tur bitince: para, güven, dönem ortası teklifleri. V yalnızca ara transferde gerekir */
 function rekor(K, r, f, ne) { K.rek ??= {}; { const a = f > 0 ? 'g' : f ? 'm' : 'b'; K.rek[a] = (K.rek[a] || 0) + 1; const t = K.c && K.c.takimlar[0]; if (t) { K.rek.st ??= {}; const k = `${Math.sign(t.anlayis || 0)}${t.pres === 2 ? 'p' : ''}`; K.rek.st[k] = (K.rek.st[k] || 0) + 1; } } if (f > 0) { K.rek.seri = (K.rek.seri || 0) + 1; if (f > (K.rek.fark ? K.rek.fark.f : 0)) { if (f > 3 && K.rek.fark) K.yeniRek = { b: `${f} farklı galibiyet`, no: f, m: `${r} karşısında dönemindeki en farklı galibiyetini aldın.` }; K.rek.fark = { f, y: K.y, r, klp: K.klp, ne }; } } else if (f < 0) { K.rek.seri = 0; if (K.yeniRek && K.yeniRek.sr) delete K.yeniRek; } else K.rek.seri = (K.rek.seri || 0) + 1; if (K.rek.seri > (K.rek.enSeri || 0)) { K.rek.enSeri = K.rek.seri; if (K.rek.seri % 10 === 0) K.yeniRek = { b: `${K.rek.seri} maçtır yenilmiyorsun`, no: K.rek.seri, sr: 1, m: 'Bu, menajerliğinin en uzun yenilmezlik serisi. Rakipler artık senden çekiniyor.' }; } }

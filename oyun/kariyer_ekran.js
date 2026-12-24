@@ -9,7 +9,7 @@ let KR = null, KV = null, karSuz = { b: '', l: '', ara: '', para: false, gel: fa
 window.KART = (k, o) => Object.assign(KC, o);
 /* Oyuncunun gerçek geçmişi: ülkesi, o güne kadarki kulüpleri, geçen sezonki gerçek maçı ve golü. Geleceği söylemez */
 const KM = {}; window.KIMLIK = (k, o) => Object.assign(KM, o);
-const kimlikYukle = id => KM[id] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = `kimlik/${id % 1024}.js`; x.onload = () => { x.remove(); ok(); }; x.onerror = no; document.head.append(x); });
+const kimlikYukle = id => KM[id] ? Promise.resolve() : new Promise((ok, no) => { const x = document.createElement('script'); x.src = veriYolu(`kimlik/${id % 1024}.js`); x.onload = () => { x.remove(); ok(); }; x.onerror = no; document.head.append(x); });
 /* Oyuncu bu kulüpte kaç sezon oynadı: senin dönemin ve göreve geldiğin gün takımdaysa öncesi (oyuncu kartındaki gerçek geçmiş) */
 async function formaYil(p) {
   const sen = KR.y - p.gel + 1; if (!(p.id > 0) || p.yon || p.krl) return sen; try { await kimlikYukle(p.id); } catch { return sen; } const o = KM[p.id]; if (!o) return sen;
@@ -21,10 +21,10 @@ async function gecmisYaz(kt, id, y) {
   kt.innerHTML = `${ulke ? `<b>${e(ulke.split('/').join(', '))}</b>. ` : ''}${tek.length ? `Gerçekte oynadığı yerler: ${tek.join(', ')}.` : ''}${s ? ` Geçen sezon ligde ${s[1]} maç${s[2] ? `, ${s[2]} gol` : ''}.` : ''}`;
 }
 const karKaydet = () => yazKayit(KAR, KR), kp = v => KY.para(v, KR.y), bed = v => v > .0005 ? kp(v) : 'bedelsiz';
-const kartYukle = async ids => { const n = [...new Set(ids.filter(i => i > 0 && !KC[i]).map(i => i % 1024))]; for (let i = 0; i < n.length; i += 8) await Promise.all(n.slice(i, i + 8).map(k => new Promise((ok, no) => { const x = document.createElement('script'); x.src = `kart/${k}.js`; x.onload = () => { x.remove(); ok(); }; x.onerror = no; document.head.append(x); }))); return KC; };
+const kartYukle = async ids => { const n = [...new Set(ids.filter(i => i > 0 && !KC[i]).map(i => i % 1024))]; for (let i = 0; i < n.length; i += 8) await Promise.all(n.slice(i, i + 8).map(k => new Promise((ok, no) => { const x = document.createElement('script'); x.src = veriYolu(`kart/${k}.js`); x.onload = () => { x.remove(); ok(); }; x.onerror = no; document.head.append(x); }))); return KC; };
 async function yilYukle(y) { if (y > KY.SON) { KY.tamamla(KR); return KURGU.yil(y, KR.kg, await yilYukle(KY.SON), KR.lg); } const L = Object.keys(LIGLER).filter(l => LIGLER[l][y]); await Promise.all(L.map(l => ligYukle(`${l}-${y}`))); return Object.fromEntries(L.map(l => [l, LY[`${l}-${y}`]])); }
 const AVR = {}; window.AVRUPA = (y, d) => AVR[y] = d;
-const avrupaYukle = y => y > KY.SON ? Promise.all([yilYukle(y), avrupaYukle(KY.SON)]).then(([, a]) => KURGU.avrupa(y, KR.kg, a)) : AVR[y] ? Promise.resolve(AVR[y]) : new Promise((ok, no) => { const x = document.createElement('script'); x.src = `avrupa/${y}.js`; x.onload = () => ok(AVR[y]); x.onerror = no; document.head.append(x); });
+const avrupaYukle = y => y > KY.SON ? Promise.all([yilYukle(y), avrupaYukle(KY.SON)]).then(([, a]) => KURGU.avrupa(y, KR.kg, a)) : AVR[y] ? Promise.resolve(AVR[y]) : new Promise((ok, no) => { const x = document.createElement('script'); x.src = veriYolu(`avrupa/${y}.js`); x.onload = () => ok(AVR[y]); x.onerror = no; document.head.append(x); });
 const kupaKurul = async (y, av) => { KUPALAR.kur(KR, KV, av, karForma); KR.sonM = null; await milSezon(); };
 const gercekSira = y => y > KY.SON ? {} : Object.fromEntries(Object.keys(LIGLER).filter(l => LIGLER[l][y]).map(l => [l, Object.fromEntries(Object.entries(LIGLER[l][y].t).map(([u, x]) => [u, x[1]]))]));
 const karForma = u => forma(u)[0];

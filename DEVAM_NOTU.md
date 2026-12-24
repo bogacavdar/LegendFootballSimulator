@@ -151,6 +151,7 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 - `veri/lig_adlari.json`: sezonların gerçek takım listesi. `havuz_verisi.py` listedeki her takımı kurar. Oyuncusu yetmeyen takımı 18 kişiye tamamlama oyuncusuyla çıkarır; gücü aynı ligde o sırada bitiren takımların ortalamasından gelir (`beklenen`).
 - Kimlik aralıkları: `Q` sayısı 1e10'dan küçük, maç kadrosundan gelen oyuncu 1e10 + sayı, tamamlama oyuncusu 2e10 + sayı (`KARIYER.dolgu`), kurgu -1e9'dan küçük, altyapı küçük eksi sayı.
 - Kariyer: `tamKadro` (en az 20 kişi), `cagir` (oynayabilecek 16 kişi kalmazsa altyapıdan çağırır), `onar` (eski kaydı bir kez tamamlar, `K.kd`).
+- Oyuncu dosyalarının adresinde sürüm vardır (`veriYolu`, `VERI`, `oyun.js`). Veri değişince `VERI` artar; servis çalışanı eski sürümü siler, bağlantı yoksa eldekini açar.
 - Eski kayıt denemesi: `KAYIT=<kayıt.json> node araclar/kariyer_dene.js ...`.
 
 ### Sahne kuralları (0.38.0, 0.38.1)

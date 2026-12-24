@@ -65,7 +65,7 @@ function dunyadan(ad, c) {
   if (!SON || !SON.kar) return null; let L = null;
   if (c && c.kod === 'mt') { const T = !c.eleme && KD[KR.mt.tr.s], u = T && MILLI.icinde(T, ad); if (u) L = T[u].map(o => [...o.slice(0, 7), 0, '']); }
   else if (KV) { const W = KY.dunya(KR, KV), l = Object.keys(W).find(l => W[l][ad]), A = AVD[KR.y] || AVR[KR.y], Q = l ? W[l][ad] : A && A[ad] && A[ad][2]; if (Q) L = Q.map(o => KY.lg(o)); }
-  return L ? SZ.takim({ ad, renk: forma(ad)[0], L }) : null;
+  return L ? SZ.takim({ ad, yl: KR.y, renk: forma(ad)[0], L }) : null;
 }
 function durum(ad, i) {
   const kar = !!(SON && SON.kar), Y = !SON ? [] : kar ? [KR.c, ...KUPALAR.tumu(KR)] : [SON]; let c = null, n = -1, t = null;

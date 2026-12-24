@@ -54,13 +54,13 @@ function kur(K, V, AV, forma) {
   // yerel kupa: tek maçlı, her turda yeni kura. Geçen sezonun iyileri ilk turu bay geçer
   let k = 4; while (k * 2 <= n) k *= 2; const s = siraBul(K, K.l), sr = T.map((t, i) => [i, s.indexOf(t.ad) < 0 ? 99 : s.indexOf(t.ad)]).sort((a, b) => a[1] - b[1]).map(x => x[0]), es = S.ligOz(K.l).eski, c = bos('yk', es && K.y < es[0] ? `${es[1]} Kupası` : YK[K.l], T.map((_, i) => i), { kura: 1 });
   const ust = S.ligOz(K.l).ust && W.DE;   // alt lig kupasında birinci lig takımları da var
-  if (ust) { const D = Object.keys(ust).filter(u => u !== K.klp).slice(0, 18), b = Math.min(n - 1, 31 - D.length), T2 = [0, ...kar(T.map((_, i) => i).slice(1)).slice(0, b)], ben = new Set(K.P.map(p => p.id)); for (const u of D) T2.push(S.takim({ ad: u, alt: 'Bundesliga', renk: forma(u), L: kirp(ust[u].filter(o => !ben.has(o[8]))).map(KY.lg) })); k = T2.length >= 32 ? 32 : 16; c.tk = T2.slice(0, k); S.elemeEkle(c, kar(c.tk.map((_, i) => i))); }
+  if (ust) { const D = Object.keys(ust).filter(u => u !== K.klp).slice(0, 18), b = Math.min(n - 1, 31 - D.length), T2 = [0, ...kar(T.map((_, i) => i).slice(1)).slice(0, b)], ben = new Set(K.P.map(p => p.id)); for (const u of D) T2.push(S.takim({ ad: u, yl: K.y, alt: 'Bundesliga', renk: forma(u), L: kirp(ust[u].filter(o => !ben.has(o[8]))).map(KY.lg) })); k = T2.length >= 32 ? 32 : 16; c.tk = T2.slice(0, k); S.elemeEkle(c, kar(c.tk.map((_, i) => i))); }
   else if (n > k) { const e = n - k, m = kar(sr.slice(-2 * e)), M_ = []; for (let i = 0; i < m.length; i += 2) M_.push([m[i], m[i + 1], null]); c.tur.push({ ad: 'Ön eleme', tad: 'Ön eleme', eleme: n, m: M_, bay: sr.slice(0, n - 2 * e) }); } else S.elemeEkle(c, kar(sr));
   const gun = Math.log2(k) + (n > k && !ust ? 1 : 0); c.h = yay([.14, .34, .55, .74, .92].slice(5 - gun), N, dolu); K.kup.push(c); return bagla(K);
 }
 function avrupa(K, W, V, AV, forma, N, dolu) {
   const y = K.y, k = katilim(K, V), cl = K.avr === 'cl', ben = new Set(K.P.map(p => p.id)), adet = cl ? (y < 1992 ? 32 : y < 1997 ? 16 : y < 1999 ? 24 : 32) : 32, tk = [0], ul = [ULKE[K.l]];
-  const kat = (ad, u, L) => { tk.push(S.takim({ ad, alt: u, ulke: u, renk: forma(ad), L: kirp(L.filter(o => !ben.has(o[8]))).map(KY.lg) })); ul.push(u); };
+  const kat = (ad, u, L) => { tk.push(S.takim({ ad, yl: K.y, alt: u, ulke: u, renk: forma(ad), L: kirp(L.filter(o => !ben.has(o[8]))).map(KY.lg) })); ul.push(u); };
   const lig = ([l, u]) => { if (l === K.l && u === K.klp || tk.length >= adet) return; if (l === K.l) { const i = K.c.takimlar.findIndex(t => t.ad === u); if (i > 0) { tk.push(i); ul.push(ULKE[l]); } } else if (W[l][u]) kat(u, ULKE[l], W[l][u]); };
   k[K.avr].forEach(lig);
   { const biz = new Set([...K.c.takimlar.map(t => t.ad), ...KY.gerL(K.l, y), ...KY.gerL(K.l, y - 1)]); AV = Object.fromEntries(Object.entries(AV).filter(([a]) => !biz.has(a))); }   // kendi ligimizden yalnızca tablomuzla hak kazananlar girer
@@ -86,7 +86,7 @@ function avrupa(K, W, V, AV, forma, N, dolu) {
 function ucuncu(K, V, forma) {
   K.uc3 = 0; const cl = K.kup.find(c => c.kod === 'cl'), W = KY.dunya(K, V), M_ = S.grupMac(cl), U3 = cl.gruplar.map(x => S.tablo(x, M_)[2].i).filter(i => i !== 0), ad = new Set(cl.takimlar.map(t => t.ad)), ben = new Set(K.P.map(p => p.id));
   const tk = [0, ...U3.map(i => typeof cl.tk[i] === 'number' ? cl.tk[i] : JSON.parse(JSON.stringify(cl.tk[i])))], A = [...katilim(K, V).uefa, ...Object.keys(W).filter(l => S.BUYUK.includes(l)).flatMap(l => siraBul(K, l).slice(3, 9).map(u => [l, u]))].filter(([l, u]) => W[l][u] && u !== K.klp && !ad.has(u));
-  const gc = {}; for (const [l, u] of A) gc[u] ??= [l, u, KY.guc11(W[l][u])]; for (const [l, u] of Object.values(gc).sort((a, b) => b[2] - a[2])) { if (tk.length >= 16) break; const i = l === K.l ? K.c.takimlar.findIndex(t => t.ad === u) : -1; if (l === K.l && i < 1) continue; tk.push(i > 0 ? i : S.takim({ ad: u, alt: ULKE[l], ulke: ULKE[l], renk: forma(u), L: kirp(W[l][u].filter(o => !ben.has(o[8]))).map(KY.lg) })); }
+  const gc = {}; for (const [l, u] of A) gc[u] ??= [l, u, KY.guc11(W[l][u])]; for (const [l, u] of Object.values(gc).sort((a, b) => b[2] - a[2])) { if (tk.length >= 16) break; const i = l === K.l ? K.c.takimlar.findIndex(t => t.ad === u) : -1; if (l === K.l && i < 1) continue; tk.push(i > 0 ? i : S.takim({ ad: u, yl: K.y, alt: ULKE[l], ulke: ULKE[l], renk: forma(u), L: kirp(W[l][u].filter(o => !ben.has(o[8]))).map(KY.lg) })); }
   const c = bos('uefa', avrAd('uefa', K.y), tk.slice(0, tk.length >= 16 ? 16 : 8), { cift: true, dis: K.y < 2021 ? 1 : 0, gir: 1 }), n = K.c.tur.length, dolu = new Set(K.kup.flatMap(x => x.bitti ? [] : x.h)), o = [.6, .65, .72, .78, .86, .91, 1].slice(c.tk.length === 16 ? 0 : 2);
   S.elemeEkle({ ...c, tur: c.tur, takimlar: [] }, kar(c.tk.map((_, i) => i))); c.h = yay(o, n, dolu).map((h, i) => Math.max(h, Math.min(n - 1, K.c.i + i))); K.kup.splice(K.kup.indexOf(cl) + 1, 0, c); bagla(K); ozetle(K, cl); tamla(K, V); return c;
 }
@@ -97,7 +97,7 @@ function tamla(K, V, AV) {
   const E = kisalan(K); if (!E.length) return false; const W = KY.dunya(K, V), ben = new Set(K.P.map(p => p.id)), H = Object.values(V[K.l]).flat();
   for (const [c, i] of E) { const t = c.tk[i], l = Object.keys(W).find(l => W[l][t.ad]), L = kirp((l ? W[l][t.ad] : AV && AV[t.ad] ? AV[t.ad][2] : t.L.map(o => [...o.slice(0, 6), '', o[11] || 0, o[10], 0])).filter(o => !ben.has(o[8]))), ad = new Set(L.map(o => o[0]));
     for (let n = 0; L.length < 16 || !L.some(o => o[2].includes('KL')); n++) { const x = KY.gencYap(l || K.l, K.y, 72, 5, L.some(o => o[2].includes('KL')) ? KY.eksikMv(L.map(o => o[2])) : 'KL', H, ad, R); L.push([x.ad, 40 + n, x.mv, x.yas, x.ov, x.oz, '', K.y + 1 - x.yas, -n - 1, 0]); }
-    const y = S.takim({ ad: t.ad, alt: t.alt, ulke: t.ulke, renk: t.renk, L: L.map(KY.lg) }), eski = new Map(t.L.map((o, j) => [o[10], t.d[j]])); y.L.forEach((o, j) => { const d = eski.get(o[10]); if (d && d.kx) y.d[j].kx = d.kx; }); c.tk[i] = y; }
+    const y = S.takim({ ad: t.ad, yl: K.y, alt: t.alt, ulke: t.ulke, renk: t.renk, L: L.map(KY.lg) }), eski = new Map(t.L.map((o, j) => [o[10], t.d[j]])); y.L.forEach((o, j) => { const d = eski.get(o[10]); if (d && d.kx) y.d[j].kx = d.kx; }); c.tk[i] = y; }
   return true;
 }
 

@@ -51,7 +51,7 @@ function yilTakim(n, not = '') {
 }
 async function yilKur() {
   const k = `${AY.sl}-${AY.sy}`; await ligYukle(k); const S = LIGLER[AY.sl][AY.sy], ad = [...AY.tb, ...Object.keys(S.t).filter(u => !AY.tb.includes(u))];
-  const c = SZ.ligKur(`${SZ.ligAd(AY.sl, AY.sy)} ${szn(AY.sy, AY.sl)}`, ad.map((u, i) => SZ.takim({ ad: u, alt: `${AY.sy === KARIYER.SON ? 'Şu an' : 'Gerçekte'} ${S.t[u][1]}.`, ger: AY.sy === KARIYER.SON ? 0 : S.t[u][1], renk: forma(u)[0], L: LY[k][u].map(o => [...o.slice(0, 6), u, 0, o[6]]), insan: i < AY.tb.length ? (AY.iki ? `${i + 1}. oyuncu` : 'Senin takımın') : null })), AY.cift && SZ.tekrar(ad.length)); c.yl = AY.sy; c.lg = AY.sl;
+  const c = SZ.ligKur(`${SZ.ligAd(AY.sl, AY.sy)} ${szn(AY.sy, AY.sl)}`, ad.map((u, i) => SZ.takim({ ad: u, yl: AY.sy, alt: `${AY.sy === KARIYER.SON ? 'Şu an' : 'Gerçekte'} ${S.t[u][1]}.`, ger: AY.sy === KARIYER.SON ? 0 : S.t[u][1], renk: forma(u)[0], L: LY[k][u].map(o => [...o.slice(0, 6), u, 0, o[6]]), insan: i < AY.tb.length ? (AY.iki ? `${i + 1}. oyuncu` : 'Senin takımın') : null })), AY.cift && SZ.tekrar(ad.length)); c.yl = AY.sy; c.lg = AY.sl;
   c.yil = { l: AY.sl, y: AY.sy }; kaydet(c); merkez(c);
 }
 /* Aynı takımla bir sonraki gerçek sezon; takım ligde yoksa yeni takım seçtirir */
@@ -71,7 +71,7 @@ function gercekSec(n) {
 }
 /* Turnuvadaki takımlar gerçek grup sırasıyla. 1992'de Yugoslavya men edilmiş, yerine Danimarka çağrılmıştı: Yugoslavya'yı seçersen Danimarka gelmez */
 const kuraSira = (d, secili = []) => { const U = Object.keys(d[2]); if (!d[0].startsWith('1992-avrupa')) return U; const Y = 'FR Yugoslavia'; return secili.includes(Y) && !secili.includes('Danimarka') ? U.filter(u => u !== Y).map(u => u === 'Danimarka' ? Y : u) : U.filter(u => u !== Y || secili.includes(Y)); };
-const gercekTakim = (s, u, insan) => { const ad = DIZIN.find(d => d[0] === s)[1]; return SZ.takim({ ad: u, alt: ad, yil: AY.rakip === 'ayni' && AY.kad === 'gercek' ? '' : ad.slice(0, 4), renk: forma(u)[0], L: KD[s][u].map(o => [...o.slice(0, 7), 0, '']), insan }); };
+const gercekTakim = (s, u, insan) => { const ad = DIZIN.find(d => d[0] === s)[1]; return SZ.takim({ ad: u, yl: +ad.slice(0, 4), alt: ad, yil: AY.rakip === 'ayni' && AY.kad === 'gercek' ? '' : ad.slice(0, 4), renk: forma(u)[0], L: KD[s][u].map(o => [...o.slice(0, 7), 0, '']), insan }); };
 const secilmis = (o, insan) => o.hazir ? SZ.takim({ ad: o.t[1], yil: o.tur === 'm' ? String(o.hazir.y) : szn(o.hazir.y), alt: 'Bilgisayar', renk: forma(o.t[1])[0], L: o.hazir.L, insan, ...(insan ? { t: o.t } : {}) }) : SZ.takim({ ad: o.t[1], alt: 'Bilgisayar', renk: forma(o.t[1])[0], L: o.k.map(({ no, a }) => [a.r[0], no, a.r[1], a.y - a.r[2], a.ov, a.oz, `${o.t[1]} ${a.y}`, 0, a.y, a.yl, tNo(a.r[0], a.r[2])]), insan, ...(insan ? { t: o.t, diz: o.diz, ilk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } : {}) });
 /* Rakipleri yükler, kadrolarını kurdurur, turnuvayı başlatır */
 async function kurulum(tip, T, alinan) {

@@ -10,7 +10,7 @@ const avrAd = (kod, y) => kod === 'cl' ? (y < 1992 ? 'Şampiyon Kulüpler Kupas�
 const CLN = { TR: [[1997, 2], [1998, 1], [1999, 2], [2023, 1], [2024, 2]], EN: [[1997, 2], [1999, 3], [2002, 4], [2025, 5]], ES: [[1997, 2], [1999, 4], [2025, 5]], IT: [[1997, 2], [1999, 4], [2012, 3], [2018, 4], [2024, 5], [2025, 4]], DE: [[1997, 2], [1999, 4], [2002, 3], [2012, 4], [2024, 5], [2025, 4]], FR: [[1997, 2], [1999, 3], [2024, 4]] };
 const clN = (l, y) => y < 1997 ? 1 : CLN[l] ? CLN[l].filter(x => x[0] <= y).pop()[1] : y >= 1999 && ['NL', 'PT', 'GR', 'RU', 'UA', 'BE', 'SC'].includes(l) || ['NL', 'PT'].includes(l) || l === 'GR' && y === 1998 ? 2 : 1;
 const uefaN = (l, y) => !S.BUYUK.includes(l) || l === 'TR' || l === 'FR' || y >= 1997 ? 2 : 3;
-const yasak = (l, y) => l === 'EN' && y >= 1985 && y < 1990;   // Heysel sonrası İngiliz kulüpleri
+const yasak = (l, y) => S.birinci(l) === 'EN' && y >= 1985 && y < 1990;   // Heysel sonrası İngiliz kulüpleri
 /* 1975'ten 2026'ya Şampiyonlar Ligi sahipleri (o yılın finali). Ertesi sezon sırası ne olursa olsun katılırlar */
 const SAHIP_ = 'DE:Bayern Münih,DE:Bayern Münih,EN:Liverpool,EN:Liverpool,EN:Nottingham Forest,EN:Nottingham Forest,EN:Liverpool,EN:Aston Villa,DE:Hamburg,EN:Liverpool,IT:Juventus,,,,IT:Milan,IT:Milan,,ES:Barcelona,,IT:Milan,,IT:Juventus,DE:Borussia Dortmund,ES:Real Madrid,EN:Manchester United,ES:Real Madrid,DE:Bayern Münih,ES:Real Madrid,IT:Milan,,EN:Liverpool,ES:Barcelona,IT:Milan,EN:Manchester United,ES:Barcelona,IT:Inter,ES:Barcelona,EN:Chelsea,DE:Bayern Münih,ES:Real Madrid,ES:Barcelona,ES:Real Madrid,ES:Real Madrid,ES:Real Madrid,EN:Liverpool,DE:Bayern Münih,EN:Chelsea,ES:Real Madrid,EN:Manchester City,ES:Real Madrid,FR:Paris Saint-Germain,FR:Paris Saint-Germain'.split(',');
 /* Takımlar JSON'a girmeyen bir alandan okunur, ligdekiler iki kez kaydedilmez */
@@ -54,8 +54,8 @@ function kur(K, V, AV, forma) {
   if (K.avr) K.kup.push(avrupa(K, W, V, AV, forma, N, dolu));
   // yerel kupa: tek maçlı, her turda yeni kura. Geçen sezonun iyileri ilk turu bay geçer
   let k = 4; while (k * 2 <= n) k *= 2; const s = siraBul(K, K.l), sr = T.map((t, i) => [i, s.indexOf(t.ad) < 0 ? 99 : s.indexOf(t.ad)]).sort((a, b) => a[1] - b[1]).map(x => x[0]), es = S.ligOz(K.l).eski, c = bos('yk', es && K.y < es[0] ? `${es[1]} Kupası` : YK[K.l], T.map((_, i) => i), { kura: 1 });
-  const ust = S.ligOz(K.l).ust && W.DE;   // alt lig kupasında birinci lig takımları da var
-  if (ust) { const D = Object.keys(ust).filter(u => u !== K.klp).slice(0, 18), b = Math.min(n - 1, 31 - D.length), T2 = [0, ...kar(T.map((_, i) => i).slice(1)).slice(0, b)], ben = new Set(K.P.map(p => p.id)); for (const u of D) T2.push(S.takim({ ad: u, yl: K.y, alt: 'Bundesliga', renk: forma(u), L: kirp(ust[u].filter(o => !ben.has(o[8]))).map(KY.lg) })); k = T2.length >= 32 ? 32 : 16; c.tk = T2.slice(0, k); S.elemeEkle(c, kar(c.tk.map((_, i) => i))); }
+  const ust = S.ligOz(K.l).ust && W[S.birinci(K.l)];   // alt lig kupasında birinci lig takımları da var
+  if (ust) { const D = Object.keys(ust).filter(u => u !== K.klp).slice(0, 18), b = Math.min(n - 1, 31 - D.length), T2 = [0, ...kar(T.map((_, i) => i).slice(1)).slice(0, b)], ben = new Set(K.P.map(p => p.id)); for (const u of D) T2.push(S.takim({ ad: u, yl: K.y, alt: S.birinci(K.l) === 'DE' ? 'Bundesliga' : S.ligAd(S.birinci(K.l), K.y), renk: forma(u), L: kirp(ust[u].filter(o => !ben.has(o[8]))).map(KY.lg) })); k = T2.length >= 32 ? 32 : 16; c.tk = T2.slice(0, k); S.elemeEkle(c, kar(c.tk.map((_, i) => i))); }
   else if (n > k) { const e = n - k, m = kar(sr.slice(-2 * e)), M_ = []; for (let i = 0; i < m.length; i += 2) M_.push([m[i], m[i + 1], null]); c.tur.push({ ad: 'Ön eleme', tad: 'Ön eleme', eleme: n, m: M_, bay: sr.slice(0, n - 2 * e) }); } else S.elemeEkle(c, kar(sr));
   const gun = Math.log2(k) + (n > k && !ust ? 1 : 0); c.h = yay([.14, .34, .55, .74, .92].slice(5 - gun), N, dolu); K.kup.push(c); return bagla(K);
 }

@@ -21,7 +21,7 @@ const hata=[];
 function denet(o,ne){
   const c=K.c,l=K.l,H=[],h=(k,m)=>k||H.push(m),ad=c.takimlar.map(t=>t.ad),n=c.takimlar.length,G=y=>(LIGLER[l][y]||{t:{}}).t,ger_=Object.keys(G(K.y)).length,ayni=o.l===l,yz=ayni&&o.y<D.SON?D.yazOz(l,o.y):{},alt=K.altG?1:0,kod=ad=>ad.replace(/\s+/g,' ');
   if(K.y<=D.SON)h(n-alt===ger_,`takım sayısı ${n-alt}, gerçekte ${ger_}`);h(new Set(ad).size===n,'aynı kulüp iki kez');
-  const dus=ayni?o.t.slice(o.t.length-o.d):[],cik=ayni&&S.ligOz(l).ust?o.t.slice(0,D.yazOz(l,o.y).c):[];
+  const dus=ayni?o.t.slice(o.t.length-o.d):[],cik=ayni&&S.ligOz(l).ust?S.cikan(o.t,D.yazOz(l,o.y).c):[];
   if(ayni&&!yz.sf){for(const x of dus)h(!ad.includes(x)||x===K.klp&&alt,`${x} düşmüştü, yine ligde`);const kal=o.t.filter(x=>!dus.includes(x)&&!cik.includes(x)),fz=Math.max(0,kal.length+(ad.includes(K.klp)&&!alt&&!o.t.includes(K.klp)?1:0)-ger_);if(K.y>D.SON)h(n-alt===o.t.length,`takım sayısı ${n-alt}, geçen yıl ${o.t.length}`);/* alt ligden dönene yer açılmadıysa sonuncu da düşer */kal.forEach((x,i)=>i<kal.length-fz?h(ad.includes(x),`${x} kalmıştı, ligde yok`):h(!ad.includes(x),`${x} yer açmak için düşmeliydi`))}
   /* kadrolar */
   const W=D.dunya(K,V),kim=new Map(),kisi=new Map(),ham=new Set(),hk=new Set();{const g1=new Set(),g2=new Set();for(const q in LIGLER){const Y=LY[q+'-'+Math.min(K.y,D.SON)]||{};for(const u in Y)for(const x of Y[u]){const a=x[0]+'|'+x[7];if(g1.has(a))ham.add(a);g1.add(a);if(x[8]>0){if(g2.has(x[8]))hk.add(x[8]);g2.add(x[8])}}}}/* lig dosyasının kendisinde iki kez yazılı olanlar sayılmaz */h(Object.keys(V[l]).length===n-alt||!V[l][K.klp],`V'de ${Object.keys(V[l]).length} kulüp`);

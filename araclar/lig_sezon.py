@@ -30,7 +30,11 @@ AD2={'NL':t('Eredivisie'),'PT':t('Primeira Divisão','Primeira Liga'),'BE':t('Be
  'RS':t('Yugoslav First League','First League of FR Yugoslavia','First League of Serbia and Montenegro','Serbian SuperLiga'),'HR':lambda y:tk_(lambda y:False,*(['Croatian First Football League','Croatian First League'] if y<2022 else ['Croatian Football League']))(y),
  'RU':lambda y:tk_(TAKVIM['RU'],*(['Soviet Top League'] if y<1992 else ['Russian Top League','Russian Top Division','Russian Premier League']))(y),'UA':t('Ukrainian Premier League','Vyshcha Liha','Ukrainian Top League'),
  'D2':t('2. Bundesliga'),'D3':t('3. Liga'),'BR':tk_(TAKVIM['BR'],'Campeonato Brasileiro Série A'),'SA':t('Saudi Pro League','Saudi Professional League','Saudi Premier League')}
-BAS={'D2':1981,'D3':2008,'BR':2003,'UA':1992,'HR':1992}
+# Alt ligler. E2, E3: Ingiltere (1991'e kadar dort kume tek sayfada), I2 Italya, S2 Ispanya, F2 Fransa (tek grup oldugu 1993'ten), T2 Turkiye (Ingilizce sayfalari 2001'den)
+AD2.update({'E2':lambda y:[f'{s(y)} '+('Football League' if y<1992 else 'Football League First Division' if y<2004 else 'Football League Championship' if y<2016 else 'EFL Championship')]+([f'{s(y)} Football League'] if 1992<=y<2004 else []),
+ 'E3':lambda y:[f'{s(y)} '+('Football League' if y<1992 else 'Football League Second Division' if y<2004 else 'Football League One' if y<2016 else 'EFL League One')]+([f'{s(y)} Football League'] if 1992<=y<2004 else []),
+ 'I2':t('Serie B'),'S2':t('Segunda División'),'F2':t('French Division 2','Division 2','Ligue 2'),'T2':t('TFF First League','TFF 1. Lig','Turkish Second League Category A','TFF Lig A')})
+BAS={'D2':1981,'D3':2008,'BR':2003,'UA':1992,'HR':1992,'F2':1993,'T2':2001}
 # Butun takimlari tek tabloda gostermeyen, gruplarla oynanan sezonlar: (takim sayisi, sayfadaki tablolarin numaralari). Tablolar sirayla dizilir, yazilan takim bir daha yazilmaz.
 # Parantez icindekiler ayni basamagin gruplaridir: her birinden sirayla bir takim alinir, kume dusenler en sona kalir.
 # Normal sezonun ardindan play-off ya da ikinci asama oynanan liglerde sira ilk asamanin sirasidir (en kalabalik ya da ilk tablo); sampiyon ilk sirada olmayabilir
@@ -110,6 +114,16 @@ def son_sira(X,n,*B):
         if isinstance(b,int): v+=A[b][0]
         else: v+=[t for s in itertools.zip_longest(*(A[i][0] for i in b)) for t in s if t]; D|=set().union(*(A[i][1] for i in b))
     v=list(dict.fromkeys(v)); return [t for t in v if t not in D]+[t for t in v if t in D],['SAYI TUTMUYOR %d/%d'%(len(v),n)]*(len(v)!=n)+[s for b in B for i in ([b] if isinstance(b,int) else b) for s in A[i][2]]
+CEKILDI={('E3',2019):'Bury F.C.'}   # tabloda yazili ama hic oynamadan ligden cikarildi
+def ing(M,l,y,S):
+    """Ingiltere 2 ve 3: ayni sayfada art arda duran kumelerden ust kumelerin ardindan gelen tablo"""
+    ust=[set(S['EN',y][0] if isinstance(S['EN',y],tuple) else S['EN',y])]+([set(S['E2',y])] if l=='E3' else [])
+    for t_ in AD2[l](y):
+        X=[M.get(t_,'')]; X+=[M.get('Template:'+m,'') for m in SABLON.findall(X[0])]
+        for x,ham in itertools.product(X,(True,False)):
+            for a,_,n in tablolar(x,ham):
+                if 18<=len(a)<=24 and not any(len(set(a)&u)>len(a)/2 for u in ust): return [k for k in a if k!=CEKILDI.get((l,y))],n
+    return [],[]
 SABLON=re.compile(r'\{\{\s*(?:Template:)?(\d{4}[–-]\d{2,4} [^{}|\n]*?table[^{}|\n]*?)\s*(?:\|[^{}]*)?\}\}',re.I)
 if __name__=='__main__':
     AD.update(AD2); I=[(l,y) for l in AD for y in range(BAS.get(l,1975),2027)]
@@ -120,7 +134,7 @@ if __name__=='__main__':
         for t in AD[l](y):
             h=l in AD2; X=[M[t]]+[M['Template:'+m] for m in SABLON.findall(M[t])]
             if not M[t]: continue
-            v,n=son_sira(X,*SON[l,y]) if (l,y) in SON else max((tablo(x,hepsi=h,ilk=l=='AT' and not i) for i,x in enumerate(X)),key=lambda a:len(a[0])) if h else next((w for x in X if (w:=tablo(x))[0]),([],[]))
+            v,n=ing(M,l,y,S) if l in ('E2','E3') else son_sira(X,*SON[l,y]) if (l,y) in SON else max((tablo(x,hepsi=h,ilk=l=='AT' and not i) for i,x in enumerate(X)),key=lambda a:len(a[0])) if h else next((w for x in X if (w:=tablo(x))[0]),([],[]))
             if v: S[l,y]=v; [print(l,y,s) for s in n]; break
         if not S[l,y]: print('TABLO YOK',l,y)
     v=S['PL',2005]; v.insert(5,v.pop(v.index('Lech Poznań')))   # sayfa, sezon bitince Amica ile birlesen Lech'i sona yazar; puani 6.lik

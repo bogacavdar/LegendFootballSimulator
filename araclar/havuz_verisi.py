@@ -11,6 +11,10 @@ AD={'Bayern Munich':'Bayern Münih','FC Bayern Munich':'Bayern Münih','AC Milan
 # kupa rakiplerinin Turkce adlari (avrupa_verisi.py'deki liste) her yerde ayni olsun
 _m=(pathlib.Path(__file__).resolve().parent/'avrupa_verisi.py').read_text('utf-8'); _m=_m[_m.index("L='''")+5:]; TRAD=dict(x.split('=') for x in re.split(r'[|\n]',_m[:_m.index("'''")]) if '=' in x)
 TRAD.update(x.split('=') for x in '''Dinamo Moscow=Dinamo Moskova|Grêmio FBPA=Grêmio|Corinthians Paulista=Corinthians|Clube Atlético Mineiro=Atlético Mineiro|Goiás Esporte Clube=Goiás|Paraná Clube=Paraná|Figueirense Futebol Clube=Figueirense|Criciúma Esporte Clube=Criciúma|Esporte Clube Juventude=Juventude|Esporte Clube Bahia=Bahia|Clube Náutico Capibaribe=Náutico|Avaí Futebol Clube=Avaí|Associação Chapecoense de Futebol=Chapecoense|Joinville Esporte Clube=Joinville|Cuiabá Esporte Clube=Cuiabá|Mirassol Futebol Clube=Mirassol|Hammarby Fotboll=Hammarby|AaB Fodbold=Aalborg|Stabæk Fotball=Stabæk|Lyngby Boldklub=Lyngby|Sogndal Fotball=Sogndal|Al Hilal SFC=Al Hilal'''.split('|'))
+# oyunda elle duzeltilmis adlar (kariyer.js YENIAD)
+TRAD.update({'Sportkring Beveren':'Waasland-Beveren','Boldklubben af 1893':'B 1893','SpVgg Blau-Weiß 1890 Berlin':'Blau-Weiß 90 Berlin','Hallescher':'Hallescher FC','Chemnitzer':'Chemnitzer FC','Asmaral Moscow':'Asmaral Moskova','Polonia Warsaw':'Polonia Varşova'})
+# alt liglere yeni gelen kuluplerin sade adlari
+TRAD.update(x.split('=') for x in '''AFC Wimbledon=AFC Wimbledon|Taranto Sport=Taranto|F.B. Brindisi 1912=Brindisi|Nocerina 1910=Nocerina|Cavese 1919=Cavese|US Triestina Calcio 1918=Triestina|A.S.D. Barletta 1922=Barletta|S.S.D. Licata 1931=Licata|Lucchese 1905=Lucchese|Fidelis Andria 2018=Fidelis Andria|S.C. Ravenna Sport=Ravenna|Savoia 1908 FC=Savoia|Associazione Sportiva Cittadella=Cittadella|Mantova 1911=Mantova|U.S. Grosseto 1912=Grosseto|Calcio Portogruaro Summaga=Portogruaro|A.S. Gubbio 1910=Gubbio|Lanciano Calcio 1920=Virtus Lanciano|F.C. Pro Vercelli 1892=Pro Vercelli|Latina Calcio 1932=Latina|F.C. Trapani 1905=Trapani|US Alessandria Calcio 1912=Alessandria|Calcio Lecco 1912=Lecco|UE Sant Andreu=Sant Andreu|Racing Club de Ferrol=Racing Ferrol|Athletic Bilbao B=Bilbao Athletic|Deportivo Aragón=Real Zaragoza B|UE Figueres=Figueres|CFJ Mollerussa=Mollerussa|CA Marbella=Marbella|Club Deportivo Badajoz=Badajoz|Club Deportivo Lugo=Lugo|Sociedad Deportiva Ponferradina=Ponferradina|AD Alcorcón=Alcorcón|Club Deportivo Guadalajara=Guadalajara|CF Badalona Futur=Llagostera|FC Andorra=Andorra|USL Dunkerque=Dunkerque|OFC Charleville=Charleville|ASOA Valence=Valence|AS Beauvais Oise=Beauvais|Bourges 18=Bourges|Canet Roussillon Football Club=Perpignan|CS Louhans-Cuiseaux=Louhans-Cuiseaux|Poitiers FC=Poitiers|US Créteil-Lusitanos=Créteil|Vannes OC=Vannes|Football Bourg-en-Bresse Péronnas 01=Bourg-en-Bresse|US Quevilly=Quevilly-Rouen|Rodez AF=Rodez|Foot club de Pau=Pau|Türk Telekom GSK=Türk Telekomspor|Kartal S.K.=Kartalspor|Beykoz Anadoluspor=Tuzlaspor|Van Büyükşehir Belediyespor=Vanspor FK|Serik Belediyespor=Serikspor|Manisa FK=Manisa FK|Mardin 1969 S.K.=Mardin 1969|CF Lorca Deportiva=Lorca Deportiva 1969|Lorca Fútbol Club=Lorca FC|FC Cartagena=Cartagena|Cartagena FC=Cartagena FC|Atlético Malagueño=Málaga B|RC Celta Fortuna=Celta B'''.split('|'))
 def kisa(a): return TRAD.get(a) or TRAD.get(kisa_(a)) or kisa_(a)
 def kisa_(a):
     a=re.sub(r'\s*\([^)]*(football|futbol|soccer)[^)]*\)$','',a)
@@ -36,7 +40,8 @@ def pid(p): return int(p[1:]) if p[0]=='Q' else (2 if p[0]=='D' else 1)*10**10+i
 ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
 import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt,ad_duzelt; from ayni_kulup import esle,asil; from mac_kadro import ek_kadro,ozellik,yasE,zar,kis; import hashlib
 LG={l:{y:[(asil(q) if q else 'N:'+a,a) for q,a in tk] for y,tk in sorted(ys.items(),key=lambda x:int(x[0]))} for l,ys in json.loads((V/'ligler.json').read_text('utf-8')).items()}
-LIGI={(q,int(y)):l for l,ys in LG.items() for y,tk in ys.items() for q,_ in tk}
+ALT=('E2','E3','I2','S2','F2','T2')   # alt ligler: ust liglerin kadrosunu ve oyuncu puanlarini degistirmez, sonra kurulur
+LIGI={(q,int(y)):l for l,ys in LG.items() if l not in ALT for y,tk in ys.items() for q,_ in tk}
 for l,ys in LG.items():   # kimligi olmayan ya da ayni sezonda iki kez yazilmis kulup: adiyla ayri kulup sayilir
     for y,tk in ys.items():
         g=set()
@@ -137,7 +142,7 @@ S=K/'oyun/sezon'; S.mkdir(exist_ok=True); dz={}; KUL=set(); rap=collections.Coun
 for f in S.glob('*.js'): f.unlink()
 NO={'KL':[1,12,23],'STP':[4,5,6,3],'BEK':[2,3,22],'DOS':[6,14,16],'OS':[8,5,20],'OOS':[10,21,20],'KNT':[7,11,17],'SF':[9,10,18,19]}
 seyrek=collections.defaultdict(list)
-def kadro(t,y):
+def kadro(t,y,alt=0):
     """[ (oyuncu satiri, yakin yil mi) ]: once sezonun iki yilinda da orada olanlar, yetmezse yalniz birinde olanlar, sonra en yakin yillar"""
     def d(p):
         e=99; yr=YER.get((p,y))
@@ -150,7 +155,7 @@ def kadro(t,y):
     A=[]
     for p,r in P[t].items():
         u=d(p)
-        if u>9: continue
+        if u>9 or alt and (p,y) in VAR: continue
         v=min(r[5],key=lambda v:(abs(v[0]-(y+1)),v[0]))
         if abs(v[0]-y)>8 or not 16<=y+1-r[2]<=43: continue
         g=GG.get((p,t,y)); A.append((u,v,r,p,min(60,g[0]*1.8) if g else min(30,sum(m for _,_,m in ARA[t][p]))))
@@ -161,6 +166,7 @@ def kadro(t,y):
     for a in A:
         if a[0]>0 and (a[3],y) not in ALIN and (len(L)<(18 if a[0]<=5 else 15) or 'KL' in a[2][1] and kl()<2): L.append(a); ALIN.add((a[3],y))
     return L
+VAR=set()   # (oyuncu,yil): o sezon bir lig takiminin kadrosunda. Alt lig ayni oyuncuyu bir daha almaz
 ALIN=set()   # bosluk dolduran oyuncu ayni sezonda ikinci bir kulube yazilmaz
 f_=V/'lig_adlari.json'; ADL=json.loads(f_.read_text('utf-8')) if f_.exists() else {}   # oyundaki lig takimi adi -> kimlik: ayni ad iki ayri kulube verilmez, eski kayitlardaki ad degismez
 def lig_ad(q):
@@ -172,9 +178,11 @@ def lig_ad(q):
 BUY=('TR','EN','ES','IT','DE','FR')
 # ---- once gercek kadrolar, sonra eksik yerlere tamamlama oyunculari
 HAM={}
-for l,ys in LG.items():
+for l,ys in sorted(LG.items(),key=lambda x:x[0] in ALT):
     for y,tk in ys.items():
-        if int(y)>=ILK: HAM[l,int(y)]=[(i,q,ad,kadro(q,int(y)) if q in P else []) for i,(q,ad) in enumerate(tk)]
+        if int(y)>=ILK:
+            X=HAM[l,int(y)]=[]
+            for i,(q,ad) in enumerate(tk): L=kadro(q,int(y),l in ALT) if q in P else []; X.append((i,q,ad,L)); VAR.update((a[3],int(y)) for a in L)
 def ort11(v): v=sorted(v,reverse=True)[:11]; return sum(v)/len(v)
 gercek=lambda L: len(L)>=14 and any('KL' in a[2][1] for a in L)
 NOKTA=collections.defaultdict(list)   # lig -> [(yil, siradaki yeri 0-1, ilk 11 gucu)]
@@ -186,7 +194,7 @@ def beklenen(l,y,o):   # o ligde o yillarda bu siradaki takimin beklenen gucu
         N=[(b,g) for z,b,g in NOKTA[l] if abs(z-y)<=f]
         if len(N)>=12: break
     n=len(N); mx=sum(a for a,_ in N)/n; my=sum(b for _,b in N)/n; sx=sum((a-mx)**2 for a,_ in N) or 1; e=min(0,sum((a-mx)*(b-my) for a,b in N)/sx); return my+e*(o-mx)
-UL_={'SC':'İskoçya','EN':'İngiltere'}; BOL={'DOS':'OS','OOS':'OS'}; ENAZ={'KL':2,'STP':3,'BEK':3,'OS':4,'KNT':2,'SF':2}; TAM={'KL':2,'STP':4,'BEK':4,'OS':5,'KNT':3,'SF':3}; ILK11={'KL':1,'STP':2,'BEK':2,'OS':2,'KNT':2,'SF':2}
+UL_={'SC':'İskoçya','EN':'İngiltere','E2':'İngiltere','E3':'İngiltere'}; BOL={'DOS':'OS','OOS':'OS'}; ENAZ={'KL':2,'STP':3,'BEK':3,'OS':4,'KNT':2,'SF':2}; TAM={'KL':2,'STP':4,'BEK':4,'OS':5,'KNT':3,'SF':3}; ILK11={'KL':1,'STP':2,'BEK':2,'OS':2,'KNT':2,'SF':2}
 MVL={'KL':[['KL']],'STP':[['STP'],['STP','BEK'],['STP','DOS']],'BEK':[['BEK'],['BEK','STP'],['BEK','KNT']],'OS':[['OS','DOS'],['DOS','OS'],['OS','OOS'],['OOS','OS']],'KNT':[['KNT','OOS'],['KNT'],['KNT','SF']],'SF':[['SF'],['SF','KNT'],['SF','OOS']]}
 LULKE={l:collections.Counter(T[q].get('ulke') for tk in ys.values() for q,_ in tk if q in T and T[q].get('ulke')).most_common(1)[0][0] for l,ys in LG.items()}
 AKT=collections.defaultdict(list); ADS={}; DOLGU=collections.Counter()
@@ -204,7 +212,7 @@ def yeni_ad(u,dog,*t):   # o ulkede o yillarda dogmus oyuncularin adlarindan; ge
         ad=a+' '+Y[int(zar(*t,'soy',z)*len(Y))]
         if ad not in TUM and ad.split()[0]!=ad.split()[1]: TUM.add(ad); return ad
     return ad
-def tamamla(l,y,q,i,n,L):
+def tamamla(l,y,q,i,n,L,ak):
     """Gercek kadrosu eksik bulunan takima oyuncu: en az 18 kisi, iki kaleci, her mevkide yedek. Takimin gucu o sezonki sirasina yakin olur"""
     say=collections.Counter(BOL.get(a[2][1][0],a[2][1][0]) for a in L); E=[]; oy=[[BOL.get(m,m) for m in a[2][1]] for a in L]
     def ek(k): E.append(k); say[k]+=1
@@ -223,31 +231,33 @@ def tamamla(l,y,q,i,n,L):
     IS.sort(key=lambda x:not x[1]); nf=sum(x[1] for x in IS); x=min((h/2 for h in range(int(hedef*2)-14,int(hedef*2)+4)),key=lambda h:abs(ort11(G+[h]*nf+[hedef-5]*(len(E)-nf)+[hedef-6]*max(0,11-len(G)-len(E)))-hedef)) if nf else hedef
     R=[]; kul=set()
     for s,(k,b) in enumerate(IS):
-        z=(x if b else min(x,hedef)-4.5)+(zar(q,y,s,'g')-.5)*3.4; C=[d for d in AKT[q] if d['k']==k and id(d) not in kul and y-2<=d['sy']<y<=d['son']]
+        z=(x if b else min(x,hedef)-4.5)+(zar(q,y,s,'g')-.5)*3.4; C=[d for d in AKT[ak] if d['k']==k and id(d) not in kul and y-2<=d['sy']<y<=d['son']]
         if C: d=min(C,key=lambda d:abs(d['p'][d['sy']]-z)); e=d['p'][d['sy']]+yasE(y+1-d['dog'],k=='KL')-yasE(d['sy']+1-d['dog'],k=='KL'); v=e+(z-e)*.45
         else:
             ka=k=='KL'; yas=round((26 if ka else 24.5)+(zar(q,y,s,'y1')+zar(q,y,s,'y2')+zar(q,y,s,'y3')-1.5)*7); u=UL_.get(l) or T[q].get('ulke') or LULKE[l]; dog=y+1-yas; ad=yeni_ad(u,dog,q,y,s); M=MVL[k]
-            d=dict(id='D'+hashlib.md5(f'{q}|{ad}|{dog}|{y}'.encode()).hexdigest()[:8],k=k,mv=M[int(zar(q,y,s,'m')*len(M))],ad=ad,dog=dog,u=u,b=y,son=min(y+1+int(zar(q,y,s,'s')*6),dog+(37 if ka else 34)),p={}); AKT[q].append(d); v=z; DOLGU['kisi']+=1
+            d=dict(id='D'+hashlib.md5(f'{q}|{ad}|{dog}|{y}'.encode()).hexdigest()[:8],k=k,mv=M[int(zar(q,y,s,'m')*len(M))],ad=ad,dog=dog,u=u,b=y,son=min(y+1+int(zar(q,y,s,'s')*6),dog+(37 if ka else 34)),p={}); AKT[ak].append(d); v=z; DOLGU['kisi']+=1
         kul.add(id(d)); d['sy']=y; d['p'][y]=round(kis(v,40,86)); o=ozellik(d['id'],d['mv'][0],d['p'][y]); DOLGU['satir']+=1
         R.append((0,[y+1,d['p'][y],*o],[d['ad'],d['mv'],d['dog'],0,1,[]],d['id'],10))
     return R
+ORAN={}   # (lig,yil) -> (gercek kadrolu takim, takim, gercek oyuncu yuzdesi)
 for l,ys in LG.items():
     dz[l]={}
     for y,tk in ys.items():
         y=int(y); D={}; G={}
         if y<ILK: continue
         X=HAM[l,y]; ng=sum(gercek(a[3]) for a in X)
-        if l not in BUY and (ng<8 or ng<len(tk)*.7): seyrek[l].append(f'{y}:{ng}/{len(tk)}'); continue
+        gp=sum(len(a[3]) for a in X)/sum(max(18,len(a[3])) for a in X); ORAN[l,y]=(ng,len(tk),round(gp*100))
+        if l not in BUY and (ng<8 or ng<len(tk)*.7 or l in ALT and gp<.7): seyrek[l].append(f'{y}:{ng}/{len(tk)}'); continue
         for i,q,ad,L in X:
             if not gercek(L): az.append((l,y,ad,len(L)))
-            L=L+tamamla(l,y,q,i,len(tk),L); dolu=set(); K_=[]
+            L=L+tamamla(l,y,q,i,len(tk),L,(q,'alt') if l in ALT else q); dolu=set(); K_=[]
             for u,v,r,p,_ in sorted(L,key=lambda a:-(a[1][1]+a[4]/10)):
                 no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(2,99) if n not in dolu); dolu.add(no)
                 K_.append([r[0],no,r[1],y+1-r[2] if v[0]>=y else y-r[2],v[1],v[2:],'' if u<2 else str(v[0]),r[2],pid(p),int(ILKK.get(p)==q),*(GG.get((p,q,y)) or ())]); KUL.add(p); rap['oyuncu']+=1; rap['yakin']+=u>1
             n=lig_ad(q); D[n]=K_; G[n]=[round(ort11([k[4] for k in K_])),i+1]
         rap['takim']+=len(tk); rap['var']+=len(D); dz[l][y]={'n':len(tk),'t':G}
         (S/f'{l}-{y}.js').write_text(f'LIGYIL("{l}-{y}",'+json.dumps(D,ensure_ascii=False,separators=(',',':'))+')','utf-8')
-for q,A in AKT.items():   # tamamlama oyuncularinin karti: oynadigi yillar ve sonrasi
+for q,A in ((q if q.__class__ is str else q[0],A) for q,A in AKT.items()):   # tamamlama oyuncularinin karti: oynadigi yillar ve sonrasi
     for d in A:
         ys=sorted(d['p']); ka=d['k']=='KL'; v=[]; son=max(ys[-1]+1,min(d['dog']+(36 if ka else 33),ys[-1]+5))
         for y in range(ys[0],son+1):
@@ -263,7 +273,7 @@ for l in [l for l in dz if l not in BUY]:   # kariyer kesilmesin: 2026'ya kadar 
         del dz[l]
     else: print('LIG',l,min(dz[l]),'2026',len(dz[l]))
 (S/'dizin.js').write_text('LIGLER='+json.dumps(dz,ensure_ascii=False,separators=(',',':')),'utf-8')
-print('SEYREK',dict(seyrek)); print('SEZON',dict(rap),'MB',round(sum(f.stat().st_size for f in S.glob('*.js'))/1e6,1)); print('az',len(az),az[:40]); print('havuzda yok',yok.most_common(40))
+print('ORAN',' '.join(f'{l}{y}:{a}/{b}/{c}' for (l,y),(a,b,c) in ORAN.items() if l in ALT)); print('SEYREK',dict(seyrek)); print('SEZON',dict(rap),'MB',round(sum(f.stat().st_size for f in S.glob('*.js'))/1e6,1)); print('az',len(az),az[:40]); print('havuzda yok',yok.most_common(40))
 for l in dz: print(l,' '.join(f"{y%100:02}:{len(g)}/{len(LG[l][str(y)])}" for y,g in ((y,g["t"]) for y,g in dz[l].items())))
 # ---------- kariyer modu: lig sezonlarinda gecen herkesin butun yillari -> oyun/kart/<kimlik % 1024>.js
 KD=K/'oyun/kart'; KD.mkdir(exist_ok=True); B=collections.defaultdict(dict); bosluk=0

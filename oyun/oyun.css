@@ -212,10 +212,10 @@ td[data-oz]::before{content:attr(data-oz);display:block;font-size:10px;line-heig
 .macg.tam canvas.canli:not(.uc){width:100vw;height:100svh;aspect-ratio:auto}
 .macg.tam .skor{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(560px,78vw);z-index:3;background:#0b1326d9;border-radius:6px}
 .macg.tam .skor .t{padding:5px 12px;font-size:clamp(14px,2.2vw,20px)}.macg.tam .skor .t small{display:none}.macg.tam .skor .o{display:flex;gap:10px;align-items:center;padding:2px 12px}.macg.tam .skor .o b{font-size:24px}
-.macg.tam .anl{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;width:max-content;max-width:min(720px,88vw);height:auto;padding:7px 16px;background:#060a14d0;border-radius:6px;font-size:clamp(15px,2vw,20px);transition:bottom .25s}
+.macg.tam .anl{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:3;width:max-content;max-width:min(720px,88vw);height:auto;padding:7px 16px;background:#060a14d0;border-radius:6px;font-size:clamp(15px,2vw,20px);transition:bottom .12s}
 .macg.tam .anl:empty,.macg.tam .anl.ara{display:none}.macg.tam .anl.gol{background:var(--vurgu)}.macg.tam:not(.sakin) .anl{bottom:calc(var(--mk,58px) + 18px + env(safe-area-inset-bottom))}
 .macg.tam .mkk{position:absolute;left:50%;right:auto;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));width:min(820px,94vw);display:flex;flex-wrap:wrap;gap:6px;background:#0b1326d9;border:0;border-radius:6px;padding:6px;z-index:4;transition:opacity .25s}
-.macg.tam .mkk .kum{margin:0;flex-wrap:nowrap}.macg.tam.sakin .mkk{opacity:0;pointer-events:none}
+.macg.tam .mkk .kum{margin:0;flex-wrap:nowrap}.macg.tam.sakin .mkk{opacity:0;pointer-events:none}/* yazı, düğmeler kaybolduktan sonra aşağı iner */.macg.tam.sakin .anl{transition:bottom .25s .25s}
 .macg.tam .yrd{position:absolute;left:calc(10px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));z-index:3;max-width:min(330px,60vw);margin:0;font-size:14px;background:#0b1326d9}
 .macg.tam .yrd{animation:ipson 10s linear forwards}.macg.tam .yrd[hidden]{display:none}@keyframes ipson{0%,94%{opacity:1;visibility:visible}100%{opacity:0;visibility:hidden}}
 .yzb{font-style:normal}
@@ -226,7 +226,7 @@ td[data-oz]::before{content:attr(data-oz);display:block;font-size:10px;line-heig
 /* Sabit yükseklik: uzun satır gelince altındaki düğmeler kaymaz, sığmayan eski satır görünmez */
 .son3{list-style:none;padding:0 2px;margin:8px 0 0;height:78px;overflow:hidden;display:flex;flex-flow:column wrap;column-gap:30px;font-size:15px;color:var(--soluk)}.son3 li{display:grid;grid-template-columns:46px 1fr;width:100%;padding:3px 0;line-height:20px}.son3 .ust_{display:none}.son3 time{color:var(--soluk)}
 .macg .mkk .hdk{flex:1 0 100%}/* tam ekranda geniş yer varsa tek sıra, yoksa iki sıra */.macg.tam .mkk .hdk{flex:1 1 300px}.macg.tam .mkk .mkm{flex:1 1 350px}.macg.tam .mkk .mkm button{flex:1 1 auto;padding:8px 6px;white-space:nowrap}.macg.tam .mkk #dgr{order:-1;flex:1 0 100%}.macg .mkk .hdk button,.macg .mkk .hdk .ana{flex:1 1 0;padding:8px 4px;font-size:15px}
-.macg.tam .son3{display:none}@media(orientation:portrait){.macg.tam .son3{display:flex;position:absolute;left:16px;right:16px;bottom:calc(var(--mk,100px) + 82px + env(safe-area-inset-bottom));z-index:2;margin:0;height:auto;max-height:90px;padding:6px 14px;background:#060a14d0;border-radius:6px;color:var(--yazi)}.macg.tam .son3:empty{display:none}.macg.tam .anl.ara~.son3 .ust_{display:grid}}
+/* tam ekranda tek satır: yalnızca o an oynanan olayın cümlesi. Son olaylar tam ekrandan çıkınca görünür */.macg.tam .son3{display:none}
 @media(max-height:520px) and (orientation:landscape){.macg .son3{display:none}}
 /* ana ekran */
 .mnu{max-width:620px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:10px}.mnt{display:flex;justify-content:space-between;align-items:center;gap:12px}.mnt #tkD{display:flex;align-items:center;gap:8px;padding:4px 10px;background:none;border-color:transparent}.mnt .fsv{width:34px;height:32px}

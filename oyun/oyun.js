@@ -176,8 +176,8 @@ function macEkrani(yarim) {
   const yon = YONETMEN(sh, mac, hedef, {
     vur: a => { sutAn = sh.an(); if (canli && hiz === 1 && !atla && !mac.pen) { yavas = true; sh.hiz = HZ(1) * .72; } SES.cal('vurus', .9); ilerlet(a); yazi(); },   // ayak topa değdi: şut ancak şimdi sayılır
     adim: a => { const il = a.h ? 100 - a.x : a.x; SES.heyecan(a.tip === 'ofsayt' ? .2 : a.tip === 'var' ? .42 : a.tip === 'kavga' ? .6 : a.vurus || a.tip === 'penalti' ? .6 : il > 74 ? .48 : .28); if (['faul', 'penalti', 'ofsayt'].includes(a.tip) && !a.devam || a.tip === 'iptal' && a.vr) SES.cal('duduk', .55, 1500); if (a.tip === 'iptal') { SES.golBit(.4); SES.cal(mac.saha === 1 - a.h ? 'cosku' : 'ah', .5, 1200); } if (a.kart === 'k' && mac.saha === (a.o ? a.o.t : -2)) SES.cal('islik', .6); gosDk = mac.dakikaYazi(a.sn); if (!a.vurus) ilerlet(a); if (a.metin) { const on = a.vurus || a.kart || a.bire || a.kc || a.kk || a.tip === 'kap' && il > 62 || ['faul', 'penalti', 'ofsayt', 'korner', 'frikik', 'iptal', 'var', 'kavga'].includes(a.tip) ? 1 : 0; if (golMu && on) golMu = false; if (!golMu) { de(a.metin, .8, on); metO = a.o; } } else if (!golMu && (performance.now() > metB || okundu() || !metOn && metO && sh.tasiyan() && sh.tasiyan() !== metO)) metin = ''; yazi(); },
-    /* Sahne yeni bir yere kesildi: önceki pozisyonun cümlesi oraya taşınmaz */
-    yeni: () => { if (golMu || !metin) return; son3(metin); metin = ''; metB = 0; yazi(); },
+    /* Yeni pozisyon başladı: önceki pozisyonun cümlesi oraya taşınmaz. Sahne kesilmeden sürüyorsa (surer) cümle okunacak kadar durup kalkar */
+    yeni: surer => { if (golMu || !metin) return; const m = metin, sil = () => { if (bit || golMu || metin !== m) return; son3(m); metin = ''; metB = 0; yazi(); }; if (surer && !okundu()) setTimeout(sil, Math.max(0, metBas + (metOn ? 1900 : 1300) / Math.min(hiz, 1.5) - performance.now())); else sil(); },
     duduk: () => SES.cal('duduk', .55, 1500), sevin: a => sevinc(a),
     sonuc: a => { if (yavas) { yavas = false; if (!atla) sh.hiz = HZ(hiz); }
       /* Gol olmayan büyük fırsat: tekrarı isteyen izler, oyun bir sonraki boşlukta durup gösterir */

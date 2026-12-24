@@ -18,11 +18,28 @@ const soy = p => M.soy(p.ad), yas = (K, p) => KY.yasi(p.dog, K.y), KART_ = () =>
 /* Gerçekte o sezonun sonunda bırakan oyuncu; kurguda 36 yaşını geçen */
 const sonu = (K, p) => { if (p.krl || p.pot) return false; const y = yas(K, p); if (y < 33) return false; if (KY.kurguMu(K.y + 1)) return y > 36; const k = KART_()[p.id]; return !!k && KY.emekli(k, p.dog, K.y + 1); };
 
+/* Aynı konuşma oyuncunun kayıtlı geçmişine göre başka cümleyle açılır (DERT.sec). Seçeneklerin anlamı ve sonradan anılan sözler değişmez */
+const DR = () => g.DERT || require('./dert.js');
+const VEDA = {
+  s: [v => `${v.z} ${v.x} maçında şampiyonluk golünü attım. Bu benim son sezonum hocam, önce sen bil.`, ['O golü atan adam son sezonunda her hafta sahada olacak', 'O golü unutmadım. Seni büyük maçlara saklayacağım', 'Kararına saygım var ama formayı yine kazanman gerek']],
+  f: [v => `${v.z} kupa finalini benim golümle kazandık. Bundan güzelini yaşamam, bu son sezonum.`, ['Bir kez daha yaşarsın, her hafta sahada olacaksın', 'Final oyuncususun, seni büyük maçlara saklayacağım', 'Güzel bir son için formayı yine kazanman gerek']],
+  k: [v => `${v.z} ${v.x} golle gol kralı oldum. Zirveye yakınken bırakmak istiyorum, bu son sezonum.`, ['Gollerin sürsün, her hafta sahada olacaksın', 'Seni büyük maçlara saklayacağım, golün orada lazım', 'Kararına saygım var, formayı yine kazanman gerek']],
+  p: [v => `${v.z} kupayı kaptan olarak kaldırdım. Bu son sezonum hocam, takıma söylemeden sana geldim.`, ['Kaptan son sezonunda her hafta sahada olacak', 'Kaptanı büyük maçlara saklayacağım', 'Kaptan da olsan formayı yine kazanman gerek']],
+  '-': [v => `${v.z} oynayacağıma söz verip tutmamıştın. Kırgın değilim, ama bu benim son sezonum.`, ['Bu kez tutacağım: her hafta sahada olacaksın', 'Seni büyük maçlara saklayacağım, bu kez gerçekten', 'Haklısın, ama formayı yine kazanman gerek']],
+  '+': [v => `${v.z} bana verdiğin sözü tuttun. O yüzden ilk sana söylüyorum, bu benim son sezonum.`, ['Bir söz daha: her hafta sahada olacaksın', 'Seni büyük maçlara saklayacağım', 'Teşekkür ederim. Ama formayı yine kazanman gerek']],
+  m: [v => `${v.z} seninle şampiyon oldum. Bu benim son sezonum hocam, iyi bitirmek istiyorum.`, ['İyi bitireceğiz, her hafta sahada olacaksın', 'Bir şampiyonluk daha için seni büyük maçlara saklayacağım', 'İyi bitirmek için formayı yine kazanman gerek']],
+  a: [() => 'Bu kulübün altyapısından çıktım, burada bitirmek istiyorum. Bu benim son sezonum.', ['Kendi evinde, her hafta sahada olacaksın', 'Seni büyük maçlara saklayacağım, tribün seni orada görsün', 'Evin burası ama formayı yine kazanman gerek']],
+  n: [v => `${v.x} sezondur birlikteyiz hocam. Bu benim sonuncum, senden duysunlar istedim.`, ['O zaman her hafta sahada olacaksın', 'Yılların hatırına seni büyük maçlara saklayacağım', 'Beni tanırsın, formayı yine kazanman gerek']],
+  0: [() => 'Hocam, bu benim son sezonum. Kimseye söylemedim, önce sen bil.', ['Son sezonunda her hafta sahada olacaksın', 'Seni büyük maçlara saklayacağım', 'Kararına saygım var, formayı yine kazanman gerek']],
+  1: [() => 'Yaz boyunca düşündüm. Bu sezonun sonunda futbolu bırakıyorum hocam.', ['Son sezonunda seni her hafta sahada istiyorum', 'Son sezonunda seni büyük maçlara saklayacağım', 'Bırakacağın güne kadar formayı yine kazanman gerek']],
+  2: [() => 'Vücudum artık yeter diyor. Bu son sezonum, hakkıyla bitirmek istiyorum.', ['Bitirene kadar her hafta sahada olacaksın', 'Vücudunu koruruz, seni büyük maçlara saklayacağım', 'Hakkıyla bitirmek için formayı yine kazanman gerek']],
+};
 const TUR = {
   veda: {
+    kur: (K, p, H) => { H.v = DR().sec(K, p, 'v', VEDA); },
     bul: (K, h, N) => h >= 2 && h < N * .4 && K.P.filter(p => sonu(K, p) && p.ov >= KY.guc11(K.P.map(q => KY.satir(q, K.y))) - 5).sort((a, b) => b.ov - a.ov)[0],
     an: [
-      (K, p) => ({ u: `${p.ad} kapını kapatıp oturdu`, s: '"Hocam, bu benim son sezonum. Kimseye söylemedim, önce sen bil."', c: ['Son sezonunda her hafta sahada olacaksın', 'Seni büyük maçlara saklayacağım', 'Kararına saygım var, formayı yine kazanman gerek'] }),
+      (K, p, H) => { const v = H.v || { k: 0 }, [f, c] = VEDA[v.k] || VEDA[0]; return { u: `${p.ad} kapını kapatıp oturdu`, s: `"${f(v)}"`, c }; },
       (K, p, H, o) => { const n = K.c.i - H.b, m = o.o - H.o, oz = m >= n * .6; return { u: `${p.ad}, devre arası`, s: H.s[0] === 0 ? oz ? '"Her hafta sahada olacaksın demiştin. Sözünü tuttun hocam, bacaklarım yirmi yaşında gibi."' : '"Her hafta sahada olacaksın demiştin. Tribünden izlemeye alıştım artık."' : H.s[0] === 1 ? oz ? '"Büyük maçlara saklayacaktın, neredeyse her hafta oynadım. Şikâyetim yok hocam."' : m ? '"Büyük maçlara sakladın beni hocam. Bacaklarım hâlâ taze."' : '"Beni büyük maçlara saklayacaktın. Hâlâ bekliyorum hocam."' : oz ? '"Formayı kazan demiştin. Kazandım galiba hocam."' : '"Formayı kazan demiştin. Biraz daha şans ver hocam."', a: `O konuşmadan beri ${n} haftada ${m} maç oynadı.`, c: ['Gençler seni izliyor, bildiğini onlara öğret', 'Kalan maçlarda sana daha çok ihtiyacım var', 'Bir yıl daha kalmayı düşünür müsün?'] }; },
       (K, p, H, o) => { const x = mac(K, K.c.i); if (yokMu(o)) return { u: `Son maç: ${x ? x.r : ''}`, s: `${p.ad} son maçında ${o.sk ? 'sakat' : 'cezalı'}, forma giyemiyor. Tribünler yine de pankart hazırladı.`, a: `Bu sezon ${o.o} maç, ${o.g} gol.`, c: ['Maçtan önce sahaya çık, alkışını al', 'Yanımda, kulübede otur', 'Bugün tribünden izle'] }; return { u: `Son maç: ${x ? x.r : ''}`, s: `Tribünler ${p.ad} için pankart hazırladı.`, a: `Bu sezon ${o.o} maç, ${o.g} gol.`, c: ['Pazubandı tak, ilk 11\'desin', 'Son yarım saatte gireceksin, herkes ayakta alkışlasın', 'Önce puan. Oynatamam'] }; },
     ],
@@ -34,9 +51,11 @@ const TUR = {
     ],
   },
   genc: {
+    /* Daha önce aynı hocanın önerdiği ve hâlâ oynayan genç varsa anılır */
+    kur: (K, p, H) => { const e_ = (K.hikB || []).filter(x => x[0] === 'genc' && x[1] !== p.id).map(x => K.P.find(q => q.id === x[1] && !q.krl)).find(q => q && (oyn(K, q.id) || {}).o > 0); H.v = e_ ? { k: 'q', x: e_.ad } : { k: p.pot && !p.esk ? 'a' : 0 }; },
     bul: (K, h, N) => h >= 5 && h < N * .55 && K.P.filter(p => !p.krl && yas(K, p) <= 19 && p.ov >= KY.guc11(K.P.map(q => KY.satir(q, K.y))) - 13 && (oyn(K, p.id) || { o: 9 }).o === 0).sort((a, b) => (b.pot || b.ov + 6) - (a.pot || a.ov + 6))[0],
     an: [
-      (K, p) => ({ u: 'Altyapı hocan aradı', s: `"${p.ad} hazır. ${yas(K, p) - 1} yaşında ama korkusu yok. Ona bir maç ver."`, c: ['İlk fırsatta oynatacağım', 'Önce benimle antrenmana çıksın', 'Daha erken, acele etmeyelim'] }),
+      (K, p, H) => { const v = H.v || { k: 0 }, y = yas(K, p) - 1; return { u: 'Altyapı hocan aradı', ...(v.k === 'q' ? { s: `"${v.x} için de seni aramıştım, bugün oynuyor. Şimdi sırada ${p.ad} var, ${y} yaşında."`, c: ['Sana güvenirim, ilk fırsatta oynatacağım', 'Öncekinde de haklıydın. Önce benimle antrenmana çıksın', 'Herkesin zamanı ayrı. Bunun için daha erken'] } : v.k === 'a' ? { s: `"${p.ad} bizim altyapıdan çıktı, ${y} yaşında. Hazır olduğunu düşünüyorum, ona bir maç ver."`, c: ['Kendi çocuğumuzu ilk fırsatta oynatacağım', 'Önce benimle antrenmana çıksın', 'Daha erken, acele etmeyelim'] } : { s: `"${p.ad} hazır. ${y} yaşında ama korkusu yok. Ona bir maç ver."`, c: ['İlk fırsatta oynatacağım', 'Önce benimle antrenmana çıksın', 'Daha erken, acele etmeyelim'] }) }; },
       (K, p, H, o) => o.o > H.o ? { u: `${p.ad} ilk maçına çıktı`, s: H.s[0] === 2 ? '"Daha erken demiştin hocam. Yine de beni oynattın, bunu unutmam."' : '"Soyunma odasında bacaklarım titriyordu. Çimlere basınca geçti."', c: ['Artık buralısın, forman hazır', 'Üç hatan vardı, gel birlikte izleyelim', 'Bugün eve git, annenle babanla kutla'] } : { u: `${p.ad} kapıda bekliyor`, s: H.s[0] === 0 ? '"İlk fırsatta demiştin hocam. Ben hâlâ bekliyorum."' : '"Arkadaşlarım başka takımlarda oynuyor. Ben ne zaman?"', c: ['Haklısın, bu ay oynayacaksın', 'Sabret, seni harcamak istemiyorum', 'Yazın kiraya gidip oynaman daha iyi'] },
       (K, p, H, o) => o.o === H.o ? { u: `Gazeteler ${p.ad} için yazıyor`, s: H.s[1] === 0 ? '"Bu ay oynayacaksın denmiş ama hâlâ forma giymedi."' : '"Bu yetenek neden oynatılmıyor?"', c: ['Haklılar, bu hafta kadroda', 'Yazın onu oynayacağı bir kulübe göndereceğim', 'Basına "onu rahat bırakın" de'] } : ({ u: o.g > H.g ? `${p.ad} ilk golünü attı` : `Gazeteler ${p.ad} için yazıyor`, s: o.g > H.g ? 'Gol sonrası sana koştu. Bütün kulübe üstünüze atladı.' : `"Geleceğin yıldızı mı?" Genç oyuncun ${o.o} maçta göründü, herkes onu konuşuyor.`, c: ['Manşetleri odasına as, hak etti', 'Gazete okumasını yasakla', 'Basına "onu rahat bırakın" de'] }),
     ],
@@ -90,19 +109,34 @@ function cevap(K, p, H, i, o, oto) { const t = TUR[H.t].ce[H.a](K, p, i, o, H); 
 const yanit = (K, i) => { const H = K.hik, p = K.P.find(x => x.id === H.id); return cevap(K, p, H, i, oyn(K, H.id)); };
 /* ---- Yaz istekleri: sezon açılmadan iki üç oyuncu ne beklediğini söyler, verdiğin cevabın karşılığı haftalar sonra gelir.
    plan.dlk: [{ id, t, n, c }] ekrandaki istekler; K.dlk: [{ id, t, c, n, b }] süren sözler; K.dlkS: bu hafta sonuçlanan sözlerin cümleleri */
+/* t: { geçmişin türü ya da 0: [cümle(x, v), seçenekler] } */
 const DLK = {
-  forma: { yaz: x => x.n ? `"Geçen sezon ${x.n} maç oynadım. Bu yıl daha çoğunu istiyorum."` : '"Geçen sezon hiç oynamadım. Bu yıl formayı istiyorum."', c: ['Bu yıl oynayacaksın', 'Formayı kazanman gerek', 'Sana oynayacağın bir kulüp bulalım'], no: 'Söz verirsen sezonun ilk yarısında en az altı maç oynatmalısın.' },
-  gol: { yaz: x => `"Geçen sezon ${x.g} gol attım. Bu yıl ${x.n} gol atacağım, yaz bir kenara."`, c: ['Takım sana oynayacak', 'Önce takım, sonra gol', `Yetmez, daha fazlasını isterim`], no: 'Devre arasında nerede olduğuna birlikte bakarsınız.' },
-  kupa: { yaz: () => '"Bana kalan yıllar belli. Bir kupa kaldırmadan gitmek istemiyorum."', c: ['Bu yıl kaldıracağız', 'Adım adım gideceğiz', 'Kupa sözü vermem, emek sözü veririm'], no: 'Kupa sözü verirsen sezon sonunda hatırlayacak.' },
+  forma: { t: {
+    '-': [(x, v) => `${v.z} oynayacağıma söz vermiştin ama ${x.n ? `${x.n} maçta kaldım` : 'hiç oynamadım'}. Bu yıl ne diyorsun?`, ['Bu kez sözümü tutacağım, bu yıl oynayacaksın', 'Söz vermiyorum, formayı kazanman gerek', 'Haklısın, sana oynayacağın bir kulüp bulalım']],
+    '+': [(x, v) => `${v.z} bana verdiğin sözü tuttun. Bu yıl daha çok oynamak istiyorum.`, ['Yine söz, bu yıl oynayacaksın', 'Bu kez söz yok, formayı kazanman gerek', 'Daha çok oynayacağın bir kulüp bulalım']],
+    a: [x => `${x.n ? `Geçen sezon ${x.n} maç oynadım` : 'Geçen sezon hiç oynamadım'}. Altyapısından çıktığım kulüpte forma giymek istiyorum.`, ['Kendi çocuğumuzsun, bu yıl oynayacaksın', 'Altyapı yetmez, formayı kazanman gerek', 'Büyümen için oynayacağın bir kulüp bulalım']],
+    n: [(x, v) => `${v.x} sezondur seninleyim. ${x.n ? `Geçen sezon ${x.n} maç oynadım, bu yıl daha çoğunu istiyorum` : 'Geçen sezon hiç oynamadım, bu yıl formayı istiyorum'}.`, ['Sabrının karşılığı, bu yıl oynayacaksın', 'Beni tanırsın, formayı kazanman gerek', 'Belki de sana oynayacağın bir kulüp bulmalıyız']],
+    0: [x => x.n ? `Geçen sezon ${x.n} maç oynadım. Bu yıl daha çoğunu istiyorum.` : 'Geçen sezon hiç oynamadım. Bu yıl formayı istiyorum.', ['Bu yıl oynayacaksın', 'Formayı kazanman gerek', 'Sana oynayacağın bir kulüp bulalım']] }, no: 'Söz verirsen sezonun ilk yarısında en az altı maç oynatmalısın.' },
+  gol: { t: {
+    s: [(x, v) => `${v.z} şampiyonluk golünü ben attım, toplam ${x.g} gol. Bu yıl ${x.n} gol atacağım, yaz bir kenara.`, ['Yenisi için takım sana oynayacak', 'O gol takımın golüydü. Önce takım, sonra gol', 'Yetmez, daha fazlasını isterim']],
+    k: [(x, v) => `${v.z} gol kralı oldum. Bu yıl ${x.n} gol atacağım, yaz bir kenara.`, ['Tacını koru, takım sana oynayacak', 'Taç güzel ama önce takım, sonra gol', 'Gol kralından daha fazlasını isterim']],
+    0: [x => `Geçen sezon ${x.g} gol attım. Bu yıl ${x.n} gol atacağım, yaz bir kenara.`, ['Takım sana oynayacak', 'Önce takım, sonra gol', 'Yetmez, daha fazlasını isterim']] }, no: 'Devre arasında nerede olduğuna birlikte bakarsınız.' },
+  kupa: { t: {
+    p: [(x, v) => `${v.z} kupayı kaptan olarak kaldırdım. Bana kalan yıllar belli, bir kez daha istiyorum.`, ['Bu yıl bir daha kaldıracağız', 'Adım adım gideceğiz kaptan', 'Kupa sözü vermem, emek sözü veririm']],
+    m: [(x, v) => `${v.z} şampiyon olduk. Bana kalan yıllar belli, o günü bir kez daha yaşamak istiyorum.`, ['Bu yıl yine kaldıracağız', 'Adım adım gideceğiz, yine oluruz', 'Kupa sözü vermem, emek sözü veririm']],
+    f: [(x, v) => `${v.z} kupa finalini benim golümle kazandık. Bir final daha oynamadan gitmek istemiyorum.`, ['Bu yıl yine kaldıracağız', 'Adım adım gideceğiz', 'Kupa sözü vermem, emek sözü veririm']],
+    0: [() => 'Bana kalan yıllar belli. Bir kupa kaldırmadan gitmek istemiyorum.', ['Bu yıl kaldıracağız', 'Adım adım gideceğiz', 'Kupa sözü vermem, emek sözü veririm']], }, no: 'Kupa sözü verirsen sezon sonunda hatırlayacak.' },
 };
+/* Şampiyonluk ve gol krallığı yalnızca geçen sezonunkiyse yaz sözüne girer */
+const dlkSec = (K, p, t) => DR().gecmis(K, p, K.y + 1).find(v => DLK[t].t[v.k] && (t !== 'gol' || v.z === 'Geçen sezon') && (v.k !== '+' && v.k !== '-' || v.z === 'Geçen sezon')) || { k: 0 };
 function dilekler(K, pl) {
-  if (pl.dlk) return pl.dlk; const git = new Set([...pl.giden.filter(x => x.git).map(x => x.id), ...pl.biten.filter(x => !x.kal).map(x => x.id), ...pl.birakan.map(x => x.id)]), G = Object.fromEntries(pl.gelisim.map(x => [x.id, x.ov])), P = K.P.filter(p => !p.krl && !git.has(p.id) && !p.lis && !p.bv && !p.mut), ov = p => G[p.id] || p.ov, S_ = P.map(ov).sort((a, b) => b - a), b11 = S_[Math.min(10, S_.length - 1)] || 0, L = [], ist = id => oyn(K, id) || { o: 0, g: 0 }, al = (t, p, e) => { if (p && !L.some(x => x.id === p.id)) L.push({ t, id: p.id, ad: p.ad, ...e }); };
+  if (pl.dlk) return pl.dlk; const git = new Set([...pl.giden.filter(x => x.git).map(x => x.id), ...pl.biten.filter(x => !x.kal).map(x => x.id), ...pl.birakan.map(x => x.id)]), G = Object.fromEntries(pl.gelisim.map(x => [x.id, x.ov])), P = K.P.filter(p => !p.krl && !git.has(p.id) && !p.lis && !p.bv && !p.mut), ov = p => G[p.id] || p.ov, S_ = P.map(ov).sort((a, b) => b - a), b11 = S_[Math.min(10, S_.length - 1)] || 0, L = [], ist = id => oyn(K, id) || { o: 0, g: 0 }, al = (t, p, e) => { if (p && !L.some(x => x.id === p.id)) L.push({ t, id: p.id, ad: p.ad, ...e, v: dlkSec(K, p, t) }); };
   const f = P.map(p => [p, ist(p.id)]).filter(([p, i]) => i.o < 12 && ov(p) >= b11 - 6 && ov(p) <= b11 + 4 && p.gel !== K.y + 1).sort((x, y) => ov(y[0]) - ov(x[0]) + (yas(K, y[0]) < 24 ? 2 : 0) - (yas(K, x[0]) < 24 ? 2 : 0))[0]; if (f) al('forma', f[0], { n: f[1].o });
   const s = P.map(p => [p, ist(p.id)]).filter(([p, i]) => i.g >= 6 && ['SF', 'KNT', 'OOS'].includes(p.mv[0])).sort((x, y) => y[1].g - x[1].g)[0]; if (s) al('gol', s[0], { g: s[1].g, n: s[1].g >= 25 ? s[1].g + 2 : Math.max(8, Math.round(s[1].g * 1.15)) });
   const u = P.filter(p => yas(K, p) >= 29 && ov(p) >= b11 + 2 && !p.kpi).sort((x, y) => ov(y) - ov(x))[0]; if (u && K.hedef <= 6) al('kupa', u, {});
   return pl.dlk = L;
 }
-const dilekYaz = (x) => ({ ad: x.ad, s: DLK[x.t].yaz(x), c: DLK[x.t].c, no: DLK[x.t].no });
+const dilekYaz = (x) => { const v = x.v || { k: 0 }, [f, c] = DLK[x.t].t[v.k] || DLK[x.t].t[0]; return { ad: x.ad, s: `"${f(x, v)}"`, c, no: DLK[x.t].no }; };
 /* Yeni sezon kurulurken: cevaplar söze dönüşür */
 function dilekKur(K, L) {
   K.dlk = []; K.dlkS = null; for (const x of L || []) { const p = K.P.find(q => q.id === x.id); if (!p || x.c == null) continue; if (x.t === 'kupa') p.kpi = 1;
@@ -110,7 +144,7 @@ function dilekKur(K, L) {
 function dilekBak(K) {
   K.dlkS = null; if (!K.dlk || !K.dlk.length || K.kov) return; const h = K.c.i, N = K.c.tur.length, S_ = [], kal = [];
   for (const x of K.dlk) { const p = K.P.find(q => q.id === x.id), o = p && oyn(K, x.id); if (!o) continue; const sk = o.sk > 4 && x.t !== 'kupa'; let m = null;
-    if (x.t === 'forma') { if (o.o >= 6) { mor(K, p.id, x.c ? 8 : 10); m = x.c ? `${p.ad} formayı kazandı: ${o.o} maç. "Sen istedin, ben çalıştım hocam."` : `${p.ad} ${o.o}. maçına çıktı. "Yazın verdiğin sözü tuttun hocam."`; } else if (h >= Math.floor(N / 2)) { if (x.c || sk) m = x.c ? '' : null; else { mor(K, p.id, -16); p.kir = (p.kir || 0) + 1; m = `${p.ad} devre arasında ${o.o} maçta kaldı. "Yazın bana oynayacaksın demiştin."`; } if (!m) continue; } }
+    if (x.t === 'forma') { if (o.o >= 6) { mor(K, p.id, x.c ? 8 : 10); if (!x.c) DR().izYaz(K, p, '+'); m = x.c ? `${p.ad} formayı kazandı: ${o.o} maç. "Sen istedin, ben çalıştım hocam."` : `${p.ad} ${o.o}. maçına çıktı. "Yazın verdiğin sözü tuttun hocam."`; } else if (h >= Math.floor(N / 2)) { if (x.c || sk) m = x.c ? '' : null; else { mor(K, p.id, -16); DR().izYaz(K, p, '-'); p.kir = (p.kir || 0) + 1; m = `${p.ad} devre arasında ${o.o} maçta kaldı. "Yazın bana oynayacaksın demiştin."`; } if (!m) continue; } }
     else if (x.t === 'gol') { if (o.g >= x.n) { mor(K, p.id, 12); m = `${p.ad} sözünü tuttu: ${o.g} gol. "Yaz bir kenara demiştim hocam."`; } else if (!x.y && h >= Math.floor(N / 2)) { x.y = 1; const iyi = o.g >= x.n * .45; mor(K, p.id, iyi ? 5 : x.c === 1 ? 0 : -5); S_.push(iyi ? `${p.ad} ilk yarıda ${o.g} gol attı, yazın söylediği ${x.n} gole doğru gidiyor.` : x.c === 1 ? `${p.ad} ${o.g} golde. "Önce takım demiştin hocam, ben de öyle oynuyorum."` : `${p.ad} ilk yarıda ${o.g} golde kaldı, yazın ${x.n} demişti. Kendine kızıyor.`); } }
     else { const sm = (K.kup || []).some(q => q.bitti && q.sampiyon === 0); if (sm) { mor(K, p.id, 15); hep(K, 3); m = x.c === 0 ? `${p.ad} kupayı kaldırırken seni işaret etti. "Söz verdi, tuttu."` : `${p.ad} sonunda bir kupa kaldırdı. Soyunma odasında en son o kaldı.`; } else if (h >= N - 1) { const s = g.SEZON.derece(K.c, 0); if (s === 1) m = `${p.ad} son haftaya lider giriyor. "Hocam, bu sefer olacak."`; else if (x.c === 0) { mor(K, p.id, -10); m = `${p.ad} sessiz. "Bu yıl kaldıracağız demiştin hocam. Belki seneye."`; } else continue; } }
     if (m) S_.push(m); else kal.push(x); }

@@ -73,7 +73,7 @@ function torenCiz(x, devam) {
 }
 function toren(c, devam) {
   const t = c.takimlar[c.sampiyon], k = kaptan(t), lig = c.tip === 'lig', T = lig ? SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(x => x.m))[0] : null, fin = lig ? null : c.tur[c.tur.length - 1].m[0], r = fin && (fin[0] === c.sampiyon ? fin[1] : fin[0]), b1 = c.kar && c.kod !== 'mt' ? forma(t.ad) : [t.renk, '#fff'];
-  const S = SZ.istatistik(c), gk = S.enGol(c.sampiyon);
+  const S = SZ.istatistik(c), gk = S.enGol(c.sampiyon); if (typeof KR !== 'undefined' && KR && c.sampiyon === 0 && (c === KR.c || (KR.kup || []).includes(c))) DERT.izYaz(KR, KR.P.find(p => p.id === k[10]), 'p');
   torenCiz({ r: b1, ust: lig ? 'Şampiyon' : 'Kupa bizim', ad: t.ad, alt: c.ad, kpt: k[0], L: t.ilk.map(i => t.L[i] && t.L[i][0]).filter(Boolean), yazi: `${lig ? `${T.o} maçta ${T.p} puan, ${T.g} galibiyet.` : `Final: ${e(t.ad)} ${skorYaz(fin[0] === c.sampiyon ? fin[2] : [fin[2][1], fin[2][0]])} ${e(c.takimlar[r].ad)}${skorEk(fin[2]) ? `, ${skorEk(fin[2])}` : ''}.`}${gk ? ` ${lig ? `Ligde en çok golü ${e(gk.ad)} attı: ${gk.g}.` : `Bu kupada en çok golü ${e(gk.ad)} attı: ${gk.g}.`}` : ''}` }, devam);
 }
 /* Turnuva bitince: ilk dört ve turnuvanın enleri */

@@ -2,9 +2,9 @@
 /* Kariyer boyu hikâyeler: aynı anda en çok biri sürer, üç dört tek dokunuşluk andan oluşur ve verdiğin sözü sonra hatırlatır.
    K.hik: { t: tür, id, a: an, h: an geldiği hafta, bek: cevap bekliyor, s: verilen cevaplar, o, g, b: başladığı hafta, x: rakip } ; K.hikB: anlatılmış hikâyeler */
 (function (g) {
-const M = g.MOTOR || require('./motor.js'), KY = g.KARIYER || require('./kariyer.js'), kis = KY.kis;
+const M = g.MOTOR || require('./motor.js'), KY = g.KARIYER || require('./kariyer.js');
 const oyn = (K, id) => { const t = K.c.takimlar[0], i = t.L.findIndex((o, j) => o[10] === id && !t.d[j].st), d = t.d[i]; return d ? { o: d.o + (d.ko || 0), g: d.g + (d.kg || 0), sk: d.sk, cz: d.cz, d } : null; };
-const mor = (K, id, n) => KY.moralOyna(K, id, n), hep = (K, n) => K.c.takimlar[0].d.forEach(d => { if (!d.st) d.m = kis(d.m + n, 15, 92); });
+const mor = (K, id, n) => KY.moralOyna(K, id, n), hep = (K, n) => KY.hepMoral(K, n);
 const mac = (K, h) => { const T = K.c.tur[h], m = T && T.m.find(x => x[0] === 0 || x[1] === 0); return m ? { r: K.c.takimlar[m[0] === 0 ? m[1] : m[0]].ad, ev: m[0] === 0, m } : null; };
 /* Son maçında sakat ya da cezalı mı */
 const yokMu = o => o.sk > 0 || o.cz > 0;

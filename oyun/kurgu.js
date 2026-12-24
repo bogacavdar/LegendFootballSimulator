@@ -65,10 +65,13 @@ function degis(sd, V, SIRA, y, uret, H, LG) {
     A.forEach((u, i) => { const eski = V[l][D_[i]]; delete V[l][D_[i]]; const f = MVS.map(mv => { const yas = 18 + Math.floor(zar(sd, y, u, mv[0], n_++) * 16); return uret(l, mv, yas, Math.max(tb, capa(l, u) - 2) - 4 - Math.max(0, 24 - yas) * 1.4 + (zar(sd, y, u, n_) - .5) * 10); }); eski.sort((a, b) => b[4] - a[4]).slice(0, 3).forEach(o => { const j = f.findIndex(x => x[2][0] === o[2][0] && x[4] < o[4]); if (j >= 0) f[j] = o; }); V[l][u] = f; }); H.d.push([l, D_, A]); }
 }
 let n_ = 0;
+/* Taban: son gerçek yılın kadroları. Oyuncunun o yılki liginde gerçektekinden başka kulüpler varsa onun listesi geçer, dosyada olmayan kulübün kadrosu kayıttadır (LG[BAS].ek) */
+const tabanKur = (V, x) => !x || !x.ek || !V[x.l] ? V : KY.kadroDiz({ ...V }, { [x.l]: x.u, ...(x.oy || {}) }, u => x.ek[u] && x.ek[u].map(o => KY.buyut(o, BAS)));
 /* y yılının kadroları. V25: gerçek son yıl */
 function yil(y, sd, V25, LG) {
   LG ||= {}; if (ON.sd === sd) for (let k = BAS + 1; k <= y; k++) if (ON.V[k] && (ON.I || {})[k] !== JSON.stringify(LG[k - 1] || 0)) { for (let j = k; j <= SONK; j++) delete ON.V[j]; break; }
-  if (ON.sd !== sd) { ON = { sd, V: { [BAS]: V25 }, S: {}, H: {} }; ON.S[BAS] = Object.fromEntries(Object.keys(V25).map(l => [l, Object.entries(g.LIGLER[l][BAS].t).sort((a, b) => a[1][1] - b[1][1]).map(x => x[0]).filter(u => V25[l][u])])); }
+  const x = LG[BAS], tb = x && x.ek ? JSON.stringify([x.l, x.u, Object.keys(x.ek), x.oy]) : '';
+  if (ON.sd !== sd || ON.tb !== tb) { const V0 = tabanKur(V25, x); ON = { sd, tb, V: { [BAS]: V0 }, S: {}, H: {} }; ON.S[BAS] = Object.fromEntries(Object.keys(V0).map(l => { const sr = u => (g.LIGLER[l][BAS].t[u] || [0, 99])[1]; return [l, Object.keys(V0[l]).sort((a, b) => sr(a) - sr(b))]; })); }
   for (let k = BAS + 1; k <= y; k++) if (!ON.V[k]) { n_ = 0; const r = ilerlet(sd, ON.V[k - 1], k); degis(sd, r.V, ON.S[k - 1], k, r.uret, r.H, LG[k - 1]); (ON.I ||= {})[k] = JSON.stringify(LG[k - 1] || 0); for (const l in r.V) for (const u in r.V[l]) nolar(r.V[l][u]); ON.D ||= Object.values(V25).flatMap(x => Object.values(x)).flat().map(o => o[4]).sort((a, b) => b - a); (ON.T ||= {})[k] = ayarla(r.V, ON.D); ON.V[k] = r.V; ON.H[k] = r.H; ON.S[k] = Object.fromEntries(Object.keys(r.V).map(l => [l, Object.keys(r.V[l]).map(u => [u, ort(r.V[l][u]) + (zar(sd, k, u, 's') - .5) * 9]).sort((a, b) => b[1] - a[1]).map(x => x[0])])); }
   for (let k = BAS + 1; k <= y; k++) for (const l in ON.V[k]) dizine(l, k, ON.V[k], ON.S[k][l]); return ON.V[y];
 }

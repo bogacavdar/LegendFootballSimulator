@@ -6,8 +6,9 @@
 const S = g.SEZON || require('./sezon.js'), KY = g.KARIYER || require('./kariyer.js'), kis = KY.kis, R = Math.random, kar = S.karistir;
 const YK = Object.fromEntries(Object.entries(S.LIGA).map(([l, x]) => [l, x[2]])), ULKE = Object.fromEntries(Object.entries(S.LIGA).map(([l, x]) => [l, x[1]])), avrVar = l => S.ligOz(l).avr !== 0;
 const avrAd = (kod, y) => kod === 'cl' ? (y < 1992 ? 'Şampiyon Kulüpler Kupası' : 'Şampiyonlar Ligi') : y < 2009 ? 'UEFA Kupası' : 'Avrupa Ligi';
-/* Ligden kaç takım gider */
-const clN = (l, y) => y < 1997 ? 1 : !S.BUYUK.includes(l) ? (y >= 1999 && ['NL', 'PT', 'GR', 'RU', 'UA', 'BE', 'SC'].includes(l) ? 2 : 1) : l === 'TR' ? (y < 1999 ? 1 : 2) : y < 1999 ? 2 : l === 'FR' ? 3 : l === 'DE' && y < 2012 || l === 'IT' && y >= 2012 && y < 2018 ? 3 : 4;
+/* Ligden kaç takım gider. CLN: büyük liglerin Şampiyonlar Ligi kontenjanı, [o yıldan başlayarak, sayı]; 1997'den önce yalnızca şampiyon gider */
+const CLN = { TR: [[1997, 2], [1998, 1], [1999, 2], [2023, 1], [2024, 2]], EN: [[1997, 2], [1999, 3], [2002, 4], [2025, 5], [2026, 4]], ES: [[1997, 2], [1999, 4], [2025, 5], [2026, 4]], IT: [[1997, 2], [1999, 4], [2012, 3], [2018, 4], [2024, 5], [2025, 4]], DE: [[1997, 2], [1999, 4], [2002, 3], [2012, 4], [2024, 5], [2025, 4]], FR: [[1997, 2], [1999, 3], [2024, 4]] };
+const clN = (l, y) => y < 1997 ? 1 : CLN[l] ? CLN[l].filter(x => x[0] <= y).pop()[1] : y >= 1999 && ['NL', 'PT', 'GR', 'RU', 'UA', 'BE', 'SC'].includes(l) || ['NL', 'PT'].includes(l) || l === 'GR' && y === 1998 ? 2 : 1;
 const uefaN = (l, y) => !S.BUYUK.includes(l) || l === 'TR' || l === 'FR' || y >= 1997 ? 2 : 3;
 const yasak = (l, y) => l === 'EN' && y >= 1985 && y < 1990;   // Heysel sonrası İngiliz kulüpleri
 /* 1975'ten 2026'ya Şampiyonlar Ligi sahipleri (o yılın finali). Ertesi sezon sırası ne olursa olsun katılırlar */
@@ -18,11 +19,23 @@ function bagla(K) { for (const c of K.kup || []) Object.defineProperty(c, 'takim
 /* ---------- katılım ---------- */
 /* Geçen sezonun sırası: oyuncunun liginde oynanan sezon, ötekilerde gerçek. Verinin ilk yılında o yılın sırası */
 function siraBul(K, l) { const s = K.sonSira; if (s && s.l === l && s.y === K.y - 1) return s.u; const G = g.LIGLER[l][K.y - 1] || g.LIGLER[l][K.y]; return Object.entries(G.t).sort((a, b) => a[1][1] - b[1][1]).map(x => x[0]); }
+/* Bir ligin biletleri. L: hakkı olabilecek kulüpler sırayla, kupa: yerel kupayı alan, sam: Şampiyonlar Ligi'nin son sahibi. biz: kendi ligimiz; orada UEFA'ya giden sayısı değişmez, kupayı alan zaten gidiyorsa ya da ligden düştüyse yeri sıradaki takımındır */
+function biletler(l, y, L, kupa, sam, biz) {
+  const C = L.slice(0, clN(l, y)); if (sam && L.includes(sam) && !C.includes(sam)) C.push(sam); const kz = kupa && L.includes(kupa) && !C.includes(kupa), sr = L.filter(u => !C.includes(u) && !(kz && u === kupa)); return { cl: C, uefa: kz ? [...sr.slice(0, uefaN(l, y)), kupa] : sr.slice(0, uefaN(l, y) + (biz ? 1 : 0)) };
+}
+/* Şampiyonlar Ligi'nin l ligindeki son sahibi: bu kariyerde biz kazandıysak o, yoksa gerçekteki */
+const sahip = (K, l, y) => { if (K.avrSam && K.avrSam.y === y - 1) return K.avrSam.l === l ? K.avrSam.u : null; const s = (SAHIP_[y - 1975] || '').split(':'); return s[0] === l ? s[1] : null; };
+/* Kendi ligimizin gelecek sezonki biletleri: { cl, uefa, ben: 'cl' | 'uefa' | null }. Sezon bitince çağrılır */
+function bilet(K) {
+  const s = K.sonSira, y = K.y + 1; if (!s || s.y !== K.y || !avrVar(s.l) || yasak(s.l, y)) return { cl: [], uefa: [], ben: null };
+  const b = biletler(s.l, y, s.u.slice(0, s.u.length - (s.d || 0)), K.sonKupa && K.sonKupa.l === s.l && K.sonKupa.y === K.y ? K.sonKupa.u : null, sahip(K, s.l, y), 1); return { ...b, ben: b.cl.includes(K.klp) ? 'cl' : b.uefa.includes(K.klp) ? 'uefa' : null };
+}
+/* Kendi ligimizin biletleri geçen sezonun bizim tablomuza ve kupamıza göre dağılır, öteki ülkelerinki gerçek sıraya göre */
 function katilim(K, V) {
-  const cl = [], uefa = [], y = K.y;
+  KY.uydur(K, V); const cl = [], uefa = [], y = K.y, L0 = new Set(K.c ? K.c.takimlar.map(t => t.ad) : []);
   for (const l in V) { if (yasak(l, y) || !(S.BUYUK.includes(l) || l === K.l && avrVar(l))) continue;   // öteki ülkelerin temsilcileri AV'den gelir
-    const var_ = u => V[l][u] && V[l][u].length >= 15 || l === K.l && u === K.klp, L = siraBul(K, l).filter(var_), a = clN(l, y), k = K.sonKupa && K.sonKupa.l === l && K.sonKupa.y === y - 1 ? K.sonKupa.u : null, s = K.avrSam && K.avrSam.y === y - 1 && K.avrSam.l === l && var_(K.avrSam.u) ? K.avrSam.u : null;
-    const C = L.slice(0, a); const sh = !(K.avrSam && K.avrSam.y === y - 1) && (SAHIP_[y - 1975] || '').split(':'); if (sh && sh[0] === l && var_(sh[1]) && !C.includes(sh[1])) C.push(sh[1]); if (s && !C.includes(s)) C.push(s); const U = L.filter(u => !C.includes(u)).slice(0, uefaN(l, y)); if (k && var_(k) && !C.includes(k) && !U.includes(k)) U.push(k); C.forEach(u => cl.push([l, u])); U.forEach(u => uefa.push([l, u])); }
+    const biz = l === K.l && !!K.sonSira && K.sonSira.l === l && K.sonSira.y === y - 1, var_ = u => l === K.l && L0.size ? L0.has(u) : V[l][u] && V[l][u].length >= 15 || l === K.l && u === K.klp;
+    const b = biletler(l, y, siraBul(K, l).filter(var_), K.sonKupa && K.sonKupa.l === l && K.sonKupa.y === y - 1 ? K.sonKupa.u : null, sahip(K, l, y), biz); b.cl.forEach(u => cl.push([l, u])); b.uefa.forEach(u => uefa.push([l, u])); }
   return { cl, uefa };
 }
 const avrupasi = (K, V) => { const k = katilim(K, V), v = L => L.some(([l, u]) => l === K.l && u === K.klp); return v(k.cl) ? 'cl' : v(k.uefa) ? 'uefa' : null; };
@@ -48,7 +61,7 @@ function avrupa(K, W, V, AV, forma, N, dolu) {
   const kat = (ad, u, L) => { tk.push(S.takim({ ad, alt: u, ulke: u, renk: forma(ad), L: kirp(L.filter(o => !ben.has(o[8]))).map(KY.lg) })); ul.push(u); };
   const lig = ([l, u]) => { if (l === K.l && u === K.klp || tk.length >= adet) return; if (l === K.l) { const i = K.c.takimlar.findIndex(t => t.ad === u); if (i > 0) { tk.push(i); ul.push(ULKE[l]); } } else if (W[l][u]) kat(u, ULKE[l], W[l][u]); };
   k[K.avr].forEach(lig);
-  for (const a in AV) if (K.c.takimlar.some(t => t.ad === a)) (AV = { ...AV }, delete AV[a]);   // kendi ligindekiler sıralamayla girer
+  { const biz = new Set([...K.c.takimlar.map(t => t.ad), ...KY.gerL(K.l, y), ...KY.gerL(K.l, y - 1)]); AV = Object.fromEntries(Object.entries(AV).filter(([a]) => !biz.has(a))); }   // kendi ligimizden yalnızca tablomuzla hak kazananlar girer
   // altı lig dışı: güce göre, biraz rastlantıyla. Şampiyonların kupasına önce her ülkenin en iyisi girer
   // hak: o yıl gerçekten katılma hakkı kazananlar öne geçer (araclar/avrupa_gercek.js); kazanmayan ancak yer kalırsa gelir
   const hk = h => h == null ? 0 : h === 0 ? -25 : h === (cl ? 1 : 2) ? 9 : cl ? -12 : h === 1 ? 0 : 9, say = {}, D = Object.entries(AV).map(([a, v]) => [a, v[0], v[1] + hk(v[3]) + R() * 5, v[2]]).sort((a, b) => b[2] - a[2]), C = [], ust = y < 1997 ? 1 : 2, yer = L => L.length;
@@ -129,7 +142,25 @@ const rakip = (c, T) => { const m = benim(c, T); return m ? c.takimlar[m[0] === 
 /* Takım kupada mı: 'var' | 'yok' | 'samp' */
 function durumu(c) { if (c.bitti) return c.sampiyon === 0 ? 'samp' : 'yok'; const T = c.tur[c.i]; if (T.grup) return 'var'; return [...T.m.flatMap(m => [m[0], m[1]]), ...(T.bay || [])].includes(0) ? 'var' : 'yok'; }
 /* Avrupa'ya gitmek için gereken sıra (gelecek sezon) */
-const hedefler = K => ({ yok: !avrVar(K.l), ust: S.ligOz(K.l).ust, cl: clN(K.l, K.y + 1), uefa: clN(K.l, K.y + 1) + uefaN(K.l, K.y + 1), yasak: yasak(K.l, K.y + 1), clAd: avrAd('cl', K.y + 1), uefaAd: avrAd('uefa', K.y + 1) });
-const D = { ozetle, ucuncu, kisalan, tamla, yay, tumu, bagla, katilim, avrupasi, kur, sira, kapat, durumu, hedefler, odul, avrAd, YK, benim };
+const hedefler = K => ({ yok: !avrVar(K.l), ust: S.ligOz(K.l).ust, cks: K.c && K.c.cks || 2, cl: clN(K.l, K.y + 1), uefa: clN(K.l, K.y + 1) + uefaN(K.l, K.y + 1), yasak: yasak(K.l, K.y + 1), clAd: avrAd('cl', K.y + 1), uefaAd: avrAd('uefa', K.y + 1) });
+/* ---------- gazeteye çıkacak büyük olaylar ----------
+   Bu sezonunkiler, oluş sırasıyla. Kayıttan okunur, kayda bir şey yazmaz: ekran gösterdiklerinin id'sini saklar. Ortak alanlar: id, t (tür), y, klp, l, h (o ana kadar oynanan lig haftası). Türler:
+   yeni { eski, bek: kadronun lig sırası, n, hedef, para } | avrupa: bu kulüple ilk Avrupa bileti, sezon bitince { ad, kod: 'cl' ya da 'uefa', ilk: 'kariyer' (hiç Avrupa görmemiştin) ya da 'kulup', s, n, bek }
+   kupa { ad, kod, kac: bu kariyerde kaçıncı, r: finaldeki rakip, sk: [biz, onlar], ilk: iki ayaklı finalin ilk maçı ya da null, pen: [biz, onlar] ya da null, mac, a: attığımız, ye: yediğimiz } | milli: milli takımla alınan kupa { ad, u }
+   sampiyon { p, g, b, m, a, ye, fark: ikinciyle puan farkı, iki: ikinci, kac } | cik { ust: lig kodu, s, n, p } | dus { s, n, p, eksik: kurtulmak için gereken puan } | kov { s, n, neden, sez: kulüpte geçen sezon } */
+function olaylar(K) {
+  const c = K.c, R = [], G = K.gecmis || [], once = G.filter(x => x.y < K.y), gc = once[0], ek = (t, h, o) => R.push({ id: [K.y, K.klp, t, o.kod || ''].join('|'), t, y: K.y, klp: K.klp, l: K.l, h, ...o }), avrVar_ = x => (x.kup || []).some(([a]) => a === avrAd('cl', x.y) || a === avrAd('uefa', x.y)); if (!c) return R;
+  if (gc && gc.klp !== K.klp) ek('yeni', 0, { eski: gc.klp, bek: K.bekl, n: c.takimlar.length, hedef: K.hedef, para: K.para });
+  for (const q of K.kup || []) if (q.bitti && q.sampiyon === 0) { let mac = 0, a = 0, ye = 0, f = null; for (const t of q.tur) { const m = benim(q, t); if (m && m[2]) { const n = m[0] ? 1 : 0; mac++; a += m[2][n]; ye += m[2][1 - n]; f = { r: q.takimlar[m[1 - n]].ad, sk: [m[2][n], m[2][1 - n]], ilk: m[3] ? [m[3][n], m[3][1 - n]] : null, pen: m[2][2] != null ? [m[2][2 + n], m[2][3 - n]] : null }; } } ek('kupa', q.h[Math.min(q.i, q.h.length - 1)], { ad: q.ad, kod: q.kod, kac: 1 + once.filter(x => (x.kup || []).some(k => k[0] === q.ad && k[1] === 'Şampiyon')).length, mac, a, ye, ...f }); }
+  const T = S.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), s = T.findIndex(x => !x.i) + 1, b = T[s - 1], n = T.length, d = n - KY.duser(K), son = K.sat && !K.sat.alt;
+  if (c.bitti && s === 1) ek('sampiyon', c.i, { p: b.p, g: b.g, b: b.b, m: b.m, a: b.a, ye: b.y, fark: b.p - T[1].p, iki: c.takimlar[T[1].i].ad, kac: 1 + once.filter(x => x.s === 1 && !x.alt).length });
+  if (son && G[0] && G[0].y === K.y && s <= (c.cks || 2) && S.ligOz(G[0].l).ust) ek('cik', c.i, { ust: S.ligOz(G[0].l).ust, s, n, p: b.p }); else if (son && K.sat.dustu) ek('dus', c.i, { s, n, p: b.p, eksik: Math.max(0, T[d - 1].p - b.p) + 1 });
+  const bl = son && !K.avr && !K.sat.dustu && !once.some(x => x.klp === K.klp && avrVar_(x)) && bilet(K).ben; if (bl) ek('avrupa', c.i, { kod: bl, ad: avrAd(bl, K.y + 1), ilk: once.some(avrVar_) ? 'kulup' : 'kariyer', s, n, bek: K.bekl });
+  if (K.sat && K.sat.alt && G[0] && G[0].son === 'Yükseldi') ek('cik', c.i, { ust: K.l, s: G[0].as, n: G[0].n, p: K.alt && K.alt.son ? K.alt.son.p : null });
+  if (K.kov) { let sez = 0; for (const x of G) { if (x.klp !== K.klp) break; sez++; } ek('kov', K.kov.h > c.tur.length ? c.tur.length : K.kov.h, { s, n, neden: K.kov.neden, sez }); }
+  const ml = (K.mil || [])[0]; if (ml && ml.s === 'Şampiyon' && ml.y === K.y + 1) ek('milli', c.tur.length, { ad: ml.ad, u: ml.u });
+  return R;
+}
+const D = { olaylar, bilet, ozetle, ucuncu, kisalan, tamla, yay, tumu, bagla, katilim, avrupasi, kur, sira, kapat, durumu, hedefler, odul, avrAd, YK, benim };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.KUPALAR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

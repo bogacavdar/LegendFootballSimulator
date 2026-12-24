@@ -6,8 +6,8 @@ const M = g.MOTOR || require('./motor.js'), S = g.SEZON || require('./sezon.js')
 const MRK_H = 8, MRK_M = 6;   // "takımı etrafında kuruyorum" sözü
 const SOZ_H = 6, SOZ_M = 3;   // forma sözü: altı lig haftasında en az üç maç
 const guc = K => KY.guc11(K.P.map(p => KY.satir(p, K.y)));
-const mor = (K, p, n) => KY.moralOyna(K, p.id, n), hep = (K, n) => K.c.takimlar[0].d.forEach(d => { if (!d.st) d.m = kis(d.m + n, 15, 92); });
-const kus = (K, p, neden) => { p.mut = 1; p.iyi = 0; p.kir = 0; KY.haber(K, `${p.ad} mutsuz: ${neden}.`); };
+const mor = (K, p, n) => KY.moralOyna(K, p.id, n), hep = (K, n) => KY.hepMoral(K, n);
+const kus = (K, p, neden) => { p.mut = 1; p.iyi = 0; p.kir = 0; mor(K, p, 0); KY.haber(K, `${p.ad} mutsuz: ${neden}.`); };
 const gonlu = (K, p) => { p.mut = 0; p.kir = 0; p.iyi = 0; };
 /* Mevkisinde kendinden zayıf biri ilk 11'de mi: 2 açıkça hakkı, 1 başa baş, 0 değil */
 function hak(K, p) { const t = K.c.takimlar[0]; let e = 0; for (const i of t.ilk) { const o = t.L[i]; if (!o || o[10] === p.id || t.d[i].st || M.uyum(o[2][0], { mv: p.mv }) < .9) continue; const f = p.ov - o[4]; e = Math.max(e, f >= 1 ? 2 : f >= -1 ? 1 : 0); } return e; }
@@ -16,7 +16,7 @@ function hafta(K) {
   for (const p of K.P) {
     const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st); if (i < 0) continue; const d = t.d[i], mo = d.o + (d.ko || 0), oy = mo > (p.mo || 0); p.mo = mo; if (oy) p.yd = 0; else if (!d.sk && !d.cz) p.yd = (p.yd || 0) + 1;
     if (p.sz) { if (mo - p.sz.o >= (p.sz.n || SOZ_M)) { p.sz = null; p.kir = 0; mor(K, p, 12); KY.haber(K, `${p.ad} sözünü tuttuğun için sana minnettar.`); KY.ani(K, `${p.ad} için verdiğin forma sözünü tuttun.`); } else if (d.sk) p.sz.h++; else if (h >= p.sz.h) { p.sz = null; mor(K, p, -20); hep(K, -3); kus(K, p, 'forma sözünü tutmadın'); KY.ani(K, `${p.ad} için verdiğin forma sözünü tutamadın.`); } }
-    if (p.mut) { mor(K, p, -1.5); if (oy && (p.iyi = (p.iyi || 0) + 1) >= 8 && !p.bv) { gonlu(K, p); KY.haber(K, `${p.ad} yeniden mutlu, oynadıkça yüzü güldü.`); } }
+    if (p.mut) { mor(K, p, -1.5); if (oy && (p.iyi = (p.iyi || 0) + 1) >= 8 && !p.bv) { gonlu(K, p); mor(K, p, 13); KY.haber(K, `${p.ad} yeniden mutlu, oynadıkça yüzü güldü.`); } }
     if (p.sz || p.krl || p.id < 0 && !p.pot || h - (p.dh ?? -9) < 8) continue; const yas = KY.yasi(p.dog, K.y);
     if (p.mut) { if (!p.lis && !p.bv && h > 3) aday.push([p, 'git', 3]); continue; }
     if (p.yd >= 4 && yas > 19 && !p.lis) { const k = hak(K, p); if (k === 2 || k === 1 && p.yd >= 8) { aday.push([p, 'sure', 4]); continue; } }

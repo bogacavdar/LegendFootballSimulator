@@ -285,3 +285,15 @@ Dikkat: Astra topun %20 büyümesini istiyor, Boğaç ise topun büyük olmasın
 Lig farkı ölçüldü, motor değiştirilmedi. Şampiyonla ikinci arasındaki ortalama puan farkı: EN-2003 4, ES-2010 3, IT-1999 9, DE-2012 14, TR-1999 19 (en çok 32). TR-1999'da Galatasaray'ın gücü 82, ikincilerinki 72-77; fark kadrolardan geliyor. Gerçekte o sezon 79-75 bitmişti.
 
 Astra'nın 30' ve 52-54' anlatım çelişkisi yeniden üretilemedi. Biten olayın yazısının yeni atağa taşması engellendi.
+
+## 0.38.0 ve 0.38.1'de yapılanlar (24.12.2026)
+
+Boğaç'ın iki isteği: futbol gerçekteki gibi işlesin (her mevki kendi özelliğiyle, sonuç kadrodan çıksın) ve izlerken saçmalık görülmesin. Her olay gerçek hayattaki sıklığıyla çıkar.
+
+- **Güç dengesi** (aradaki güç farkına göre güçlünün kazanma, beraberlik, zayıfın kazanma yüzdesi): 0-3 puan 38/29/33, 6-9 puan 50/28/22, 12-15 puan 69/21/10, 18-21 puan 86/12/2. Eşik yoktur, geçiş kademelidir.
+- **Hatlar:** forveti 99, savunması 50 olan takım maçta 2,6 gol atar, 3,6 gol yer. Orta sahası 90 olan takım rakibinden 7-8 şut fazla çeker.
+- **Mevkiler:** 15 puan daha iyi bir kaleci, stoper ikilisi, bek ikilisi, ön libero, orta saha, kanat ikilisi ya da santrfor takıma maç başına 0,2-0,3 gol farkı getirir. Bek 0.38.1'e kadar neredeyse hiç getirmiyordu: güç dengesi (`HAT`) onun işini bir daha sayıyordu.
+- **Olaylar** (3.300 maç, yanında gerçek değer): gol 2,78 (2,71), kafa golü payı %16 (%17), röveşata denemesi 0,14 (0,13), korner golü payı %12 (%12-14), doğrudan frikik golü %5,7 (%6), penaltı 0,29 ve %75 gol (0,29 ve %76), sarı 4,2 (4,1), kırmızı 0,23 (0,24), direk 0,5 (0,5).
+- **Uzun kariyer:** Konyaspor 2003 iyi yönetilince 20 sezonda 8. sıradan şampiyonluğa oynayan takıma çıkıyor (kariyer başına 1,4 şampiyonluk, Şampiyonlar Ligi kupası 0,05). Dokunulmayınca orta sırada kalıyor.
+- **Kadrolar:** 27 ligde eksik takım kalmadı (390 takım-sezon eksikti). 1.202 oyuncunun kaydı tamamlandı, 1.391 yeni oyuncu eklendi, 3.273 tamamlama oyuncusu üretildi.
+- **Sahne:** `sahne_dene.js` ile 28 maçta 1.500'ü aşkın pasta bayraksız ofsayt 3, ceza sahasından geri dönme 2, yakınında kimse yokken engellenen şut 0, bekleme maç başına 0,1-0,4.

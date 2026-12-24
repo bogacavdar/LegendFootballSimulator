@@ -18,8 +18,14 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 | Büyük, küçük takım farkı | `node araclar/taktik_dene.js fark 2000 2013 "Eskişehirspor-Real Madrid"` ve `node araclar/guc_dene.js 45` (oranlar kademeli değişmeli, eşik olmamalı) |
 | Hatlar, orta saha, uzun top, ön libero | `node araclar/hat_dene.js 150` |
 | Mevkiler özelliklerine göre mi oynuyor | `node araclar/bitirici_dene.js 130` |
-| Menajer hamlesi | `node araclar/hamle_dene.js 400 degis` ve `mark` |
+| Menajer hamlesi | `node araclar/hamle_dene.js 400 degis`, `mark` ve `kontra` (küçük takımın kapanıp kontra araması) |
+| Olaylar gerçekteki sıklıkta mı | `node araclar/gercek_dene.js 1100` üç kez, ortalaması alınır; `DERBI=1` derbi, `gercek_dene.js 370 EN-2022` VAR yılları |
+| Her mevki takıma katkı veriyor mu | `node araclar/mevki_dene.js 400` |
+| Lig başına gol sayısı | `node araclar/gol_ayari.js 200 TR,EN,...` çıktısı `sezon.js` içindeki `GOLK` tablosuna işlenir. Motorda gol sayısı değişince yenilenir |
 | Lig tabloları gerçeğe benziyor mu | `node araclar/lig_dene.js ES-2011 45` |
+| Şampiyonlar Ligi'nde kim nereye kadar gidiyor | `node araclar/sl_dene.js 60` |
+| Küçük kulüple uzun kariyer | `node araclar/tirman_dene.js TR 2003 Konyaspor 20 usta 280` ve `pasif` |
+| Eski kayıt açılıyor mu | `KAYIT=<kayıt.json> node araclar/kariyer_dene.js TR 1977 Eskişehirspor 3 pasif` |
 | Gol dağılımı ve gol krallığı | `node araclar/gol_dene.js TR-1999 EN-2017` (maç başına 2,5-2,9 gol, kral çoğunlukla 25-40) |
 | Maç dengesi | `node araclar/denge.js Galatasaray 6` |
 
@@ -39,7 +45,7 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 3. Değişen dosyaları önbelleği atlayarak yükle.
 4. Telefon genişliğinde (375 px) bak: yana taşma olmamalı, konsolda hata çıkmamalı.
 5. Değişen özelliği baştan sona oyna. Kariyerde bir sezonu bitirip sonraki yaza geç.
-6. Maç görüntüsü değiştiyse önce `node araclar/sahne_dene.js 2` (toplar için sonuna `toplar`), sonra tarayıcıda kafa, gol tekrarı ve görünüm değiştirmeyi izle.
+6. Maç görüntüsü değiştiyse önce `TOHUM=11 IZ=1 node araclar/sahne_dene.js 14` (toplar için sonuna `toplar`; iyi değerler DEVAM_NOTU.md "Sahne kuralları"), sonra tarayıcıda kafa, gol tekrarı ve görünüm değiştirmeyi izle.
    Motorda karar değiştiyse `node araclar/karar_dene.js 300` (gol 2,5-2,9, son bölgede geri pas %20'nin altında) ve `node araclar/usta_dene.js 300` (Ronaldinho, Juninho, Bierhoff sıradan oyuncudan belirgin iyi olmalı).
    Futbolcu ya da hareket değiştiyse `araclar/futbolcu3b/yap.py` ile modeli yeniden üret; sonuna bir png yolu yazınca bütün hareketlerin resmini de çizer.
 7. Eski modlardan birini de aç, bozulmadığını gör. Sekmeyi kapat.

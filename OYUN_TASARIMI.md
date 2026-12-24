@@ -69,7 +69,7 @@ Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır:
 - Etkin güç = özellik × mevki uyumu × kondisyon × moral × günün formu × oyuncu uyumu.
 - Taktik riski dengeler: hücum daha çok gol attırır ama arkada boşluk bırakır, savunma iki tarafın da golünü azaltır. Geriye düşünce hücuma dönmek, öne geçince savunmaya çekilmek kazandırır.
 - Güç farkı büyüdükçe taktiğin etkisi azalır. Rakip takımların hocaları da aynı kurallarla oynar, çok güçlü rakibe karşı baştan savunmacı çıkar.
-- Kondisyon, moral, kart cezası ve sakatlık maçtan maça taşınır.
+- Kondisyon, moral, kart cezası ve sakatlık maçtan maça taşınır. Kadro boşalırsa altyapıdan oyuncu çağrılır (`cagir`).
 - Kural: `oyun/motor.js` (maç), `oyun/sezon.js` (kupa, lig, maçlar arası durum).
 
 ### Büyük anlar
@@ -83,7 +83,7 @@ Ev sahibi avantajı, ezberlenen taktik, yorgun rakibe pres ve dev takımın azal
 ## Kariyer
 
 ### Zaman
-Altı büyük lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa) 1975-76'dan 2026-27'ye, 21 lig daha kadro verisinin yettiği ilk yıldan 2026'ya kadar oynanır (liste `oyun/sezon.js` içindeki `LIGA`). Takvim yılında oynanan liglerde (İsveç, Norveç, Brezilya...) sezon tek yılla yazılır. Küçük liglerde takımlar 3-4 kez karşılaşır. Almanya'da 3. Lig ve 2. Lig'in ilk ikisi yükselir. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
+Altı büyük lig (Türkiye, İngiltere, İspanya, İtalya, Almanya, Fransa) 1975-76'dan 2026-27'ye, 21 lig daha kadro verisinin yettiği ilk yıldan 2026'ya kadar oynanır (liste `oyun/sezon.js` içindeki `LIGA`). Takvim yılında oynanan liglerde (İsveç, Norveç, Brezilya...) sezon tek yılla yazılır. Ligler o sezonun gerçek takım sayısıyla kurulur; kaydı bulunamayan yerleri tamamlama oyuncuları doldurur. Küçük liglerde takımlar 3-4 kez karşılaşır. Almanya'da 3. Lig ve 2. Lig'in ilk ikisi yükselir. Her yaz gerçek kadrolar yüklenir. Kendi kulübünün gerçek geliş ve gidişleri listelenir, işareti kaldırılan transfer olmaz.
 
 ### Kupalar
 - Geçen sezonun lig sırası Avrupa biletini belirler. Oyuncunun liginde oynanan sezon, öteki liglerde gerçek sıra geçerlidir. Yerel kupayı kazanan da Avrupa'ya gider.
@@ -105,7 +105,7 @@ Tutarlar içeride 2020 fiyatıyla tutulur, ekranda o yılın fiyatına çevrilir
 | Lig ödülü | Sıra, şampiyonlukta ek prim |
 | Oyuncu satışı | Pazarlık |
 
-Giderler: maaşlar, transfer, gözlemci ekibi, tazminat, tesis yatırımı, stat ve personel (`giderPay`, kulüp büyüdükçe artar). Yaz başında kasada biriken paranın çoğunu yönetim geri alır.
+Giderler: maaşlar, transfer, gözlemci ekibi, tazminat, tesis yatırımı, stat ve personel (`giderPay`, kulüp büyüdükçe artar). Yaz başında kasada kalan paranın bir bölümünü yönetim alır: küçük kulüpte dörtte bir, devlerde çoğu (`kasaPay`).
 
 ### Tesisler ve altyapı
 - `K.ts`: stat (bilet geliri), altyapı (gençlerin kalitesi), antrenman tesisi (gelişme hızı). Her biri 0-5 seviye, başlangıç kulübün büyüklüğüne bağlı.

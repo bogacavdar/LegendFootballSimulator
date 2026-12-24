@@ -13,7 +13,8 @@ Depo kökünde çalışır. Windows'ta önce `PYTHONIOENCODING=utf-8` ayarla.
 | 2 | `araclar/viki_ayikla.py`, `araclar/viki_ayikla2.py` | Ayıklanmış kariyer bilgileri |
 | 3 | `araclar/hesapla.py` | `veri/` altındaki yıllık puanlar |
 | 4 | `araclar/lig_sezon.py` | `veri/ligler.json`, sezonların takımları ve sıraları |
-| 5 | `araclar/havuz_verisi.py` | `oyun/havuz/`, `oyun/sezon/`, `oyun/kart/` (yaklaşık 2 dakika) |
+| 4b | `araclar/mac_kadro.py`, `araclar/ayni_kulup.py` (5. adım kendisi çağırır) | Eski Türkiye maçlarının kadrolarını (`veri/mac_kadro.json`) oyuncu kaydına çevirir, iki kaydı olan kulüpleri birleştirir. Yanlış eşleşen ad `araclar/elle_es.txt` dosyasına yazılır |
+| 5 | `araclar/havuz_verisi.py` | `oyun/havuz/`, `oyun/sezon/`, `oyun/kart/`, `oyun/kimlik/` (yaklaşık 2 dakika). Eksik kadroları tamamlama oyuncusuyla 18 kişiye çıkarır; `veri/lig_adlari.json` sezonların gerçek takım listesidir |
 | 6 | `araclar/avrupa_verisi.py` | `oyun/avrupa/` (kariyerdeki yabancı kupa rakipleri, yaklaşık 1 dakika) |
 | 6b | `node araclar/avrupa_gercek.js`, sonra `node araclar/yildiz_verisi.js` | Avrupa'ya hak kazananlar ve hayal kadrosu dizini |
 | 6 | `araclar/oyun_verisi.py` | `oyun/kadro/`, turnuva kadroları |

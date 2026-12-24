@@ -115,10 +115,12 @@ function macEkrani(yarim) {
   const cv = $('canvas'), sh = SAHA.kur(cv, mac, canli); cv.classList.toggle('canli', canli);
   /* Görüntü hızı: 1× yazan hız sahadaki koşuların canlı durduğu tempodur */
   const HZ = v => ({ 1: 1.7, 2: 3, 4: 6 })[v] || v; sh.hiz = HZ(1);
-  const hedef = (hucT, a, hx, hy) => { // her oyuncunun gideceği yer
+  const hedef = (hucT, a, hx, hy, tx = hx) => { // her oyuncunun gideceği yer; tx: topun şu anki yeri, ofsayt çizgisi için
     const R = [{}, {}]; [0, 1].forEach(t => { const T = mac.tk[t]; T.ilk.forEach((i, k) => { if (i < 0) return; const q = mac.konum(T, k, t ? 100 - hx : hx, t ? 100 - hy : hy, t === hucT); R[t][i] = { x: t ? 100 - q.x : q.x, y: t ? 100 - q.y : q.y }; }); });
     if (a && a.o && a.tip !== 'gol' && a.tip !== 'gol0' && a.tip !== 'aut' && a.tip !== 'direk' && R[a.o.t][a.o.i]) R[a.o.t][a.o.i] = { x: a.x + (a.o.t ? .9 : -.9), y: a.y };
     for (const i in R[0]) for (const j in R[1]) { const p = R[0][i], q = R[1][j], dx = q.x - p.x, dy = (q.y - p.y) * .65, m = Math.hypot(dx, dy) || .1; if (m < 3.6) { const it = 3.6 - m, sb = a && a.o === mac.tk[0].L[i], z = sb ? q : p, yn = sb ? 1 : -1; z.x += yn * (dx || .1) / m * it; z.y += yn * dy / m * it / .65; } } // toplar üst üste binmesin
+    /* Hücumda kimse ofsaytta beklemez: top önüne geçene kadar son iki savunmacının gerisinde durur */
+    { const il = x => hucT ? 100 - x : x, cz = Math.max(50, Object.values(R[1 - hucT]).map(p => il(p.x)).sort((p, q) => q - p)[1] ?? 50, il(tx)) - .6; for (const i in R[hucT]) { const p = R[hucT][i]; if (il(p.x) > cz && !(a && a.o && a.o.t === hucT && a.o.i === +i)) p.x = il(cz); } }
     return R; };
   const dizil = () => { const h = hedef(mac.bas ? mac.bas.t : 0, null, 50, 50); [0, 1].forEach(t => { for (const i in h[t]) { const q = h[t][i], x = t ? 100 - q.x : q.x, z = Math.min(x > 33 ? 33 + (x - 33) * .3 : x, 49); q.x = t ? 100 - z : z; } }); return h; };
   D.sahne = sh; sh.yerlestir(dizil()); sh.koy(50, 50);
@@ -147,7 +149,7 @@ function macEkrani(yarim) {
   let sutAn = 0, yavas = false, tkB = null, tkI = false, tkT = 0;
   const yon = YONETMEN(sh, mac, hedef, {
     vur: a => { sutAn = sh.an(); if (canli && hiz === 1 && !atla && !mac.pen) { yavas = true; sh.hiz = HZ(1) * .72; } SES.cal('vurus', .9); ilerlet(a); yazi(); },   // ayak topa değdi: şut ancak şimdi sayılır
-    adim: a => { const il = a.h ? 100 - a.x : a.x; SES.heyecan(a.tip === 'ofsayt' ? .2 : a.tip === 'var' ? .42 : a.tip === 'kavga' ? .6 : a.vurus || a.tip === 'penalti' ? .6 : il > 74 ? .48 : .28); if (['faul', 'penalti', 'ofsayt'].includes(a.tip) && !a.devam || a.tip === 'iptal' && a.vr) SES.cal('duduk', .55, 1500); if (a.tip === 'iptal') { SES.golBit(.4); SES.cal(mac.saha === 1 - a.h ? 'cosku' : 'ah', .5, 1200); } if (a.kart === 'k' && mac.saha === (a.o ? a.o.t : -2)) SES.cal('islik', .6); gosDk = mac.dakikaYazi(a.sn); if (!a.vurus) ilerlet(a); if (a.metin) { const on = a.vurus || a.kart || a.bire || a.kc || ['faul', 'penalti', 'ofsayt', 'korner', 'frikik', 'iptal', 'var', 'kavga'].includes(a.tip) ? 1 : 0; if (golMu && on) golMu = false; if (!golMu) { de(a.metin, .8, on); metO = a.o; } } else if (!golMu && (performance.now() > metB || okundu() || !metOn && metO && sh.tasiyan() && sh.tasiyan() !== metO)) metin = ''; yazi(); },
+    adim: a => { const il = a.h ? 100 - a.x : a.x; SES.heyecan(a.tip === 'ofsayt' ? .2 : a.tip === 'var' ? .42 : a.tip === 'kavga' ? .6 : a.vurus || a.tip === 'penalti' ? .6 : il > 74 ? .48 : .28); if (['faul', 'penalti', 'ofsayt'].includes(a.tip) && !a.devam || a.tip === 'iptal' && a.vr) SES.cal('duduk', .55, 1500); if (a.tip === 'iptal') { SES.golBit(.4); SES.cal(mac.saha === 1 - a.h ? 'cosku' : 'ah', .5, 1200); } if (a.kart === 'k' && mac.saha === (a.o ? a.o.t : -2)) SES.cal('islik', .6); gosDk = mac.dakikaYazi(a.sn); if (!a.vurus) ilerlet(a); if (a.metin) { const on = a.vurus || a.kart || a.bire || a.kc || a.kk || a.tip === 'kap' && il > 62 || ['faul', 'penalti', 'ofsayt', 'korner', 'frikik', 'iptal', 'var', 'kavga'].includes(a.tip) ? 1 : 0; if (golMu && on) golMu = false; if (!golMu) { de(a.metin, .8, on); metO = a.o; } } else if (!golMu && (performance.now() > metB || okundu() || !metOn && metO && sh.tasiyan() && sh.tasiyan() !== metO)) metin = ''; yazi(); },
     /* Sahne yeni bir yere kesildi: önceki pozisyonun cümlesi oraya taşınmaz */
     yeni: () => { if (golMu || !metin) return; son3(metin); metin = ''; metB = 0; yazi(); },
     duduk: () => SES.cal('duduk', .55, 1500), sevin: a => sevinc(a),

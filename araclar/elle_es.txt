@@ -1,0 +1,171 @@
+# Mac kayitlarindaki ad = oyundaki oyuncunun adi   ya da   mac kayitlarindaki ad : ulkesi (mac_kadro.py okur)
+Sabahattin Vugdalic = Sabahudin Vugdalić
+Metin Koyuncuoğulları = Metin Koyuncuoğullarından
+Dzevad Prekazi = Cevad Prekazi
+Ahmet Oğuz Çetin = Oğuz Çetin
+Zlatko Krempotovic = Zlatko Krmpotić
+Ali Kurtuluş Gültiken = Ali Gültiken
+Alaaddin Çiçek = Alaettin Çiçek
+Toni Schumacher = Harald Schumacher
+Muhammet Rıza Altıntaş = Muhammed Altıntaş
+Ali Erdal Keser = Erdal Keser
+Mesut Demir = Mesut Demiroviç
+Djamel Amani = Cemal Amani
+Hugo Mario Nuremberg = Mario Noremberg
+Gerson Candido De Paula = Gérson Caçapa
+Nordine Neggazi = Noureddine Neggazi
+Hülagü Ercüment Coşkundere = Ercümend Coşkundere
+Gueorgul Dimitrov Dimitrov = Georgi Dimitrov
+Shengyl Skender = Skënder Shengyli
+Bako Jaroslaw = Jarosław Bako
+Kadri Kamel = Kamil Kadri
+Novak Doni = Džoni Novak
+Vytykaç Paval = Pavol Vytykač
+Fahrettin Ömerli = Fahrudin Omerović
+Juriy Çhelepnitski = Yuriy Şelepnitski
+Victor Grichko = Viktor Hryshko
+Victor Griskov = Viktor Hryshko
+Neşet Muharremoğlu = Neşhet Muharrem
+İliahristov Grouev = Iliya Gruev
+Alexander Gaidash = Oleksandr Haydaş
+Hajrudin Dzarbozovic = Dino Đurbuzović
+Hayrettin Dzarbozovic = Dino Đurbuzović
+Cherif Elouazani = Tahir Şerif el-Vezzani
+Lounici Khaled = Halid Lunisi
+Eyobo Makongo = Alain Eyobo
+Miodrag Jesic = Miodrag Ješić
+Czestaw Jakolcewicz = Czesław Jakołcewicz
+Dorde Giorgi Juvanovski = Gjore Jovanovski
+Giorgi Juvanovski = Gjore Jovanovski
+Haşim Cem Kumbasar = Cem Kumbasar
+Stevica Kuzmanoski = Stevica Kuzmanovski
+Fany Tommy Madida = Fani Madida
+Madida Fany Tommy = Fani Madida
+Fehmi Alpay Özalan = Alpay Özalan
+Mbayisilo Stepken Komphela = Steve Komphela
+Mbayisilo Stepken Kompela = Steve Komphela
+Evgueni Yarovenko = Yevhen Yarovenko
+Job Evariiste Dibu = Sob Evariste Dibo
+Ndayi Kalenga = N'Dayi Kalenga
+Joseph Antonius Van Der Brom = John van den Brom
+Jes Högh = Jes Høgh
+Michael Andrew Marsh = Mike Marsh
+Bradley Howard Friedel = Brad Friedel
+Vladko Dimitpov Chalamanou = Vladko Shalamanov
+Maimane Alfred Phiri = Alfred Phiri
+Ronald Pablo Broni Ambrosi = Ronald Pablo Baroni
+Gerson Candido De Paulo = Gérson Caçapa
+Augustine Okocha = Jay-Jay Okocha
+Stefan Nikolov Youroukov = Stefan Yurukov
+D.bent Rene Christensen = Bent Christensen Arensøe
+Erik Nikolayeviç Yahimoviç = Erik Yakhimovich
+Sead Dost = Sead Halilagić
+Radostin Prodanov Kıschıschev = Radostin Kishishev
+Kantcho İordanov Kanfu = Kancho Yordanov
+Joachin Yaw Acheampong = Joachim Yaw
+Beradze Besiki = Besik Beradze
+Moukhsin Mourhamadiev = Mukhsin Mukhamadiev
+Daniel Dancilescu = Ionel Dănciulescu
+Viatcheslav Lytckin = Vyaçeslav Lıçkin
+Sandor Tomasz = Tamás Sándor
+İankov Letchkov İordan = Yordan Leçkov
+Tcharyiar Moukhadov = Çarıyar Muhadov
+Benyoucef Haraovi = Youssef Haraoui
+Gochopetkov Guintchev = Goşo Ginçev
+Gocho Guintchev = Goşo Ginçev
+Şirahman Berberoğlu = Şirahman Berber
+Feridun Alkan = Feridun Cemal Alkan
+Al Fahem Riadh = Riadh El Fahem
+Nikos Kovis = Niko Kovi
+Rotariu Josif = Iosif Rotariu
+Kanatlarovski Metodita Dragı = Dragan Kanatlarovski
+Mrmiç Maryan = Marijan Mrmić
+Simeon Tchilibonov = Simeon Chilibonov
+Petry Zsolt Janos = Zsolt Petry
+Marcello Monteiro Thomas = Marcello Monteiro
+Majid Mususi = Majid Musisi
+Iourı Matveev = Yuri Matveyev
+Lukaku Menama = Roger Lukaku
+Kiril Borisso Andonov = Kiril Andonov
+Mario Leonard Strızu = Leonard Strizu
+Donald Ace Kushe = Donald Khuse
+Dailan Robert Atkinson = Dalian Atkinson
+İmocent Buthelezi = Linda Buthelezi
+Ndlanya Pollen = Pollen Ndlanya
+Sylvlen Alex Ovono = Sylvain Ovono
+Dirk Josef Hebel = Dirk Hebel
+İsaias Magalhaes Da Silva = Isaias Magalhães da Silva
+Edelbert Dinha = Edelbert Dinha
+Kasongo Banza = Jean-Kasongo Banza
+Geremi Sorele Njitap Fotso = Geremi Njitap
+Osmaier Goebel = Osmair Goebel
+Serguei Goussev = Serhii Husiev
+Andre Kona = Andre Ngole Kona
+Yuri Matveev = Yuri Matveyev
+Sorhtl Goran = Gøran Sørloth
+Juri Çelepnitski = Yuriy Şelepnitski
+Ali Kemal = Ali Kemal Denizci
+Ali Rıza = Ali Rıza Kayacı
+Üstün Türközer = Seçkin Üstün Türközer
+Ali İhsan = Ali İhsan Silin
+Tarık Hocic = Tarik Hodžić
+İsmail Hakkı = İsmail Hakkı Yılmaz
+Ahmet Evke = Ahmet Suphi Evke
+Ahmet Suphi = Ahmet Suphi Evke
+Mirza Haciç = Mirza Hadzic
+Osman Şahinoğlu = Osman Nuri Şahinoğlu
+Claudio Hugo Zacarias = Clodio Hugo Zacarias
+Nezihi Ali Baloğlu = Nezih Ali Boloğlu
+Kemal Açmaz = Kemal Batmaz
+Vesselin Petkov : Bulgaristan
+Dimitre Mladenov : Bulgaristan
+Dragan Popov : ?
+Custodio Toledo : Brezilya
+Geovanio Bomfim Sobrinho : Brezilya
+Monday Agbontaen : Nijerya
+Patrik Mulowayi Kazadi : Kongo Demokratik Cumhuriyeti
+Dominique Mbueko Kiala : Kongo Demokratik Cumhuriyeti
+Solomozi Tennyson Ndimannde : Güney Afrika
+Liberty Masunda : Zimbabve
+Milosevic Sladjan : Yugoslavya
+Milivojev İvica : Yugoslavya
+İvo Simuniç : Hırvatistan
+Gijorgje : Yugoslavya
+Davidcharles Njok Yanga : Kamerun
+Richardkassian Njok Yanga : Kamerun
+Dawid Windrich : ?
+Faton Bingazi : ?
+Kerim Balota : ?
+Amir Alibaz : ?
+Vladimir Schubert : ?
+Tanko Amadu : ?
+Rövşen Türkmen : ?
+Mirza Music : Yugoslavya
+Fahruddin Zeynelovic : Yugoslavya
+Bakir Salak : Yugoslavya
+Esad Ibrahimovic : Yugoslavya
+Smail Spahio : Yugoslavya
+Behudin Trbovic : Yugoslavya
+Milijan Tupajic : Yugoslavya
+Boris Micevski : Yugoslavya
+Dusko Ristovic : Yugoslavya
+Nedzad Bijedic : Yugoslavya
+Mensur Cukovic : Yugoslavya
+Dragan Popovic : Yugoslavya
+Mirza Hadzic : Yugoslavya
+Amir Dalagija : Yugoslavya
+Sahit Keljmendi : Yugoslavya
+Emir Grcic : Yugoslavya
+Nedzip Mensur : Yugoslavya
+Sedin Tanoviç : Bosna Hersek
+Wallace Da Silva : Brezilya
+Wallace Machado Da Silva : Brezilya
+Barbossa Wellington : Brezilya
+Vinicius Oliveira : Brezilya
+Paulino Miranda : Brezilya
+Oliveira : Brezilya
+Luiz Carlos Da Silva Maciel : Brezilya
+Clodio Hugo Zacarias : Arjantin
+Luis Alberto Oriolo : Arjantin
+Khelifa Belaouchet : Cezayir
+Jan Gabriel : Çekoslovakya

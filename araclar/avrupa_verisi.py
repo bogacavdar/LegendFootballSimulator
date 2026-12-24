@@ -4,7 +4,7 @@ AVRUPA(yil, { kulup: [ulke, guc, [satir]] }), satir: [ad, no, mevkiler, yas, guc
 import pathlib,json,sys
 B=pathlib.Path(__file__).resolve().parent; __file__=str(B/'havuz_verisi.py'); M=(B/'havuz_verisi.py').read_text('utf-8')
 exec(M[:M.index("print(); D={'k':[],'m':[]}")])                      # oyuncular okunur: P, ARA, T
-exec(M[M.index("NO={'KL'"):M.index("for l,ys in LG.items():")])       # NO ve kadro()
+exec(M[M.index("NO={'KL'"):M.index("f_=V/'lig_adlari.json'")])       # NO, kadro() ve ALIN
 # havuzdaki ad: oyundaki ad (ulke havuzdan gelir)
 L='''Ajax|PSV Eindhoven|Feyenoord|AZ Alkmaar|Twente|Utrecht|Vitesse|Groningen|Heerenveen
 Porto|Benfica|Sporting Lizbon|Braga|Vitória S.C.=Vitória Guimarães|Vitória F.C.=Vitória Setúbal|Boavista

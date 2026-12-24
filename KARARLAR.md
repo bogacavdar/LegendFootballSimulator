@@ -85,7 +85,7 @@ Oyun hakkında alınan kararlar. Yeni karar alınınca en alta tarihle eklenir, 
 | --- | --- |
 | 22.12.2026 | Ses şimdilik sonraya bırakıldı. Öteki iyileştirmeler yapılır, sonra oyun Astra'ya değerlendirtilir. Hedef 10 üzerinden 9 |
 | 22.12.2026 | Goller takıma yayılır: şut çeken oyuncu sıkı tutulur, orta saha ve kanatlar ceza sahasına koşar. Gol kralı çoğunlukla 25-40 arasında kalır |
-| 22.12.2026 | Büyük kulüpte ek gelirlerin yarıya yakını stat, personel ve vergiye gider. Yazın kasada duran paranın çoğunu yönetim alır, oyuncu bunu tesislere yatırabilir |
+| 22.12.2026 | Büyük kulüpte ek gelirlerin yarıya yakını stat, personel ve vergiye gider. Yazın kasada kalan paradan yönetimin aldığı pay kulübün büyüklüğüne bağlıdır: küçük kulüpte dörtte bir, devlerde çoğu (0.38.0). Oyuncu parayı önceden tesislere yatırabilir |
 | 22.12.2026 | İtibar yükseldikçe kazanması zorlaşır. 95 üstü ancak üst üste büyük kupalarla görülür |
 | 22.12.2026 | Altyapıdan gerçekte olmayan gençler çıkar. Bu, ekranda açıkça yazılır. Oyuncu almazsa gerçek tarih değişmez (Claude'un uygulama seçimi) |
 | 22.12.2026 | Tesis üç tanedir ve sezonda tek iş yapılır, oyun basit kalsın |
@@ -291,3 +291,13 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.38.0, karşı karşıya az olur ama çoğu kez gol olur. Sayısını savunmanın kalitesi, sonucunu forvetin bitiriciliği ve kaleci belirler. Forvet beklemez, koşu içinde vurur.
 - 0.38.0, menajer hamlesi hazır bir artı ya da eksi vermez; kimin kiminle karşılaştığını değiştirir, sonucu o iki oyuncu belirler. Değişiklik bazen hiçbir işe yaramaz.
 - 0.38.0, büyük takım kötü sezon geçirebilir ama bunun olasılığı kadrosuna göredir. Yasaklanmaz, kadrodan kendiliğinden çıkar.
+- 0.38.0 (Boğaç, 23.12): futboldaki her olay gerçek hayatta ne kadar görülüyorsa o kadar çıkar. Gösterilsin diye sıklığı artırılmaz. Ölçüm `araclar/gercek_dene.js`, yanında gerçek sayılar yazar. Kesin sayısı bulunamayan olaylar tahmindir (bacak arası, doksana giden gol, derbi kavgası, hakem hatası, kar, kısa korner, uzun taç).
+- 0.38.0, VAR yalnızca gerçekte kullanıldığı lig ve sezonlarda vardır. Yılı olmayan kadrolar bugünün kurallarıyla oynar. Hakem ve yardımcısı nadiren yanılır.
+- 0.38.0, menajerin beklentisi ve yönetimin sabrı kulübün büyüklüğüne ve kasa payına bağlıdır.
+- 0.38.0, yeni bir olay ya da karar eklenince her mevkinin katkısı yeniden ölçülür (`araclar/mevki_dene.js`): bir mevkiyi güçlendirmek takıma benzer puan getirmeli.
+- 0.38.1, güç dengesinde bekin payı küçüktür (`HAT`): bekin işi zaten şut sayısını değiştirir. `HAT` değişince `mevki_dene.js` ile bütün mevkiler yeniden ölçülür.
+- 0.38.1 (Boğaç, 24.12): ligler her zaman gerçek takım sayısıyla oynanır. Önce gerçek oyuncular aranır, bulunamayan yer tamamlama oyuncusuyla doldurulur ve bu, kartında yazar. Tamamlama oyuncusuna gerçek bir futbolcunun adı verilmez.
+- 0.38.1, yedeksiz takım olmaz. Kadro 16 sağlam oyuncunun altına inerse altyapıdan oyuncu çağrılır.
+- 0.38.1, eski kayıt bir kez onarılır, süren sezonun takımları değiştirilmez.
+- 0.38.1, kimse ofsaytta beklemez, topu ayağında bekletmez, dokunmadan topu geçip gitmez. Geçilen savunmacı bir sonraki pas bitene kadar geride kalır.
+- 0.38.1, 2019'dan önceki maçlarda kale vuruşu ceza sahasının dışına çıkmak zorundadır (o günün kuralı).

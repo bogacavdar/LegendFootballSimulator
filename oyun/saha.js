@@ -16,7 +16,7 @@ const SAHA = (() => {
     const YH = [{ x: 80, y: -1.3, hakem: 2 }, { x: 25, y: 69.3, hakem: 3 }].map(q => ({ ...q, vx: 0, vy: 0, yon: q.y < 0 ? Math.PI / 2 : -Math.PI / 2, faz: 0, v: 0, ek: 0, poz: null })); let don = null, tbl = null, ofs = null;
     let U3 = null, u3 = 'yok'; const S = { hiz: 1, dur: false, canli, top, presYok: false, konuk: [], ters: false, bire: -1 };   // bire: karşı karşıya kalan kalecinin takımı, kaleci çıkıp açıyı kapatır   // konuk: bu sahnede oynayıp az sonra çıkacak olan (kırmızı kart)
     const al = (t, i) => { const k = t * 100 + i; let p = O.get(k); if (!p) O.set(k, p = { t, i, x: 52.5, y: t ? 68 : 0, vx: 0, vy: 0, hx: 52.5, hy: 34, yon: t ? Math.PI : 0, faz: i * 1.7, ek: 0, poz: null }); return p; };
-    const saha = () => { const r = []; mac.tk.forEach((T, t) => T.ilk.forEach(i => { if (i >= 0) r.push(al(t, i)); })); for (const o of S.konuk) if (!mac.tk[o.t].ilk.includes(o.i)) r.push(al(o.t, o.i)); return r; };
+    const saha = () => { const r = []; mac.tk.forEach((T, t) => T.ilk.forEach(i => { if (i >= 0) r.push(al(t, i)); })); for (const o of S.konuk) if (!mac.tk[o.t].ilk.includes(o.i)) r.push(al(o.t, o.i)); /* oyundan alınan oyuncunun ayağında top varsa pasını verene kadar sahada kalır */ for (const p of [top.mod === 'tasi' || top.mod === 'el' || top.mod === 'uc' ? top.kim : null, top.al]) if (p && !r.includes(p)) r.push(p); return r; };
     const kisi = o => o && al(o.t, o.i);
 
     /* ---- komutlar ---- */
@@ -78,6 +78,7 @@ const SAHA = (() => {
     const il_ = (h, x) => h ? 105 - x : x, hiza = h => { const D = saha().filter(p => p.t !== h).sort((a, b) => il_(h, b.x) - il_(h, a.x)), s = D[1] || D[0], c = s ? il_(h, s.x) : 0, b = Math.max(il_(h, top.x), 52.5); return [Math.max(c, b), c >= b ? s : null]; };
     /* Koşusunu zamanlayan forvet: topun çıkacağı anda çizgiye göre of metrede olur. kal: topun çıkmasına kalan süre */
     S.ofsKur = (h, o, of, kal) => { const p = kisi(o); ofs = p && { p, h, of, kal }; };
+    S.hiza = h => hiza(h)[0];   // son savunma çizgisi, hücum yönünde metre
     S.ofsUz = (h, o) => { const p = kisi(o); return p ? hiza(h)[0] - il_(h, p.x) : 0; };
     /* Topun çıktığı an ölçülür: ekrandaki yerler neyse odur, yalnızca santimlik fark düzeltilir */
     S.ofsAl = (h, o, of) => { ofs = null; const p = kisi(o); if (!p) return null; const [c, s] = hiza(h); let m = il_(h, p.x) - c; if (m * of <= .02 || Math.abs(m - of) > .02 && (Math.abs(of) < .6 || Math.abs(m) > 2.6)) { m = of; p.x = il_(h, c + of); } if (s && Math.abs(p.y - s.y) < 1) p.y = s.y + (p.y >= s.y ? 1 : -1); return { F: S.fot(), c: { h, f: p, s, x: il_(h, c), fx: il_(h, c + m), m } }; };
@@ -127,7 +128,7 @@ const SAHA = (() => {
           else if (ht === p.t) { p.mrk = null; const s = p.i * 2.4 + p.t, g = kis(1.4 - u / 45, .4, 1) * 2.6; ox = Math.sin(saat * .9 + s) * g; oy = Math.cos(saat * .7 + s * 1.7) * g; } }
         const e = Math.min(1, dt * 2.2); p.ox = (p.ox || 0) + (ox - (p.ox || 0)) * e; p.oy = (p.oy || 0) + (oy - (p.oy || 0)) * e; }
     };
-    let markS = 0;
+    let markS = 0, bosS = 0, bosP = null;
     /* Savunmada iş bölümü: her rakibi tek kişi tutar, kaleye en yakın rakip önce. Boşta kalanın ilki topla kale arasında kademeye girer, ikincisi topa en yakın pas yolunu kapatır */
     const paylas = (L, ht) => {
       const D = L.filter(p => p.t !== ht && !kalMi(p)), H = L.filter(p => p.t === ht && p !== top.kim && !kalMi(p)), kx = ht ? 0 : 105; for (const p of D) p.mrk = p.kdm = null; const bos = new Set(D.filter(p => p !== pres && !p.ek));
@@ -155,6 +156,8 @@ const SAHA = (() => {
     const dokun = (p, al) => { const kay = Math.random() < .13; p.mdh = saat + (kay ? 2.6 : 1.5); p.poz = { tip: kay ? 'kayma' : 'pas', t: 0, sn: kay ? 1 : .6, yon: 1, vt: kay ? undefined : .14 }; p.yon = p.bak = Math.atan2(top.y - p.y, top.x - p.x); p.bakSn = .35; if (al && !top.bek) { const m = Math.hypot(al.x - top.x, al.y - top.y) || 1; top.vx = (al.x - top.x) / m * 4.5; top.vy = (al.y - top.y) / m * 4.5; } };
     const adimla = dt => {
       saat += dt; cos = Math.max(0, cos - dt); agS = Math.max(0, agS - dt * .8); if (kart && (kart.sn -= dt) <= 0) kart = null; const L = saha(), c = top.mod === 'tasi' ? top.kim : null; baski(L, c, dt); canlan(L, dt); tepki(L, c);
+      /* Topla oynamayan hücumcu savunmanın o anki çizgisini geçip beklemez: savunma öne çıkarsa o da geri gelir */
+      const hT = (c || top.mod === 'uc' && top.yay < 2) && !S.presYok && cos <= 0 ? c ? c.t : top.kim ? top.kim.t : top.son : null, hz = hT == null ? 0 : hiza(hT)[0] - .4;
       for (const p of [HK, ...YH]) if (p.poz && (p.poz.t += dt / p.poz.sn) >= 1) p.poz = null;
       for (const p of L) {
         if (p.poz && (p.poz.t += dt / p.poz.sn) >= 1) p.poz = null; const z = p.poz, yat = z && YERDE[z.tip];
@@ -165,12 +168,13 @@ const SAHA = (() => {
         if (p === pres && !p.ek) { const kx = p.t ? 105 : 0, a = Math.atan2(34 - c.y, kx - c.x), d = Math.hypot(kx - c.x, 34 - c.y) < 34 ? 1.15 : 1.6; yuru(p, c.x + Math.cos(a) * d + c.vx * .25, c.y + Math.sin(a) * d + c.vy * .25, dt, 7.4, 3, 12); continue; }
         p.kal = false; if (!p.ek && kalMi(p)) {   // kaleci topla kale arasındaki açıyı kapatır, top yaklaştıkça çizgiye çekilir
           const kx = p.t ? 105 : 0, ux = top.x - kx, uy = top.y - 34, m = Math.hypot(ux, uy); if (m < 46 && top.kim !== p) { p.kal = true; const bi = S.bire === p.t, of = bi ? kis(m * .42, 1, 7.5) : kis((m - 4) * .11, .5, 3.4), gx = kis(kx + ux / m * of, .4, 104.6), gy = 34 + uy / m * of * 1.15, d = Math.hypot(gx - p.x, gy - p.y); yuru(p, gx, gy, dt, d < .12 ? .01 : kis(.4 + d * 1.5, 0, bi ? 6.8 : 5.5), 2.6, 9); continue; } }
-        const s = p.i * 1.9 + p.t * 3, w = p.ek ? 0 : 1, gx = p.hx + (Math.sin(saat * .5 + s) * .9 + (p.ox || 0)) * w, gy = p.hy + (Math.cos(saat * .42 + s * 1.3) * .9 + (p.oy || 0)) * w, d = Math.hypot(gx - p.x, gy - p.y);
+        const s = p.i * 1.9 + p.t * 3, w = p.ek ? 0 : 1, gx0 = p.hx + (Math.sin(saat * .5 + s) * .9 + (p.ox || 0)) * w, gx = (w || c && c !== p) && p.t === hT && il_(hT, gx0) > hz ? il_(hT, hz) : gx0, gy = p.hy + (Math.cos(saat * .42 + s * 1.3) * .9 + (p.oy || 0)) * w, d = Math.hypot(gx - p.x, gy - p.y);
         yuru(p, gx, gy, dt, z && z.tip === 'vur' && z.t * z.sn < z.vt + .16 ? 4.3 : p.ek || kis(.7 + d * .62, 0, 7.2), p.ek ? 3.4 : 1.5, p.ek ? 14 : 6.2);
       }
       { const G = HK.git, yx = G ? G.x : top.x + (top.x > 52 ? -9 : 9), yy = G ? G.y : top.y + (top.y > 34 ? -10 : 10), d = Math.hypot(yx - HK.x, yy - HK.y); yuru(HK, yx, yy, dt, HK.poz ? .01 : G ? kis(d * 1.6, 0, G.v) : kis(d * .55 - .8, 0, 6.8), G ? 2.4 : 1.4, G ? 11 : 7); }
       YH.forEach((p, n) => { const h = n, [c] = hiza(h), gx0 = il_(h, kis(c, 52.5, 104)), us = p.y < 34, ks = (top.x < 3 || top.x > 102) && (us ? top.y < 3 : top.y > 65) && Math.abs(gx0 - top.x) < 9, gx = ks ? (top.x < 50 ? -1 : 106) : gx0, d = Math.abs(gx - p.x); yuru(p, gx, us ? (ks ? -3 : -1.3) : ks ? 71 : 69.3, dt, p.poz ? .01 : kis(d * 1.1 - .15, 0, 7.4), 2.2, 9); });
       for (let a = 0; a < L.length; a++) for (let b = a + 1; b < L.length; b++) { const p = L[a], q = L[b], dx = q.x - p.x, dy = q.y - p.y; const R = p === pres || q === pres || p.te || q.te || top.kim === p || top.kim === q || p.poz || q.poz ? 1.3 : 2.5; if (S.kavga && p.ek && q.ek) { const dd = Math.hypot(dx, dy); if (dd < .86 && dd > .001) { const i = (.86 - dd) / dd * .5; p.x -= dx * i; p.y -= dy * i; q.x += dx * i; q.y += dy * i; } continue; } if (dx > R || dx < -R || dy > R || dy < -R) continue; const d = Math.hypot(dx, dy); if (d < R && d > .001) { const i = d < 1.3 ? (1.3 - d) / d * .5 * Math.min(1, dt * 8) : (R - d) / d * .5 * Math.min(1, dt * 2.4); p.x -= dx * i; p.y -= dy * i; q.x += dx * i; q.y += dy * i; } }
+      { const p = top.mod === 'tasi' && !top.bek && !S.presYok && cos <= 0 && top.kim && !kalMi(top.kim) && !(top.kim.poz && YERDE[top.kim.poz.tip]) ? top.kim : null; bosS = p && p === bosP && Math.hypot(p.vx, p.vy) < .9 ? bosS + dt : 0; bosP = p; if (bosS > .3 && S.bosta) { bosS = 0; S.bosta(mac.tk[p.t].L[p.i]); } }
       if (top.yeni) { const n = top.yeni; n.t += dt; if (n.t > .22 && !n.ok) { n.ok = 1; S.koy(n.x, n.y); } top.gor = n.t < .22 ? 1 - n.t / .22 : Math.min(1, (n.t - .22) / .22); if (n.t > .44) { top.yeni = null; top.gor = 1; } }
       const ox = top.x, oy = top.y; if (top.bek && (top.bek.gec -= dt) <= 0) firlat();
       if (top.mod === 'uc') { top.t += dt / Math.max(.05, top.sn); const w = Math.min(1, top.t); if (top.kim) { const hv = top.z1 > 1 ? .1 : 1, e = Math.min(1, dt * (4 + 40 * Math.max(0, w - .5))); let tx = top.hx + (top.kim.x + Math.cos(top.kim.yon) * .6 * hv - top.hx) * e, ty = top.hy + (top.kim.y + Math.sin(top.kim.yon) * .6 * hv - top.hy) * e;

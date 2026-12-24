@@ -1,6 +1,6 @@
 # Devam notu
 
-Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince günceller.
+Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince günceller.
 
 ## Şimdi neredeyiz
 
@@ -25,6 +25,10 @@ Son güncelleme: 23.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 - Kalan açık: sınırın altındaki küçük kulüplerin eksik oyuncuları, öbür ülkelerin ve İngiltere, İspanya, İtalya, Fransa, Türkiye'nin alt ligleri.
 
 ## Sonraki adım
+
+0.38.1: Boğaç'ın 1977-78 kariyerinde gördüğü eksikler: ligler gerçek takım sayısıyla kuruluyor, kadrolar maç kadrolarından tamamlandı, yedeksiz takım kalmadı, uzak serbest vuruşlar ceza sahasına geliyor. Ayrıntı ve ölçümler YOL_HARITASI.md sonunda. Sırada: Claude'un ve Astra'nın oynayıp yazdığı raporların bulguları (Boğaç istedi), sonra alt ligler (indirme onayı ister) ve gerçek telefonda deneme.
+
+0.38.0: maç motoru role ve özelliğe göre yeniden kuruldu, her olay gerçekteki sıklığında çıkıyor, VAR, ofsayt çizgisi, itiraz kartı, derbi kavgası ve kar ertelemesi geldi.
 
 0.37.0: Astra'nın 0.36.0 bulguları (7,4/10) yapıldı, liste ve ölçümler YOL_HARITASI.md sonunda. Astra 0.37.0'ı henüz oynamadı; Boğaç isteyince oynatılır. Açık: alt ligler (indirme onayı ister), gerçek telefonda deneme.
 
@@ -130,7 +134,7 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 
 - Eleme gruplarında kadrosu olmayan çok küçük ülkeler yer almaz. Yedi ve daha çok takımlı gruplar tek maçlı oynanır (Güney Amerika).
 - Üç boyutlu görünüm gerçek telefonda ölçülmedi. Yüzler gerçek kişiye benzemez, beş kafadan ada göre seçilir. Ten rengi kulüp takımlarında gerçek kişiyi göstermez.
-- Bazı takım-sezonların kadrosu eksik (5.823'ün 35'i), onlar listelenmez.
+- Her takım-sezonun kadrosu var. Kaydı bulunamayan yerlerde tamamlama oyuncusu durur (3.273 kişi, çoğu İsviçre, Avusturya, Belçika ve İsveç'in 1980'leri). Arşivden eklenen 1.391 futbolcunun doğum yılı, mevkisi ya da gücü çoğu kez tahmindir.
 - Telefonda gözlemci ekibinin ücret yazısı açılır listede kesik görünüyor, listeyi açınca tam okunuyor.
 - Gerçekte oynanabilir ligler dışına giden oyuncuda kulüp adı yerine "başka bir lige" yazar.
 
@@ -140,7 +144,23 @@ Görsel kimlik (kulüp arması, gazete manşetleri), oyuncu hikâyeleri. Hedef A
 
 - `anlar.js`: SES, penaltı serisi, kupa töreni, turnuva kapanışı, tek kartlık anlar (`anKart`), gazete (`manset`). `merkez()` açılırken `torenBak` her yarışmanın törenini bir kez gösterir (`c.trn`).
 - Final turunda iki maç olabilir (`T.uc`). Şampiyon yalnızca `T.m[0]`'dan çıkar, tur adı için `SZ.turAdi(T, m)` kullan.
-- Kendi kalesine gol yok. Eklenecekse golün sahibi `o.t` üzerinden sayılan her yer (skor, `isle`, `macSonu`) değişmeli.
+
+### Eksik kadrolar ve tam ligler (0.38.1)
+
+- Kaynak: maç kadroları (macanilari.com ve tff.org), yalnızca ad, takım ve maç sayısı alındı. Özet `veri/mac_kadro.json` içindedir. `araclar/mac_kadro.py` bunu oyuncu kaydına çevirir: tanınan oyuncunun sezonunu ekler, tanınmayanı yeni oyuncu yapar. `araclar/ayni_kulup.py` aynı kulübün iki kaydını birleştirir, `araclar/elle_es.txt` elle eşlenen adlardır. Üçünü de `havuz_verisi.py` kullanır.
+- `veri/lig_adlari.json`: sezonların gerçek takım listesi. `havuz_verisi.py` listedeki her takımı kurar. Oyuncusu yetmeyen takımı 18 kişiye tamamlama oyuncusuyla çıkarır; gücü aynı ligde o sırada bitiren takımların ortalamasından gelir (`beklenen`).
+- Kimlik aralıkları: `Q` sayısı 1e10'dan küçük, maç kadrosundan gelen oyuncu 1e10 + sayı, tamamlama oyuncusu 2e10 + sayı (`KARIYER.dolgu`), kurgu -1e9'dan küçük, altyapı küçük eksi sayı.
+- Kariyer: `tamKadro` (en az 20 kişi), `cagir` (oynayabilecek 16 kişi kalmazsa altyapıdan çağırır), `onar` (eski kaydı bir kez tamamlar, `K.kd`).
+- Eski kayıt denemesi: `KAYIT=<kayıt.json> node araclar/kariyer_dene.js ...`.
+
+### Sahne kuralları (0.38.0, 0.38.1)
+
+- Pasın alıcısı ofsayt çizgisini pas çıkmadan geçmez: `saha.js` `hT`/`hz`, `yonetmen.js` `arka`, `oyun.js` `hedef` son satırı.
+- Dönen top için düşeceği yere koşulur (`duser`), topu ayağında tutan ilerler (`sh.bosta`), topsuz çalım ve şut olmaz (`ver`).
+- Engellenen şutta topun yolundaki savunmacı seçilir (`sut`), top ona çarpar.
+- Serbest vuruş ortası: `serDiz` (iki takımın çizgisi ve koşusu). Oyuncular uzaktaysa yerleşmeleri gösterilmez, görüntü kesilir. Kullanan, topu karşılayacak oyuncu hazır olmadan koşuya kalkmaz.
+- Ofsayt çizgisi `odakYer`, tabela ve `donuk` ile gösterilir. Hareket modeli `futbolcu.glb?v=26`.
+- Ölçüm: `TOHUM=11 IZ=1 node araclar/sahne_dene.js 14` (aynı tohum aynı maçı verir; `IZ=2` beklemeden önceki 7 saniyeyi, `YON=` ve `SAHA=` başka sürümün dosyasını kullanır). İyi değerler: ceza sahasından dönme 0-1, alıcının toptan uzaklaşması 0, bayraksız ofsayt pas 1000'de 5'in altında, bekleme maç başına 0,5'in altında, yakınında kimse yokken engellenen şut 0.
 
 ## Deneme
 

@@ -3962,3 +3962,5 @@ Yönetim -{0}	Board -{0}
 İtibarın +{0}	Your reputation +{0}
 İtibarın -{0}	Your reputation -{0}
 Kime bakılsın	Who to look for
+Ofsayt ekranında iki oyuncu da her zaman görünüyor, aralarında bütün saha olsa bile. Tekrar düğmesi kararın üstüne binmiyor	Both players are always visible on the offside screen, even with the whole pitch between them. The replay button no longer covers the decision
+Açılış ekranında başlık kaleciyi örtmüyor	The title no longer covers the goalkeeper on the start screen

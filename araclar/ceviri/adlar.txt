@@ -251,3 +251,5 @@ Suudi Arabistan Ligi|Saudi League
 Çekoslovakya Ligi|Czechoslovak League
 Yugoslavya Ligi|Yugoslav League
 Sovyetler Birliği Ligi|Soviet League
+Polonia Varşova|Polonia Warsaw
+Asmaral Moskova|Asmaral Moscow

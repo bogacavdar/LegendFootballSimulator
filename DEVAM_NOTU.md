@@ -26,6 +26,8 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.43.0: maç motoru (`KONTRA`, `KURF`, `FARK`, `perde`). Kalan sapmalar: Süper Lig şampiyonu 71 puan (gerçek 77), La Liga gol kralı 31 (gerçek 26), forveti 90 savunması 60 takım %46 kaybediyor (hedef 40-44), ceza sahası içi şut payı %65 (gerçek 57-60).
+
 0.42.0: altı alt lig (veri sürümü 5). İndirilen ham sayfalar `veri/altlig_ham/` içinde, `lig_sezon.py` için yeniden indirme gerekmez.
 
 0.41.0: genç defteri, albüm ve rakip hoca (`defter.js`, `defter_ekran.js`), haftanın kulübü (`haftalik.js`), spiker (`ses/spiker/`, `araclar/spiker_uret.ps1`), İngilizce adlar (`dil_ad.js`), ekran denemesi (`araclar/ekran_dene.js`). Sırada: maç motorunun kalan eksikleri, alt ligler, sonra Astra ile puanlama.

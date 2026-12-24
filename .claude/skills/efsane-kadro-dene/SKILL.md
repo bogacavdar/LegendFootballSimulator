@@ -9,6 +9,7 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 
 | Ne değişti | Komut |
 | --- | --- |
+| Karşı karşıya, oyun kuran forvet | `node araclar/kk_dene.js` | Karşı karşıya sayısı 2,0-2,6, golü %35-40. Kullanımı dosyanın başında |
 | Bütün ekranlar (her yüklemeden önce) | `node araclar/ekran_dene.js` | 1,5-2 dk, 1 GB. Bütün modları görünmez tarayıcıda iki dilde oynatır. "Ekranlar temiz." yazmalı. Yeni düğme ekleyince "Basılmayan düğmeler" satırına bak |
 | Kariyer kuralları | `node araclar/kariyer_dene.js TR 2000 Galatasaray 5 aktif` ve küçük bir kulüple `TR 2010 Eskişehirspor 5 pasif` |
 | Bütçe | `node araclar/kariyer_dene.js` (kulüpleri karşılaştırır) |

@@ -61,7 +61,7 @@ const duser = K => K.c.dus ?? dusen(K.c.takimlar.length), cikar_ = K => S.ligOz(
 /* Güç farkından beklenen sonuç, -1 ile 1 arası: motorda kazanma oranı eksi kaybetme oranı. Yönetim, taraftar ve basın maçı buna göre tartar */
 const macBek = (f, ev) => { const d = f + (ev ? 4 : -4); return Math.sign(d) * .75 * (1 - Math.exp(-Math.abs(d) / 13)); };
 /* Oynanmayan maçın hızlı sonucu: güç farkından beklenen gol, aynı kariyerde hep aynı sayı */
-const EVG = 4.5 /* evin güç puanı karşılığı */, BEKG = f => f > 0 ? 2.24 - Math.exp(-f / 14) : 1.24 * Math.exp(f * .037) /* maç motorunun 11.288 maçından, büyük farkta gol artık fazla artmaz */, hizli = (f, ...z) => [f, -f].map((x, i) => { const l = BEKG(x), r = zar(...z, i); let n = 0, q = Math.exp(-l), t = q; while (r > t && n < 9) { n++; q *= l / n; t += q; } return n; });
+const EVG = 4 /* evin güç puanı karşılığı */, BEKG = f => f > 0 ? 2.55 - 1.35 * Math.exp(-f / 13) : 1.2 * Math.exp(f * .04) /* maç motorunun maçlarından (araclar/oran_dene.js), büyük farkta gol artık fazla artmaz */, hizli = (f, ...z) => [f, -f].map((x, i) => { const l = BEKG(x), r = zar(...z, i); let n = 0, q = Math.exp(-l), t = q; while (r > t && n < 9) { n++; q *= l / n; t += q; } return n; });
 /* Ligin son sırası. Yarım kalan sezonda (kovulma) kalan maçlar hızlı oynanır. alt: kulübümüz alt ligdeyken onsuz geçen birinci lig */
 function sonTablo(K, alt) {
   const T = K.c.takimlar, N = T.map((_, i) => i).filter(i => i || !alt), H = K.c.tur.flatMap(t => t.m).filter(m => !alt || m[0] && m[1]).map(([x, y, s], i) => [x, y, s || [...hizli(T[x].guc - T[y].guc + EVG, K.kg || 1, K.y, i), null, null, 0, 0, S.puanY(K.c)]]); return S.tablo(N, H).map(x => T[x.i].ad);

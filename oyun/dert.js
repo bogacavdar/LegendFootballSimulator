@@ -10,7 +10,7 @@ const mor = (K, p, n) => KY.moralOyna(K, p.id, n), hep = (K, n) => KY.hepMoral(K
 const kus = (K, p, neden) => { p.mut = 1; p.iyi = 0; p.kir = 0; mor(K, p, 0); KY.haber(K, `${p.ad} mutsuz: ${neden}.`); };
 const gonlu = (K, p) => { p.mut = 0; p.kir = 0; p.iyi = 0; };
 /* ---- oyuncunun kayıtlı geçmişi ----
-   p.iz: [[yıl, tür, ...]] yalnızca gerçekten olan yazılır. s şampiyonluk golü (rakip), f kupa finali golü (kupa), k gol kralı (gol), p kaptan olarak kupa kaldırdı, m şampiyon takımda oynadı (maç), o düzenli oynadığı son sezon (maç), + tutulan forma sözü, - tutulmayan forma sözü, z tutulmayan zam sözü, e yazın bırakılmadığı kulüp */
+   p.iz: [[yıl, tür, ...]] yalnızca gerçekten olan yazılır. s şampiyonluk golü (rakip), f kupa finali golü (kupa), k gol kralı (gol), p kaptan olarak kupa kaldırdı, m şampiyon takımda oynadı (maç), c kazanılan kupada oynadı (maç), o düzenli oynadığı son sezon (maç), + tutulan forma sözü, - tutulmayan forma sözü, z tutulmayan zam sözü, e yazın bırakılmadığı kulüp */
 function izYaz(K, p, t, x) { if (!p || p.krl) return; let L = p.iz || []; if (L.some(q => q[0] === K.y && q[1] === t)) return; if (t === 'o') L = L.filter(q => q[1] !== 'o'); L.push([K.y, t, x]); p.iz = L.slice(-8); }
 /* Her lig haftasından sonra: şampiyonluğu getiren gol, kupa finalinin golü, sezon bitince gol krallığı ve oynanan maçlar */
 function izHafta(K) {
@@ -21,11 +21,13 @@ function izHafta(K) {
   if (c.bitti && K.izY !== K.y) { K.izY = K.y; const G = S.istatistik(c).gol, t = c.takimlar[0], N = c.tur.length; if (G[0] && G[0].ti === 0 && !(G[1] && G[1].g === G[0].g)) izYaz(K, K.P.find(p => p.ad === G[0].ad), 'k', G[0].g);
     for (const p of K.P) { const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st), o = i < 0 ? 0 : t.d[i].o; if (c.sampiyon === 0 && o >= N * .4) izYaz(K, p, 'm', o); if (o >= N * .6) izYaz(K, p, 'o', o); } }
 }
+/* Kazanılan kupada maçların en az %40'ında oynayanlar. Yaz istekleri kurulurken bakılır: final ligden sonra oynanmış olabilir */
+function izKupa(K) { const t = K.c.takimlar[0]; for (const q of K.kup || []) if (q.bitti && q.sampiyon === 0) { const N = q.tur.reduce((a, x) => a + x.m.filter(m => m[2] && (m[0] === 0 || m[1] === 0)).length, 0); for (const p of K.P) { const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st), x = i >= 0 && (t.d[i].kx || {})[q.ad]; if (x && x.o >= N * .4) izYaz(K, p, 'c', x.o); } } }
 /* Konuşmada anılabilecek geçmiş, en önemlisi başta: { k: tür, z: ne zaman, x: ayrıntı }. y: konuşulan sezon */
 function gecmis(K, p, y = K.y) {
   const zm = q => q === y ? 'Bu sezon' : q === y - 1 ? 'Geçen sezon' : `${S.sezonAd(q, K.l)} sezonunda`, R = []; for (const [q, t, x] of (p.iz || []).slice().reverse()) if (!R.some(r => r.k === t) && (t !== 'o' && t !== 'e' || q === (t === 'o' ? y - 1 : y))) R.push({ k: t, z: zm(q), x: t === 's' || t === 'e' ? S.kulAd(x, q) : x });
   const gc = (K.gecmis || [])[0]; if (gc && gc.y === y - 1 && gc.klp === K.klp && gc.g === p.ad && gc.gs > 4) R.push({ k: 'g', z: 'Geçen sezon', x: gc.gs }); if (p.pot && !p.esk) R.push({ k: 'a', z: '' }); const n = y - p.gel + (y > K.y ? 0 : 1); if (n > 2) R.push({ k: 'n', z: '', x: n });
-  const SR = p.mut ? 'e-zsfkpma+gno' : '-sfkpme+zgaon'; return R.sort((a, b) => SR.indexOf(a.k) - SR.indexOf(b.k));
+  const SR = p.mut ? 'e-zsfkpmca+gno' : '-sfkpmce+zgaon'; return R.sort((a, b) => SR.indexOf(a.k) - SR.indexOf(b.k));
 }
 /* Bu oyuncuya bu konuda ne söylenecek: önce geçmişi, yoksa genel cümleler. Aynı cümle bir sezonda iki oyuncuya, sonraki sezonlarda aynı oyuncuya çıkmaz. TB: { tür: [cümle, seçenekler], 0: ..., 1: ... } */
 function sec(K, p, tur, TB, y = K.y) {
@@ -161,6 +163,6 @@ function sozOynat(K) {
 function yeniSezon(K) { K.dert = null; K.dh = -9; for (const p of K.P) { p.yd = p.mo = 0; p.sz = null; p.dh = -9; if (p.bv) { p.bv = 0; if (p.id > 0) { p.lis = 1; KY.haber(K, `Söz verdiğin gibi ${p.ad} satış listesinde.`); } } if (p.mz && p.mz < K.y) { p.mz = 0; if (p.mzy) p.mzy = 0; else { izYaz(K, p, 'z'); kus(K, p, 'zam sözünü tutmadın'); } } } }
 /* Transferde verilen düzenli oynama sözü */
 const yeniSoz = K => ({ h: K.c.i + SOZ_H, o: 0 });
-const D = { SOZ_H, yeniSoz, izYaz, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, yeniSezon, SOZ_M };
+const D = { SOZ_H, yeniSoz, izYaz, izKupa, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, yeniSezon, SOZ_M };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.DERT = D;
 })(typeof window !== 'undefined' ? window : globalThis);

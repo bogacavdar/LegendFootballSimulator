@@ -20,11 +20,17 @@ function acilis() {
   surumBagla(acilis); $('#acb').onclick = () => K || tuttugun() || (oku(MUZE) || []).length ? giris() : tutSor(1); if (K) $('#acd').onclick = karDevam;
   /* Saha başlığın hemen üstünde biter: kaleci yazının altında kalmaz */
   const Y = $('.acy'), ust = () => A.style.setProperty('--ab', Math.round(A.getBoundingClientRect().bottom - $('h1', Y).getBoundingClientRect().top - 2) + 'px'); ust(); if (window.ResizeObserver) new ResizeObserver(() => A.isConnected && ust()).observe(Y);
+  /* Yan yana iki ad sığmıyorsa önce uzun olanın, yetmezse ikisinin bilinen adı yazılır, son çare yazı küçülür. K_: [oyuncu, dizilişteki yeri, yazısı] */
+  let K_ = []; const sig = () => { const W = $('.acz').offsetWidth * .0074, S = P.map(q => q.lastChild); K_.forEach(([, , y], k) => { S[k].textContent = y; S[k].style.fontSize = ''; });
+    const dar = (a, b) => Math.abs(K_[a][1].x - K_[b][1].x) < 7 && (S[a].offsetWidth + S[b].offsetWidth) * .54 + 6 > Math.abs(K_[a][1].y - K_[b][1].y) * W;
+    K_.forEach((_, a) => K_.forEach((_, b) => { if (b <= a || !dar(a, b)) return; for (const i of S[a].offsetWidth >= S[b].offsetWidth ? [a, b] : [b, a]) if (dar(a, b)) S[i].textContent = M.soy(K_[i][0].ad); for (let f = parseFloat(getComputedStyle(S[a]).fontSize) - 1; f >= 10 && dar(a, b); f--) S[a].style.fontSize = S[b].style.fontSize = f + 'px'; })); };
+  if (window.ResizeObserver) new ResizeObserver(() => A.isConnected && sig()).observe($('.acz'));
   P.forEach((q, k) => yer(q, -4, 50 + (k - 5) * 3));   // tünelden çıkarlar
   const diz = n => { const [s, u, dz, ad] = EFSANE[n % EFSANE.length], sonra = () => setTimeout(() => A.isConnected && diz(n + 1), 7500);
     yukle(s).then(() => { if (!A.isConnected) return; A.classList.add('gec');
       setTimeout(() => { if (!A.isConnected) return; const L = KD[s][u].map(M.oyuncu), o = { diz: dz, ilk: ad.split(',').map(a => L.findIndex(f => f.ad === a)) }, r = forma(u)[0];
         M.DIZ[o.diz].forEach((g, k) => { const f = L[o.ilk[k]], q = P[k]; yer(q, g.x, g.y); q.style.transitionDelay = k * 45 + 'ms'; q.firstChild.textContent = f.no; q.firstChild.style.background = r; q.firstChild.style.color = ustyazi(r); const sk = innerWidth < 860 && f.ad.length > 11 && M.DIZ[o.diz].some((v, n) => n !== k && Math.abs(v.x - g.x) < 7 && Math.abs(v.y - g.y) < 26); q.lastChild.textContent = sk ? M.soy(f.ad).split(' ').pop() : (innerWidth < 860 || g.x > 75) && f.ad.length > 11 ? M.soy(f.ad) : f.kisa; });
+        K_ = M.DIZ[o.diz].map((g, k) => [L[o.ilk[k]], g, P[k].lastChild.textContent]); sig();
         $('b', T).textContent = u; $('span', T).textContent = DIZIN.find(d => d[0] === s)[1]; A.classList.remove('gec'); }, 350); sonra(); }, sonra); };
   diz(Math.floor(Math.random() * 3)); // ilk üçünden biri: en tanıdık kadrolar
 }

@@ -417,14 +417,18 @@ function hedefBul(sira, n, fark, d) { return sira === 1 && fark > 1.5 ? 1 : sira
 const dusen = n => n >= 18 ? 3 : 2;
 const hedefAd = (h, n) => h === 1 ? 'Şampiyon ol' : h === Math.ceil(n / 2) && h > 6 ? 'Ligi üst yarıda bitir' : h > n / 2 && h > 6 ? 'Ligde kal' : `İlk ${h} içinde bitir`;
 /* Yönetimin beklentisi: yalnızca bugünkü kadroya değil kulübün büyüklüğüne de bakar, büyüyen küçük kulüpten hemen kupa istenmez. gucler[0] senin takımın */
-function beklenti(gucler, boy, d) { const g = gucler.slice(); g[0] = Math.min(g[0], g[0] * .4 + (boy + 1.5) * .6); const sr = g.filter(x => x > g[0]).length + 1, n = g.length, sira2 = g.slice(1).sort((a, b) => b - a)[0]; return { sr, n, hedef: hedefBul(sr, n, g[0] - sira2, d) }; }
+/* gs: kulübün aynı ligde geçen sezonki sırası. Güç sırasından iyiyse hedefe yarıdan az payla (GSP) girer; ilk altılık kadroda yukarı, daha zayıfta aşağı yuvarlanır (son şampiyon Napoli'den ilk 3, Leicester'dan yine ligde kalmak istenir) ve hedefi en çok bir basamak yükseltir; beklenen sıra (sr) değişmez */
+const GSP = .42;
+/* Geçen sezonun sırası: bizim tablomuz varsa oradan, yoksa gerçek tablodan. O ligde değilse 0 */
+const gecSira = (ss, y, l, u) => { if (ss && ss.y === y - 1 && ss.l === l) return ss.u.indexOf(u) + 1; const r = y - 1 < SON && LIG_(l)[y - 1] && LIG_(l)[y - 1].t[u]; return r && r[1] || 0; };
+function beklenti(gucler, boy, d, gs) { const g = gucler.slice(); g[0] = Math.min(g[0], g[0] * .4 + (boy + 1.5) * .6); const sr = g.filter(x => x > g[0]).length + 1, n = g.length, sira2 = g.slice(1).sort((a, b) => b - a)[0]; const f = g[0] - sira2; let hedef = hedefBul(sr, n, f, d); if (gs && gs < sr) { const y = hedefBul(Math[sr > 6 ? 'ceil' : 'floor'](sr * (1 - GSP) + gs * GSP), n, f, d); if (y < hedef) hedef = Math.max(y, [...(n > 12 ? [Math.ceil(n / 2)] : []), 6, 3, 1].find(x => x < hedef)); } return { sr, n, hedef }; }
 /* Kulübün biten sezonda bizim ligdeki yeri { l, s }, bizim ligde değilse null */
 const bizSira = (K, u) => { const s = K && K.sonSira && K.sonSira.y === K.y ? K.sonSira : null, i = s ? s.u.indexOf(u) : -1; return i < 0 ? null : { l: s.l, s: i + 1 }; };
 /* İş teklifine imzadan önce bakış (y: başlayacağın sezon): bütçe, beklenti, geçen sezon gerçekte nerede bitirdiği (son) ve bizim tabloda nerede bitirdiği (bz) */
 function teklifBak(V, l, u, y) {
   const q = SU && SU.y + 1 === y ? gelecek(SU, V) : null, G = g.LIGLER || {}, T = ((G[l] || {})[y] || { t: {} }).t, L_ = x => V[l][x] || ((V.dus_ || {})[x] || [])[1] || (q && x === SU.klp ? SU.P.map(p => satir(p, y)) : []), boy = boyBul(l, u, y, T[u] ? T[u][0] : guc11(L_(u))), gucler = [u, ...(q && q.A[l] || Object.keys(V[l])).filter(x => x !== u)].map(x => S.takim({ ad: x, yl: y, L: L_(x).map(lg) }).guc);
   let son = null; if (y - 1 < SON) for (const a in G) { const r = G[a][y - 1] && G[a][y - 1].t[u]; if (r && r[1]) son = { l: a, s: r[1] }; }
-  return { butce: butce(boy, l, y, u), son, bz: SU && SU.y + 1 === y ? bizSira(SU, u) : null, ...beklenti(gucler, boy, kurguMu(y) ? 0 : yazOz(l, y).d) };
+  return { butce: butce(boy, l, y, u), son, bz: SU && SU.y + 1 === y ? bizSira(SU, u) : null, ...beklenti(gucler, boy, kurguMu(y) ? 0 : yazOz(l, y).d, gecSira(SU && SU.sonSira, y, l, u)) };
 }
 /* Tribünün sezona getirdiği hava (100 üstünden): biten sezonun karşılığı. Yeni kulüpte sıfırdan başlar */
 function tarHavasi(K) {
@@ -447,7 +451,7 @@ function ligBasla(K, V, forma) {
   const ad = S.ligAd(K.l, K.y) + ' ' + sezonAd(K.y, K.l) + (kurguMu(K.y) ? ', kurgu' : ''), G = (K.gercek || {})[K.l] || {}; t0.ger = K.y === SON ? 0 : G[K.klp];   // süren sezonun sırası gerçek sonuç sayılmaz
   K.c = S.ligKur(ad, [t0, ...A.map(u => S.takim({ ad: u, yl: K.y, alt: G[u] ? `${K.y === SON ? 'Şu an' : 'Gerçekte'} ${G[u]}.` : kurguMu(K.y) ? '' : K.y === SON ? 'Şu an ligde değil' : 'Gerçekte ligde değildi', ger: K.y === SON ? 0 : G[u], renk: forma(u), L: W[K.l][u].map(lg) }))], S.tekrar(A.length + 1)); for (const t of K.c.takimlar.slice(1)) { t.huy = huy(t.ad, K.y); Object.assign(t, HUY[t.huy][2]); } K.c.kar = 1; K.c.yl = K.y; K.c.lg = K.l; K.c.dus = yo.d; if (S.ligOz(K.l).ust) K.c.cks = yo.c;
   if (ner) { const oy = {}, ok = {}, v = new Set(ulkeLig(K.l, K.y).flatMap(l => gerL(l, K.y))); for (const l in ner.A) if (l !== K.l && ner.A[l].slice().sort().join() !== gerL(l, K.y).sort().join()) { oy[l] = ner.A[l]; for (const u of oy[l]) if (!v.has(u) && V[l][u]) ok[u] = V[l][u].map(kucuk); } if (Object.keys(oy).length) K.c.oy = oy; if (Object.keys(ok).length) K.c.ok = ok; }
-  const bk = beklenti(K.c.takimlar.map(t => t.guc), K.boy, yo.d); K.bekl = bk.sr; K.hedef = bk.hedef; K.guven = kis(Math.round(60 + (K.guven - 60) * .55), 42, 80);
+  const bk = beklenti(K.c.takimlar.map(t => t.guc), K.boy, yo.d, gecSira(K.sonSira, K.y, K.l, K.klp)); K.bekl = bk.sr; K.hedef = bk.hedef; K.guven = kis(Math.round(60 + (K.guven - 60) * .55), 42, 80);
   tamamla(K); mutMoral(K); K.sp = null; K.kup = []; K.avr = null; K.dene = {}; K.teklif = []; K.tep = null; K.har = K.gir = 0; K.haber = []; K.ani = []; K.sat = null; K.tarM = th; tarOyna(K, (th - K.tar) * .75, th >= 66 ? 'Geçen sezonun keyfi sürüyor, yeni sezonu iple çekiyorlar.' : th < 45 ? 'Geçen sezonu unutmadılar, yeni sezona huzursuz giriyorlar.' : 'Yeni sezonu merakla bekliyorlar.'); K.gz.L = []; K.gz.gor = []; K.gz.hz = 1; K.isT = []; K.soz = null; K.sadik = 0; K.vaat = 0; K.iddia = 0; K.koz = 0; K.bs = []; K.bh = 0; K.bson = null; K.bq = { k: 'acilis' }; if (globalThis.DERT) globalThis.DERT.yeniSezon(K); if (globalThis.HIKAYE) globalThis.HIKAYE.yeniSezon(K); if (globalThis.DEFTER) globalThis.DEFTER.yeniSezon(K, V); if (K.milSk) { for (const p of K.P) if (K.milSk[p.id] > 0) { const t = K.c.takimlar[0], i = t.L.findIndex(o => o[10] === p.id); t.d[i].sk = K.milSk[p.id]; haber(K, `${p.ad} yazın milli takımda sakatlandı, ${K.milSk[p.id]} maç yok.`); } K.milSk = null; } if (K.y !== K.bas) teklifUret(K, V);
 }
 /* 0.31'den önceki kayıtlarda kurgu 2026'da başlıyordu: uydurma oyuncuların kimliği yeni dünyanınkilerle çakışmasın diye başka aralığa taşınır */
@@ -583,7 +587,7 @@ const gucu = (K, l, y, u) => { for (const x of [l, ...ulkeLig(l, y)]) { const t 
 function isOzet(K, t, biz = kurguMu(K.y + 1) ? null : isListe(K)) {
   const y = K.y + 1, yl = kurguMu(y) ? K.y : y, U = K.c.bitti && biz && biz[t.l] || gerL(t.l, yl), gc = gucu(K, t.l, yl, t.u), boy = boyBul(t.l, t.u, y, gc), z = kurguMu(y) ? 0 : yazOz(t.l, y).d, bt = K.c.bitti || K.kov, son0 = bt ? K.y : K.y - 1;
   let son = null; const i = K.c.takimlar.findIndex(x => x.ad === t.u); if (i > 0 && !bt) son = { l: K.l, s: anTablo(K).indexOf(t.u) + 1, an: 1 }; else if (son0 < SON) for (const a in g.LIGLER) { const r = LIG_(a)[son0] && LIG_(a)[son0].t[t.u]; if (r && r[1]) son = { l: a, s: r[1] }; }
-  const G = U.filter(u => u !== t.u).slice(0, U.length - 1).map(u => gucu(K, t.l, yl, u)); return { butce: butceK(boy, t.l, y, t.u), son, bz: bizSira(K, t.u), ...beklenti([gc, ...G], boy, z) };
+  const G = U.filter(u => u !== t.u).slice(0, U.length - 1).map(u => gucu(K, t.l, yl, u)); return { butce: butceK(boy, t.l, y, t.u), son, bz: bizSira(K, t.u), ...beklenti([gc, ...G], boy, z, bt ? gecSira(K.sonSira, y, t.l, t.u) : 0) };
 }
 /* Sezon içindeki teklife cevap. ne: 'red' | 'koz' (yönetimden bütçe iste) | 'soz' (yazın geleceğim) */
 function isYanit(K, ne) {

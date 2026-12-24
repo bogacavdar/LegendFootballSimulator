@@ -163,16 +163,19 @@ function hazir(t, c) {
 }
 /* Sakatın ve cezalının boşalttığı yerlere yedek. Önce o yerin adamı (komşu mevkinin adamı ancak 12 güç daha iyiyse onun önüne geçer): kendi mevkisi, orta alanda uyumu .95 ve üstü olan komşu mevki de (ofansif orta sahanın orta sahada oynaması gibi). Yoksa en uygunu; yabancı (.90 altı) ancak başka kimse kalmayınca girer.
    Birden çok eksik varsa hepsi birlikte dağıtılır: D[küme] o yerleri dolduran en iyi dağılımdır. Menajerin yerleştirdiği sağlam oyuncular yerinde kalır */
-function eksikDoldur(L, ilk, diz) {
+/* kal: bu on bir sahada kalır, yerleri değişebilir. Gerekmedikçe kimse yerinden oynamaz */
+function eksikDoldur(L, ilk, diz, kal) {
   const S = M.DIZ[diz], E = ilk.map((i, k) => i < 0 ? k : -1).filter(k => k >= 0), n = 1 << E.length; if (n < 2) return ilk; let D = Array(n); D[0] = [0, null];
-  L.forEach((o, j) => { if (ilk.includes(j)) return; const V = E.map(k => { const u = M.uyum(S[k].m, o); return 1e6 + (u >= .95 ? 12 : u < .9 ? -1e3 : 0) + o.ov * M.yerUy(S[k], o); }), Z = D.slice(); for (let q = 0; q < n; q++) if (D[q]) for (let b = 0; b < V.length; b++) if (!(q >> b & 1)) { const h = q | 1 << b, v = D[q][0] + V[b]; if (!Z[h] || v > Z[h][0]) Z[h] = [v, [E[b], j, D[q][1]]]; } D = Z; });
+  L.forEach((o, j) => { if (ilk.includes(j)) return; const V = E.map(k => { const u = M.uyum(S[k].m, o); return 1e6 + (kal ? (kal.includes(j) ? 1e5 : 0) + (kal[k] === j ? 3 : 0) : 0) + (u >= .95 ? 12 : u < .9 ? -1e3 : 0) + o.ov * M.yerUy(S[k], o); }), Z = D.slice(); for (let q = 0; q < n; q++) if (D[q]) for (let b = 0; b < V.length; b++) if (!(q >> b & 1)) { const h = q | 1 << b, v = D[q][0] + V[b]; if (!Z[h] || v > Z[h][0]) Z[h] = [v, [E[b], j, D[q][1]]]; } D = Z; });
   const r = ilk.slice(); for (let z = D.filter(Boolean).sort((a, b) => b[0] - a[0])[0][1]; z; z = z[2]) r[z[0]] = z[1]; return r;
 }
-function kadro(c, ti, ev) {
+/* Maç oynatılmadan geçilirken biri yerini yadırgıyorsa aynı diziliş, seçilen oyuncularla yeniden kurulur. Yalnızca yabancı yerde oynayan azalıyorsa kabul edilir; menajerin kaydettiği düzen değişmez */
+function yerBul(L, sec, ilk, diz) { const S = M.DIZ[diz], yb = q => q.filter((i, k) => i >= 0 && M.uyum(S[k].m, L[i]) < .9).length, n = yb(ilk); if (!n) return ilk; const r = eksikDoldur(L, ilk.map(() => -1), diz, sec); return yb(r) < n ? r : ilk; }
+function kadro(c, ti, ev, oto) {
   const t = c.takimlar[ti], id = hazir(t, c), oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && (c.tip === 'lig' || c.kar && !c.tur[c.i].notr) ? 2 + (t.sey || 0) : 0), 15, 92) }; });
   let diz = t.diz, ilk; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
   if (t.insan == null) { const o = M.otoDiz(yor, t.yil || c.yl /* rakip, döneminin dizilişini yeğler */); diz = o.diz; ilk = o.ilk; }
-  else ilk = eksikDoldur(yor, t.ilk.map(i => id.indexOf(i)), diz);
+  else { const sec = t.ilk.map(i => id.indexOf(i)); ilk = eksikDoldur(yor, sec, diz); if (oto) ilk = yerBul(yor, sec, ilk, diz); }
   return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz };
 }
 /* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil) */
@@ -204,7 +207,7 @@ const golK = c => { const k = GOLK[c.lg]; return k && c.yl ? +k.split(' ')[Math.
 const varK = (c, T) => { const y = c.yl; if (!y) return {}; const v = c.eleme ? y > 2020 : c.kod === 'cl' ? y > 2018 || y === 2018 && !T.grup : c.kod === 'uefa' ? y > (T.grup ? 2020 : 2018) : c.kod === 'yk' ? y > 2018 : null; return v == null ? {} : { vr: v }; };
 /* Maçın kuralları. ev: ev sahibi motora kaçıncı takım olarak veriliyor. Rövanşta m[3] = ilk maçın golleri, [m[0], m[1]] sırasıyla */
 function kural(c, m, ev = 0) { const T = c.tur[c.i]; return { ...(c.kar ? { duvar: ev || c.takimlar[m[0]].insan != null ? 0 : 1 } : {}), hak: hakY(c), gk: golK(c), lg: c.lg, yl: c.yl, ...varK(c, T), saha: T.notr || c.tip === 'kupa' && !c.kar ? -1 : ev, uzatma: !!T.eleme && T.ayak !== 1, ...(T.ayak === 2 ? { ilk: ev ? [m[3][1], m[3][0]] : m[3], dis: !!c.dis, ev } : {}) }; }
-function simule(c, m) { const el = !!c.tur[c.i].eleme, KS = [kadro(c, m[0], true), kadro(c, m[1], false)], ku = kural(c, m); isle(c, M.hizli(KS[0], KS[1], { ...ku, fark: ku.saha < 0 ? .5 : 1 }), KS, m, el); }
+function simule(c, m) { const el = !!c.tur[c.i].eleme, KS = [kadro(c, m[0], true, true), kadro(c, m[1], false, true)], ku = kural(c, m); isle(c, M.hizli(KS[0], KS[1], { ...ku, fark: ku.saha < 0 ? .5 : 1 }), KS, m, el); }
 const insanMac = c => c.bitti ? [] : c.tur[c.i].m.filter(m => !m[2] && [m[0], m[1]].some(i => c.takimlar[i].insan != null));
 
 /* Kar: karlı bir kış haftasında bazı maçlar oynanamaz, birkaç hafta sonra hafta arasına kalır.

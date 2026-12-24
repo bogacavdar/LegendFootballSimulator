@@ -110,14 +110,14 @@ function sonuc(mac, t = 0, hep = true) {
 }
 /* Maç sonunda tek değerlendirme: yön başına atak ve şut, bir sonuç cümlesi. Taktik maç içinde değiştiyse öncesi ve sonrası aynı biçimde; birden çok değişiklikte iki yanında da en çok süre kalan seçilir. Neden sayılmaz: skor ve rakip de değişmiştir */
 function getiri(mac) {
-  const c = mac.tk[0].tac, AD = ['Soldan', 'Ortadan', 'Sağdan'], top = L => L.reduce((a, b) => a + b, 0), bas = ((mac.tkD || [])[0] || { sn: (mac.durum ? mac.durum.dk : 0) * 60 }).sn, kis_ = d => Math.min(d.s.sn - bas, mac.sn - d.s.sn);
+  const ks = mac.tk[0].ist.ksut > 0 ? [`Kornerden ${mac.tk[0].ist.ksut} şut.`] : [], c = mac.tk[0].tac, AD = ['Soldan', 'Ortadan', 'Sağdan'], top = L => L.reduce((a, b) => a + b, 0), bas = ((mac.tkD || [])[0] || { sn: (mac.durum ? mac.durum.dk : 0) * 60 }).sn, kis_ = d => Math.min(d.s.sn - bas, mac.sn - d.s.sn);
   const D_ = (mac.degL || []).filter(d => d.L.some(q => q[0] !== 'oyn')).sort((a, b) => kis_(b) - kis_(a))[0], d = D_ && kis_(D_) >= 600 ? D_ : null;
   const yaz = (h, s) => h.map((n, i) => n ? `${AD[i]} ${n} atakta ${s[i] ? s[i] + ' şut bulduk' : 'şut bulamadık'}.` : '').filter(Boolean).join(' ') || 'Hiç atak kuramadık.';
   if (d) { const h1 = d.s.h, s1 = d.s.s, h2 = c.h.map((x, i) => x - h1[i]), s2 = c.s.map((x, i) => x - s1[i]), a = top(h1), b = top(h2), p = top(s1) / (a || 1), q = top(s2) / (b || 1);
-    return [`Değişiklikten önce: ${yaz(h1, s1)}`, `${d.da === 'Devre arasında' ? 'Devre arasından sonra' : `${dkE(d.dk, 1)} sonra`}: ${yaz(h2, s2)}`, a < 8 || b < 8 ? 'Karşılaştırmak için atak sayısı az.' : q > p * 1.4 && q - p > .08 ? 'Değişiklikten sonra atak başına daha çok şut bulduk.' : p > q * 1.4 && p - q > .08 ? 'Değişiklikten sonra atak başına daha az şut bulduk.' : 'Değişiklikten sonra atak başına şut sayısı pek değişmedi.']; }
+    return [`Değişiklikten önce: ${yaz(h1, s1)}`, `${d.da === 'Devre arasında' ? 'Devre arasından sonra' : `${dkE(d.dk, 1)} sonra`}: ${yaz(h2, s2)}`, ...ks, a < 8 || b < 8 ? 'Karşılaştırmak için atak sayısı az.' : q > p * 1.4 && q - p > .08 ? 'Değişiklikten sonra atak başına daha çok şut bulduk.' : p > q * 1.4 && p - q > .08 ? 'Değişiklikten sonra atak başına daha az şut bulduk.' : 'Değişiklikten sonra atak başına şut sayısı pek değişmedi.']; }
   const O = c.h.map((n, i) => [i, n, c.s[i], c.s[i] / (n || 1)]).filter(x => x[1] >= 5).sort((x, y) => y[3] - x[3]);
   const Y_ = i => ['soldan', 'ortadan', 'sağdan'][i], z = O[O.length - 1];
-  return [yaz(c.h, c.s), !top(c.s) ? 'Bu ataklardan hiç şut çıkmadı.' : O.length < 2 ? 'Yönleri karşılaştırmak için atak sayısı az.' : O[0][2] > 1 && O[0][3] > O[1][3] * 1.4 ? `Atak başına en çok şutu ${Y_(O[0][0])} bulduk.` : O[0][3] > z[3] * 1.8 && O[0][3] - z[3] > .1 ? `Atak başına en az şutu ${Y_(z[0])} bulduk.` : 'Yönler arasında belirgin bir fark yoktu.'];
+  return [yaz(c.h, c.s), ...ks, !top(c.s) ? 'Bu ataklardan hiç şut çıkmadı.' : O.length < 2 ? 'Yönleri karşılaştırmak için atak sayısı az.' : O[0][2] > 1 && O[0][3] > O[1][3] * 1.4 ? `Atak başına en çok şutu ${Y_(O[0][0])} bulduk.` : O[0][3] > z[3] * 1.8 && O[0][3] - z[3] > .1 ? `Atak başına en az şutu ${Y_(z[0])} bulduk.` : 'Yönler arasında belirgin bir fark yoktu.'];
 }
 /* ---------- maçın hikâyesi ----------
    Maç sonu, devre arası ve değişikliklerin yorumu aynı olaylardan çıkar, bu yüzden birbirine ters düşmez */
@@ -237,6 +237,11 @@ const turDur = (mac, t, n = 0) => mac.onde.call({ tk: mac.tk.map((T, i) => ({ go
 const gerek = (mac, t) => { let n = 0; if (mac.ilkMac) while (n < 9 && turDur(mac, t, n) === 1 - t) n++; return n; };
 /* Yazdığımız hedef ("tur", "uzatma") ve durum: 1 önde, 0 dengede, -1 geride */
 const hedef = (mac, t) => turDur(mac, t, gerek(mac, t)) === t ? 'tur' : 'uzatma', yonu = (mac, t) => { if (!mac.ilkMac) return Math.sign(mac.tk[t].gol - mac.tk[1 - t].gol); const o = turDur(mac, t); return o < 0 ? 0 : o === t ? 1 : -1; };
+/* Rövanşın üstündeki not: ilk maç ve ekrandaki skora (g) göre gereken gol. dk: ekrandaki dakika */
+function turNotu(mac, g, dk) {
+  const [a, b] = mac.ilkMac, m = { tk: g.map(x => ({ gol: x })), ilkMac: mac.ilkMac, dis: mac.dis, evN: mac.evN, onde: mac.onde }, o = turDur(m, 0), n = gerek(m, 0), ilk = a === b ? `İlk maç ${a}-${b} berabere bitti.` : `İlk maç ${Math.max(a, b)}-${Math.min(a, b)} ${a > b ? 'kazanıldı' : 'kaybedildi'}.`;
+  return `${ilk} ${mac.dis ? '' : 'Deplasman golü kuralı artık yok. '}${o === 0 ? 'Bu skorla tur senin.' : o < 0 ? parseInt(dk) > 90 && !/^90\+/.test(dk) ? 'Bu skorla penaltılara gidilir.' : 'Bu skorla maç uzar.' : hedef(m, 0) === 'tur' ? `Tur için ${sy(n)} gol gerekiyor.` : `Uzatma için ${sy(n)}, tur için ${sy(n + 1)} gol gerekiyor.`}`;
+}
 /* Sayıların yorumu: tek cümle ve gerekirse tek dokunuşluk değişiklik */
 function yorum(mac, t = 0) {
   const T = mac.tk[t], R = mac.tk[1 - t], c = T.tac, YN = [[-1, 'Sol taraf'], [2, 'Orta'], [1, 'Sağ taraf']], or = c.h.map((h, i) => [h, c.s[i], i]), iy = or.filter(q => q[0] >= 4 && q[1] >= 2).sort((p, q) => q[1] / q[0] - p[1] / p[0])[0], { a, b, k: dn } = denge(mac, t), nK = kisi(mac), bz = nK[t], on = nK[1 - t], sf_ = T.gol - R.gol, dr = yonu(mac, t), gn = gerek(mac, t), kl = (mac.faz > 2 ? 120 : 90) - mac.sn / 60, lazim = gn ? `${hedef(mac, t)} için ${sy(gn)} gol lazım` : '', huc = T.anlayis < 1 ? { ad: 'Hücuma çık', yap: () => { T.anlayis = 1; } } : {};
@@ -393,7 +398,8 @@ function olan(mac, t = 0) {
   if (B && B[1][0] > 1) return `${B[0].kisa} ${kac(B[1])}. Bu işe yarıyor.`;
   const P = z.p.filter(p => p[1] === t)[0], Q = z.p.filter(p => p[1] !== t)[0], kl = mac.kaleci(T); if (P) return `${dkE(P[0])} ${T.L[P[2]].kisa} penaltı kaçırdı. Kafası orada kalmasın.`; if (Q) return Q[3] === 'kurtaris' && kl ? `${dkE(Q[0])} ${kl.kisa} penaltı kurtardı, oda hâlâ onu konuşuyor.` : `Rakip ${dkE(Q[0])} penaltı kaçırdı. İkinci bir hediye beklemeyelim.`;
   if (O && O[1][0] > 1) return `${O[0].kisa} ${kac(O[1])}. ${T.pres === 2 || T.anlayis > 0 ? 'Savunmayı biraz geri çekelim.' : T.mark === O[0].i ? 'Markaj yetmiyor, arkasını da kapatalım.' : 'Onu yakından tutalım.'}`;
-  const yg = G.filter(g => !g.biz && !g.o.kendi).pop(), ky = yg && (yg.o.pen ? 'P' : yg.o.kay); if (ky === 'K') return `${buy(dkE(yg.dk))} kornerden gol yedik. Kornerlerde adam paylaşımına bakalım.`; if (ky === 'F' || ky === 'S') return `${dkE(yg.dk)} frikikten gol yedik. Kalemizin önünde faul yapmayalım.`; if (ky === 'P') return `${dkE(yg.dk)} penaltıdan gol yedik. Ceza sahasında daha sakin olalım.`;
+  const yg = G.filter(g => !g.biz && !g.o.kendi).pop(), ky = yg && (yg.o.pen ? 'P' : yg.o.kay); if (ky === 'K') { /* Kornerde topa savunmacının fiziği ve savunması karşı koyar (motor.js) */ const hv = o => o.oz[5] * .55 + o.oz[4] * .45, z = mac.sahadakiler(T).filter(([, k]) => M.DIZ[T.diz][k].m === 'STP').map(q => q[0]).sort((p, q) => hv(p) - hv(q))[0], y = z && mac.hak > T.deg && T.L.filter(o => !o.sahada && !o.cikti && !o.sakat && !o.kirmizi && o.mv[0] === 'STP' && hv(o) >= hv(z) + 4 && o.ov >= z.ov - 2).sort((p, q) => hv(q) - hv(p))[0];
+    return `${dkE(yg.dk)} kornerden gol yedik, ${y ? `yedekteki ${y.kisa} havada ${M.ek(z.kisa, 'den')} daha güçlü` : `golü ${yg.o.o.kisa} attı`}.`; } if (ky === 'F' || ky === 'S') return `${dkE(yg.dk)} frikikten gol yedik. Kalemizin önünde faul yapmayalım.`; if (ky === 'P') return `${dkE(yg.dk)} penaltıdan gol yedik. Ceza sahasında daha sakin olalım.`;
   const w = c.h.map((h, i) => [h, c.s[i], i]).filter(q => q[0] >= 4 && q[1] >= 3 && q[1] / q[0] >= .4).sort((p, q) => q[1] - p[1])[0], rw = R.tac.h.map((h, i) => [h, R.tac.s[i], i]).filter(q => q[2] !== 1 && q[0] >= 5 && q[1] >= 3).sort((p, q) => q[1] - p[1])[0];
   if (w) return `${YA[w[2]]} ${w[0]} atakta ${w[1]} şut bulduk. Bu işe yarıyor.`; if (rw) return `Rakip ${rw[2] ? 'solumuzdan' : 'sağımızdan'} ${rw[0]} kez geldi, ${rw[1]} şut çıkardı. O tarafı kapatalım.`;
   const rs = mac.sahadakiler(R).map(q => q[0]).sort((p, q) => (q.su || 0) - (p.su || 0))[0]; if (rs && rs.su > 2) return `${rs.kisa} ilk yarıda ${rs.su} şut çekti. Onu çok boş bırakıyoruz.`;
@@ -433,6 +439,6 @@ function binNeden(ad, g, H, s, S, n) {
   if (kf >= .12 && kf >= (gol[w] - gol[k]) * .45) return `${bas}havada üstün: maç başına kafa golleri ${b1(kafa)}.`;
   return `${bas}daha ${Math.log(sut[w] / sut[k]) >= Math.log(xg[w] / sut[w] / (xg[k] / sut[k])) ? 'çok şut çekiyor' : 'net fırsat buluyor'}: ${say}.`;
 }
-const D = { etki, donemler, rapor, yorum, izle, sonuc, getiri, analiz, oda, gor, seyir, denge, hikaye, firsat, karar, olan, hat, esles, binNeden };
+const D = { turNotu, etki, donemler, rapor, yorum, izle, sonuc, getiri, analiz, oda, gor, seyir, denge, hikaye, firsat, karar, olan, hat, esles, binNeden };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.YARDIMCI = D;
 })(typeof window !== 'undefined' ? window : globalThis);

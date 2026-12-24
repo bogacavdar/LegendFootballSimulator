@@ -3471,3 +3471,162 @@ Takım maçın sonunda bitti. Değişiklikleri daha erken yapmak iyi gelir.	The 
 Kırmızı ikinci sarıdan geldi. Sarı kartı olan oyuncu ikili mücadelede daha sakin olmalı.	The red came from a second yellow. A booked player has to be calmer in the tackle.
 Savunma	Defence
 Bu sezon {0} girdi, {1} çıktı.	This season {0} came in, {1} went out.
+İdman	Training
+Haftanın yükü	This week's load
+Geçen hafta: {0}	Last week: {0}
+Kim ne çalışıyor?	Who works on what?
+Değiştirmek için oyuncuya dokun. Program seçmediğin oyuncu genel çalışır.	Tap a player to change his programme. Players without one do general training.
+Yardımcının önerilerini uygula ({0})	Apply the assistant's suggestions ({0})
+Kaleciler	Goalkeepers
+Genel	General
+Duran top	Set pieces
+Dinleniyor	Resting
+Hız {0}	Pace {0}
+Şut {0}	Shooting {0}
+Pas {0}	Passing {0}
+Dripling {0}	Dribbling {0}
+Savunma {0}	Defending {0}
+Fizik {0}	Physical {0}
+Uçma {0}	Diving {0}
+Top tutma {0}	Handling {0}
+Ayak {0}	Kicking {0}
+Refleks {0}	Reflexes {0}
+Çıkış {0}	Rushing out {0}
+Yer tutma {0}	Positioning {0}
+Duran top {0}	Set pieces {0}
+Stoper öğreniyor	Learning centre-back
+Bek öğreniyor	Learning full-back
+Defansif orta saha öğreniyor	Learning defensive midfield
+Orta saha öğreniyor	Learning central midfield
+Ofansif orta saha öğreniyor	Learning attacking midfield
+Kanat öğreniyor	Learning the wing
+Santrfor öğreniyor	Learning striker
+Öneri: hız	Suggested: pace
+Öneri: şut	Suggested: shooting
+Öneri: pas	Suggested: passing
+Öneri: dripling	Suggested: dribbling
+Öneri: savunma	Suggested: defending
+Öneri: fizik	Suggested: physical
+Öneri: uçma	Suggested: diving
+Öneri: top tutma	Suggested: handling
+Öneri: ayak	Suggested: kicking
+Öneri: refleks	Suggested: reflexes
+Öneri: çıkış	Suggested: rushing out
+Öneri: yer tutma	Suggested: positioning
+Öneri: genel	Suggested: general
+Öneri: duran top	Suggested: set pieces
+Öneri: dinlensin	Suggested: rest
+Öneri: stoper öğrensin	Suggested: learn centre-back
+Öneri: bek öğrensin	Suggested: learn full-back
+Öneri: defansif orta saha öğrensin	Suggested: learn defensive midfield
+Öneri: orta saha öğrensin	Suggested: learn central midfield
+Öneri: ofansif orta saha öğrensin	Suggested: learn attacking midfield
+Öneri: kanat öğrensin	Suggested: learn the wing
+Öneri: santrfor öğrensin	Suggested: learn striker
+Yardımcının önerisi: hız.	Your assistant suggests pace.
+Yardımcının önerisi: şut.	Your assistant suggests shooting.
+Yardımcının önerisi: pas.	Your assistant suggests passing.
+Yardımcının önerisi: dripling.	Your assistant suggests dribbling.
+Yardımcının önerisi: savunma.	Your assistant suggests defending.
+Yardımcının önerisi: fizik.	Your assistant suggests physical work.
+Yardımcının önerisi: uçma.	Your assistant suggests diving.
+Yardımcının önerisi: top tutma.	Your assistant suggests handling.
+Yardımcının önerisi: ayak.	Your assistant suggests kicking.
+Yardımcının önerisi: refleks.	Your assistant suggests reflexes.
+Yardımcının önerisi: çıkış.	Your assistant suggests rushing out.
+Yardımcının önerisi: yer tutma.	Your assistant suggests positioning.
+Yardımcının önerisi: genel.	Your assistant suggests general training.
+Yardımcının önerisi: duran top.	Your assistant suggests set pieces.
+Yardımcının önerisi: dinlensin.	Your assistant suggests rest.
+Yardımcının önerisi: stoper öğrensin.	Your assistant suggests learning centre-back.
+Yardımcının önerisi: bek öğrensin.	Your assistant suggests learning full-back.
+Yardımcının önerisi: defansif orta saha öğrensin.	Your assistant suggests learning defensive midfield.
+Yardımcının önerisi: orta saha öğrensin.	Your assistant suggests learning central midfield.
+Yardımcının önerisi: ofansif orta saha öğrensin.	Your assistant suggests learning attacking midfield.
+Yardımcının önerisi: kanat öğrensin.	Your assistant suggests learning the wing.
+Yardımcının önerisi: santrfor öğrensin.	Your assistant suggests learning striker.
+Yardımcın da aynı fikirde.	Your assistant agrees.
+Öneriyi uygula	Apply the suggestion
+Yorgun, kondisyonu {0}. Toparlanınca çalışmaya döner.	Tired, fitness {0}. He goes back to work once he recovers.
+Yorgun, kondisyonu {0}.	Tired, fitness {0}.
+Toparlanınca çalışmaya döner.	He goes back to work once he recovers.
+Başladığını bitirsin.	Let him finish what he started.
+Mevkisine göre en geride kalan yanı.	His weakest side for his position.
+Mevkisinde en çok işine yarayan özellik.	The attribute he needs most in his position.
+Bu yaşta özellikler artmaz ama ayağı iyi, duran top öğrenir.	Attributes no longer improve at his age, but he strikes a ball well and can learn set pieces.
+Gücü sınırına geldi ama ayağı iyi, duran top öğrenir.	He has reached his limit, but he strikes a ball well and can learn set pieces.
+Bu yaşta özellikler artmaz, yoğun hafta onu yalnızca yorar.	Attributes no longer improve at his age, an intense week only tires him.
+Bu yaşta özellikler artmaz.	Attributes no longer improve at his age.
+Gücü sınırına geldi.	He has reached his limit.
+Kadroda stoper az, oraya en yakın oyuncu o.	We are short of centre-backs and he is the closest fit.
+Kadroda bek az, oraya en yakın oyuncu o.	We are short of full-backs and he is the closest fit.
+Kadroda defansif orta saha az, oraya en yakın oyuncu o.	We are short of defensive midfielders and he is the closest fit.
+Kadroda orta saha az, oraya en yakın oyuncu o.	We are short of central midfielders and he is the closest fit.
+Kadroda ofansif orta saha az, oraya en yakın oyuncu o.	We are short of attacking midfielders and he is the closest fit.
+Kadroda kanat az, oraya en yakın oyuncu o.	We are short of wingers and he is the closest fit.
+Kadroda santrfor az, oraya en yakın oyuncu o.	We are short of strikers and he is the closest fit.
+, kondisyonu {0}.	, fitness {0}.
+Bu hızla yaklaşık {0} haftada {1} olur.	At this rate he reaches {1} in about {0} weeks.
+Bu hızla yaklaşık {0} haftada gücü {1} olur.	At this rate his rating reaches {1} in about {0} weeks.
+Bu hızla yaklaşık bir sezonda {0} olur.	At this rate he reaches {0} in about a season.
+Bu hızla yaklaşık bir sezonda gücü {0} olur.	At this rate his rating reaches {0} in about a season.
+Bu hızla yaklaşık bir buçuk sezonda {0} olur.	At this rate he reaches {0} in about a season and a half.
+Bu hızla yaklaşık bir buçuk sezonda gücü {0} olur.	At this rate his rating reaches {0} in about a season and a half.
+Bu hızla yaklaşık {0} sezonda {1} olur.	At this rate he reaches {1} in about {0} seasons.
+Bu hızla yaklaşık {0} sezonda gücü {1} olur.	At this rate his rating reaches {1} in about {0} seasons.
+Yaklaşık {0} hafta kaldı.	About {0} weeks left.
+30 yaşından sonra özellikler artmaz.	Attributes no longer improve after 30.
+Antrenmanla gerçek gücünün en çok 4 üstüne çıkar, oraya geldi.	Training can lift him at most 4 above his real rating, and he is already there.
+Burada varabileceği yere geldi.	This is as far as training can take him here.
+Sakat, iyileşince sürer.	Injured, work resumes when he recovers.
+Bu yükte yalnızca 22 yaş ve altı ilerler.	With this load only players aged 22 and under improve.
+Takım bu hafta dinleniyor, çalışma durdu.	The team is resting this week, so work has stopped.
+Sen değiştirene kadar sürer.	It lasts until you change it.
+Bir özellik	One attribute
+Yalnızca seçtiğin özellik gelişir, öbürleri bekler.	Only the attribute you pick improves, the others wait.
+Savunmanın arkasına kaçma, kaçanı yakalama	Running in behind, catching runners
+Uzaktan ve karşı karşıya vuruş, penaltı	Long shots, one on ones, penalties
+Pas isabeti, ara pası, orta	Pass accuracy, through balls, crosses
+Adam eksiltme, topu ayağında tutma	Beating a man, keeping the ball
+Top kesme, adam tutma, şutu zorlaştırma	Interceptions, marking, pressuring shots
+Hava topu, uzun topu indirme, geç yorulma	Headers, holding up long balls, stamina
+Uzanıp şut kurtarma	Reaching for shots
+Şutu elinden kaçırmama	Holding on to shots
+Uzun top ve pasla atak başlatma	Starting attacks with long balls and passes
+Şut kurtarmada en önemlisi	Matters most when saving shots
+Ortada ve kornerde topa çıkma	Coming out for crosses and corners
+Şutta doğru yerde durma	Being in the right place for a shot
+Başka bir program	Another programme
+Bütün özellikleri birlikte, yavaş yavaş artar.	All his attributes improve together, slowly.
+Frikik, korner ve penaltıyı daha iyi kullanır. Bu sürede özellikleri artmaz.	Better free kicks, corners and penalties. His attributes do not improve meanwhile.
+Daha çabuk toparlanır, yoğun haftada yorulmaz. Bu sürede gelişmez.	Recovers faster and an intense week does not tire him. He does not improve meanwhile.
+Yeni mevki	New position
+Öğrenince orada tam gücüyle oynar. Bu sürede özellikleri artmaz.	Once he learns it he plays there at full strength. His attributes do not improve meanwhile.
+Yaklaşık {0} hafta sürer	Takes about {0} weeks
+{0} hafta kaldı	{0} weeks left
+{0} güç {1}	{0} rating {1}
+{0} hız {1}	{0} pace {1}
+{0} şut {1}	{0} shooting {1}
+{0} pas {1}	{0} passing {1}
+{0} dripling {1}	{0} dribbling {1}
+{0} savunma {1}	{0} defending {1}
+{0} fizik {1}	{0} physical {1}
+{0} uçma {1}	{0} diving {1}
+{0} top tutma {1}	{0} handling {1}
+{0} ayak {1}	{0} kicking {1}
+{0} refleks {1}	{0} reflexes {1}
+{0} çıkış {1}	{0} rushing out {1}
+{0} yer tutma {1}	{0} positioning {1}
+{0} duran top {1}	{0} set pieces {1}
+{0} artık stoper de oynuyor	{0} can now play centre-back
+{0} artık bek de oynuyor	{0} can now play full-back
+{0} artık defansif orta saha da oynuyor	{0} can now play defensive midfield
+{0} artık orta saha da oynuyor	{0} can now play central midfield
+{0} artık ofansif orta saha da oynuyor	{0} can now play attacking midfield
+{0} artık kanat da oynuyor	{0} can now play on the wing
+{0} artık santrfor da oynuyor	{0} can now play up front
+{0} ve {1} oyuncu daha.	{0} and {1} more.
+{0} yaşında.	{0} years old.
+Bu hızla 30 yaşına kadar bir puan daha zor.	At this rate another point before he turns 30 is unlikely.
+Takımla birlikte çalışır. Özellikleri artmaz.	Trains with the team. His attributes do not improve.
+Yorgunluğunu atsın.	Let him shake off the fatigue.

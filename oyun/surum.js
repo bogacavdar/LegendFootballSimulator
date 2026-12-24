@@ -1,6 +1,7 @@
 'use strict';
 /* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
 const SURUM = [
+  ['0.40.4', '24.12.2026', ['Kadro seçme ekranı ilk oyuncuyu seçince hata veriyordu, düzeldi']],
   ['0.40.3', '24.12.2026', ['Şampiyonluk yarışında kalan hoca sezon ortasında kovulmuyor. Son üç yılda hedefini tutturduysan, ilk üçte bitirdiğin sezonun sonunda da görevde kalıyorsun']],
   ['0.40.2', '24.12.2026', ['Yönetim kulüpteki ilk sezonunda daha sabırlı, orta sıralarda bitirince hemen kovulmuyorsun', 'Yönetim, taraftar ve basın maçtan ne bekleyeceğini gerçek kazanma oranlarından biliyor. Büyük takımla alınan her beraberlik güveni eskisi kadar düşürmüyor']],
   ['0.40.1', '24.12.2026', ['Ofsayt ekranında iki oyuncu da her zaman görünüyor, aralarında bütün saha olsa bile. Tekrar düğmesi kararın üstüne binmiyor', 'Açılış ekranında başlık kaleciyi örtmüyor']],

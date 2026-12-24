@@ -114,4 +114,4 @@ async function secmeBasla() {
   const bitir = () => { if (Z.bitir) return Z.bitir(T, alinan); D.tk = T.map(o => ({ ad: o.t[1], tur: o.yz ? o.ad : D.iki ? o.ad : 'Senin takımın', yil: '', renk: o.renk, oyuncular: o.k.map(({ no, a }) => M.oyuncu([a.r[0], no, a.r[1], a.y - a.r[2], a.ov, a.oz, `${o.t[1]} ${a.y}`, 0, a.y, a.yl, tNo(a.r[0], a.r[2])])), diz: o.diz, ilk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], anlayis: 0, pas: 1, pres: 1, sert: 1 })); D.tk.forEach((t, n) => { const h = T[n].hazir; if (!h) return t.oyuncular.forEach((p, i) => p.yil = T[n].k[i].a.y); const L = h.L.map(M.oyuncu), d = M.otoDiz(L, h.y); Object.assign(t, { gk: Z.gun ? null : h.gk, oyuncular: L, diz: d.diz, ilk: d.ilk, yil: T[n].tur === 'm' ? String(h.y) : h.ad }); }); D.kod = Z.gun ? '' : kadroKod(T[0]); taktikEkrani(); };
   adim();
 }
-const soyad = a => M.oyuncu([a]).kisa;
+const soyad = a => M.kisaAd(a);

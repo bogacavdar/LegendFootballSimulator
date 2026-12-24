@@ -92,7 +92,9 @@ function ustalik(a) {
 /* Her mevkide gücün altı özelliğe dağılımı (veriyi üreten araclar/hesapla.py ile aynı). Gücü özelliklerinin üstünde yazılı oyuncunun (99'da duran ya da elle yükseltilen yıldız) farkı maçta kaybolmaz: özellikleri o oranda güçlü sayılır. Ötekilerde oran 1'dir */
 const AGR = { KL: [.22, .18, .05, .25, .1, .2], STP: [.1, 0, .08, .04, .53, .25], BEK: [.23, .02, .17, .14, .32, .12], DOS: [.06, .05, .25, .12, .32, .2], OS: [.1, .12, .35, .23, .1, .1], OOS: [.13, .22, .27, .32, 0, .06], KNT: [.25, .2, .16, .34, 0, .05], SF: [.18, .44, .08, .18, 0, .12] };
 const katsay = (g, z, m) => z && AGR[m] ? kis(g / (AGR[m].reduce((a, w, k) => a + w * z[k], 0) || g), .97, 1.14) : 1;
-function oyuncu(a) { return { kat: katsay(a[4], a[5], a[2][0]), ad: a[0], kisa: a[0].length <= 15 ? a[0] : TANIN.has(a[0]) ? TANIN.get(a[0]) : soyad(a[0]), no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], yl: a[9], trf: typeof taraf === 'undefined' ? '' : taraf(a[10]) /* bek ve kanadın tarafı: L, R, B (iki taraf) ya da boş */, yt: a[5] ? ustalik(a) : null }; }
+/* Sahada ve kartlarda yazan kısa ad */
+const kisaAd = ad => ad.length <= 15 ? ad : soy(ad);
+function oyuncu(a) { return { kat: katsay(a[4], a[5], a[2][0]), ad: a[0], kisa: kisaAd(a[0]), no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], yl: a[9], trf: typeof taraf === 'undefined' ? '' : taraf(a[10]) /* bek ve kanadın tarafı: L, R, B (iki taraf) ya da boş */, yt: a[5] ? ustalik(a) : null }; }
 
 /* Türkçe ekler: ek('Hagi','de') -> Hagi'de */
 /* Yazıldığı gibi okunmayan adlar: ek okunuşa göre gelir (Keane'in, Cole'un, Henry'nin) */
@@ -626,6 +628,6 @@ class Mac {
 }
 /* Ekransız hızlı maç */
 function hizli(ev, dep, ay) { const m = new Mac(ev, dep, ay); let k = 0; while (!m.bitti && k++ < 5000) m.ilerle(); return m; }
-const D = { AGR, KOSD, INIS, katsay, HAKEM, NOT, IKRAM, golYaz, varMi, derbi, GERI, KAFA, ORAN, OLAY, ROL, FARK, HAT, SECIM, zayif, DUVAR, SOZ, imza, ustalik, SAV, SUT, soy, soyad, DIZ, UY, uyum, yerUy, TERS, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
+const D = { AGR, KOSD, INIS, katsay, HAKEM, NOT, IKRAM, golYaz, varMi, derbi, GERI, KAFA, ORAN, OLAY, ROL, FARK, HAT, SECIM, zayif, DUVAR, SOZ, imza, ustalik, SAV, SUT, soy, soyad, kisaAd, DIZ, UY, uyum, yerUy, TERS, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
 if (typeof module !== 'undefined') module.exports = D; else g.MOTOR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -85,7 +85,7 @@ const anKart = x => new Promise(ok => { const [r1, r2] = forma(x.klp || KR.klp);
 const rekorMu = (ad, sat) => { const r = BASARI.rekorlar(KR).find(q => q[0] === (sat ? 'En pahalı satış' : 'En pahalı transfer')); return r && r[1].startsWith(ad + ',') ? `Senin döneminin en pahalı ${sat ? 'satışı' : 'transferi'}` : ''; };
 /* Yaz başında: uzun süre emek vermiş ya da yıldız biri futbolu bırakıyorsa */
 function vedaKart() { const p = KR.plan; if (!p || p.veda) return; p.veda = 1; const x = p.birakan.map(b => ({ ...b, p: KR.P.find(q => q.id === b.id) })).filter(b => b.p && (KR.y - b.p.gel >= 4 || b.p.ov >= 80)).sort((a, b) => b.p.ov - a.p.ov)[0]; if (!x) return;
-  formaYil(x.p).then(g => anKart({ ust: 'Bir efsane veda ediyor', ad: x.ad, no: x.p.no ?? '', satir: [`${x.yas} yaşında futbolu bıraktı.`, g > 1 ? `Bu formayı ${g} sezon giydi.` : '', 'Tribünler onu ayakta alkışladı.'] })); }
+  formaYil(x.p).then(g => anKart({ ust: 'Bir efsane veda ediyor', ad: x.ad, no: x.p.no ?? '', satir: [`${yasG(x.yas)} yaşında futbolu bıraktı.`, g > 1 ? `Bu formayı ${g} sezon giydi.` : '', 'Tribünler onu ayakta alkışladı.'] })); }
 
 /* ---------- sezon sonu gazetesi ---------- */
 /* Gazete sayfası. Sezon sonunda bütün olarak, sezon içinde masada kısa haber olarak çıkar ve bir dokunuşla kapanır. x: { h: manşet, a: alt başlık, I: satırlar } */

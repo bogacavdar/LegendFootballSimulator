@@ -174,8 +174,8 @@ function sponsorlar(K) { const b = butce(K.boy, K.l, K.y) * (.42 + K.itibar * .0
 const sponsorSec = (K, i) => { K.sp = sponsorlar(K)[i]; haber(K, `Yeni sponsorla imzalandı: ${K.sp.ad.toLocaleLowerCase('tr')}.`); };
 
 /* ---- antrenman ---- */
-/* Haftanın yükü. k: kondisyon, m: moral, g: gelişme hızı, gen: 22 yaş ve altının hızı. Kimin neye çalıştığı ve gelişim antrenman.js içindedir */
-const ANT = { den: { ad: 'Dengeli', a: 'Herkes yavaş yavaş gelişir.', k: 0, m: 0, g: .006, gen: .012 }, din: { ad: 'Dinlenme', a: 'Yorgunluk atılır, moral yükselir. Gelişme durur.', k: .5, m: 2, g: 0, gen: 0 }, yog: { ad: 'Yoğun', a: 'Hızlı gelişirler ama maça yorgun çıkarlar.', k: -6, m: -1, g: .018, gen: .03 }, gen: { ad: 'Gençlere özel', a: '22 yaş ve altı hızla gelişir, diğerleri yerinde sayar.', k: 0, m: 0, g: 0, gen: .055 } };
+/* Haftanın yükü. k: kondisyon, m: moral, g: gelişme hızı, gen: 21 yaş ve altının hızı. Kimin neye çalıştığı ve gelişim antrenman.js içindedir */
+const ANT = { den: { ad: 'Dengeli', a: 'Herkes yavaş yavaş gelişir.', k: 0, m: 0, g: .006, gen: .012 }, din: { ad: 'Dinlenme', a: 'Yorgunluk atılır, moral yükselir. Gelişme durur.', k: .5, m: 2, g: 0, gen: 0 }, yog: { ad: 'Yoğun', a: 'Hızlı gelişirler ama maça yorgun çıkarlar.', k: -6, m: -1, g: .018, gen: .03 }, gen: { ad: 'Gençlere özel', a: '21 yaş ve altı hızla gelişir, diğerleri yerinde sayar.', k: 0, m: 0, g: 0, gen: .055 } };
 const AN = () => g.ANTRENMAN || require('./antrenman.js'), antrenman = K => AN().hafta(K);
 
 /* ---- tesisler ---- */

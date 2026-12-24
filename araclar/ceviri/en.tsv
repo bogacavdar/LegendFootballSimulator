@@ -434,7 +434,7 @@ Yorgunluk atılır, moral yükselir. Gelişme durur.	Tiredness goes, morale rise
 Yoğun	Intense
 Hızlı gelişirler ama maça yorgun çıkarlar.	They improve fast but go into matches tired.
 Gençlere özel	Youth focus
-22 yaş ve altı hızla gelişir, diğerleri yerinde sayar.	Players 22 and under improve fast, the others stand still.
+21 yaş ve altı hızla gelişir, diğerleri yerinde sayar.	Players 21 and under improve fast, the others stand still.
 {0} antrenmanda gelişti, gücü {1} oldu.	{0} improved in training, now rated {1}.
 Altyapı	Academy
 Yazın daha yetenekli gençler çıkar.	More talented youngsters come through in the summer.
@@ -3579,7 +3579,7 @@ Yaklaşık {0} hafta kaldı.	About {0} weeks left.
 Antrenmanla gerçek gücünün en çok 4 üstüne çıkar, oraya geldi.	Training can lift him at most 4 above his real rating, and he is already there.
 Burada varabileceği yere geldi.	This is as far as training can take him here.
 Sakat, iyileşince sürer.	Injured, work resumes when he recovers.
-Bu yükte yalnızca 22 yaş ve altı ilerler.	With this load only players aged 22 and under improve.
+Bu yükte yalnızca 21 yaş ve altı ilerler.	With this load only players aged 21 and under improve.
 Takım bu hafta dinleniyor, çalışma durdu.	The team is resting this week, so work has stopped.
 Sen değiştirene kadar sürer.	It lasts until you change it.
 Bir özellik	One attribute
@@ -3630,3 +3630,4 @@ Yaklaşık {0} hafta sürer	Takes about {0} weeks
 Bu hızla 30 yaşına kadar bir puan daha zor.	At this rate another point before he turns 30 is unlikely.
 Takımla birlikte çalışır. Özellikleri artmaz.	Trains with the team. His attributes do not improve.
 Yorgunluğunu atsın.	Let him shake off the fatigue.
+Antrenman: {0}	Training: {0}

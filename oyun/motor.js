@@ -48,6 +48,8 @@ const DEGK = { 1: [74], 2: [66, 80], 3: [60, 74, 83], 4: [62, 75, 84], 5: [65, 7
 const EVYIL = [[0, 1.33], [2003, 1.12], [2008, 1.08], [2013, .92], [2018, .78], [2020, .29], [2021, .68]], evKat = y => EVYIL.reduce((a, [b, v]) => y >= b ? v : a, 1);
 /* Kart: yorgunluk (es: ortalama yorgunluk, k: kırmızıya, s: sarıya etkisi) ve skor */
 const KRT = { es: 26, k: .034, s: .012, geri: 1.12, on: .95 };
+/* İkinci forvet için göze alınan en çok güç kaybı (takım gücü puanı) */
+const IKF = 1.5;
 const DUVAR = { es: 3, yok: -.2, yan: -.24, ac: .05 };
 const SECIM = { es: 11, k: .075, en: .8, x: .055, o: .22 }, TAC = .7, KIMYA = .001, SAV = { pas: 1.038, ist: .006, on: .258, cs: .36, cal: .046, xg: .762, kt: .23, dr: .019, ara: .43 }, SUT = { yakin: .9, ceza: .54, yay: .58, uzak: .53, azal: .105 }, EV = { sut: .08, pas: .025 }, FARK = { guc: .076, doy: 20, zay: .043, yer: .035, hat: .3, tek: .3, skor: .09 }, YORPRES = .0015, SUTROL = { SF: .93, OOS: .86, KNT: 1.22, OS: .95, DOS: .85, BEK: 1, STP: .8 }; /* uyum 100 iken bütün özelliklere +%10 */
 /* Gerçek maçlarda uzaklığa (m) göre gol oranı: StatsBomb açık verisi, 2015/16 beş büyük lig, 1.823 maç. Karşı karşıya kalınan pozisyonlar burada değil, ayrıca hesaplanır. 10 m içi, savunmacı ve açı çarpanlarından sonra gerçek orana (5,5 m içi %36, 11 m içi %18) gelecek kadar yüksek yazılıdır */
@@ -278,7 +280,15 @@ class Mac {
        Bilgisayar beş hakkını en çok üç duraklamada kullanır (devre arası sayılmaz), insanın böyle bir sınırı yoktur */
     const f = T.gol - this.tk[T === this.tk[0] ? 1 : 0].gol, D_ = DEGK[Math.min(5, this.hak)] || DEGK[3], dv = !T.dv0; T.dv0 = 1; T.dn ??= D_.map(() => this.n() * DEG.sap); T.ds ??= 0; const w = Math.min(T.ds, D_.length - 1), son = w === D_.length - 1;
     let ad = 1; if (dv && dk < 47) { if (this.r() > (f < 0 ? DEG.ara[0] : DEG.ara[1])) return; } else { if (T.yz && T.ds >= (this.faz > 2 ? 4 : 3) || dk < D_[w] + T.dn[w] + (f < 0 ? DEG.geri : f > 0 && son ? DEG.sakla : 0) || dk < (T.dsn || 0) + 3) return; if (this.hak > 3) ad = son && T.yz ? this.hak - T.deg : Math.ceil((this.hak - T.deg) / (D_.length - w)); T.ds++; T.dsn = dk; }
-    const d0 = T.deg; while (ad-- > 0 && T.deg < this.hak) this.yorgunCik(T); if (T.deg === d0 && T.dsn === dk) { T.ds--; T.dsn = dk - 2; }
+    const d0 = T.deg; if (T.yz && f < 0 && dk > 54 && T.huy !== 'inat' && this.ikiForvet(T)) ad--; while (ad-- > 0 && T.deg < this.hak) this.yorgunCik(T); if (T.deg === d0 && T.dsn === dk) { T.ds--; T.dsn = dk - 2; }
+  }
+  /* Geride kalan rakip tek forvetle oynuyorsa ikinciyi sokar, dizilişi değişir. Yedekte işe yarar bir forvet yoksa, takım bu yüzden çok zayıflayacaksa ya da adam eksikse dokunmaz */
+  ikiForvet(T) {
+    const sf = d => DIZ[d].filter(s => s.m === 'SF').length, L = T.ilk.filter(i => i >= 0); if (L.length < 11 || sf(T.diz) > 1) return false; const d = DIZ[T.diz].filter(s => s.m === 'STP').length > 2 ? '3-5-2' : '4-4-2';
+    const y = T.L.filter(o => !o.sahada && !o.cikti && !o.sakat && !o.kirmizi && o.mv.includes('SF')).sort((a, b) => b.ov - a.ov)[0]; if (!y) return false; let e = null;
+    for (const [o, k] of this.sahadakiler(T)) if (k > 0 && !o.girdi && DIZ[T.diz][k].m !== 'SF') { const r = yerlestir(T.L, L.filter(i => i !== o.i).concat(y.i), d), v = guc(T.L, r, d) + o.ov * (100 - o.kond) * .0034 / 11; if (r[0] === T.ilk[0] && (!e || v > e.v)) e = { v, r, o }; }
+    if (!e || e.v < guc(T.L, T.ilk, T.diz) - IKF) return false;
+    const k = e.r.indexOf(y.i); T.diz = d; T.ilk = e.r; T.ilk[k] = e.o.i; this.degistir(T, k, y.i); return true;
   }
   /* En yorgun, en kötü oynayan önce çıkar; kulübede onun yerini tutacak kimse yoksa sıradakine bakılır */
   yorgunCik(T) { const g = o => (72 - o.kond) + (6.2 - o.not) * 9 + (o.sari ? 5 : 0), n = T.deg; for (const [o] of this.sahadakiler(T).filter(a => a[1] > 0 && !a[0].girdi).sort((a, b) => g(b[0]) - g(a[0])).slice(0, 5)) if (this.yzDegistir(T, o), T.deg > n) return; }

@@ -335,13 +335,14 @@ function neden(mac) {
 /* Maç içi: her hamleden sonra not(h) çağrılır, söyleyecek bir şey varsa cümle döner */
 function izle(mac) {
   if (!mac.tkS) mac.tkS = anlik(mac); else mac.tkS.t.push(...anlik(mac).t.slice(mac.tkS.t.length)); mac.tkD ||= [{ ...anlik(mac), b: dkN(mac) }]; mac.degO ??= mac.olay.length;
-  const T = mac.tk[0], R = mac.tk[1], kan = [{ sol: 0, sag: 0 }, { sol: 0, sag: 0 }], dedi = new Set(); let son = -9, ran = R.anlayis, dg = null, yor = 0, geri = 0, teh = 0;
+  const T = mac.tk[0], R = mac.tk[1], kan = [{ sol: 0, sag: 0 }, { sol: 0, sag: 0 }], dedi = new Set(); let son = -9, ran = R.anlayis, rdz = R.diz, dg = null, yor = 0, geri = 0, teh = 0;
   const dk = () => Math.floor(mac.sn / 60), bek = sol => { const k = M.DIZ[T.diz].findIndex((s, i) => s.m === 'BEK' && (s.y < 50) === sol && T.ilk[i] >= 0); return k < 0 ? null : T.L[T.ilk[k]]; };
   const dg_ = (m, ad, yap) => ad ? { m, ad, yap } : m, tek_ = k => !dedi.has(k) && !!dedi.add(k);
   const bul = () => {
     if (dg && T.ist.kirmizi + R.ist.kirmizi !== dg.kr) dg = null;   // kart çıktıysa sonraki sayılar değişikliğe yazılmaz
     if (dg && dk() - dg.dk >= 14) { const o = dg, s = [T.ist.sut - o.s[0], R.ist.sut - o.s[1]], su = dk() - o.dk, ho = (o.s[0] - o.s[1]) / Math.max(10, o.dk), hs = (s[0] - s[1]) / su; dg = null;
       if ((hs - ho) * su >= 1.5 && s[0] - s[1] > 1) return tek_('iyi') ? `Değişikliğin işe yaradı. O zamandan beri şutlar ${s[0]}-${s[1]}.` : `Bu değişiklik de işe yaradı, şutlar ${s[0]}-${s[1]}.`; if ((hs - ho) * su <= -1.5 && s[1] - s[0] > 1) return tek_('zor') ? `Değişiklikten beri zorlanıyoruz, şutlar ${s[0]}-${s[1]}. Başka bir şey deneyebilirsin.` : `Bu değişiklik de tutmadı, şutlar ${s[0]}-${s[1]}.`; }
+    if (R.diz !== rdz) { rdz = R.diz; const os = K => mac.sahadakiler(K).filter(q => ['DOS', 'OS', 'OOS', 'KNT'].includes(M.DIZ[K.diz][q[1]].m)).length; return `Rakip ${M.ek(rdz, 'e')} döndü, ikinci forveti soktu.${os(T) > os(R) ? ' Orta sahada fazlayız.' : ''}`; }
     if (R.anlayis !== ran) { const v = R.anlayis > ran, ko = yonu(mac, 1); ran = R.anlayis;
       /* İkinci kez olan şey aynı cümleyle anlatılmaz */
       const x = (v && ran > 1 ? ['Rakip her şeyiyle hücumda. Kaptığımız her top tehlike olabilir.', 'Rakip yine her şeyiyle hücumda.'] : v && ran > 0 ? ['Rakip hücuma çıktı. Arkalarında boşluk bırakıyorlar.', 'Rakip yine hücuma çıktı, arkaları boş.'] : !v && ran < 0 ? [mac.ilkMac ? ko > 0 ? 'Rakip geriye çekildi, turu korumaya çalışıyor.' : 'Rakip geriye çekildi.' : ko < 0 ? 'Rakip geriye çekildi.' : 'Rakip geriye çekildi, skoru korumaya çalışıyor.', 'Rakip yine geriye çekildi.'] : []).find(m => !dedi.has(m)); if (x) { dedi.add(x); return x; } }

@@ -3,7 +3,7 @@
 const fs = require('fs'), O = __dirname + '/../oyun/'; global.window = global; const LY = {}; global.LIGYIL = (k, d) => LY[k] = d; const M = require(process.env.MOTOR || O + 'motor.js');
 if (process.env.AYAR) { const j = JSON.parse(process.env.AYAR); for (const k in j) Object.assign(M[k], j[k]); }
 const N = +process.argv[2] || 1500, LG = (process.argv[3] || 'EN-2015,ES-2015,IT-2015,DE-2015,FR-2015').split(','), KT = {};
-for (const k of LG) { (0, eval)(fs.readFileSync(O + `sezon/${k}.js`, 'utf8')); KT[k] = Object.keys(LY[k]).filter(u => LY[k][u].length > 13).map(u => { const L = LY[k][u].map(a => M.oyuncu(a.slice(0, 8))), o = M.otoDiz(L); return { ad: u, yil: +k.slice(3), oyuncular: L, diz: o.diz, ilk: o.ilk }; }); }
+for (const k of LG) { (0, eval)(fs.readFileSync(O + `sezon/${k}.js`, 'utf8')); KT[k] = Object.keys(LY[k]).filter(u => LY[k][u].length > 13).map(u => { const L = LY[k][u].map(a => M.oyuncu(a.slice(0, 8))), o = M.otoDiz(L, +k.slice(3)); return { ad: u, yil: +k.slice(3), oyuncular: L, diz: o.diz, ilk: o.ilk }; }); }
 const s = {}, ar = (k, n = 1) => s[k] = (s[k] || 0) + n, SK = {}, DKG = [0, 0, 0, 0, 0, 0], ROL = {}, K1 = [0, 0, 0];
 for (let n = 0; n < N; n++) { const T = KT[LG[n % LG.length]], a = Math.floor(Math.random() * T.length), b = (a + 1 + Math.floor(Math.random() * (T.length - 1))) % T.length, m = new M.Mac(T[a], T[b], { saha: 0, hak: 3, lg: LG[n % LG.length].slice(0, 2), ...(process.env.DERBI ? { derbi: true } : null) }); let k = 0;
   while (!m.bitti && k++ < 5000) { const h = m.ilerle(); if (!h || !h.adim) continue; const S = h.adim, kr = S[0].tip === 'korner', tc = S[0].tip === 'tac', sr = S[0].tip === 'serbest'; if (tc) ar('tac');

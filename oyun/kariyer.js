@@ -193,15 +193,6 @@ const orta = K => Math.floor(K.c.tur.length / 2);
 /* Yaz dönemi ligin ilk haftalarında da açıktır. Ara dönem bir ay sürer: 34-38 haftalık ligde dört lig haftası, kısa ligde orantılı */
 const YAZH = 5, yazSon = K => Math.min(YAZH, orta(K) - 1), kisSon = K => Math.min(orta(K) + kis(Math.round(K.c.tur.length / 9), 1, 4), K.c.tur.length - 1);
 const donem = K => { const i = K.c.i; return K.c.bitti || K.kov ? null : i < yazSon(K) ? 'yaz' : i >= orta(K) && i < kisSon(K) ? 'kis' : null; }, donemKal = K => { const d = donem(K); return d ? (d === 'yaz' ? yazSon(K) : kisSon(K)) - K.c.i : 0; };
-/* "5 hafta ilerle" ara dönemde iki kez durur: açıldığında ve son haftasına girince. İkisi de bir kez söylenir. Dönem üç haftadan kısaysa ya da bir hafta önce başka bir sebeple durulduysa kapanış için ayrıca durulmaz. h: bu basışta oynanan hafta, 0 ise oyuncu zaten o haftanın masasında, sessizce geçilir. Durma yazısı ya da '' */
-function donemDur(K, h) {
-  if (!K.c || donem(K) !== 'kis') return ''; const ac = K.c.i === orta(K), kal = donemKal(K), a = K.y + (ac ? 'a' : 'k'); if (!ac && (kal > 1 || kisSon(K) - orta(K) < 3) || K.trd === a) return ''; K.trd = a; if (h < (ac ? 1 : 2)) return '';
-  return !ac ? 'Ara transfer döneminin son haftası, sıradaki lig maçından sonra kapanıyor.' : kal > 1 ? `Ara transfer dönemi açıldı, ${kal} hafta sonra kapanacak.` : 'Ara transfer dönemi açıldı. Transfer yapmak istersen şimdi yap, bir maç sonra kapanıyor.';
-}
-/* "İlerlerken derbide dur": bu haftanın oynanmamış maçlarından biri derbiyse rakibin adı, yoksa ''. Ertelenen maç ve kupayla aynı haftaya düşen derbi de sayılır. Her derbide bir kez durulur, yeniden basan geçer */
-function derbiDur(K) {
-  const c = K.c; if (!c || c.bitti || K.kov || K.drb === 0) return ''; for (const m of c.tur[c.i].m) { if (m[2] || m[0] !== 0 && m[1] !== 0) continue; const r = c.takimlar[m[0] || m[1]].ad, a = [K.y, c.i, r].join('|'); if (derbi(K.klp, r) && K.drbS !== a) { K.drbS = a; return r; } } return '';
-}
 /* Kulübe para teklifi. { ok } | { ist: yeni istenen } | { red } */
 function bonservis(K, p, oran) {
   const n = K.dene[p.id] = K.dene[p.id] || { n: 0, i: istenen(K, p) }; if (n.n >= 3) return { red: 1 };
@@ -577,5 +568,5 @@ function isAl(K, V, l, u, gercek, forma) {
 const D = { ani, sattin, emekli, kiraBed, kiraOlur, kirala, kiraTalip, kiraVer, tepki, derbi, itb, rekor, TESIS, tesisBed, tesisYap, statC, gencler, giderPay, isIlan, isYanit, moralOyna, isle, tarOyna, lg, satir, yuv, kis, ANT, GOZ, GOZT, BILET, SONK, kurguMu, altKur, altOyna, HUY, huy, gozUcret, gozAday, gozRapor, doluluk, tamamla, goc, sponsorlar, sponsorSec, boyBul, butce, SON, zar, kur, para, deger, maasT, guc11, yasi, kartP, dunya, pazar, istenen, istenenSimdi, maasIste, istek, donemKal, donem, orta, bonservis, anlas, satabilir, yeniGel, satPay, teklifUret, teklifYanit, birak, tazminat, yeniMaas, yenile, haber, maasTop, dusen, hedefAd, baslat, hafta, cagir, gencYap, eksikMv, onar, dolgu, sezonSonu, lazimKart, yazPay, DESTEK, yazPlan, yazUygula, isTeklif, isAl, teklifBak, enCokYil, sezonAd };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.KARIYER = D;
 /* ligin tarihten ayrılması, ara dönem, derbi ve moral için dışarı açılanlar. yazUygula: ligimizin yeni listesi K daha değişmeden kurulur */
-Object.assign(D, { yazUygula: (K, V, ...x) => { gelecek(K, V); yazUygula(K, V, ...x); }, derbiDur, donemDur, kisSon, hepMoral, yazHazir, listele, isOzet, duser, uydur, kadroDiz, buyut, gerL, yazOz, havKod, tabanYaz });
+Object.assign(D, { yazUygula: (K, V, ...x) => { gelecek(K, V); yazUygula(K, V, ...x); }, kisSon, hepMoral, yazHazir, listele, isOzet, duser, uydur, kadroDiz, buyut, gerL, yazOz, havKod, tabanYaz });
 })(typeof window !== 'undefined' ? window : globalThis);

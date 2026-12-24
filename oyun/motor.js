@@ -59,7 +59,8 @@ const ORAN = { ayak: [[2, .78], [4, .63], [7, .28], [9.6, .167], [12.8, .087], [
 const oran = (L, u) => { for (let i = 1; i < L.length; i++) if (u < L[i][0]) { const [a, p] = L[i - 1], [b, q] = L[i], w = Math.max(0, (u - a) / (b - a)); return Math.exp(Math.log(p) * (1 - w) + Math.log(q) * w); } return L[L.length - 1][1]; };
 /* Maç başına görülme sıklıkları aynı veriden. blk: kapanan şut payı [ceza içi, dışı, kafa, baraj]; kose: uzaklaştırılan topun kornere gitme payı; iki: uzaklaştırılan topun hücuma dönmesi; rov: röveşataya uygun topta deneme; os: orta sahadan deneme; oli: kornerden doğrudan; kk: kendi kalesine (duran topta, ortada, dışarı giden şutta, kaleciden dönen ve direkten dönen topta; bir: maçta bir kez olmuşsa çarpanı) */
 const DURAN = { santra: 1, kale: 1, tac: 1, serbest: 1 };
-const OLAY = { utac: .24, dt: .5, kisa: .15, blk: [.29, .37, .12, .32], kose: .14, iki: .26, ortaP: .9, faul: .0197, kan: 1.95, pen: 3.9, frk: [.62, .034], son: .54, rov: .072, uzk: [.14, .5], os: .0002, oli: .0006, kk: { dt: .0023, orta: .0032, sut: .0017, sek: .0135, direk: .0135, bir: .2 }, yor: [20, .034], dok: [.38, .06, .2, .03], bac: .036 };
+/* ortaP: çizgiye yakın ortalama payı, ortaE ve ortaY: ceza sahasının gerisinden erken orta, ortaK: önüne çıkan bekten kornere giden pay */
+const OLAY = { utac: .24, dt: .5, kisa: .15, blk: [.29, .37, .12, .32], kose: .13, iki: .2, ortaP: .9, ortaE: .5, ortaY: 25, ortaK: [.36, .08], faul: .0197, kan: 1.95, pen: 3.9, frk: [.62, .034], son: .54, rov: .072, uzk: [.14, .5], os: .0002, oli: .0006, kk: { dt: .0023, orta: .0032, sut: .0017, sek: .0135, direk: .0135, bir: .2 }, yor: [20, .034], dok: [.38, .06, .2, .03], bac: .036 };
 
 /* Verilen oyuncuları dizilişe yerleştirir: takım gücü en yüksek olan dağılım, kaç kişinin yer değiştirmesi gerekirse gereksin bulunur (Macar yöntemi). Oyuncu 11'den azsa artan yer -1 kalır. Eşitlikte verilen sıra korunur */
 function yerlestir(L, idx, diz) {
@@ -155,7 +156,7 @@ const egil = z => z ? z[2] * .55 + z[3] * .45 - z[5] * .6 - z[1] * .4 : -99, loj
 /* Topu kazanınca dağınık yakalanan savunmanın arkasına atılan top (kontra) ve kendi kalesinin önünde topu kaptıran savunmacı (hata). p: deneme payı, ok: tutması, son: kaptıran savunmanın toparlanamaması, faul: arkasına kaçılan savunmacının çareyi faulde bulması, goz: çok vuran oyuncunun arkasına daha dikkatli bakılması, perde: savunmanın önündeki orta sahanın, kosan: koşanın, gorus: pasörün payı */
 const KONTRA = { p: .0042, ok: .42, son: .035, faul: .022, goz: .32, perde: .015, kosan: .012, gorus: .028 };
 /* Kafa golleri: gerçekte gollerin altıda biri kafayla gelir. xg: kafa vuruşu, ayak: ayakla vuruş çarpanı, orta: ortanın adamını bulması, dt: aynısı duran topta, stp: duran topta stoperin payı */
-const KAFA = { orta: .4, dt: .265, stp: 0 };
+const KAFA = { orta: .27, dt: .265, stp: 0 };
 /* Geride beklemek kendinden güçlüye karşı işe yarar (az + 6*k = .13). Denk ya da zayıf rakibe karşı topu ona bırakmak pek bir şey kazandırmaz; kap: kapanmanın o maçlarda kaybettiği pay */
 const GERI = { az: -.2, k: .0317, kap: .16 };
 const YORS = { es: 22, k: .008 };
@@ -528,7 +529,7 @@ class Mac {
     const orta = (o, dt) => { const q0t = S.length ? S[S.length - 1].tip : '';
       /* Ortanın önüne çıkan bek: topa ayağını koyar, korner ya da taç olur; kimi zaman da kapar */
       if (!dt) { const [b, bm] = yakin(x, y); if (b && b !== this.kaleci(D) && bm < 9 && this.r() < kis(ROL.orb[0] + (this.ef(b, 4) - 74) * ROL.orb[1] + (this.ef(b, 0) - this.ef(o, 0)) * .002, .02, .42)) { A.ist.pas++; A.tac.o[0]++; this.sn += 2; this.puan(b, .04); const s = this.r();
-        if (s < (x > 82 ? .6 : .2)) { adim('kap', b, x, y, this.sec([`${b.kisa} ortayı kesti, korner.`, `${ek(o.kisa, 'in')} ortası ${ek(b.kisa, 'den')} döndü.`]), { ob: true }); return dur('korner', t); }
+        if (s < OLAY.ortaK[x > 82 ? 0 : 1]) { adim('kap', b, x, y, this.sec([`${b.kisa} ortayı kesti, korner.`, `${ek(o.kisa, 'in')} ortası ${ek(b.kisa, 'den')} döndü.`]), { ob: true }); return dur('korner', t); }
         if (s < .8) { adim('kap', b, x, y, `${b.kisa} ortayı taca çeldi.`, { ob: true }); this.sn += 4; return dur('tac', t, { x, y }); }
         adim('kap', b, x, y, this.sec([`${b.kisa} ortaya izin vermedi.`, `${b.kisa} ortanın önüne geçti, topu aldı.`]), { ob: true }); return ver(b, x, y); } }
       const g = this.enIyi(A, (q, s) => q === o ? -99 : this.us(q, 'k', 5) * .55 + (dt ? ORTAD : ORTA)[s.m] - (s.m === 'SF' && !dt ? (q.gy || 0) * KURF.orta : 0) + (!dt && s.m === 'KNT' && (s.y - 50) * (y - 50) < 0 ? ROL.arkd : 0) /* öbür kanat arka direğe gelir */ - (q.su || 0) * MARKAJ * 6 - (D.mark === q.i ? this.tutma(D) * 30 : 0) + this.r() * 46), [d] = yakin(91, 50), K = this.kaleci(D), dh = d ? this.ef(d, 5) * .55 + this.ef(d, 4) * .45 : 60, hv = this.us(g, 'k', 5) - dh, metre = (a, b) => { x = 100 - a / 1.05; y = 50 + this.n() * b; };
@@ -606,7 +607,7 @@ class Mac {
             this.puan(r, .04); adim('kap', r, kx, ky, secA([`${r.kisa} kontrayı kesti.`, `${r.kisa} arkaya atılan topa yetişti.`], r)); ver(r, kx, ky); break; } } }
       /* Uzun taç: yalnızca kolu güçlü olan ceza sahasına kadar atar, ötekiler yakındaki arkadaşına verir */
       if (ilk === 'tac' && x > 74 && this.r() < kis(OLAY.utac + (this.ef(c, 5) - 70) * .014, .03, .6)) { if (orta(c, true)) continue; break; }
-      if (ilk !== 'tac' && m !== 'KL' && x > 76 && Math.abs(y - 50) > 24 && this.r() < OLAY.ortaP + (A.pas - 1) * .08 + [0, .28, -.17][A.terc] || ilk !== 'tac' && m !== 'KL' && x > 66 && x <= 76 && Math.abs(y - 50) > 27 && this.r() < .13 + [0, .1, -.06][A.terc]) { if (orta(c)) continue; break; }
+      if (ilk !== 'tac' && m !== 'KL' && x > 76 && Math.abs(y - 50) > 24 && this.r() < OLAY.ortaP + (A.pas - 1) * .08 + [0, .28, -.17][A.terc] || ilk !== 'tac' && m !== 'KL' && x > 66 && x <= 76 && Math.abs(y - 50) > OLAY.ortaY && this.r() < OLAY.ortaE * [1, 1.6, .5][A.terc]) { if (orta(c)) continue; break; }
       if (!ilk && d && this.r() < OLAY.faul * (x > 84.3 && Math.abs(y - 50) < 29.6 ? vaz ? 1 : OLAY.pen /* topu hemen çıkaran düşürülmez */ : x > 62 && Math.abs(y - 50) > 20 ? OLAY.kan : 1) * (1 + baski * 2) * [.75, 1, 1.4][D.sert]) { faul(d, c, x, y); break; }
       /* Kendi kalesinin önünde sıkışan savunmacı riske girmez, topu uzaklaştırır. Ayağı iyi olan daha çok oynayarak çıkar */
       if (ilk !== 'tac' && x < 19 && m !== 'KL' && this.r() < kis(OLAY.uzk[0] + baski * OLAY.uzk[1] - (this.us(c, 'g', 2) - 70) * .008, .04, .8)) { const px = 38 + this.r() * 26, py = y + this.n() * 18; A.ist.pas++; this.sn += 1.5;

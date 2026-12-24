@@ -97,7 +97,7 @@ const tarYaz = t => t >= 80 ? 'Coşkulu' : t >= 60 ? 'Mutlu' : t >= 42 ? 'Sakin'
 /* Son maçın havası, genel havayla çelişmeden söylenir: huzursuz tribün bir galibiyetle yumuşar, coşkulu tribün bir yenilgiyle bozulur */
 const tepYaz = () => KR.tep.v < 0 ? KR.tar >= 60 ? 'Bugünlerde canı sıkkın.' : KR.tar >= 42 ? 'Biraz kırgın.' : 'Kızgın.' : KR.tar < 42 ? 'Biraz yumuşadı.' : KR.tar < 60 ? 'Keyfi yerinde.' : 'Coşkulu.';
 /* Yan yana seçenek düğmeleri. O: [değer, ad] */
-const secenek = (ad, O, sec) => `<div class="kum scn" role="group" aria-label="${ad}">${O.map(([v, a]) => `<button data-${ad}="${v}" aria-pressed="${String(v) === String(sec)}" class="${String(v) === String(sec) ? 'acik' : ''}">${a}</button>`).join('')}</div>`;
+const secenek = (ad, O, sec) => `<div class="kum scn" role="group" aria-label="${{ ant: 'Haftanın yükü', bilet: 'Bilet fiyatı' }[ad] || 'Kime bakılsın'}">${O.map(([v, a]) => `<button data-${ad}="${v}" aria-pressed="${String(v) === String(sec)}" class="${String(v) === String(sec) ? 'acik' : ''}">${a}</button>`).join('')}</div>`;
 const secBag = (k, ad, f) => k.querySelectorAll(`[data-${ad}]`).forEach(b => b.onclick = () => { f(b.dataset[ad]); yenile_(); });
 /* Lig durumu tek satırda. Düşme hattındaysa kurtuluşa, hedefinin gerisindeyse hedefe, hedefi ligde kalmaksa düşme hattına, yoksa lidere göre yazılır */
 function durumYaz(c, T, n) {

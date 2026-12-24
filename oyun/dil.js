@@ -14,11 +14,15 @@ const DIL = (() => {
   D.sira = sira;
   const harf = s => s.replace(/[^\p{L}]/gu, '').length;
   const ters = q => { const b = q[0].toLocaleUpperCase('tr'); return (b === q[0] ? q[0].toLocaleLowerCase('tr') : b) + q.slice(1); };
-  const bul = q => { for (const x of KAL) if (q.includes(x.a)) { const m = q.match(x.r); if (m) return [x, m]; } return null; };
+  /* Kalıbın boşluğu iki cümleyi birden yutmasın: "GOOOL! Tekke affetmedi! 2 farktan döndüler" tek parça sayılmaz */
+  const yut = m => m.some((v, i) => i && v && /(?:[!?]|\p{Ll}{3}\.) [\p{Lu}\d%]/u.test(v) && !/["“]/.test(v));
+  const bul = q => { for (const x of KAL) if (q.includes(x.a)) { const m = q.match(x.r); if (m && !yut(m)) return [x, m]; } return null; };
   /* Aynı kalıbın küçük harfle başlayan, noktalı ya da virgüllü yazılışı da denenir. Dönen: [kalıp, eşleşme, düzeltme] */
   const guclu = q => { const h = harf(q), n = q[0] === q[0].toLocaleUpperCase('tr'); for (const [v, f] of [[q, x => x], [ters(q), x => (n ? x[0].toUpperCase() : x[0].toLowerCase()) + x.slice(1)], [q + '.', x => x.replace(/\.$/, '')], [q.includes(', ') ? q : ', ' + q, x => x.replace(/^, /, '')]]) { const c = bul(v); if (c && (c[0].u >= h * .5 || c[0].u > 12)) return [...c, f]; } return null; };
   /* Parça tek başına güvenle çevrilebiliyor mu */
   const iyi = q => { if (!/\p{L}{2}/u.test(q) || TAM.has(q) || TAM.has(ters(q)) || TAM.has(', ' + q)) return true; return !!guclu(q); };
+  /* Cümlelere bölünen yazıda birlikte çevrilen komşular ("GOOOL! Tekke affetmedi!") ayrılmaz */
+  const kume = P => { const R = []; for (let i = 0; i < P.length;) { let j = Math.min(P.length, i + 4); while (j > i + 1 && (j - i === P.length || !iyi(P.slice(i, j).join(' ')))) j--; R.push(P.slice(i, j).join(' ')); i = j; } return R; };
   const ic = (s, k) => {
     if (!/\p{L}{2}/u.test(s)) return s; const bas = s.match(/^\s*/)[0], son = s.slice(bas.length).match(/\s*$/)[0], q = s.slice(bas.length, s.length - son.length).replace(/\s+/g, ' '), t = TAM.get(q); if (t != null) return bas + t + son; if (/[:.,!?)]$/.test(q) && TAM.has(q.slice(0, -1))) return bas + TAM.get(q.slice(0, -1)) + q.slice(-1) + son;
     if (TAM.has(', ' + q)) return bas + TAM.get(', ' + q).slice(2) + son;
@@ -27,7 +31,7 @@ const DIL = (() => {
     const yer = ([x, m]) => x.e.trim().replace(/\{(\d)(o?)\}/g, (_, i, o) => { const v = m[x.n.indexOf(i) + 1] ?? ''; return o && /^\d+$/.test(v) ? sira(+v) : ic(eksiz(v), k + 1); }).replace(/ {2,}/g, ' ').trim();
     if (g) return bas + g[2](yer(g)) + son;
     if (k < 7 && /[^.][.:!]$/.test(q) && iyi(q.slice(0, -1))) return bas + ic(q.slice(0, -1), k + 1) + q.slice(-1) + son;
-    if (k < 7) { const P = q.split(/(?<=[.!?:]["”]?) (?=[\p{Lu}\d"“%])/u); if (P.length > 1) return bas + P.map(x => ic(x, k + 1)).join(' ') + son; }
+    if (k < 7) { const P = q.split(/(?<=[.!?:]["”]?) (?=[\p{Lu}\d"“%])/u); if (P.length > 1) return bas + kume(P).map(x => ic(x, k + 1)).join(' ') + son; }
     const V = q.split(/(, |: | \/ | \| | - |\()/); if (k < 7 && V.length > 1 && V.every(iyi)) return bas + V.map(x => ic(x, k + 1)).join('') + son;
     if (c && !AD_.has(q)) return bas + yer(c) + son;
     if (k < 7) { const P = V; if (P.length > 1) return bas + P.map(x => ic(x, k + 1)).join('') + son; }

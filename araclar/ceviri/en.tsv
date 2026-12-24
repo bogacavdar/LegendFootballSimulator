@@ -2197,7 +2197,8 @@ Yarım kalan maçın:	Your unfinished match:
 {0}, {1}. Kaldığın yerden sürer.	{0}, {1}. Continues where you left off.
 İlk maçın, onun unutulmaz bir gecesi olacak.	Your first match will be one of their great nights.
 Şimdi değil	Not now
-GOOOL! {0} karşı karşıyada affetmedi!	GOAL! {0} made no mistake one on one!
+GOOOL! {0} karşı karşıyada affetmedi!	GOOOAL! {0} makes no mistake one on one!
+GOOOL!	GOOOAL!
 {0} arkadan koştu, topu söktü!	{0} chased back and won the ball!
 {0} kaleye gidiyor!	{0} is through on goal!
 {0} son anda yetişti!	{0} got there just in time!
@@ -3950,3 +3951,14 @@ Yardımcının maç yorumu maçta olanla çelişmiyor. Yaşlar sezonun başına 
 Wels şehri	Wels
 Radomsko şehri	Radomsko
 Brandenburg an der Havel şehri	Brandenburg an der Havel
+Takım morali +{0}	Team morale +{0}
+Takım morali -{0}	Team morale -{0}
+Oyuncunun morali +{0}	The player's morale +{0}
+Oyuncunun morali -{0}	The player's morale -{0}
+Taraftar +{0}	Fans +{0}
+Taraftar -{0}	Fans -{0}
+Yönetim +{0}	Board +{0}
+Yönetim -{0}	Board -{0}
+İtibarın +{0}	Your reputation +{0}
+İtibarın -{0}	Your reputation -{0}
+Kime bakılsın	Who to look for

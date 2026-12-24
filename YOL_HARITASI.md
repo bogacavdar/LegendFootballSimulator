@@ -348,7 +348,8 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Yardımcının yorumu maçta olanla çelişmez: 720 maçta 0 çelişki (eski metinlerde 240 maçta 90 kadar).
 - [x] Değişiklik panelinde iki oyuncu yan yana, saha kapanmaz. Kariyer dışında da sağ ve sol bek ayrılır. İlk açılıştaki maç en az 20 dakika sürer.
 - [x] Maç öncesinde iki takımın hatları yan yana.
-- [x] Telefonda dik ekranda saha görüntünün %64'ünden %80'ini kaplar; kaleye 20 metre kala kale karelerin %26 > %88'inde kadrajda. Kalecinin eli topa en çok 23 cm uzak (127 kurtarış). Korner golünün tekrarı golü gösterir, anlatım yazısı topla aynı anda. Gol olmayan top artık kalenin içinden geçmez.
+- [x] Telefonda dik ekranda saha görüntünün %64 > %81'ini kaplar; kaleye 20 metre kala kale karelerin %26 > %76'sında kadrajda. Topun yanındaki oyuncu 24 piksel boyunda (enlem 23 metre: 29,5 metrede kale %87 görünüyordu ama oyuncular 16 piksele iniyordu). Kalecinin eli topa en çok 33 cm uzak (127 kurtarış). Korner golünün tekrarı golü gösterir, anlatım yazısı topla aynı anda. Gol olmayan top artık kalenin içinden geçmez. Geçersiz sayılan golde takım köşede sevinmeyi bırakır, yerine döner.
+- [x] İngilizcede arka arkaya gelen cümleler: gol cümlesinin ardına "Skor eşitlendi." gelince ilki Türkçe kalıyordu. 280 maçta 71 kalıp > 0 (`araclar/ceviri/anlatim_en.js`).
 
 **Son sürümde ölçülenler**
 - 2.100 maç (2015-16, beş büyük lig; yanında gerçek): gol 2,66 (2,71), şut 25,9 (25,2), isabet 8,6 (8,6), korner 10,4 (10,2), doğrudan frikik 1,05 (1,2), penaltı 0,30 (0,29), sarı 4,2 (4,1), kırmızı 0,22 (0,24), ofsayt 4,3 (4,7), taç 46 (42), pas 890 (880), isabeti %74 (78), kendi kalesine %2,8 (3). Ev sahibi, beraberlik, deplasman %43, 29, 28 (45, 26, 29). Uzak kalanlar: karşı karşıya şut 1,5 (2-3), orta 28 (38), frikikten gelişen gol 0,26 (0,40).

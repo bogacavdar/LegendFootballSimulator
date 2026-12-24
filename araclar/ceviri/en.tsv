@@ -1047,10 +1047,7 @@ Rakipler hazırlanıyor	Preparing the opponents
 Kadrolar kuruluyor.	Building squads.
 {0} rakipten {1} tanesi hazır.	{1} of {0} opponents ready.
 Milletler Ligi	Nations League
-Dünya Karması Ligi	World Mix League
 {0} Ligi	{0} League
-Efsaneler Dünya Kupası	World Cup of Legends
-Efsaneler Kulüpler Kupası	Club World Cup of Legends
 Rakipler yüklenemedi	Opponents could not load
 Bağlantını kontrol edip yeniden dene. Seçtiğin kadro duruyor.	Check your connection and try again. Your squad is safe.
 penaltılar {0} - {1}	penalties {0} - {1}
@@ -1592,31 +1589,8 @@ Yeşil çizgi birlikte oynamış demek.	A green line means they played together.
 Yedekler: {0}	Bench: {0}
 Rakip {0} ({1}){2}	Opponent {0} ({1}){2}
 . Son seçimi: {0} {1}, gücü {2}	. Last pick: {0} {1}, rating {2}
-Türkiye Kupası	Turkish Cup
-Kral Kupası	King's Cup
-İtalya Kupası	Coppa Italia
-Almanya Kupası	DFB-Pokal
-Fransa Kupası	Coupe de France
 Almanya 2.	Germany 2nd
 Almanya 3.	Germany 3rd
-Hollanda Kupası	KNVB Cup
-Portekiz Kupası	Taça de Portugal
-Belçika Kupası	Belgian Cup
-İskoçya Kupası	Scottish Cup
-Yunanistan Kupası	Greek Cup
-İsviçre Kupası	Swiss Cup
-Avusturya Kupası	Austrian Cup
-İsveç Kupası	Swedish Cup
-Norveç Kupası	Norwegian Cup
-Danimarka Kupası	Danish Cup
-Polonya Kupası	Polish Cup
-Çekya Kupası	Czech Cup
-Romanya Kupası	Romanian Cup
-Sırbistan Kupası	Serbian Cup
-Hırvatistan Kupası	Croatian Cup
-Rusya Kupası	Russian Cup
-Ukrayna Kupası	Ukrainian Cup
-Brezilya Kupası	Copa do Brasil
 Ligi	League
 Son 32	Round of 32
 Son 16	Round of 16
@@ -1924,35 +1898,8 @@ Işıklar yandı, yağmur yağıyor. Zemin kaygan.	The floodlights are on and it
 Yağmur yağıyor, zemin kaygan.	It is raining, the pitch is slick.
 Gece maçı. Projektörler yandı, takımlar sahada.	A night match. The floodlights are on, the teams are out.
 Türkiye Ligi	Turkish League
-İngiltere Ligi	English League
-İspanya Ligi	Spanish League
-İtalya Ligi	Italian League
-Almanya Ligi	German League
-Fransa Ligi	French League
-Hollanda Ligi	Dutch League
-Portekiz Ligi	Portuguese League
-Belçika Ligi	Belgian League
-İskoçya Ligi	Scottish League
-Yunanistan Ligi	Greek League
-İsviçre Ligi	Swiss League
-Avusturya Ligi	Austrian League
-İsveç Ligi	Swedish League
-Norveç Ligi	Norwegian League
-Danimarka Ligi	Danish League
-Polonya Ligi	Polish League
-Çekya Ligi	Czech League
-Romanya Ligi	Romanian League
-Sırbistan Ligi	Serbian League
-Hırvatistan Ligi	Croatian League
-Rusya Ligi	Russian League
-Ukrayna Ligi	Ukrainian League
-Brezilya Ligi	Brazilian League
-Suudi Arabistan Ligi	Saudi League
 Almanya 2. Ligi	German 2nd Division
 Almanya 3. Ligi	German 3rd Division
-Çekoslovakya Ligi	Czechoslovak League
-Yugoslavya Ligi	Yugoslav League
-Sovyetler Birliği Ligi	Soviet League
 {0} kapını kapatıp oturdu	{0} closed your door and sat down
 "Hocam, bu benim son sezonum. Kimseye söylemedim, önce sen bil."	"Boss, this is my last season. I have told nobody, I wanted you to know first."
 Son sezonunda her hafta sahada olacaksın	You will be on the pitch every week of your last season
@@ -2877,3 +2824,5 @@ Cevap bekleyen konuşma maç kartının üstünde. 5 hafta ilerle düğmesi kupa
 İş teklifini imzalamadan önce ligi, kadroyu, bütçeyi ve beklentiyi görüyorsun. Kovulan hocaya bir kademe aşağıdaki kulüplerden teklif geliyor	Before you sign a job offer you see the league, the squad, the budget and the expectations. A sacked manager gets offers from clubs one level down
 Taraftar geçen sezonu hatırlıyor: şampiyonluktan sonra coşkulu, kötü sezondan sonra huzursuz başlıyor	Fans remember last season: they start excited after a title and restless after a bad year
 Değişiklik yaparken çıkan ve giren oyuncunun gücü, kondisyonu ve kartı yan yana. Hazırlıktan geri dönünce yaptıkların kaybolmuyor. Sonuca git her yerde maçın sonuna götürüyor	When you make a change you see both players' rating, condition and cards side by side. Going back from match preparation keeps your changes. Skip to the result now always goes to the final whistle
+Almanya 2. Ligi {0}	German 2nd Division {0}
+Almanya 3. Ligi {0}	German 3rd Division {0}

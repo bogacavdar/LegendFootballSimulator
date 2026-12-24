@@ -198,3 +198,56 @@ São Tomé ve Príncipe|São Tomé and Príncipe
 Bahamalar|Bahamas
 Seyşeller|Seychelles
 Güney Sudan|South Sudan
+Dünya Karması Ligi|World Mix League
+Efsaneler Dünya Kupası|World Cup of Legends
+Efsaneler Kulüpler Kupası|Club World Cup of Legends
+Türkiye Kupası|Turkish Cup
+Kral Kupası|King's Cup
+İtalya Kupası|Coppa Italia
+Almanya Kupası|DFB-Pokal
+Fransa Kupası|Coupe de France
+Hollanda Kupası|KNVB Cup
+Portekiz Kupası|Taça de Portugal
+Belçika Kupası|Belgian Cup
+İskoçya Kupası|Scottish Cup
+Yunanistan Kupası|Greek Cup
+İsviçre Kupası|Swiss Cup
+Avusturya Kupası|Austrian Cup
+İsveç Kupası|Swedish Cup
+Norveç Kupası|Norwegian Cup
+Danimarka Kupası|Danish Cup
+Polonya Kupası|Polish Cup
+Çekya Kupası|Czech Cup
+Romanya Kupası|Romanian Cup
+Sırbistan Kupası|Serbian Cup
+Hırvatistan Kupası|Croatian Cup
+Rusya Kupası|Russian Cup
+Ukrayna Kupası|Ukrainian Cup
+Brezilya Kupası|Copa do Brasil
+İngiltere Ligi|English League
+İspanya Ligi|Spanish League
+İtalya Ligi|Italian League
+Almanya Ligi|German League
+Fransa Ligi|French League
+Hollanda Ligi|Dutch League
+Portekiz Ligi|Portuguese League
+Belçika Ligi|Belgian League
+İskoçya Ligi|Scottish League
+Yunanistan Ligi|Greek League
+İsviçre Ligi|Swiss League
+Avusturya Ligi|Austrian League
+İsveç Ligi|Swedish League
+Norveç Ligi|Norwegian League
+Danimarka Ligi|Danish League
+Polonya Ligi|Polish League
+Çekya Ligi|Czech League
+Romanya Ligi|Romanian League
+Sırbistan Ligi|Serbian League
+Hırvatistan Ligi|Croatian League
+Rusya Ligi|Russian League
+Ukrayna Ligi|Ukrainian League
+Brezilya Ligi|Brazilian League
+Suudi Arabistan Ligi|Saudi League
+Çekoslovakya Ligi|Czechoslovak League
+Yugoslavya Ligi|Yugoslav League
+Sovyetler Birliği Ligi|Soviet League

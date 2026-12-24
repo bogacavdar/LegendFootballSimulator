@@ -3970,3 +3970,206 @@ Yönetim, taraftar ve basın maçtan ne bekleyeceğini gerçek kazanma oranları
 Hedef kaçtı ama son ana kadar yarışta kaldığın için yönetim seninle devam ediyor.	You missed the target, but you stayed in the race until the end, so the board is keeping you.
 Şampiyonluk yarışında kalan hoca sezon ortasında kovulmuyor. Son üç yılda hedefini tutturduysan, ilk üçte bitirdiğin sezonun sonunda da görevde kalıyorsun	A manager in the title race is no longer sacked mid-season. If you met a target in the last three years, you also keep your job after a top-three finish
 Kadro seçme ekranı ilk oyuncuyu seçince hata veriyordu, düzeldi	The squad draft screen failed after the first pick, fixed
+Genç defterine ekle	Add to youth notebook
+Genç defterinden çıkar	Remove from youth notebook
+Kaydı silinsin mi?	Delete his record?
+Defterinde 3 genç var, önce birini çıkar	You already follow 3, remove one first
+Genç defterin	Youth notebook
+Genç defterin ({0})	Youth notebook ({0})
+En çok üç genci izlersin. Sattığın genç de defterinde kalır.	You can follow up to three youngsters. One you sell stays in the notebook.
+Gerçekte böyle biri yok, bu hikâye yalnızca senin.	He never existed in reality, this story is yours alone.
+Gerçekteki gücü bilinmiyor.	His real rating is unknown.
+Gerçekteki hâlinden {0} güç önde.	{0} rating points ahead of his real self.
+Gerçekteki hâlinden {0} güç geride.	{0} rating points behind his real self.
+Gerçekteki hâliyle aynı yerde.	Level with his real self.
+Senin takımında	In your team
+forması giyiyor	is his club now
+Bu sezon bilinen liglerde yok	Not in any known league this season
+Oyunda	In game
+{0} yaş,	Age {0},
+Defterden çıkar	Remove from notebook
+Defterinde boş yer var. 21 yaşından büyük olmayan bir oyuncunun kartını aç, "Genç defterine ekle" düğmesine dokun.	There is room in your notebook. Open the card of a player aged 21 or under and tap "Add to youth notebook".
+Defterin boş. 21 yaşından büyük olmayan bir oyuncunun kartını aç, "Genç defterine ekle" düğmesine dokun.	Your notebook is empty. Open the card of a player aged 21 or under and tap "Add to youth notebook".
+Kadroma bak	Go to my squad
+Gerçek kayıtlar 2026'da bitiyor. Sonrası yalnızca senin tarihin.	Real records end in 2026. After that the history is all yours.
+Defterindeki {0} sezona {1} formasıyla başlıyor, gücü {2}.	{0} from your notebook starts the season at {1}, rating {2}.
+Ezeli rakibin	Your great rival
+{0} hocası	{0} manager
+Cevap vermek zorunda değilsin.	You don't have to answer.
+Henüz bir rakibin yok. Sezon ilerleyince basın seni başka bir hocayla karşılaştırmaya başlar.	You have no rival yet. As the season goes on, the press will start comparing you with another manager.
+{0} sezondur karşı karşıyasınız	Rivals for {0} seasons
+Bu sezon rakip oldunuz	You became rivals this season
+sen kazandın	your wins
+berabere	draws
+o kazandı	his wins
+Hesap senden yana.	You are ahead.
+Hesap ondan yana.	He is ahead.
+Hesap eşit.	All square.
+Daha karşılaşmadınız.	You haven't met yet.
+Cevabı sahada vereceğini söyledin, ilk maçı herkes bekliyor.	You said you would answer on the pitch, so everyone is waiting for the next meeting.
+Hakkında söyledikleri	What he said about you
+Maçlarınız	Your meetings
+Sezon sonunda	End of season
+Eski rakiplerin	Your old rivals
+{0} galibiyet, {1} beraberlik, {2} yenilgi	{0} wins, {1} draws, {2} losses
+Bu hoca kurgudur, gerçek bir kişi değildir.	This manager is fictional, not a real person.
+Basın bu sezon seni {0} hocası {1} ile karşılaştırıyor.	This season the press is comparing you with {0} manager {1}.
+Ezeli rakibin {0} peşinden geldi, artık {1} takımının başında.	Your great rival {0} has followed you and now manages {1}.
+Ezeli rakibin {0} kulüp değiştirdi: {1} takımından {2} takımına geçti.	Your great rival {0} has changed clubs, moving from {1} to {2}.
+Ezeli rakibin {0} hocalığı bıraktı.	Your great rival {0} has retired from management.
+Ezeli rakibin {0} başka bir ülkeye gitti.	Your great rival {0} has moved to another country.
+{0} için söylediklerini sahada gösterdin, tribün bunu konuşuyor.	You backed up your words about {0} on the pitch, and the fans are talking about it.
+{0} karşısında büyük konuşup kaybettiğin için huzursuzlar.	They are uneasy because you talked big and then lost to {0}.
+Cevabı sahada veririm	I'll answer on the pitch
+İşini iyi yapıyor, saygı duyarım	He's good at his job, I respect him
+Ben takımıma bakarım	I'll focus on my team
+Tribünler cevabını sevdi. İlk maçta hatırlayacaklar.	The fans loved your answer. They will remember it at the next meeting.
+Manşet hazır. Taraftar ilk maçı iple çekiyor.	There's your headline. The fans can't wait for the next meeting.
+Sözün gazetelerde. Artık o maçı kazanman bekleniyor.	Your words are in the papers. Now you are expected to win that match.
+Basın kavga bekliyordu, bulamadı.	The press wanted a fight and didn't get one.
+Sözlerin ona ulaştı. Teşekkür etmiş.	Your words reached him. He said thanks.
+Gazeteciler not defterlerini erken kapattı.	The reporters closed their notebooks early.
+Konu kapandı.	Subject closed.
+Kimse üstelemedi.	Nobody pushed it.
+Soru havada kaldı, toplantı bitti.	The question was left hanging and the press conference ended.
+Skoru konuşmayalım, ayıp olur.	Let's not mention the score, it would be rude.
+Üçüncü golden sonra oyuncularıma sakin olun dedim. Dinlemediler.	After the third goal I told my players to calm down. They didn't listen.
+{0} takımının daha iyi günleri olmuştur. Ben denk gelmedim.	{0} must have had better days. I just haven't seen one.
+İyi bir rakipti, ilk yarım saat.	They were a good opponent, for half an hour.
+Planımızı ezberden oynadık. Karşı kulübe hâlâ ne olduğunu soruyordur.	We played our plan by heart. Their bench is probably still asking what happened.
+Üç puanı aldık, dönüş yolu kısa sürer.	We got the points. The trip home will feel short.
+Maçtan önce çok konuşuldu. Maçtan sonra konuşan çıkmadı.	There was a lot of talk before the match. Nobody was talking after it.
+Böyle bir akşamı hak ettik. Ama unutmayacağım, oyuncularım da unutmayacak.	We deserved a night like this. But I won't forget it, and neither will my players.
+Bu gece uyumam. Yarın sabah da kimse uyumasın.	I won't sleep tonight. Nobody should sleep in tomorrow either.
+Kaybettik, bahanem yok. Bir sonrakinde görüşürüz.	We lost, no excuses. See you next time.
+Tebrik ettim. Elini biraz fazla sıkmış olabilirim.	I congratulated him. I may have squeezed his hand a little too hard.
+Maçı onlar kazandı, topu biz oynadık. Tabelaya bunu yazmıyorlar.	They won the match, we played the football. They don't put that on the scoreboard.
+Bugün iyi olan kazandı. Bir daha sormayın, ikinci kez söylemem.	The better side won today. Don't ask again, I won't say it twice.
+Golsüz maç kötü maç değildir. Bu gece iki hoca da rahat uyur.	A goalless match isn't a bad match. Both managers will sleep well tonight.
+Gol yok diye üzülmeyin. İki takım da birbirini iyi tanıyor.	Don't be sad about the goals. Both teams know each other well.
+Bir puan iyi. Karşı taraf da sevindi, gördünüz.	A point is fine. The other side were happy with it too, as you saw.
+İkimiz de kazandığımızı anlatacağız. İkimiz de haksızız.	We'll both say we won. We're both wrong.
+Berabere bitti ama hesap kapanmadı.	It ended level, but this isn't settled.
+Bana sahada cevap verecekmiş. İşte saha, işte ben.	He said he'd answer me on the pitch. Here's the pitch, and here I am.
+Söz vermek kolay. Bu hafta tutma zamanı.	Making promises is easy. This week it's time to keep one.
+Derbinin favorisi olmaz derler. Ben olduğunu düşünüyorum.	They say derbies have no favourites. I think this one does.
+Derbiyi kazanan bir hafta başka yürür. Bu hafta biz yürüyeceğiz.	Whoever wins the derby walks taller for a week. This week that will be us.
+Bu maçın kenarında ter soğumaz. Hazırım.	You never cool down on the touchline in this one. I'm ready.
+İlk maçın skorunu soyunma odasında duvara astım. Hâlâ orada.	I pinned the score of the first match on the dressing room wall. It's still there.
+İlk maçı unutmadım. Kimseye de unutturmadım.	I haven't forgotten the first match. I haven't let anyone else forget it either.
+İlk maçta ne yaptıysak yine onu yaparız. Bozulmayan şey tamir edilmez.	We'll do what we did in the first match. If it isn't broken, don't fix it.
+İlk maçtan sonra bir şeyler değiştirmişlerdir. Umarım.	They must have changed something since the first match. I hope so.
+Haftaya bizim sahamızdayız. {0} için uzun bir yolculuk olacak.	Next match is at our place. It will be a long trip for {0}.
+Kendi seyircimizin önünde kimseye çiçek vermeyiz. Maçtan sonra bakarız.	We don't hand out flowers in front of our own fans. Maybe after the match.
+Çimleri kısa kestirdim. Gerisi oyuncularımda.	I had the grass cut short. The rest is up to my players.
+Deplasmana puan almaya gidiyoruz, şehri gezmeye değil.	We're travelling for points, not for sightseeing.
+{0} tribünü bizi ıslıklasın. Oyuncularım sesi seviyor.	Let the {0} fans whistle us. My players like the noise.
+Büyük maç diyorlar. Benim için takvimde bir hafta.	They call it a big match. To me it's one week on the calendar.
+Kupayı tebrik ederim. Lig ise uzun bir yoldur.	Congratulations on the cup. The league is a long road, though.
+Kupa kazanmak güzeldir. Şimdi herkes onları yenmek isteyecek, ben de.	Winning a cup is nice. Now everyone will want to beat them, me included.
+{0} iyi oyuncu. O paraya ben üç oyuncu alırdım.	{0} is a good player. I'd have bought three for that money.
+{0} transferini duydum. Umarım sahada da bu kadar konuşulur.	I heard about the {0} signing. I hope he gets talked about this much on the pitch.
+Transferle şampiyon olunsaydı kupayı her yıl bankalar alırdı.	If transfers won titles, a bank would lift the trophy every year.
+{0} gidince işimiz kolaylaştı diyorlar. Ben demiyorum, diyorlar.	They say our job is easier now that {0} has gone. Not me, them.
+{0} gibi oyuncu satılmaz. Ama hesabı bana sormadılar.	You don't sell a player like {0}. But nobody asked me.
+Yeni forma, yeni şehir. {0} karşısında iştahım aynı.	New shirt, new city. Same appetite against {0}.
+Kulüp değiştirdim, fikir değiştirmedim.	I changed clubs, not my mind.
+Kulüp değiştirmiş. Demek özlemişim, sevindim.	He's changed clubs. I must have missed him, I'm glad.
+Yeni kulübünde ona başarılar. Bize karşı oynayana kadar.	I wish him luck at his new club. Until he plays us.
+Geçen sezonu onların üstünde bitirdik. Güzel alışkanlık, bozmayalım.	We finished above them last season. Nice habit, let's keep it.
+Geçen yılki tabloyu saklıyorum. Bakınca iyi geliyor.	I kept last year's table. It does me good to look at it.
+Geçen sezon onlar önde bitirdi. Bir sezon herkese nasip olur.	They finished ahead last season. Everybody gets one season.
+Geçen yıl arkalarındaydık. Oradan zayıf yerlerini iyi gördüm.	We were behind them last year. I got a good look at their weak spots from there.
+{0} maçtır kazanıyorlar. Fikstüre de bir bakın, sonra konuşalım.	They've won {0} in a row. Look at the fixtures first, then we'll talk.
+Seri güzel şeydir. Bir gün biter, umarım bize denk gelir.	A winning run is a fine thing. It ends one day, hopefully against us.
+İyi gidiyorlar. İyi giderken herkes iyi hocadır.	They're doing well. Everyone is a good manager when things go well.
+Zor günler geçiriyor. Aradım, açmadı.	He's having a hard time. I called, he didn't pick up.
+Koltuğu sallanıyor diyorlar. Benimki rahat, sorduğunuz için sağ olun.	They say his chair is wobbling. Mine is comfortable, thanks for asking.
+Üst üste yenilgi hepimizin başına gelir. Bu ara onun başına geliyor.	Losing runs happen to all of us. Right now it's his turn.
+{0} maçtır kazanıyoruz. Karşı tarafta puan tablosuna bakmayı bırakanlar olmuş.	We've won {0} in a row. I hear some people over there have stopped looking at the table.
+Formdayız. Bunu benden değil, tablodan okuyun.	We're in form. Don't take my word for it, read the table.
+Evet, kötü gidiyoruz. {0} tarafında sevinenler varmış, duyuyorum.	Yes, we're doing badly. I hear some people at {0} are enjoying it.
+Üç yenilgi hocayı bitirmez. Dördüncüyü konuşmayalım.	Three defeats don't finish a manager. Let's not discuss a fourth.
+Lider olmak başka, lider kalmak başka. Bunu son haftalarda konuşuruz.	Going top is one thing, staying there is another. We'll talk in the final weeks.
+Zirvede hava incedir. Nefesleri yetecek mi, göreceğiz.	The air is thin at the top. We'll see if they have the lungs for it.
+Yarışta arkama bakmıyorum. Ayak sesleri uzaktan geliyor.	I don't look back in a race. The footsteps sound far away.
+Bizi yakalamaları için önce bizim durmamız gerek.	For them to catch us, we'd have to stop first.
+Aşağıda herkes birbirinin koluna yapışır. Ben kolumu veremem.	Everyone grabs each other's arm down there. They can't have mine.
+Bu ligde bize de yer var. İkimize birden var mı, bilmiyorum.	There's room for us in this league. I'm not sure there's room for both of us.
+Tabloda onları ararken gözüm yoruldu.	My eyes got tired looking for them in the table.
+Kimsenin düşmesini istemem. Ama birileri düşecek.	I don't want anyone to go down. But someone will.
+Beni yenmeyi alışkanlık edindi. Kötü alışkanlıklar bırakılır.	He's made a habit of beating me. Bad habits can be broken.
+Aramızdaki maçları sayıyormuş. Ben de sayıyorum, merak etmesin.	I hear he's counting our matches. So am I, he needn't worry.
+Aramızdaki maçların hesabını siz tutuyorsunuz. Ben yalnızca kazanıyorum.	You're the ones keeping score between us. I just win.
+Bana karşı her yolu denedi. Bir de iyi oynamayı denesin.	He's tried everything against me. He should try playing well.
+Kendi tribünü bile ona kızgın. Bana söz düşmez.	Even his own fans are angry with him. There's nothing for me to add.
+Taraftarı küstürmek zor iştir. Başarmış.	It's hard to lose your own fans. He's managed it.
+Sezon bitiyor. Kimin daha iyi hoca olduğunu seneye yine tartışırız.	The season is ending. We can argue about who's the better manager again next year.
+Son haftalarda futbolu bacaklar değil sinirler oynar. Benimki sağlam.	In the final weeks it's nerves that play football, not legs. Mine are fine.
+Kendisiyle uğraşmayı seviyorum, çünkü işini iyi yapıyor.	I like teasing him, because he's good at his job.
+Maçtan sonra kahvemizi içeriz. Hesabı kaybeden öder.	We'll have a coffee after the match. The loser pays.
+Bu ligin en çalışkan hocası. Bunu benden duyduğunuzu yazmayın.	The hardest working manager in this league. Don't write that you heard it from me.
+Bana karşı hep dürüst oldu. Keşke biraz da kötü oynatsa.	He's always been straight with me. I just wish his team played worse.
+Bana laf yetiştirmeye ayırdığı zamanı antrenmana ayırsın.	He should spend the time he takes answering me on training.
+Konuşmayı seviyor. Ben kazanmayı seviyorum.	He likes talking. I like winning.
+Söyledikleri kulağıma geldi. Orada da kaldı.	I heard what he said. It went no further.
+Ben hocaları değil, maçları ciddiye alırım.	I take matches seriously, not managers.
+İkimizi kavga ettirmek istiyorsunuz. Zahmet etmeyin, biz hallederiz.	You want the two of us to fight. Don't trouble yourselves, we'll manage.
+Herkes bana onu soruyor. Bizim takımın da maçı vardı, fark ettiniz mi?	Everyone asks me about him. My team had a match too, did you notice?
+Onu tanıyorum. Oyuncu değişikliğini hangi dakikada yapacağını bile biliyorum.	I know him. I even know which minute he makes his substitutions.
+{0} güzel kulüp. Yanlış anlamayın, hocasından söz etmiyorum.	{0} are a lovely club. Don't get me wrong, I'm not talking about the manager.
+Kariyer albümün	Career album
+{0} sezon, {1} kulüp, {2} kupa.	{0} seasons, {1} clubs, {2} cups.
+İlk sayfa bu sezonla açılıyor.	The first page opens with this season.
+Resim olarak paylaş	Share as image
+Yeni iş	New job
+Satış	Sale
+Veda	Farewell
+Rekor	Record
+Gazete	Papers
+sürüyor	in progress
+Kariyer albümüm	My career album
+KARİYER ALBÜMÜM	MY CAREER ALBUM
+{0} sezon, {1} kupa	{0} seasons, {1} cups
+Kariyer albümüm: {0} sezon, {1} kupa. {2}.	My career album: {0} seasons, {1} cups. {2}.
+İlk kulübün {0}.	Your first club was {0}.
+{0} kapısı kapandı, {1} kapısı açıldı.	One door closed at {0}, another opened at {1}.
+{0} takımından ayrılıp {1} takımına geldin.	You left {0} and joined {1}.
+En büyük transferin: {0}, {1}.	Your biggest signing: {0}, {1}.
+En pahalı satışın: {0}, {1}.	Your biggest sale: {0}, {1}.
+Ligi yenilmeden bitirdin.	You went the whole league season unbeaten.
+Görevden alındın.	You were sacked.
+{0} futbolu bıraktı.	{0} retired.
+{0} futbolu bıraktı, bu formayı {1} sezon giydi.	{0} retired after {1} seasons in this shirt.
+{0} maçtır yenilmedin.	{0} matches unbeaten.
+{0} karşısında {1} farklı galibiyet.	A {1}-goal win over {0}.
+YOLLAR AYRILDI	A PARTING OF WAYS
+BİR YIL DAHA ALT LİGDE	ANOTHER YEAR IN THE SECOND TIER
+ACI VEDA	A BITTER GOODBYE
+KUPANIN KIYISINDAN DÖNÜLDÜ	SO CLOSE TO THE TITLE
+Haftanın kulübü	Club of the week
+Herkes aynı kulüple aynı yarım sezonu oynar.	Everyone plays the same half season with the same club.
+{0} ile {1}. oldun.	You finished {1o} with {0}.
+{0} ile yarım sezonun sürüyor.	Your half season with {0} is under way.
+Bu hafta herkes {0} ile oynuyor.	This week everyone plays as {0}.
+Bu haftanın kulübü geliyor.	Loading this week's club.
+Haftanın kulübü yüklenemedi. Bağlantını kontrol et.	This week's club could not be loaded. Check your connection.
+Gerçekte {0}. bitirdi	Finished {0o} in reality
+Gerçekteki sıranın {0} üstüne çıktın.	You finished {0} places above the real position.
+Gerçekteki sıranın {0} altında kaldın.	You finished {0} places below the real position.
+Gerçekteki sırayı tekrarladın.	You matched the real position.
+Yeni kulüp pazartesi gelir.	A new club arrives on Monday.
+Bu hafta herkes bu kulüple, aynı kadrolar ve aynı fikstürle oynuyor. {0} maç, tek hak.	This week everyone plays with this club, the same squads and the same fixtures. {0} matches, one attempt.
+Sırada: {0}. hafta.	Up next: week {0}.
+Yarım sezona başla	Start the half season
+Geçen haftanınkini bitir	Finish last week's
+Yenisine başlarsan geçen haftanınki silinir.	Starting the new one deletes last week's.
+Geçen hafta {0} ile {1}. oldun.	Last week you finished {1o} with {0}.
+Sonucunu paylaş	Share your result
+Haftanın kulübü {0}: {1}, {2}	Club of the week {0}: {1}, {2}
+{0} maçta {1} puanla {2}. oldum.	I finished {2o} with {1} points from {0} matches.
+Gerçekte {0}. bitirmişti.	They finished {0o} in reality.
+En golcüm {0}, {1} gol.	My top scorer was {0} with {1} goals.
+Metni kopyala	Copy text
+Rakip hoca	Rival
+{0} sezon, {1} kupa.	{0} seasons, {1} cups.

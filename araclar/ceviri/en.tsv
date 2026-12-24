@@ -3029,3 +3029,443 @@ ortalama {0}	average {0}
 HEDEF TAMAM	TARGET MET
 Yönetimin geri aldığı	Taken back by the board
 Geçen sezondan {0} borç kalmıştı.	A debt of {0} was left from last season.
+bir	1
+İki	two
+Üç	three
+Dört	four
+Beş	five
+Altı	six
+Yedi	seven
+Sekiz	eight
+Dokuz	nine
+On	ten
+ikiye	two
+üçe	three
+dörde	four
+beşe	five
+altıya	six
+yediye	seven
+sekize	eight
+dokuza	nine
+{0} penaltıyla	{0} from a penalty
+{0} penaltıdan	{0} from a penalty
+{0} kornerden	{0} from a corner
+{0} frikikle	{0} from a free kick
+{0} frikikten	{0} from a free kick
+{0} kendi kalemize attığımız golle	{0} with an own goal
+{0} rakibin kendi kalesine attığı golle	{0} through their own goal
+Öndeydik	We were ahead
+Farkı açtık.	and pulled further clear.
+Yakalatmadık.	and never let them level.
+Gol yemeden bitirdik.	and did not concede.
+Geriden geldik	We came from behind
+Bir ara yakalandık	They pegged us back for a while
+Gol uzun süre gelmedi	The goal took a long time to come
+Geriden başladık	We started behind
+{0} farktan döndük	We came back from {0} goals down
+maçı {0} çevirdik.	we turned it around in minute {0}.
+İki kez öne geçtik	We took the lead twice
+{0} kez öne geçtik	We took the lead {0} times
+{0} öne geçtik	We took the lead in minute {0}
+İkincisinde skoru koruduk.	and held on the second time.
+Sonuncusunda skoru koruduk.	and held on the last time.
+Yakalandık, {0} yeniden öne geçtik.	We were pegged back, then led again from minute {0}.
+Rakip {0} kendi kalesine attı	They scored an own goal in minute {0}
+Tek golü {0} {1} attı	{1} scored the only goal in minute {0}
+Tek golü {0} {1} attı.	{1} scored the only goal in minute {0}.
+Tek golü {0} {1} penaltıdan attı	{1} scored the only goal from the spot in minute {0}
+Tek golü {0} {1} frikikten attı	{1} scored the only goal from a free kick in minute {0}
+altın golü {0} {1} attı.	{1} scored the golden goal in minute {0}.
+altın golü {0} {1} penaltıdan attı.	{1} scored the golden goal from the spot in minute {0}.
+altın golü {0} {1} frikikten attı.	{1} scored the golden goal from a free kick in minute {0}.
+altın golü {0} yedik.	we conceded the golden goal in minute {0}.
+galibiyeti {0} {1} getirdi.	{1} won it for us in minute {0}.
+galibiyeti {0} {1} penaltıyla getirdi.	{1} won it for us from the spot in minute {0}.
+galibiyeti {0} {1} frikikle getirdi.	{1} won it for us from a free kick in minute {0}.
+galibiyet {0} rakibin kendi kalesine attığı golle geldi.	their own goal in minute {0} won it for us.
+eşitliği {0} {1} getirdi.	{1} levelled it in minute {0}.
+eşitliği {0} {1} penaltıyla getirdi.	{1} levelled it from the spot in minute {0}.
+eşitliği {0} {1} frikikle getirdi.	{1} levelled it from a free kick in minute {0}.
+eşitlik {0} rakibin kendi kalesine attığı golle geldi.	their own goal in minute {0} made it level.
+Skoru koruduk.	and we held on.
+Skoru yine de koruduk.	but we still held on.
+Arkası geldi.	and never looked back.
+{0} öne geçtik, {1} farkı ikiye çıkardık.	We took the lead in minute {0} and made it two in minute {1}.
+{0} farkla öndeydik	We were {0} goals up
+{0} farkla öndeydik, {1} bir gol yedik ama yakalatmadık.	We were {0} goals up, conceded in minute {1}, but held on.
+Bir daha bırakmadık.	and never let it go.
+On kişiydik	We had ten men
+{0} sonra on kişiydik	We had ten men from minute {0}
+{0} sonra eksiktik	We were short of men from minute {0}
+On kişiydik ama kazandık	We had ten men but won
+{0} sonra on kişiydik ama kazandık	We had ten men from minute {0} but won
+{0} sonra eksiktik ama kazandık	We were short of men from minute {0} but won
+Rakip on kişiydi	They had ten men
+Rakip {0} sonra on kişiydi	They had ten men from minute {0}
+Rakip eksikti	They were short of men
+Rakip {0} sonra eksikti	They were short of men from minute {0}
+{0} ama bunu kullanamadık	{0}, but we could not use it
+Bunu iyi kullandık.	and we made it count.
+İşimiz kolaylaştı.	which made it easier for us.
+Golü ondan sonra bulduk.	and we scored after that.
+İki takım da on kişiydi	Both sides had ten men
+İki takım da {0} sonra on kişiydi	Both sides had ten men from minute {0}
+On kişiydik, {0} rakip de eksildi.	We had ten men, and they lost one too in minute {0}.
+{0} sonra on kişiydik, {1} rakip de eksildi.	We had ten men from minute {0}, and they lost one too in minute {1}.
+Rakip on kişiydi, {0} biz de eksildik.	They had ten men, and we lost one too in minute {0}.
+Rakip {0} sonra on kişiydi, {1} biz de eksildik.	They had ten men from minute {0}, and we lost one too in minute {1}.
+İki takım da bir gol daha bulamadı	Neither side found another goal
+İki takım da gol bulamadı	Neither side found a goal
+Beraberliği koruduk.	and held on for the draw.
+Galibiyeti {0} verdik.	and let the win slip in minute {0}.
+maçı {0} verdik.	and lost it in minute {0}.
+maçı {0} penaltıyla verdik.	and lost it to a penalty in minute {0}.
+maçı {0} kornerden verdik.	and lost it to a corner in minute {0}.
+maçı {0} frikikle verdik.	and lost it to a free kick in minute {0}.
+maçı {0} kendi kalemize attığımız golle verdik.	and lost it to an own goal in minute {0}.
+golü {0} yedik.	and conceded in minute {0}.
+golü {0} penaltıdan yedik.	and conceded from a penalty in minute {0}.
+golü {0} kornerden yedik.	and conceded from a corner in minute {0}.
+golü {0} frikikten yedik.	and conceded from a free kick in minute {0}.
+beraberlik giderken golü {0} yedik.	it was heading for a draw until we conceded in minute {0}.
+{0} farkla öndeydik, {1} yakalandık.	We were {0} goals up, but were pegged back in minute {1}.
+İki kez öne geçtik, {0} yakalandık.	We took the lead twice, but were pegged back in minute {0}.
+{0} kez öne geçtik, {1} yakalandık.	We took the lead {0} times, but were pegged back in minute {1}.
+{0} öne geçtik, {1} yakalandık.	We took the lead in minute {0}, but were pegged back in minute {1}.
+Öndeydik, {0} yakalandık.	We were ahead, but were pegged back in minute {0}.
+On kişiydik, {0} yakalandık.	We had ten men, and were pegged back in minute {0}.
+{0} sonra on kişiydik, {1} yakalandık.	We had ten men from minute {0}, and were pegged back in minute {1}.
+{0} sonra eksiktik, {1} yakalandık.	We were short of men from minute {0}, and were pegged back in minute {1}.
+{0} farkla öndeydik, {1} geriye düştük.	We were {0} goals up, but fell behind in minute {1}.
+İki kez öne geçtik, {0} geriye düştük.	We took the lead twice, but fell behind in minute {0}.
+{0} kez öne geçtik, {1} geriye düştük.	We took the lead {0} times, but fell behind in minute {1}.
+{0} öne geçtik, {1} geriye düştük.	We took the lead in minute {0}, but fell behind in minute {1}.
+Öndeydik, {0} geriye düştük.	We were ahead, but fell behind in minute {0}.
+On kişiydik, {0} geriye düştük.	We had ten men, and fell behind in minute {0}.
+{0} sonra on kişiydik, {1} geriye düştük.	We had ten men from minute {0}, and fell behind in minute {1}.
+{0} sonra eksiktik, {1} geriye düştük.	We were short of men from minute {0}, and fell behind in minute {1}.
+İki kez eşitledik, {0} yine geriye düştük.	We equalised twice, but fell behind again in minute {0}.
+{0} kez eşitledik, {1} yine geriye düştük.	We equalised {0} times, but fell behind again in minute {1}.
+{0} eşitledik, {1} yine geriye düştük.	We equalised in minute {0}, but fell behind again in minute {1}.
+On kişiydik, {0} yine geriye düştük.	We had ten men, and fell behind again in minute {0}.
+{0} sonra on kişiydik, {1} yine geriye düştük.	We had ten men from minute {0}, and fell behind again in minute {1}.
+{0} sonra eksiktik, {1} yine geriye düştük.	We were short of men from minute {0}, and fell behind again in minute {1}.
+{0} farktan döndük, {1} eşitledik.	We came back from {0} goals down to level it in minute {1}.
+İki kez geriye düştük, {0} eşitledik.	We fell behind twice, and equalised in minute {0}.
+{0} kez geriye düştük, {1} eşitledik.	We fell behind {0} times, and equalised in minute {1}.
+{0} geriye düştük, {1} eşitledik.	We fell behind in minute {0}, and equalised in minute {1}.
+Geriden başladık, {0} eşitledik.	We started behind, and equalised in minute {0}.
+On kişiydik, {0} eşitledik.	We had ten men, but equalised in minute {0}.
+{0} sonra on kişiydik, {1} eşitledik.	We had ten men from minute {0}, but equalised in minute {1}.
+{0} sonra eksiktik, {1} eşitledik.	We were short of men from minute {0}, but equalised in minute {1}.
+İki kez geriye düştük	We fell behind twice
+{0} kez geriye düştük	We fell behind {0} times
+{0} geriye düştük	We fell behind in minute {0}
+İki kez eşitledik	We equalised twice
+{0} kez eşitledik	We equalised {0} times
+{0} eşitledik	We equalised in minute {0}
+{0} geriye düştük, {1} fark {2} çıktı.	We fell behind in minute {0}, and were {2} goals down by minute {1}.
+{0} fark {1} çıktı	We were {1} goals down by minute {0}
+Bir daha yakalayamadık.	and never got back level.
+Geri dönemedik.	and could not come back.
+Farkı bire indirdik ama yetmedi.	We pulled one back, but it was not enough.
+Eşitlik golünü bulamadık.	We could not find the equaliser.
+Farkı kapatamadık.	We could not close the gap.
+Öne geçtik ama tutamadık	We took the lead but could not hold it
+Kazandık ama tur için yetmedi	We won, but it was not enough to go through
+Toplamda {0} gol eksik kaldık	We fell {0} goals short on aggregate
+Deplasman golüyle elendik	We went out on away goals
+Kaybettik ama turu geçtik	We lost but went through
+Beraberlik tura yetti	The draw was enough to go through
+Beraberlik tura yetmedi	The draw was not enough to go through
+Penaltılarda {0} kazandık	We won {0} on penalties
+Penaltılarda {0} kaybettik	We lost {0} on penalties
+{0}'{1} {2} penaltı kaçırdı	{2} missed a penalty in minute {0}
+{0}'{1} {2} penaltı kurtardı	{2} saved a penalty in minute {0}
+Rakip {0} penaltı kaçırdı	They missed a penalty in minute {0}
+{0}'{1} {2} sakatlanıp çıktı	{2} went off injured in minute {0}
+İki takım da şut çekemedi	Neither side had a shot
+Hiç şut çekemedik	We did not have a single shot
+Hiç şut çekemedik, onlar {0} kez denedi.	We did not have a single shot, they had {0}.
+Rakibe hiç şut attırmadık	We did not allow them a single shot
+Daha çok şut çektik ama iyi yerlerden vuran onlardı	We had more shots, but theirs came from better positions
+Rakip daha çok şut çekti ama iyi yerlerden vuran bizdik	They had more shots, but ours came from better positions
+Daha çok şut çektik ama çoğu iyi yerden değildi	We had more shots, but most were not from good positions
+Rakip daha çok şut çekti ama çoğu iyi yerden değildi	They had more shots, but most were not from good positions
+Fırsatların çoğu da bizdeydi	We also had most of the chances
+Daha iyi fırsatları da biz bulduk	We also had the better chances
+Fırsatların çoğu bizdeydi	We had most of the chances
+Fırsatların çoğu bizdeydi, bitiremedik	We had most of the chances but did not finish them
+Daha iyi fırsatları biz bulduk	We had the better chances
+Daha iyi fırsatları biz bulduk, bitiremedik	We had the better chances but did not finish them
+Fırsatların çoğu rakipteydi	They had most of the chances
+Fırsatların çoğu rakipteydi, {0} bizi ayakta tuttu.	They had most of the chances, but {0} kept us in it.
+Fırsatların çoğu rakipteydi, her maç böyle bitmez	They had most of the chances. It will not end like this every time
+Daha iyi fırsatları rakip buldu	They had the better chances
+Daha iyi fırsatları rakip buldu, {0} bizi ayakta tuttu.	They had the better chances, but {0} kept us in it.
+Daha iyi fırsatları rakip buldu, her maç böyle bitmez	They had the better chances. It will not end like this every time
+Fırsatlar dengeliydi	The chances were even
+Fırsatlar dengeliydi, bitiren biz olduk	The chances were even, and we took ours
+Fırsatlar dengeliydi, bitiren onlar oldu	The chances were even, and they took theirs
+Sen geldikten sonra gol beklentisi {0}-{1}, şutlar {2}-{3}.	Since you took over: expected goals {0}-{1}, shots {2}-{3}.
+Hemen ardından {0} golü attı.	{0} scored right after that.
+{0}'{1} {2} golü attı.	{2} scored in minute {0}.
+Hemen ardından gol yedik	We conceded right after that
+Hemen ardından penaltıdan gol yedik	We conceded from a penalty right after that
+Hemen ardından kornerden gol yedik	We conceded from a corner right after that
+Hemen ardından frikikten gol yedik	We conceded from a free kick right after that
+{0} gol yedik.	We conceded in minute {0}.
+{0} penaltıdan gol yedik.	We conceded from a penalty in minute {0}.
+{0} kornerden gol yedik.	We conceded from a corner in minute {0}.
+{0} frikikten gol yedik.	We conceded from a free kick in minute {0}.
+Hemen ardından kendi kalemize attık	We scored an own goal right after that
+{0} kendi kalemize attık.	We scored an own goal in minute {0}.
+Hemen ardından rakip kendi kalesine attı	They scored an own goal right after that
+{0} rakip kendi kalesine attı.	They scored an own goal in minute {0}.
+{0} O dönemde skor {1}-{2}. {3} sonra iki takım da eksikti, sayılara bu da yansıdı.	{0} The score in that spell was {1}-{2}. Both sides were short of men from minute {3}, and the numbers reflect that too.
+{0} O dönemde gol olmadı. {1} sonra iki takım da eksikti, sayılara bu da yansıdı.	{0} There were no goals in that spell. Both sides were short of men from minute {1}, and the numbers reflect that too.
+{0} O dönemde skor {1}-{2}. {3} sonra eksiktik, sayılara bu da yansıdı.	{0} The score in that spell was {1}-{2}. We were short of men from minute {3}, and the numbers reflect that too.
+{0} O dönemde gol olmadı. {1} sonra eksiktik, sayılara bu da yansıdı.	{0} There were no goals in that spell. We were short of men from minute {1}, and the numbers reflect that too.
+Bu kadar kısa sürede taktiği değerlendirmek zor	That is too short to judge the tactics
+Kısa sürdü, o bölümde şutlar {0}-{1}.	It did not last long. Shots in that spell: {0}-{1}.
+Etkisini ölçmek zor	The effect is hard to measure
+O dönemde gol olmadı	There were no goals in that spell
+Çeyrek saatte şutumuz {0}, rakibinki {1}. O dönemde gol olmadı. {2}	Shots per 15 minutes: {0} for us, {1} for them. There were no goals in that spell. {2}
+Çeyrek saatte şutumuz {0}, rakibinki {1}. O dönemde skor {2}-{3}. {4}	Shots per 15 minutes: {0} for us, {1} for them. The score in that spell was {2}-{3}. {4}
+Kısa sürdü, etkisini ölçmek zor	It was too short to measure the effect
+Yalnızca bir orta denedik, yerini buldu	We tried just one cross and it found a teammate
+Yalnızca bir orta denedik, yerini bulmadı	We tried just one cross and it did not find a teammate
+Yalnızca bir ara pası denedik, yerini buldu	We tried just one through ball and it found a teammate
+Yalnızca bir ara pası denedik, yerini bulmadı	We tried just one through ball and it did not find a teammate
+İsabetli pasımız {0} idi, {1} oldu. {2}	Our pass accuracy went from {0} to {1}. {2}
+Rakibin isabetli pası {0} idi, {1} oldu. {2}	Their pass accuracy went from {0} to {1}. {2}
+İsabetli pasımız {0} idi, {1} oldu. Çeyrek saatte şutumuz {2} idi, {3} oldu. Rakibinki {4} idi, {5} oldu.	Our pass accuracy went from {0} to {1}. Our shots per 15 minutes went from {2} to {3}. Theirs went from {4} to {5}.
+Rakibin isabetli pası {0} idi, {1} oldu. Çeyrek saatte şutumuz {2} idi, {3} oldu. Rakibinki {4} idi, {5} oldu.	Their pass accuracy went from {0} to {1}. Our shots per 15 minutes went from {2} to {3}. Theirs went from {4} to {5}.
+İsabetli pasımız {0} idi, {1} oldu. Rakibin isabetli pası {2} idi, {3} oldu.	Our pass accuracy went from {0} to {1}. Theirs went from {2} to {3}.
+Rakibin isabetli pası {0} idi, {1} oldu. İsabetli pasımız {2} idi, {3} oldu.	Their pass accuracy went from {0} to {1}. Ours went from {2} to {3}.
+{0} sonra iki takım da eksikti, sayılara bu da yansıdı.	Both sides were short of men from minute {0}, and the numbers reflect that too.
+Rakip {0} sonra eksikti, sayılara bu da yansıdı.	They were short of men from minute {0}, and the numbers reflect that too.
+{0} sonra eksiktik, sayılara bu da yansıdı.	We were short of men from minute {0}, and the numbers reflect that too.
+{0}+{1}. dakika	Minute {0}+{1}
+{0}+{1}. dakikada eksik kaldık, bundan sonrası başka bir maçtı.	We went a man down in minute {0}+{1}, and it was a different match after that.
+{0}+{1}. dakikada rakip eksik kaldı.	They went a man down in minute {0}+{1}.
+İki takım da eksik kaldı, bundan sonrası başka bir maçtı	Both sides lost a man, and it was a different match after that
+O bölümde denge bizden yana döndü	The balance swung our way in that spell
+O bölümde denge rakibe döndü	The balance swung their way in that spell
+Oyunun dengesi değişmedi	The balance of play did not change
+Buna rağmen oyun bizden yana döndü	Even so, the game swung our way
+Sonrasını taktiğe yazmak zor	What came after can hardly be put down to tactics
+Öne çıkınca rakip kalemize daha az geldi	Going forward kept them away from our goal
+Araları kapattık, rakip daha az vurabildi	We closed the gaps and they had fewer shots
+Geri çekilince rakip öne çıktı, arkasında boş yer bulduk	Dropping back drew them out, and we found space behind them
+Rakibin üstünlüğü azaldı	Their edge got smaller
+O bölümde üstünlüğümüz arttı	Our edge grew in that spell
+Geri çekilince öne az adamla çıktık, şutlarımız azaldı	Dropping back left few men up front, and we had fewer shots
+O bölümde biz daha az, rakip daha çok şut çekti	In that spell we had fewer shots and they had more
+O bölümde kaleye daha az gidebildik	We got to their goal less often in that spell
+O bölümde rakip kalemize daha sık geldi	They came at our goal more often in that spell
+Kırmızı ikinci sarıdan geldi. Sarı kartlı oyuncuyu daha erken değiştirelim	The red came from a second yellow. Let's take a booked player off earlier
+Sert oynadık ve eksik kaldık. Müdahaleyi biraz yumuşatalım	We played hard and lost a man. Let's ease off in the tackle a little
+Son dakikalarda yorgunduk, {0} değişiklik hakkımız duruyordu. Skoru korurken taze oyuncu sokalım.	We were tired in the last minutes and still had {0} changes left. When protecting a lead, let's bring on fresh legs.
+Eksik oynadığımız bir maçtan taktik dersi çıkarmak zor. Planı buna bakıp değiştirmeyelim	It is hard to draw tactical lessons from a match we played a man down. Let's not change the plan because of it
+Bu kadar kısa bölümde sonucu tek bir an belirler	In such a short spell a single moment decides it
+Yeniden oynarsan bambaşka bitebilir	Play it again and it could end very differently
+{0} şut çektik, hiçbiri kaleyi bulmadı. Antrenmanda bitiriciliğe bakalım.	We took {0} shots and none were on target. Let's work on finishing in training.
+Tur bu maçta değil, ilk maçta gitti	The tie was lost in the first leg, not today
+Her maçta bu kadar pozisyon verirsek canımız yanar. Arkayı biraz toparlayalım	Giving away this many chances every match will hurt us. Let's tighten up at the back
+Bu plan bu rakibe yetmedi. Tekrar denersen başka bir düzen kur	This plan wasn't enough for them. If you try again, set up differently
+Çok pozisyon verdik. Aynı güçte biriyle oynarken arkayı biraz daha sağlam kuralım	We gave away a lot of chances. Against a side this strong, let's be more solid at the back
+Skor ağır ama oyun o kadar kötü değildi. Panikle her şeyi değiştirmeyelim	The score is heavy, but we did not play that badly. Let's not panic and change everything
+Plan işe yaradı, büyük bir değişiklik gerekmiyor	The plan worked, no big change needed
+Az farkla kaybettik ama oyun kötü değildi. Büyük bir değişiklik gerekmiyor	We lost narrowly, but we did not play badly. No big change needed
+Büyük bir değişiklik gerekmiyor	No big change needed
+Taktiğe dokunmadın	You did not touch the tactics
+Devre arasında {0}	At half-time {0}
+Uzatmadan önce {0}	Before extra time {0}
+Uzatmanın arasında {0}	Between the halves of extra time {0}
+{0}'{1} hücuma geçtin	In minute {0} you went on the attack
+{0}'{1} geri çekildin	In minute {0} you dropped back
+{0}'{1} dengeli oyuna döndün	In minute {0} you went back to a balanced game
+{0}'{1} kısa pasa geçtin	In minute {0} you switched to short passes
+{0}'{1} karışık paslara döndün	In minute {0} you went back to mixed passing
+{0}'{1} uzun topa geçtin	In minute {0} you switched to long balls
+{0}'{1} presi bıraktın	In minute {0} you stopped pressing
+{0}'{1} presi orta sahada kurdun	In minute {0} you pressed in midfield
+{0}'{1} önde basmaya başladın	In minute {0} you started pressing high
+{0}'{1} soldan yüklendin	In minute {0} you attacked down the left
+{0}'{1} sağdan yüklendin	In minute {0} you attacked down the right
+{0}'{1} ortadan yüklendin	In minute {0} you attacked through the middle
+{0}'{1} her yandan gelmeye döndün	In minute {0} you went back to attacking from everywhere
+{0}'{1} karışık hücuma döndün	In minute {0} you went back to mixed attacks
+{0}'{1} ortalara ağırlık verdin	In minute {0} you focused on crosses
+{0}'{1} ara paslarına ağırlık verdin	In minute {0} you focused on through balls
+{0}'{1} temiz oynamaya geçtin	In minute {0} you asked for clean tackling
+{0}'{1} müdahalede normale döndün	In minute {0} you went back to normal tackling
+{0}'{1} sert oynamaya geçtin	In minute {0} you asked for hard tackling
+{0}'{1} dizilişi {2} yaptın	In minute {0} you switched to {2}
+{0}'{1} {2}'{3} yakın markaja aldın	In minute {0} you put {2} under close marking
+{0}'{1} yakın markajı bıraktın	In minute {0} you dropped the close marking
+{0}'{1} oyuna {2} girdi	In minute {0} {2} came on
+dizilişi {0} yaptın	you switched to {0}
+{0}'{1} yakın markaja aldın	you put {0} under close marking
+oyuna {0} girdi	{0} came on
+{0}, o bölümde şutlar {1}-{2}, goller {3}-{4} oldu.	{0}. In that spell shots were {1}-{2} and goals {3}-{4}.
+{0}, bu bölümde şutlar {1}-{2}, goller {3}-{4} oldu.	{0}. In this spell shots were {1}-{2} and goals {3}-{4}.
+o bölümde {0} şut çektik	we had {0} shots in that spell
+bu bölümde {0} şut çektik	we had {0} shots in this spell
+o bölümde {0} şut çektik ama gol gelmedi.	we had {0} shots in that spell but could not score.
+bu bölümde {0} şut çektik ama gol gelmedi.	we had {0} shots in this spell but could not score.
+o bölümde {0} şut çektik ama bir gol yetmedi.	we had {0} shots in that spell but one goal was not enough.
+bu bölümde {0} şut çektik ama bir gol yetmedi.	we had {0} shots in this spell but one goal was not enough.
+o bölümde {0} şut çektik ama {1} gol yetmedi.	we had {0} shots in that spell but {1} goals were not enough.
+bu bölümde {0} şut çektik ama {1} gol yetmedi.	we had {0} shots in this spell but {1} goals were not enough.
+o bölümde hiç şut çekemedik	we did not have a single shot in that spell
+bu bölümde hiç şut çekemedik	we did not have a single shot in this spell
+o bölümde hiç şut çekemedik.	we did not have a single shot in that spell.
+bu bölümde hiç şut çekemedik.	we did not have a single shot in this spell.
+{0} o bölümde {1} şut çekti	{0} had {1} shots in that spell
+{0} bu bölümde {1} şut çekti	{0} had {1} shots in this spell
+{0} o bölümde {1} şut çekti ama gol bulamadı.	{0} had {1} shots in that spell but did not score.
+{0} bu bölümde {1} şut çekti ama gol bulamadı.	{0} had {1} shots in this spell but did not score.
+{0} o bölümde hiç şut çekemedi.	{0} did not have a single shot in that spell.
+{0} bu bölümde hiç şut çekemedi.	{0} did not have a single shot in this spell.
+{0} o bölümde hiç şut çekmedi	{0} did not have a single shot in that spell
+{0} bu bölümde hiç şut çekmedi	{0} did not have a single shot in this spell
+golü {0} attı.	and {0} scored.
+{0} gol bulduk.	and scored {0} goals.
+{0}, golü rakip kendi kalesine attı.	{0}, and they scored an own goal.
+golü {0} buldu.	and scored in minute {0}.
+golü penaltıdan buldu.	and scored from a penalty.
+golü kornerden buldu.	and scored from a corner.
+golü frikikten buldu.	and scored from a free kick.
+{0} gol buldu.	and scored {0} goals.
+{0}, golü biz kendi kalemize attık.	{0}, and we scored an own goal.
+Maç nasıl geçti?	How did the match go?
+{0}'{1} {2} atıldı.	{2} was sent off in minute {0}.
+Boşalan yeri kapatmadan sahaya dönmeyelim	Let's fill the gap before we go back out
+Rakip {0} beri on kişi.	They have had ten men since minute {0}.
+{0} iki kez savunmanın arkasına kaçtı, karşı karşıya kaldı.	{0} got in behind twice and was through on goal.
+{0} üç kez savunmanın arkasına kaçtı, karşı karşıya kaldı.	{0} got in behind three times and was through on goal.
+{0} dört kez savunmanın arkasına kaçtı, karşı karşıya kaldı.	{0} got in behind four times and was through on goal.
+{0} bir kez kaleciyle karşı karşıya kaldı.	{0} was one-on-one with the keeper once.
+{0} iki kez kaleciyle karşı karşıya kaldı.	{0} was one-on-one with the keeper twice.
+{0} üç kez kaleciyle karşı karşıya kaldı.	{0} was one-on-one with the keeper three times.
+{0} dört kez kaleciyle karşı karşıya kaldı.	{0} was one-on-one with the keeper four times.
+Bu işe yarıyor	It's working
+O topu ona yine atalım	Let's play him that ball again
+Kafası orada kalmasın	Let's not let it stay in his head
+{0}'{1} {2} penaltı kurtardı, oda hâlâ onu konuşuyor.	{2} saved a penalty in minute {0}, and the room is still talking about it.
+İkinci bir hediye beklemeyelim	Let's not count on a second gift
+Savunmayı biraz geri çekelim	Let's drop the defence back a little
+Markaj yetmiyor, arkasını da kapatalım	Marking him is not enough, let's cover behind him too
+Onu yakından tutalım	Let's mark him tightly
+Kornerlerde adam paylaşımına bakalım	Let's sort out our marking at corners
+Kalemizin önünde faul yapmayalım	Let's not foul in front of our goal
+Ceza sahasında daha sakin olalım	Let's be calmer in our own box
+Soldan {0} atakta {1} şut bulduk.	We got {1} shots from {0} attacks down the left.
+Ortadan {0} atakta {1} şut bulduk.	We got {1} shots from {0} attacks through the middle.
+Sağdan {0} atakta {1} şut bulduk.	We got {1} shots from {0} attacks down the right.
+Rakip solumuzdan {0} kez geldi, {1} şut çıkardı.	They came down our left {0} times and got {1} shots.
+Rakip sağımızdan {0} kez geldi, {1} şut çıkardı.	They came down our right {0} times and got {1} shots.
+O tarafı kapatalım	Let's shut that side
+{0} ilk yarıda {1} şut çekti.	{0} had {1} shots in the first half.
+Onu çok boş bırakıyoruz	We are leaving him too much room
+{0} orta açtık, yalnızca {1} tanesi yerini buldu.	We put in {0} crosses and only {1} found a teammate.
+{0} orta açtık, hiçbiri yerini bulmadı.	We put in {0} crosses and none found a teammate.
+Yerden de deneyelim	Let's try it on the ground too
+{0} ilk yarıda {1} kurtarış yaptı, skoru o tutuyor.	{0} made {1} saves in the first half and is keeping us in it.
+İlk yarıda kaleye hiç şut çekemedik	We did not have a shot in the first half
+Daha çok adamla gitmemiz gerek	We need to send more men forward
+İlk yarıda rakibe hiç şut attırmadık	We did not allow them a shot in the first half
+Onu daha çok topla buluşturalım	Let's get him on the ball more
+İlk yarıda şutlar {0}-{1}.	First-half shots: {0}-{1}.
+Biraz daha sabır, gol gelir	A little more patience and the goal will come
+Onlara bu kadar yer vermeyelim	Let's not give them this much room
+Maç iki tarafa da açık	It could go either way
+{0} kişiyle öndeyiz.	We are ahead with {0} men.
+{0} kişiyiz ama tur bizde.	We have {0} men, but the tie is ours.
+{0} kişiyiz ama skor dengede.	We have {0} men, but the score is level.
+{0} kişiyiz ve gerideyiz.	We have {0} men and we are behind.
+{0} kişiyiz ve tur için {1} gol lazım.	We have {0} men and need {1} goals to go through.
+{0} kişiyiz ve uzatma için {1} gol lazım.	We have {0} men and need {1} goals for extra time.
+Araları kapatıp skoru koruyalım	Let's close the gaps and protect the score
+Topu kazanınca acele etmeyelim	Let's not rush when we win the ball
+Bu dakikadan sonra risk almaktan başka yol yok	From here on there is no way but to take risks
+Şimdi açılırsak fark büyür, son bölümü bekleyelim	If we open up now it will get worse. Let's wait for the final stretch
+Önce arkayı sağlam tutalım	Let's keep it tight at the back first
+Rakip {0} kişi.	They have {0} men.
+Rakip {0} kişi ve öndeyiz.	They have {0} men and we are ahead.
+Rakip {0} kişi ve tur bizde.	They have {0} men and the tie is ours.
+Topu dolaştırıp onları koşturalım	Let's move the ball around and make them run
+Kalabalık gidersek boş adam buluruz	If we commit men forward, someone will be free
+Tur için {0} gol lazım	We need {0} goals to go through
+Uzatma için {0} gol lazım	We need {0} goals for extra time
+Tur için {0} gol lazım, kalabalık gidersek boş adam buluruz.	We need {0} goals to go through. If we commit men forward, someone will be free.
+Uzatma için {0} gol lazım, kalabalık gidersek boş adam buluruz.	We need {0} goals for extra time. If we commit men forward, someone will be free.
+{0}-{1} öndeyiz ama tur için {2} gol lazım.	We lead {0}-{1}, but we need {2} goals to go through.
+{0}-{1} öndeyiz ama uzatma için {2} gol lazım.	We lead {0}-{1}, but we need {2} goals for extra time.
+Süre var, sabırlı gidelim	There is time, let's be patient
+Risk almadan bu maç dönmez	This will not turn without risk
+{0}-{1} gerideyiz ama tur hâlâ bizde.	We are {0}-{1} down, but the tie is still ours.
+Telaşa gerek yok	No need to panic
+{0}-{1} gerideyiz ama turda eşitiz.	We are {0}-{1} down, but level on aggregate.
+Bir gol her şeyi değiştirir	One goal changes everything
+{0}-{1} öndeyiz ama iyi fırsatları rakip buluyor.	We lead {0}-{1}, but they are getting the better chances.
+Rehavete kapılmayalım	Let's not get complacent
+Gerideyiz ve az süre kaldı	We are behind with little time left
+Öndeyiz. Topu tutup acele etmeyelim	We are ahead. Let's keep the ball and take our time
+Öndeyiz ama maç daha açılmadı	We are ahead, but the match has not opened up yet
+Gerideyiz ama maç daha açılmadı, aceleye gerek yok	We are behind, but the match has not opened up yet. No need to rush
+İki takım da pozisyon bulamıyor	Neither side is creating chances
+Tek bir an yeter	One moment is enough
+İki takım da pozisyon bulamıyor, maç daha açılmadı	Neither side is creating chances. The match has not opened up yet
+İyi fırsatları rakip buluyor	They are getting the better chances
+Gerideyken kapanamayız, topu daha çok ayağımızda tutalım	We can't sit back when we are behind. Let's keep the ball more
+Bir gol gerideyiz ama oyunda kopukluk yok	We are a goal down but still in the game
+Son bölümde üzerlerine gidelim	Let's go at them in the final stretch
+Bu değişiklik de işe yaradı, şutlar {0}-{1}.	This change worked too, shots {0}-{1}.
+Bu değişiklik de tutmadı, şutlar {0}-{1}.	This change did not work either, shots {0}-{1}.
+Rakip yine her şeyiyle hücumda	They are throwing everything forward again
+Rakip yine hücuma çıktı, arkaları boş	They have come out again and left space behind
+Rakip geriye çekildi, turu korumaya çalışıyor	They have dropped back to protect the tie
+Rakip geriye çekildi	They have dropped back
+Rakip yine geriye çekildi	They have dropped back again
+Rakibin {0} şutunu {1} çekti, onu durduramıyoruz. {2}	{1} has had {0} of their shots and we can't stop him. {2}
+Yakın markaja rağmen rakibin {0} şutunu {1} çekti, onu durduramıyoruz. {2}	Despite the close marking, {1} has had {0} of their shots and we can't stop him. {2}
+Senin savunman {0}, onların hücumu {1}: gol yeriz, atmamız lazım.	Your defence {0}, their attack {1}: we will concede, so we have to score.
+Senin savunman {0}, onların hücumu {1}: arkada zorlanacağız.	Your defence {0}, their attack {1}: we will struggle at the back.
+Senin savunman {0}, onların hücumu {1}: arkada rahatız.	Your defence {0}, their attack {1}: we are comfortable at the back.
+Senin hücumun {0}, onların savunması {1}: pozisyon buluruz, kaçırmamak lazım.	Your attack {0}, their defence {1}: the chances will come, we must take them.
+Senin hücumun {0}, onların savunması {1}: az pozisyon buluruz, bulduğumuzu atmalıyız.	Your attack {0}, their defence {1}: chances will be rare, we must take the ones we get.
+Orta sahan {0}, onlarınki {1}: top daha çok bizde kalır.	Your midfield {0}, theirs {1}: we will have more of the ball.
+Orta sahan {0}, onlarınki {1}: top daha çok onlarda kalır.	Your midfield {0}, theirs {1}: they will have more of the ball.
+Hatlar birbirine yakın, maçı ayrıntılar belirler.	The two sides are close in every line, the details will decide it.
+Rakibin dizilişi {0}.	They play {0}.
+İki takım denk: maç başına şutlar {0}, gol beklentisi {1}.	The teams are level: shots per match {0}, expected goals {1}.
+{0} bulduğunu atıyor: gol beklentisi {1}, goller {2}.	{0} take their chances: expected goals {1}, goals {2}.
+{0} havada üstün: maç başına kafa golleri {1}.	{0} are stronger in the air: headed goals per match {1}.
+{0} daha çok şut çekiyor: maç başına şutlar {1}, gol beklentisi {2}.	{0} have more shots: shots per match {1}, expected goals {2}.
+{0} daha net fırsat buluyor: maç başına şutlar {1}, gol beklentisi {2}.	{0} get the clearer chances: shots per match {1}, expected goals {2}.
+Kâğıtta {0} daha güçlü ama {1} bulduğunu atıyor: gol beklentisi {2}, goller {3}.	{0} are stronger on paper, but {1} take their chances: expected goals {2}, goals {3}.
+Kâğıtta {0} daha güçlü ama {1} havada üstün: maç başına kafa golleri {2}.	{0} are stronger on paper, but {1} are stronger in the air: headed goals per match {2}.
+Kâğıtta {0} daha güçlü ama {1} daha çok şut çekiyor: maç başına şutlar {2}, gol beklentisi {3}.	{0} are stronger on paper, but {1} have more shots: shots per match {2}, expected goals {3}.
+Kâğıtta {0} daha güçlü ama {1} daha net fırsat buluyor: maç başına şutlar {2}, gol beklentisi {3}.	{0} are stronger on paper, but {1} get the clearer chances: shots per match {2}, expected goals {3}.
+{0} hücumu ({1}) karşı savunmadan ({2}) üstün: maç başına şutlar {3}, gol beklentisi {4}.	{0}: the attack ({1}) is better than the other defence ({2}). Shots per match {3}, expected goals {4}.
+{0} savunması ({1}) karşı hücumdan ({2}) üstün: maç başına şutlar {3}, gol beklentisi {4}.	{0}: the defence ({1}) is better than the other attack ({2}). Shots per match {3}, expected goals {4}.
+{0} orta sahası ({1}) karşı orta sahadan ({2}) üstün: maç başına şutlar {3}, gol beklentisi {4}.	{0}: the midfield ({1}) is better than the other midfield ({2}). Shots per match {3}, expected goals {4}.
+Savunma {0} · Orta saha {1} · Hücum {2}	Defence {0} · Midfield {1} · Attack {2}
+burada	here
+Son yirmi beş dakika. Şampiyonluk için kazanman gerekiyor, on kişilik Queens Park Rangers az önce 2-1 öne geçti. Beraberlik yetmez.	The last twenty-five minutes. You need a win for the title, and ten-man Queens Park Rangers have just gone 2-1 up. A draw is not enough.
+İlk maç 4-0 kaybedildi, burada 3-1 öndesin. Cavani'nin deplasman golü yüzünden üç gol daha lazım, yirmi beş dakikan var.	The first leg was lost 4-0, and you lead 3-1 here. Because of Cavani's away goal you need three more, and you have twenty-five minutes.
+Devre arası. Godín'in kafasıyla Atlético Madrid 1-0 önde. Real Madrid on iki yıldır onuncu kupasını bekliyor, soyunma odası seni dinliyor.	Half-time. Godín's header has Atlético Madrid 1-0 up. Real Madrid have waited twelve years for their tenth cup, and the dressing room is listening to you.
+{0} takımının hücumu ({1}) karşı savunmadan ({2}) üstün: maç başına şutlar {3}, gol beklentisi {4}.	{0}: the attack ({1}) is better than the other defence ({2}). Shots per match {3}, expected goals {4}.
+{0} takımının savunması ({1}) karşı hücumdan ({2}) üstün: maç başına şutlar {3}, gol beklentisi {4}.	{0}: the defence ({1}) is better than the other attack ({2}). Shots per match {3}, expected goals {4}.
+{0} takımının orta sahası ({1}) karşı orta sahadan ({2}) üstün: maç başına şutlar {3}, gol beklentisi {4}.	{0}: the midfield ({1}) is better than the other midfield ({2}). Shots per match {3}, expected goals {4}.
+İyi fırsatları biz buluyoruz, sabırlı olursak gol gelir.	We are getting the better chances. If we stay patient, the goal will come.
+Öndeyiz, iyi fırsatları da biz buluyoruz. Böyle devam.	We are ahead and getting the better chances too. Keep going.
+Çeyrek saatte şutumuz {0} idi, {1} oldu. Rakibinki {2} idi, {3} oldu. İsabetli pasımız {4} idi, {5} oldu.	Our shots per 15 minutes went from {0} to {1}. Theirs went from {2} to {3}. Our pass accuracy went from {4} to {5}.
+Çeyrek saatte şutumuz {0} idi, {1} oldu. Rakibinki {2} idi, {3} oldu. Rakibin isabetli pası {4} idi, {5} oldu.	Our shots per 15 minutes went from {0} to {1}. Theirs went from {2} to {3}. Their pass accuracy went from {4} to {5}.
+Gerideyken geri çekilmek yerine topu daha çok ayağımızda tutalım.	When we are behind, let's keep the ball more instead of dropping back.
+Geri çekilirken bile topu biraz ayağımızda tutalım.	Even when we drop back, let's keep the ball for a while.
+Takım maçın sonunda bitti. Değişiklikleri daha erken yapmak iyi gelir.	The team ran out of legs at the end. Earlier substitutions would help.
+Kırmızı ikinci sarıdan geldi. Sarı kartı olan oyuncu ikili mücadelede daha sakin olmalı.	The red came from a second yellow. A booked player has to be calmer in the tackle.

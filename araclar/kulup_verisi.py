@@ -257,10 +257,13 @@ def hucre_kisi(c):
 def evren(V,Y):
     """temel() + kulup kodu -> oyundaki kulupler. BAG_(baslik) baglantiyi, kod(q) Wikidata kodunu asil kulup koduna cevirir"""
     from ayni_kulup import CIFT,LISTE,oz,B2
-    F,U,S,BAS=temel(V,Y); BIZ=collections.defaultdict(set)
+    F,U,S,BAS=temel(V,Y); BIZ=collections.defaultdict(set); SAHIP=collections.defaultdict(set)
     for d,v in F.items():
         for ad,o in v.items():
-            for q in list(o['q'])+[S[s]['q'] for s in o['sayfa'] if s in S and S[s]['q']]: BIZ[q].add((d,ad))
+            for q in o['q']: SAHIP[q].add((d,ad))
+    for d,v in F.items():
+        for ad,o in v.items():
+            for q in list(o['q'])+[q for s in o['sayfa'] if s in S and (q:=S[s]['q']) and not (o['q'] and SAHIP[q]-{(d,ad)})]: BIZ[q].add((d,ad))      # sayfasi baska kulube yonlenen (VfB Mödling -> Admira Wacker) onun koduna baglanmaz
     for u,s in U.items():
         if s in S and S[s]['q']: BIZ[S[s]['q']].add(('ULKE',u))
     AL={}
@@ -865,7 +868,7 @@ def kurulus(e,x,ilk,ad=''):
     if not oy: return None
     n=max(oy.values()); A=[y for y in oy if oy[y]==n]
     return A[0] if len(A)==1 else I[0] if I and I[0] in A else min(D&set(A) or A) if n>1 or len(oy)==1 else None
-KELLE={'Red Bull Bragantino':1928,'Newcastle United':1892,'Genk':1988,'Metz':1932,'Erzurumspor F.K.':None,'Hacettepe':None}   # kaynaklar esit bolununce kulubun kendi soyledigi yil; belirsizse bos
+KELLE={'Red Bull Bragantino':1928,'Newcastle United':1892,'Genk':1988,'Metz':1932,'Erzurumspor F.K.':1972,'Hacettepe':None}   # kaynaklar esit bolununce kulubun kendi soyledigi yil; belirsizse bos. Erzurumspor: 1972'de kuruldu, 2005'te belediyeye gecti
 # sehir: bugun Turkcede kullanilmayan eski adlarin ve ilce / belediye adlarinin yerine
 SAD={'Vodina':'Edessa','İzdin':'Lamia','Yenişehir':'Larissa','Karaferye':'Veria','Kesriye':'Kastoria','Tırhala':'Trikala','Tripoliçe':'Tripoli','Kandiye':'Heraklion','Katerin':'Katerini','Pirgos, Yunanistan':'Pirgos','Alacahisar':'Kruševac','Pasarofça':'Požarevac','Semendire':'Smederevo','Öziçe':'Užice','İvranye':'Vranje','Böğürdelen':'Šabac','Taşlıca':'Pljevlja','Beçe':'Bečej','Ub, Sırbistan':'Ub','Yeni Belgrad':'Belgrad','Yenipazar':'Novi Pazar',
  'Karloçe':'Karlovac','Koproniçe':'Koprivnica','Ösek':'Osijek','Pola':'Pula','Feyomi':'Rijeka','Siska':'Sisak','Desbot':'Slavonski Brod','İspelet':'Split','Varsedin':'Varaždin','Vinkofçe':'Vinkovci','Valkovar':'Vukovar','Zadra':'Zadar','Çakatorna':'Čakovec','Ostroviyets Sviyentokjıski':'Ostrowiec Świętokrzyski','Walbrzych':'Wałbrzych','Znaym':'Znojmo','Benesov':'Benešov','Saint-Gilles/Sint-Gillis':'Brüksel','Brunswick':'Braunschweig','Valensiya':'Valencia','Katanya':'Catania','Firenze':'Floransa',"Reggio nell'Emilia":'Reggio Emilia','Amager Adası':'Kopenhag','Kamaniçe':'Kamyanets-Podilskiy','Yarçallı':'Naberejnıye Çelnı','Kızılyar':'Krasnoyarsk','Akmescit':'Simferopol','Tümen':'Tyumen','Sankt-Peterburg':'St. Petersburg','Taguatinga, Federal Bölgesi':'Taguatinga','Abha FC':'Ebha','Ad Dammam':'Dammam','Hazregrad':'Razgrad','Falkirk (konsey alanı)':'Falkirk','Brighton & Hove':'Brighton','Horwich':'Bolton','Herning Municipality':'Herning',
@@ -1177,7 +1180,35 @@ def kupalar(G,PQ,d,ad,q,k):
 AVT={'Astana':'KZ','BATE Borisov':'BY','HJK Helsinki':'FI','Skonto':'LV','Shamrock Rovers':'IE'}   # AV dosyasinda tek takvim yilinda oynayanlar
 def kulup_sayfasi():
     return {p['q']:p for p in DEPO['en'][0].values() if p['q'] and p['x'] and ':' not in p['t'] and not p['t'].startswith('List of')}
-AYRI={('AT','VfB Mödling')}   # kodu baska kulubunkiyle ayni (Admira Wacker'in 1997'den sonraki adi): hoca, stat ve kupasi yazilmaz
+AYRI=set()   # {(dosya, ad)}: kodu baska kulubunkiyle ayni olanlar: hoca, stat ve kupasi yazilmaz
+# kulubun kendi dilindeki sayfasindan elle okunanlar (dokumdeki kaynaklarda yoktu). h: 'ad ilk-son' ('*' gecici); listenin kapsadigi yillarda otomatik bulunanin yerine gecer. h0: o yillarda yalniz bosa eklenir
+OKUNAN={('AT','VfB Mödling'):{'k':1911,'s':'Mödling','h0':'Felix Latzke 1989; Ladislav Kuna 1991; Hans Krankl 1992-1993; Kurt Jara 1994','st':[['Stadion der Stadt Mödling',1974,1996,6000]]},
+ ('AT','SKN St. Pölten'):{'k':2000,'st':[['Voithplatz',1974,2011,8000]]},      # 2000'den oncesi VSE / FCN St. Pölten: hocalari kalir, kurulusu yazilmaz
+ ('AT','SV Austria Salzburg'):{'st':[['Lehen Stadyumu',1974,1992,18000],['Lehen Stadyumu',1993,2002,15000]]},
+ ('AT','Kärnten'):{'st':[['Wörthersee Stadyumu',1974,2004,11000],['Sportanlage Fischl',2005,2008,3136]],'h':'Gerd Springer 1974; Josef Schneider 1975; Walter Rath 1976; Franz Hasil 1979; Walter Ludescher 1980-1985; Jozef Kurzeja 1986; Kurt Messner 1986; Walter Rath 1987-1988; Bernd Schumm 1988; Boris Angelow 1989; Josef Thuller 1989; Alfred Mölzer 1990; Johann Kondert 1990-1991; Zlatko Kranjčar 1991; Alois Jagodic 1991; Marin Kovačić 1992; Kurt Messner 1993; Hannes Haubitz 1993-1996; Walter Schoppitsch 1996-1997; Walter Knaller 1997-1998; Jasmin Džeko 1998; August Starek 1998-1999; Walter Schachner 2000-2001; Heinz Hochhauser 2002; Rüdiger Abramczik 2002; Hannes Haubitz 2002-2003; Didi Constantini 2003; Peter Pacult 2003-2004; Manfred Mertel 2005; Richard Huber 2006-2007; Nenad Bjelica 2007-2008'},
+ ('DE','Stahl Brandenburg'):{'k':1950,'s':'Brandenburg an der Havel','st':[['Stadion am Quenz',1974,0,15500]],'h':'Karl Schäffner 1974; Siegfried Ziem 1975-1977; Karl Schäffner 1978-1982; Heinz Werner 1983-1984; Peter Kohl 1985-1988; Gerd Struppert 1989; Eckhard Düwiger 1989-1991; Günter Reinke 1991; Helmut Kosmehl 1991; Rolf Schafstall 1992; Werner Voigt 1992-1994; Christoph Ringk 1994; Peter Kohl 1995; Winfried Kräuter 1995; Lothar Hamann 1996; Uwe Öchsle 1996-1997'},
+ ('DE','Hallescher FC'):{'h0':'Bernd Donau 1990-1991'},
+ ('DE','Blau-Weiß 90 Berlin'):{'h0':'Dieter Fietz 1991'},      # 1991'in ilk yarisi (Klimaschefski?) kaynakta tarihsiz
+ ('AT','Union Wels'):{'k':1946,'s':'Wels'},
+ ('PL','RKS Radomsko'):{'k':1979,'s':'Radomsko','st':[['Stadion Miejski',2026,0,5000]]},
+ ('DK','B 1893'):{'st':[['Østerbro Stadyumu',1983,2007],['Valby Idrætspark',2008,2008],['Østerbro Stadyumu',2009,2023],['Sundby Idrætspark',2024,2025],['Østerbro Stadyumu',2026,0,7000]],'h0':'Erling Bøje 1992-1993; Allan Hebo 1994; Johnny Petersen 1995-1996; Peter Grahn 1998; Christian Andersen 1999'},
+ ('NO','Moss'):{'h':'Hans Jacob Henæs 1974-1975; Per Mosgaard 1976; Jan Kalnes 1977; Per Henæs 1978-1980; Anders Fægri 1981-1982; Per Mosgaard 1983; Janne Olsson 1984; Per Henæs 1984-1985*; Nils Arne Eggen 1986-1987; Stefan Lundin 1988; Bjørn Drillestad 1989; Roar Breivik 1989-1990; Anders Fægri 1990; Einar Jan Aas 1990*; Mick Speight 1991-1994; Per-Mathias Høgmo 1995-1996; Knut Torbjørn Eggen 1997-2001; Erik Brakstad 2002'},
+ ('PL','KSZO Ostrowiec Świętokrzyski'):{'h':'Krzysztof Tochel 2000-2001; Janusz Batugowski 2001-2002; Włodzimierz Małowiejski 2002'},
+ ('PL','Stomil Olsztyn'):{'h':'Ryszard Polak 1995; Jerzy Masztaler 1996; Bogusław Oblewski 1996-1997; Mieczysław Broniszewski 1997-1998; Romuald Szukiełowicz 1998; Bogusław Kaczmarek 1999; Stanisław Dawidczyński 2000; Józef Łobocki 2000; Dariusz Janowski 2000; Zbigniew Kieżun 2000; Marek Chojnacki 2001; Jerzy Fiutowski 2001'},
+ ('TR','Erzurumspor F.K.'):{'st':[['Kâzım Karabekir Stadyumu',2005,2009],['Kâzım Karabekir Stadyumu',2010,0,21374]]}}
+AYNI={('AT','SV Austria Salzburg'):('Salzburg',2004)}      # 2005'e kadar ayni kulup: o yila kadarki hocalar digerinin kaydindan
+def elle(o,e,O=None,son=0):
+    """kayda elle okunanlari (OKUNAN) ve ayni kulubun oteki kaydindaki hocalari (AYNI) ekler"""
+    h=o.get('h',[])
+    if O: h=[k[:2]+[min(k[2],son)]+k[3:] for k in O.get('h',[]) if k[1]<=son]+[k for k in h if k[1]>son]
+    for a in ('h','h0'):
+        if a in e:
+            Y=[(m[1],int(m[2]),int(m[3] or m[2]),*([1] if m[4] else [])) for m in re.finditer(r'(\D+?) (\d{4})(?:-(\d{4}))?(\*?)(?:; |$)',e[a])]; b,s=min(k[1] for k in Y),max(k[2] for k in Y); dolu={y for k in h for y in range(k[1],k[2]+1)}
+            if a=='h': h=[[k[0],x,z]+k[3:] for k in h for x,z in ((k[1],min(k[2],b-1)),(max(k[1],s+1),k[2])) if x<=z]
+            else: Y=[k for k in Y if not dolu&set(range(k[1],k[2]+1))]
+            h=sorted(h+[list(k) for k in Y],key=lambda k: k[1])
+    r={**o,**{a:v for a,v in e.items() if a in 'ks'}}; st=sorted([k for k in o.get('st',[]) if not any(k[1]<=(x[2] or 9999) and x[1]<=(k[2] or 9999) for x in e.get('st',[]))]+e.get('st',[]),key=lambda k: k[1])
+    r={**r,**({'st':st} if st else {}),**({'h':h} if h else {})}; return {a:r[a] for a in ('k','s','st','h','b') if a in r}
 OMUR={('AT','WSG Tirol'):(1989,9999),('RO','Politehnica Iași'):(1974,2010)}   # hoca listesinin gecerli oldugu yillar: WSG 1971-1986 arasi Wacker Innsbruck ile tek takimdi, eski Politehnica 2010'da kapandi (adini yenisi aldi)
 def kod_birlestir(G,kod):
     """oyunda tek kulup olup kaynakta birden cok kodu olanlar (Dinamo Moskova ile spor dernegi, Vålerenga Fotball ile Vålerengens IF): kanitlar cok sezonu olan kodda toplanir"""
@@ -1262,6 +1293,7 @@ def hazirla(V,Y):
             if h:=omur(hocalar(G,l,ad,q,ADI,son),o.get('k'),W.get(q,{}),ys,*OMUR.get((d,ad),())): o['h']=h
             if b:=kupalar(G,PQ,d,ad,q,o.get('k')): o['b']=b
             C[d][ad]=o
+    for d,ad in {**OKUNAN,**AYNI}: b,s=AYNI.get((d,ad),(None,0)); C[d][ad]=elle(C[d].get(ad,{}),OKUNAN.get((d,ad),{}),C[d][b] if b else None,s)
     return G,C
 STAD_AD={'Brentford Topluluk Stadyumu':'Gtech Community Stadyumu','Seramik Stadyumu':'Estadio de la Cerámica','MSV Arena Stadyumu':'MSV-Arena'}
 def stat_ad(G,W,n,p):

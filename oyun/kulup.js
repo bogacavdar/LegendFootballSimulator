@@ -77,7 +77,9 @@ function durum(ad, i) {
 }
 /* Hocaların dönemleri, eskiden yeniye: [ad, ilk sezon, son sezon, geçici mi]. Oyuncunun çalıştırdığı sezonların hocası oyuncudur, bitmemiş dönemin sonu bu sezondur */
 function donemler(s) {
-  const D = []; for (const [ad, a, b, g] of s.V && s.V.h || []) { const son = Math.min(b || 9999, s.y); let bas = null; for (let k = a; k <= son + 1; k++) { if (k <= son && !s.ben.has(k)) bas ??= k; else if (bas != null) { D.push([ad, bas, k - 1, g]); bas = null; } } }
+  /* Kariyerdeki ezeli rakip kurgudur, çalıştırdığı yıllarda kulübün hocası o görünür */
+  const D = [], rk = s.kar && !s.milli ? DEFTER.hocaYil(KR, s.ad) : {}; for (const [ad, a, b, g] of s.V && s.V.h || []) { const son = Math.min(b || 9999, s.y); let bas = null; for (let k = a; k <= son + 1; k++) { if (k <= son && !s.ben.has(k) && !rk[k]) bas ??= k; else if (bas != null) { D.push([ad, bas, k - 1, g]); bas = null; } } }
+  for (const k of Object.keys(rk).map(Number).filter(k => k <= s.y && !s.ben.has(k)).sort((a, b) => a - b)) { const z = D[D.length - 1]; if (z && z[0] === rk[k] && z[2] === k - 1) z[2] = k; else D.push([rk[k], k, k]); }
   const n = D.length; for (const k of [...s.ben].sort((a, b) => a - b)) { const z = D[D.length - 1]; if (D.length > n && z[2] === k - 1) z[2] = k; else D.push([s.hoca, k, k]); }
   return D.map((x, j) => [x, j]).sort((a, b) => a[0][1] - b[0][1] || a[1] - b[1]).map(x => x[0]);
 }

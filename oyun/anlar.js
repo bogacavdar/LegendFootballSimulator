@@ -85,13 +85,13 @@ const anKart = x => new Promise(ok => { const [r1, r2] = forma(x.klp || KR.klp);
 const rekorMu = (ad, sat) => { const r = BASARI.rekorlar(KR).find(q => q[0] === (sat ? 'En pahalı satış' : 'En pahalı transfer')); return r && r[1].startsWith(ad + ',') ? `Senin döneminin en pahalı ${sat ? 'satışı' : 'transferi'}` : ''; };
 /* Yaz başında: uzun süre emek vermiş ya da yıldız biri futbolu bırakıyorsa */
 function vedaKart() { const p = KR.plan; if (!p || p.veda) return; p.veda = 1; const x = p.birakan.map(b => ({ ...b, p: KR.P.find(q => q.id === b.id) })).filter(b => b.p && (KR.y - b.p.gel >= 4 || b.p.ov >= 80)).sort((a, b) => b.p.ov - a.p.ov)[0]; if (!x) return;
-  formaYil(x.p).then(g => anKart({ ust: 'Bir efsane veda ediyor', ad: x.ad, no: x.p.no ?? '', satir: [`${yasG(x.yas)} yaşında futbolu bıraktı.`, g > 1 ? `Bu formayı ${g} sezon giydi.` : '', 'Tribünler onu ayakta alkışladı.'] })); }
+  formaYil(x.p).then(g => { DEFTER.albYaz(KR, 'v', `${x.ad} futbolu bıraktı${g > 1 ? `, bu formayı ${g} sezon giydi` : ''}.`); karKaydet(); return anKart({ ust: 'Bir efsane veda ediyor', ad: x.ad, no: x.p.no ?? '', satir: [`${yasG(x.yas)} yaşında futbolu bıraktı.`, g > 1 ? `Bu formayı ${g} sezon giydi.` : '', 'Tribünler onu ayakta alkışladı.'] }); }); }
 
 /* ---------- sezon sonu gazetesi ---------- */
 /* Gazete sayfası. Sezon sonunda bütün olarak, sezon içinde masada kısa haber olarak çıkar ve bir dokunuşla kapanır. x: { h: manşet, a: alt başlık, I: satırlar } */
 const gazete = (x, kapan) => `<article class="gzt${kapan ? ' gzk' : ''}" style="--r:${forma(KR.klp)[0]}"><header><b>FUTBOL POSTASI</b><span>${KY.sezonAd(KR.y, KR.l)}</span>${kapan ? '<button>Kapat</button>' : ''}</header><h1>${e(x.h)}</h1><p class="spt">${e(x.a)}</p>${x.I.length ? `<ul>${x.I.map(s => `<li>${e(s)}</li>`).join('')}</ul>` : ''}</article>`;
 /* Masaya düşen haber. KR.gzt: { y, klp, h, a, I, g: ilk görüldüğü hafta }, kapatılana ya da o hafta geçene kadar durur. KR.gzS: [yıl, bu sezon masaya kaç gazete geldi], en çok iki, sezon sonundakiyle üç */
-function gazeteKoy(h, a, I) { const n = KR.gzS && KR.gzS[0] === KR.y ? KR.gzS[1] : 0; if (n > 1) return; KR.gzS = [KR.y, n + 1]; KR.gzt = { y: KR.y, klp: KR.klp, h, a, I: I.filter(Boolean).slice(0, 2) }; }
+function gazeteKoy(h, a, I) { const n = KR.gzS && KR.gzS[0] === KR.y ? KR.gzS[1] : 0; if (n > 1) return; KR.gzS = [KR.y, n + 1]; DEFTER.albYaz(KR, 'g', h, a); KR.gzt = { y: KR.y, klp: KR.klp, h, a, I: I.filter(Boolean).slice(0, 2) }; }
 const gazeteMasa = () => { const x = KR.gzt; return x && x.y === KR.y && x.klp === KR.klp && !KR.kov && !KR.c.bitti && (x.g ??= KR.c.i) === KR.c.i ? gazete(x, 1) : ''; }, gzB = x => KR.l === 'TR' ? x.toLocaleUpperCase('tr') : x.toUpperCase() /* yabancı kulüp adında i, İ olmaz */, gzTablo = h => SZ.tablo(KR.c.takimlar.map((_, i) => i), KR.c.tur.slice(0, h).flatMap(t => t.m));
 /* Kupa kazanıldı: manşet finalin skorundan çıkar */
 function gazeteKupa(c) {
@@ -112,7 +112,7 @@ function gazeteAvrupa() {
 /* Kovulma: o güne kadar toplanan puan */
 function gazeteKov() {
   const h = KR.kov.h, T = gzTablo(h), n = T.findIndex(x => x.i === 0), x = T[n]; if (!x || !x.o) return ''; const f = x.f.slice(-5), w = f.filter(q => q === 'G').length;
-  return gazete({ h: `${x.o} MAÇTA ${x.p} PUAN YETMEDİ`, a: `${KR.klp} ligde ${n + 1}. sıradaydı, yönetim teknik direktörle yollarını ayırdı.`, I: f.length > 4 && w < 2 ? [w ? 'Son beş maçta tek galibiyet geldi.' : 'Son beş maçta galibiyet gelmedi.'] : [] });
+  DEFTER.albYaz(KR, 'g', `${x.o} MAÇTA ${x.p} PUAN YETMEDİ`); return gazete({ h: `${x.o} MAÇTA ${x.p} PUAN YETMEDİ`, a: `${KR.klp} ligde ${n + 1}. sıradaydı, yönetim teknik direktörle yollarını ayırdı.`, I: f.length > 4 && w < 2 ? [w ? 'Son beş maçta tek galibiyet geldi.' : 'Son beş maçta galibiyet gelmedi.'] : [] });
 }
 function manset(s) {
   const c = KR.c, B = x => x.toLocaleUpperCase('tr'), kup = (KR.gecmis[0].kup || []).filter(x => x[1] === 'Şampiyon').map(x => x[0]), ben = c.takimlar[0], ger = ben.ger, gs = KR.gecmis[0].gsam, gt = gs ? c.takimlar.find(t => t.ad === gs) || { ad: gs } : c.takimlar.find(t => t.ger === 1), S = SZ.istatistik(c), gk = S.enGol(0), T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), P2 = T[1], fark = T[0].p - P2.p; let h, a;
@@ -131,5 +131,5 @@ function manset(s) {
   const hamle = () => { const t = c.takimlar[0], x = KR.islem.filter(x => x.y === KR.y && x.t === 'al').map(x => { const i = t.L.findIndex((o, j) => o[0] === x.ad && !t.d[j].st), d = t.d[i]; return d && d.o >= 10 ? { ad: x.ad, d, k: d.g * 2 + d.a * 1.4 + d.o * .12 + (d.n / d.o - 6.6) * 8 } : null; }).filter(x => x && x.k >= 5).sort((x, y) => y.k - x.k)[0]; return x ? x.d.g > 2 ? `Sezonun hamlesi: ${x.ad} geldi, ligde ${x.d.o} maçta ${x.d.g} gol attı.` : `Sezonun hamlesi: ${x.ad} geldi, ligde ${x.d.o} maçta formayı bırakmadı.` : ''; };
   const macSec = () => { const x = c.tur.flatMap(t => t.m).filter(m => m[2] && (m[0] === 0 || m[1] === 0)).map(m => { const n = m[0] === 0 ? 0 : 1, f = m[2][n] - m[2][1 - n], r = c.takimlar[m[1 - n]]; return { f, r: r.ad, s: `${m[2][n]}-${m[2][1 - n]}`, k: f + r.guc * .08 }; }).filter(x => x.f > 1).sort((x, y) => y.k - x.k)[0]; return x ? `Sezonun maçı: ${x.r} karşısında ${x.s}.` : ''; };
   const I = [gk ? `${gk.ad} ligde ${gk.g} golle takımın en golcüsü oldu.` : '', hamle() || macSec(), gt && gt.ad !== c.takimlar[c.sampiyon].ad ? `Gerçek tarihte şampiyon ${gt.ad} olmuştu.` : ''].filter(Boolean);
-  return gazete({ h, a, I });
+  DEFTER.albYaz(KR, 'g', h, a); return gazete({ h, a, I });
 }

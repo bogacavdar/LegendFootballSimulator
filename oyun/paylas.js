@@ -3,7 +3,7 @@
 const SITE = 'https://bogacavdar.github.io/LegendFootballSimulator/oyun/';
 
 /* ---------- sonuç kartı ---------- */
-/* k: { ust, baslik, sol: [ad, değer], sag: [ad, değer], satir: [...], renk } */
+/* k.ciz: kartın yerine başka bir resim çizen işlev (kariyer albümü). k: { ust, baslik, sol: [ad, değer], sag: [ad, değer], satir: [...], renk } */
 function kartCiz(k) {
   const W = 1080, H = 1350, c = document.createElement('canvas'), g = c.getContext('2d'), F = 'Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif'; c.width = W; c.height = H;
   const yaz = (m, x, y, b, r, kal = 700, enc = W - 160) => { let s = b; do { g.font = `${kal} ${s}px ${F}`; s -= 4; } while (g.measureText(m).width > enc && s > 22); g.fillStyle = r; g.fillText(m, x, y); return s + 4; };
@@ -17,7 +17,7 @@ function kartCiz(k) {
   yaz('Legend Football Simulator', 80, 1262, 38, '#eaeefa'); yaz(SITE.replace(/^https:..|.oyun.$/g, ''), 80, 1306, 30, '#97a4c6', 400); return c;
 }
 function paylas(k) {
-  const c = kartCiz(k), d = document.createElement('div'); d.className = 'pen'; d.innerHTML = `<div class="dar pyl" role="dialog" aria-modal="true" aria-label="Paylaş"><p class="uyari" role="status"></p><div class="kum"><button class="ana" id="pyP">Paylaş</button><button id="pyW">WhatsApp'a yaz</button><button id="pyI">Resmi indir</button><button id="pyK">Kapat</button></div></div>`; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}`); $('.pyl', d).prepend(c); kok.append(d);
+  const c = (k.ciz || kartCiz)(k), d = document.createElement('div'); d.className = 'pen'; d.innerHTML = `<div class="dar pyl" role="dialog" aria-modal="true" aria-label="Paylaş"><p class="uyari" role="status"></p><div class="kum"><button class="ana" id="pyP">Paylaş</button><button id="pyW">WhatsApp'a yaz</button><button id="pyI">Resmi indir</button><button id="pyK">Kapat</button></div></div>`; c.setAttribute('role', 'img'); c.setAttribute('aria-label', `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}`); $('.pyl', d).prepend(c); kok.append(d);
   c.toBlob(b => { const f = new File([b], 'legend-football.png', { type: 'image/png' }), indir = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
     $('#pyI', d).onclick = indir; if (!navigator.canShare || !navigator.canShare({ files: [f] })) $('#pyP', d).hidden = true, $('#pyI', d).className = 'ana'; else $('#pyP', d).onclick = () => navigator.share({ files: [f], text: ys }).catch(h => { if (h.name !== 'AbortError') $('.uyari', d).textContent = 'Paylaşılamadı, resmi indirebilirsin.'; }); }, 'image/png');
   const ys = DIL.cev(k.yazi || `${k.baslik}. ${k.sol.join(' ')}, ${k.sag.join(' ')}.`) + ' ' + (k.url || SITE); $('#pyW', d).onclick = () => open('https://wa.me/?text=' + encodeURIComponent(ys), '_blank', 'noopener');

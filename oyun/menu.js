@@ -47,6 +47,7 @@ function giris() {
   ${satirB('mKar', 'Kariyer', K ? `${e(K.klp)}, ${KY.sezonAd(K.y, K.l)}. Kaldığın yerden sürer.` : 'Bir kulübün başına geç, futbol tarihini değiştir.', K ? formaSvg(...forma(K.klp), '') : '')}
   ${satirB('mKl', 'Kupa ve lig', Y.length ? `${Y.map(c => e(c.ad)).join(', ')} sürüyor.` : 'Dünya Kupası ya da gerçek bir lig sezonu oyna.')}
   ${g ? satirB('mGun', 'Günün maçı', gb ? `Bugünkü sonucun ${gk.s.join('-')}.` : `${e(g.t[1])} kadrosunu kur, ${e(g.R[0][1])} ${e(g.R[1].ad)} ile oyna.`) : ''}
+  ${satirB('mHf', 'Haftanın kulübü', haftaAlt())}
   <details class="dgm" ${giris.acik ? 'open' : ''}><summary>Diğer modlar</summary><div>
   ${satirB('kirB', 'Kırılma anları', `${KIR.length} gerçek maç, gerçek dakikasında. Gerisini sen yaz.`)}
   ${satirB('m1', 'Tek maç: kadronu seç', 'Her bölge için 5 futbolcudan birini al ya da bir yılın kadrosuyla oyna.')}
@@ -57,12 +58,12 @@ function giris() {
   <details class="pn kod"><summary>Arkadaşının kadro kodu mu var?</summary><p>Kodu ya da bağlantıyı yapıştır, onun kurduğu kadroya karşı oyna.</p><div class="kum"><input type="text" id="kodG" aria-label="Kadro kodu" placeholder="Kadro kodu" autocomplete="off"><button id="kodB">Kadroyu getir</button></div><p class="uyari" role="alert"></p></details></div></details>
   <div class="kum mna">${bolum(kurGiris)}</div>${surumDugme()}</div>`;
   const tek = m => () => { D.iki = m === 2; D.secme = m > 0; if (!m) return secim(); Z.o = [{ n: 0, ad: m === 2 ? '1. oyuncu' : 'Sen' }, { n: 1, ad: m === 2 ? '2. oyuncu' : 'Bilgisayar', yz: m === 1 }]; takimSec(0); };
-  $('#mrk').onclick = acilis; if ($('#tkD')) $('#tkD').onclick = () => tutSor(0); if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#hmn').onclick = v => hemen(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mKl').onclick = () => altMenu('kl'); if ($('#mGun')) $('#mGun').onclick = () => altMenu('gun');
+  $('#mrk').onclick = acilis; if ($('#tkD')) $('#tkD').onclick = () => tutSor(0); if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#hmn').onclick = v => hemen(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mKl').onclick = () => altMenu('kl'); $('#mHf').onclick = () => altMenu('hf'); if ($('#mGun')) $('#mGun').onclick = () => altMenu('gun');
   $('.dgm').ontoggle = v => { if (v.target === $('.dgm')) giris.acik = v.target.open; }; [0, 1, 2].forEach(m => $('#m' + m).onclick = tek(m)); $('#hylB').onclick = hayal; $('#kirB').onclick = kirilma; $('#kodB').onclick = () => kodOyna($('#kodG').value, m => $('.kod .uyari').textContent = m);
   bolum(kurBagla); surumBagla(giris); $('.uzl input').onchange = v => D.uzatma = v.target.checked; scrollTo(0, 0);
 }
 function altMenu(a) {
-  const B = { kar: ['Kariyer', karGiris, karBagla], kl: ['Kupa ve lig', sezonGiris, sezonBagla], gun: ['Günün maçı', gunGiris, gunBagla] }[a];
+  const B = { kar: ['Kariyer', karGiris, karBagla], kl: ['Kupa ve lig', sezonGiris, sezonBagla], gun: ['Günün maçı', gunGiris, gunBagla], hf: ['Haftanın kulübü', haftaGiris, haftaBagla] }[a];
   kok.innerHTML = `<div class="sar gir"><div class="ust"><h1>${B[0]}</h1><button id="g">Geri</button></div>${bolum(B[1])}<p class="uyari" role="alert"></p></div>`; bolum(B[2]); $('#g').onclick = giris; scrollTo(0, 0);
 }
 /* ---------- geri tuşu ---------- */

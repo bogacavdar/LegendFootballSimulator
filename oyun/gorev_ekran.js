@@ -27,8 +27,8 @@ const basUst = K => { if (K.c.bitti || !(K.yeniB || []).length) return ''; K.yen
 let ustYanit = null;
 /* { on: cevap bekleyen ve ilerlemeyi durduran kart, maç kartının üstünde durur; alt: gerisi } */
 function gorevUst() {
-  /* aynı anda tek konu: önce bekleyen hikâye, sonra iş teklifi, sonra milli takım, sonra dertli oyuncu, sonra basın */
-  const K = KR, hk0 = !K.c.bitti && K.hik && K.hik.bek && !K.dert ? HIKAYE.oku(K) : null, t = K.c.bitti || hk0 ? null : K.isT[0], M_ = !t && !hk0 && !K.mt && K.c.i === 0 && K.mtT && K.mtT.length ? K.mtT : null, dr = t || M_ || K.c.bitti ? null : DERT.oku(K), hk = hk0 || (t || M_ || dr || K.c.bitti ? null : HIKAYE.oku(K)), bh = t || M_ || dr || hk ? null : BAHIS.oku(K), q = t || M_ || dr || hk || bh ? null : BASIN.oku(K);
+  /* aynı anda tek konu: önce bekleyen hikâye, sonra iş teklifi, sonra milli takım, sonra dertli oyuncu, sonra rakip hoca, sonra basın */
+  const K = KR, hk0 = !K.c.bitti && K.hik && K.hik.bek && !K.dert ? HIKAYE.oku(K) : null, t = K.c.bitti || hk0 ? null : K.isT[0], M_ = !t && !hk0 && !K.mt && K.c.i === 0 && K.mtT && K.mtT.length ? K.mtT : null, dr = t || M_ || K.c.bitti ? null : DERT.oku(K), hk = hk0 || (t || M_ || dr || K.c.bitti ? null : HIKAYE.oku(K)), bh = t || M_ || dr || hk ? null : BAHIS.oku(K), rk_ = t || M_ || dr || hk || bh ? '' : rakipKart(), q = t || M_ || dr || hk || bh || rk_ ? null : BASIN.oku(K);
   /* İlerlemeyi durduran kart en üstte: iş teklifi yalnızca dertli oyuncu varken durdurur, hikâye varken önce hikâye görünür */
   const bs_ = K.bson ? `<div class="pn bsn"><p><b>${e(K.bson.t)}</b>${K.bson.e.length ? ` <span class="soluk">${K.bson.e.map(e).join(', ')}</span>` : ''}</p></div>` : '', bsUst = K.bson && K.bson === ustYanit;
   const bk_ = bh ? `<div class="pn bsn"><p class="soluk">Yönetim sana bir iddia öneriyor</p><h2>${BAHIS.ad(bh)}, bütçene ${kp(bh.od)} ekleyelim</h2><p class="kck soluk"><span>Şu an ${bh.f} puan öndesin.</span> <span>Kabul edip tutturamazsan yönetimin güveni biraz düşer.</span></p><div class="cvp"><button data-bh="1">Kabul ediyorum</button><button data-bh="0">Gerek yok</button></div></div>` : '';
@@ -38,13 +38,14 @@ function gorevUst() {
   const mk_ = M_ ? `<div class="pn bsn"><p class="soluk">Milli takım teklifi</p><h2>Kulübünle birlikte yürütebilirsin</h2><p>${KR.y + 1} yazında turnuva var. Kadroyu sen seçersin, milli maçlar lig haftalarının arasına girer.</p><div class="cvp">${M_.map(u => `<button data-mk="${e(u)}">${e(u)} <span class="soluk">${MILLI.turnuva(u, KR.y + 1).ad}</span></button>`).join('')}<button data-mk="">Şimdilik istemiyorum</button></div></div>` : '';
   /* iş teklifi yalnızca dertli oyuncu da bekliyorsa ilerlemeyi durdurur */
   return { on: `${bsUst ? bs_ : ''}${bk_}${K.dert ? tk_ : ''}${dr_}${hk_}`,
-    alt: `${basUst(K)}${(K.dlkS || []).length && !K.c.bitti ? `<div class="pn bsn"><p class="soluk">Yazın konuştuğunuz</p>${K.dlkS.map(m => `<h2>${e(m)}</h2>`).join('')}</div>` : ''}${bsUst ? '' : bs_}${q ? `<div class="pn bsn"><p class="soluk">Basın toplantısı</p><h2>${e(q.s)}</h2><div class="cvp">${q.c.map((x, i) => `<button data-bs="${i}">${e(x)}</button>`).join('')}</div><p class="kck soluk">Cevap vermek zorunda değilsin. Sıradaki maçı oynarsan soru kapanır.</p></div>` : ''}${K.dert ? '' : tk_}${mk_}` };
+    alt: `${basUst(K)}${(K.dlkS || []).length && !K.c.bitti ? `<div class="pn bsn"><p class="soluk">Yazın konuştuğunuz</p>${K.dlkS.map(m => `<h2>${e(m)}</h2>`).join('')}</div>` : ''}${bsUst ? '' : bs_}${rk_}${q ? `<div class="pn bsn"><p class="soluk">Basın toplantısı</p><h2>${e(q.s)}</h2><div class="cvp">${q.c.map((x, i) => `<button data-bs="${i}">${e(x)}</button>`).join('')}</div><p class="kck soluk">Cevap vermek zorunda değilsin. Sıradaki maçı oynarsan soru kapanır.</p></div>` : ''}${K.dert ? '' : tk_}${mk_}` };
 }
 function gorevBagla() {
   const yk_ = (b, r) => { KR.bson = r; ustYanit = b.closest('#gnd0') ? r : null; yenile_(); };
   kok.querySelectorAll('[data-dr]').forEach(b => b.onclick = () => yk_(b, DERT.yanit(KR, +b.dataset.dr)));
   kok.querySelectorAll('[data-bh]').forEach(b => b.onclick = () => { BAHIS.yanit(KR, +b.dataset.bh); yenile_(); });
   kok.querySelectorAll('[data-hk]').forEach(b => b.onclick = () => yk_(b, HIKAYE.yanit(KR, +b.dataset.hk)));
+  kok.querySelectorAll('[data-rh]').forEach(b => b.onclick = () => yk_(b, DEFTER.rakipYanit(KR, +b.dataset.rh)));
   kok.querySelectorAll('[data-bs]').forEach(b => b.onclick = () => { BASIN.yanit(KR, +b.dataset.bs); yenile_(); });
   /* Söz vermeden önce sezon sonundaki özet açılır: lig, güç, geçen sezonki sıra, bütçe, beklenti */
   kok.querySelectorAll('[data-it]').forEach(b => b.onclick = async () => { const ver = () => yk_(b, { t: KY.isYanit(KR, b.dataset.it).m, e: [] }); if (b.dataset.it !== 'soz') return ver(); const y = KR.y + 1, don = () => merkez(KR.c); let V; b.disabled = true; try { V = await yilYukle(y); } catch (h) { console.error(h); return karHata(don, don); } b.disabled = false; teklifKutu(KR.isT[0], V, y, ver, 'Sezon sonunda göreve başlarsın. Sözünü duyan yönetim ve taraftar sana kırılır.'); });

@@ -81,7 +81,8 @@ const DONEM = Object.fromEntries(`
   Rostov:2002=Rostselmash|Ural Yekaterinburg:1996=Uralmash Yekaterinburg|Tyumen:1995=Dynamo-Gazovik Tyumen|Luch-Energiya Vladivostok:1993=Luch Vladivostok|Nizhny Novgorod:2021=,2025=Pari Nizhny Novgorod|
   Zirka Kropyvnytskyi:2003=Zirka Kirovohrad|Arsenal Kyiv:1995=CSKA-Borysfen Kyiv,2000=CSKA Kyiv|Mariupol:2001=Metalurh Mariupol,2016=Illichivets Mariupol|Hoverla Uzhhorod:2009=Zakarpattia Uzhhorod|Oleksandriya:2001=Polihraftekhnika Oleksandriya|
   Stal Kamianske:2015=Stal Dniprodzerzhynsk|Metalist 1925 Kharkiv:2008=FC Kharkiv|Vorskla Poltava:2002=,2004=Vorskla-Naftohaz Poltava|Ars et Labor Ferrara:2024=SPAL|Livorno 1915:2020=Livorno|
-  Treviso 1993:2008=Treviso|Elista:2100=Uralan Elista|Leon Saturn:2100=Saturn Ramenskoye|AlzanoCene:2100=Alzano Virescit|Gümüşhanespor:2100=Gümüşhane Doğanspor|
+  Treviso 1993:2008=Treviso|Delfino Pescara 1936:2008=Pescara|Avellino 1912:2008=Avellino|Foggia 1920:2018=Foggia|Parma 1913:2014=Parma|Reggiana 1919:2018=Reggiana|Salernitana 1919:2010=Salernitana|Reggina 1914:2018=Reggina|
+  Gütersloh 2000:1999=Gütersloh|Elista:2100=Uralan Elista|Leon Saturn:2100=Saturn Ramenskoye|AlzanoCene:2100=Alzano Virescit|Gümüşhanespor:2100=Gümüşhane Doğanspor|
   Racing Club de France Football:1986=,1988=Matra Racing|R. Jet Wavre:1987=Racing Jet Bruxelles|Boldklubben:2100=B 1909|DSV Leoben:1984=Donawitzer SV Alpine|Benešov:1994=Švarc Benešov|
   MKE Kırıkkalespor:1980=Kırıkkalespor|Bayern Munich II:2100=Bayern Münih II|SV Werder Bremen II:2100=Werder Bremen II`.replace(/\n\s*/g, '').split('|').map(s => { const i = s.indexOf(':'); return [s.slice(0, i), s.slice(i + 1).split(',').map(x => x.split('=')).map(([y, ad]) => [+y, ad])]; }));
 /* Yıl bilinmiyorsa yalnızca her yıl geçerli olan ad kullanılır */
@@ -107,11 +108,20 @@ const kulupYer = s => s.replace(donemR || donemKur(), (q, u, k, ek) => u + isare
 /* O yılın kuralları. c.yl: yıl, c.lg: lig (X: uluslararası). Galibiyet eskiden 2 puandı, değişiklik hakkı 1995'e kadar 2, 2020'ye kadar 3'tü */
 const UCPUAN = { EN: 1981, TR: 1987, IT: 1994, FR: 1994, X: 1994 };
 const hakY = c => !c.yl ? 5 : c.yl < 1995 ? 2 : c.yl < 2020 ? 3 : 5, puanY = c => c.yl && c.yl < (UCPUAN[c.lg] || 1995) ? 2 : 3;
-/* sonuç: [gol, gol, penaltı, penaltı, kazanan (0/1/-1), uzatma mı, galibiyet 2 puansa 2] */
+/* İkili averaj: puanı eşit takımları önce kendi aralarındaki maçlar ayırır. Lig ve ilk yıl, Vikipedi lig sayfaları: İspanya tabloları 1975-76'da da böyle (Las Palmas -4 ile Zaragoza'nın üstünde), İtalya 2005-06 (ikinci lig bir yıl önce), Türkiye 2001-02. Kaynağı bulunmayan ligde genel averaj sayılır */
+const IKILI = { ES: 1975, S2: 1975, IT: 2005, I2: 2004, TR: 2001, T2: 2001 }, ikili = c => c.tip === 'lig' && !!c.yl && c.yl >= (IKILI[c.lg] || 9999);
+/* Kaçıncı sarı kart bir maç ceza getirir. Lig: [o yıldan başlayarak, sayı], alt lig ülkesininkini kullanır. AVR: UEFA kupaları. İtalya 2015-16'ya kadar dört, UEFA 2026-27'ye kadar üç, Almanya'da beş 1993-94'ten beri (DFB), Fransa'da 2025-26'dan beri (önceki kural on maçta üçtü, sayı dört kaldı). Yazılmayan ülkede dört */
+const SARI = { EN: [[0, 5]], ES: [[0, 5]], DE: [[1993, 5]], IT: [[2015, 5]], FR: [[2025, 5]], AVR: [[0, 3], [2026, 4]] };
+const sariSinir = c => { const kk = c.kar && c.tip === 'kupa'; if (c.tip !== 'lig' && !kk) return 2; const k = kk ? c.kod === 'cl' || c.kod === 'uefa' ? 'AVR' : '' : c.lg && LIGA[c.lg] ? birinci(c.lg) : '', x = c.yl && SARI[k] && SARI[k].filter(x => x[0] <= c.yl).pop(); return x ? x[1] : 4; };
+/* sonuç: [gol, gol, penaltı, penaltı, kazanan (0/1/-1), uzatma mı, galibiyetin puanı (yoksa 3), ikili averaj sayılan ligde 1] */
 function tablo(ids, maclar) {
   const S = {}; ids.forEach(i => S[i] = { i, o: 0, g: 0, b: 0, m: 0, a: 0, y: 0, p: 0, f: [] });
   for (const [x, y, s] of maclar) if (s && S[x] && S[y]) { const f = (z, a, b) => { z.o++; z.a += a; z.y += b; a > b ? (z.g++, z.p += s[6] || 3, z.f.push('G')) : a < b ? (z.m++, z.f.push('M')) : (z.b++, z.p++, z.f.push('B')); }; f(S[x], s[0], s[1]); f(S[y], s[1], s[0]); }
-  return Object.values(S).sort((a, b) => b.p - a.p || (b.a - b.y) - (a.a - a.y) || b.a - a.a || a.i - b.i);
+  const avr = (a, b) => (b.a - b.y) - (a.a - a.y) || b.a - a.a || a.i - b.i, T = Object.values(S).sort((a, b) => b.p - a.p || avr(a, b)); if (!maclar.some(m => m[2] && m[2][7])) return T;
+  /* Puanı eşit takımlar aralarındaki bütün maçları oynadıysa sırayı o maçlar belirler. ik: averajı daha iyi olanın üstünde */
+  for (let i = 0, j; i < T.length; i = j) { for (j = i + 1; j < T.length && T[j].p === T[i].p;) j++; if (j - i < 2 || !T[i].o) continue; const G = T.slice(i, j), id = new Set(G.map(x => x.i)), H = maclar.filter(m => id.has(m[0]) && id.has(m[1])); if (H.length < G.length * (G.length - 1) || H.some(m => !m[2])) continue;
+    const K = Object.fromEntries(tablo([...id], H.map(m => [m[0], m[1], m[2].slice(0, 7)])).map(x => [x.i, x])); G.sort((a, b) => { const x = K[a.i], y = K[b.i]; return y.p - x.p || (y.a - y.y) - (x.a - x.y) || y.a - x.a || avr(a, b); }); G.forEach((x, n) => { T[i + n] = x; if (G.slice(n + 1).some(y => avr(x, y) > 0)) x.ik = 1; }); }
+  return T;
 }
 
 /* ---------- kurulum ---------- */
@@ -180,7 +190,7 @@ function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = 
 
 /* ---------- maç sonucu ---------- */
 function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fikstür satırı
-  const g = mac.tk.map(t => t.gol), haber = [], kk = c.kar && c.tip === 'kupa', donme = c.tip === 'lig' ? (m[4] ? .75 : .85) : kk ? .75 : .7, sinir = c.tip === 'lig' || kk ? 4 : 2;
+  const g = mac.tk.map(t => t.gol), haber = [], kk = c.kar && c.tip === 'kupa', donme = c.tip === 'lig' ? (m[4] ? .75 : .85) : kk ? .75 : .7, sinir = sariSinir(c);
   KS.forEach((K, n) => { const t = c.takimlar[K.ti], f = g[n] - g[1 - n], z = mac.kazanan < 0 ? 0 : mac.kazanan === n ? 1 : -1;
     if (t.btc) t.para = +(t.para + t.btc * (z > 0 ? (c.tip === 'lig' ? .015 : .03) : z ? 0 : (c.tip === 'lig' ? .005 : .01))).toFixed(1);
     t.d.forEach(d => { const q = cezaK(c, d); if (d.sk) d.sk--; if (q.cz) q.cz--; });
@@ -192,13 +202,15 @@ function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fiks
     t.d.forEach((d, i) => { const fz = t.L[i][5][5], ys = t.L[i][3]; d.k = Math.round(kis(d.k + (100 - d.k) * kis(donme + (fz - 70) * .002 - Math.max(0, ys - 30) * .008, .45, .95), 20, 100));
       d.m = Math.round(kis(55 + (d.m - 55) * (oyn.has(i) ? .6 : .85) + z * (eleme ? 6 : 4) + (Math.abs(f) > 2 ? Math.sign(f) * 3 : 0) - (oyn.has(i) ? 0 : 1), 22, 88)); }); });
   const ters = KS[0].ti !== m[0], y = a => ters ? [a[1], a[0]] : a, p = mac.penalti ? y(mac.penalti.g) : [null, null];
-  m[2] = [...y(g), ...p, mac.kazanan < 0 ? -1 : ters ? 1 - mac.kazanan : mac.kazanan, mac.faz > 2 ? 1 : 0, ...(puanY(c) === 2 ? [2] : [])];
+  m[2] = [...y(g), ...p, mac.kazanan < 0 ? -1 : ters ? 1 - mac.kazanan : mac.kazanan, mac.faz > 2 ? 1 : 0, ...sonEk(c)];
   if (c.kar) KS.forEach(K => { const t = c.takimlar[K.ti]; if (t.insan == null) return; const s = M.imza(t); t.tz = s ? { s, n: t.tz && t.tz.s === s ? t.tz.n + 1 : 1 } : null; });
   const gol = n => mac.olay.filter(o => o.tur === 'gol' && o.t === n).map(M.golYaz).join(', ');
   KS.forEach((K, n) => { const t = c.takimlar[K.ti]; if (t.insan != null) c.son[K.ti] = { m: m.slice(), gol: ters ? [gol(1), gol(0)] : [gol(0), gol(1)], tur: turAdi(c.tur[c.i], m), haber: haber.filter(h => h[0] === K.ti).map(h => h[1]) }; if (c.kar && t.insan != null && g[n] > g[1 - n]) { /* galibiyet golünü atan: rakibin sayısını geçen gol */ const o = mac.olay.filter(o => o.tur === 'gol' && o.t === n)[g[1 - n]]; if (o && o.o && o.o.t === n && t.L[o.o.asil]) c.son[K.ti].kz = t.L[o.o.asil][10]; } });
 }
 /* Gol bolluğu: lig ve beşer yıllık dönem (1975'ten başlar), yüzde. Gerçek ortalamaya yaklaştırır, üreten araclar/gol_ayari.js */
 const GOLK = {AT: '112 110 108 110 112 107 103 103 102 101 102', SE: '101 103 109 116 120 119 116 114 111 107 107', HR: '100 100 100 113 113 111 109 107 105 104 106', BE: '105 106 108 113 118 116 110 106 103 103 104', SC: '119 114 109 110 115 112 104 102 105 110 113', UA: '100 100 124 124 122 119 114 109 108 108 108', DE: '118 121 120 117 113 109 107 103 104 110 113', FR: '106 103 97 95 96 95 93 96 101 104 107', BR: '100 100 100 100 118 113 105 96 93 91 90', ES: '101 102 106 108 105 100 98 99 100 100 102', IT: '88 85 85 91 96 98 98 99 99 97 94', SA: '100 100 100 100 107 107 107 108 107 104 101', GR: '100 87 91 99 109 111 104 98 94 92 92', CH: '106 103 102 108 115 115 110 105 102 105 109', RU: '109 107 105 112 115 106 96 94 95 97 98', NL: '120 121 121 125 126 121 114 108 105 107 108', PT: '100 100 99 99 103 106 103 102 99 97 98', D2: '123 123 125 126 119 111 106 104 106 111 117', NO: '115 117 120 122 119 112 107 105 105 105 104', DK: '100 100 125 120 114 111 109 106 105 106 107', RS: '100 100 114 118 123 120 112 110 109 104 99', PL: '111 114 119 125 127 121 110 105 106 107 106', CZ: '110 112 112 115 124 122 112 108 108 106 103', RO: '100 100 122 120 117 111 105 98 93 92 96', TR: '96 98 106 111 111 113 113 106 101 102 102', EN: '101 103 103 102 100 97 99 101 100 100 101', D3: '100 100 100 100 100 114 111 108 105 106 108', E2: '101 104 108 113 111 106 104 106 104 99 97', E3: '108 112 115 121 128 117 108 106 106 104 102', I2: '92 92 94 101 107 106 103 102 102 101 100', S2: '100 97 98 101 103 104 103 100 95 91 94', F2: '100 100 100 102 102 99 97 101 104 102 101', T2: '100 100 100 100 100 118 113 106 101 99 100'};
+/* Sonuca eklenen kurallar: galibiyetin puanı ve ikili averaj. İkisi de yoksa eklenmez, kayıt büyümez */
+const sonEk = c => ikili(c) ? [puanY(c), 1] : puanY(c) === 2 ? [2] : [];
 const golK = c => { const k = GOLK[c.lg]; return k && c.yl ? +k.split(' ')[Math.min(10, Math.max(0, Math.floor((c.yl - 1975) / 5)))] / 100 : 1; };
 /* VAR hangi kupada hangi yıl başladı: Şampiyonlar Ligi 2018-19 elemeleri, Avrupa Ligi 2019-20 elemeleri (gruplar 2021), milli elemeler 2021. Ligler motor.js VARY içinde */
 const varK = (c, T) => { const y = c.yl; if (!y) return {}; const v = c.eleme ? y > 2020 : c.kod === 'cl' ? y > 2018 || y === 2018 && !T.grup : c.kod === 'uefa' ? y > (T.grup ? 2020 : 2018) : c.kod === 'yk' ? y > 2018 : null; return v == null ? {} : { vr: v }; };
@@ -251,6 +263,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { sampiyonu, cezaK, hakY, puanY, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { sampiyonu, cezaK, hakY, puanY, ikili, sonEk, sariSinir, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

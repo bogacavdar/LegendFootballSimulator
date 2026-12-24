@@ -30,7 +30,8 @@ const ueSahip = (K, l, y) => K.ueSam && K.ueSam.y === y - 1 && K.ueSam.l === l ?
 /* Kendi ligimizin gelecek sezonki biletleri: { cl, uefa, ben: 'cl' | 'uefa' | null }. Sezon bitince çağrılır */
 function bilet(K) {
   const s = K.sonSira, y = K.y + 1; if (!s || s.y !== K.y || !avrVar(s.l) || yasak(s.l, y)) return { cl: [], uefa: [], ben: null };
-  const b = biletler(s.l, y, s.u.slice(0, s.u.length - (s.d || 0)), K.sonKupa && K.sonKupa.l === s.l && K.sonKupa.y === K.y ? K.sonKupa.u : null, sahip(K, s.l, y), 1, ueSahip(K, s.l, y)); return { ...b, ben: b.cl.includes(K.klp) ? 'cl' : b.uefa.includes(K.klp) ? 'uefa' : null };
+  /* O yaz lig baştan kurulduysa (Sovyet liginden Rusya ligine) bilet yeni ligde olanlarındır */ const N = y <= KY.SON && KY.yazOz(s.l, K.y).sf ? g.LIGLER[s.l][y] : null, hak = N ? s.u.filter(u => N.t[u] || u === K.klp) : s.u.slice(0, s.u.length - (s.d || 0));
+  const b = biletler(s.l, y, hak, K.sonKupa && K.sonKupa.l === s.l && K.sonKupa.y === K.y ? K.sonKupa.u : null, sahip(K, s.l, y), 1, ueSahip(K, s.l, y)); return { ...b, ben: b.cl.includes(K.klp) ? 'cl' : b.uefa.includes(K.klp) ? 'uefa' : null };
 }
 /* Kendi ligimizin biletleri geçen sezonun bizim tablomuza ve kupamıza göre dağılır, öteki ülkelerinki gerçek sıraya göre */
 function katilim(K, V) {

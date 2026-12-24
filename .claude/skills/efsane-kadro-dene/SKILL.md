@@ -9,6 +9,7 @@ Komutlar depo kökünde çalışır. Birbirinden bağımsız olanları aynı and
 
 | Ne değişti | Komut |
 | --- | --- |
+| Bütün ekranlar (her yüklemeden önce) | `node araclar/ekran_dene.js` | 1,5-2 dk, 1 GB. Bütün modları görünmez tarayıcıda iki dilde oynatır. "Ekranlar temiz." yazmalı. Yeni düğme ekleyince "Basılmayan düğmeler" satırına bak |
 | Kariyer kuralları | `node araclar/kariyer_dene.js TR 2000 Galatasaray 5 aktif` ve küçük bir kulüple `TR 2010 Eskişehirspor 5 pasif` |
 | Bütçe | `node araclar/kariyer_dene.js` (kulüpleri karşılaştırır) |
 | Kupa, lig | `node araclar/sezon_dene.js 5` |

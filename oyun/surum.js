@@ -1,6 +1,7 @@
 'use strict';
 /* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
 const SURUM = [
+  ['0.41.0', '24.12.2026', ['Genç defteri: üç genci takibe al, her sezonki gücünü gerçekte o yaştaki gücüyle karşılaştır', 'Kariyer albümü: manşetler, kupalar, transferler ve vedalar yıl yıl tek sayfada, resim olarak paylaşılır', 'Ezeli rakip hoca: birkaç sezon karşına çıkar, basında sana laf atar, maçlarınızın hesabı tutulur', 'Haftanın kulübü: herkes aynı hafta aynı kulüple yarım sezon oynar', 'Maçta Türkçe spiker sesi, ⋯ menüsünden kapatılır', 'Eksik 8 hoca ve 132 stat tamamlandı, İngilizcede yabancı oyuncu adları doğru yazılıyor', 'Lig bitince milli takım maçında çalışmayan ilerletme düğmesi kaldırıldı']],
   ['0.40.4', '24.12.2026', ['Kadro seçme ekranı ilk oyuncuyu seçince hata veriyordu, düzeldi']],
   ['0.40.3', '24.12.2026', ['Şampiyonluk yarışında kalan hoca sezon ortasında kovulmuyor. Son üç yılda hedefini tutturduysan, ilk üçte bitirdiğin sezonun sonunda da görevde kalıyorsun']],
   ['0.40.2', '24.12.2026', ['Yönetim kulüpteki ilk sezonunda daha sabırlı, orta sıralarda bitirince hemen kovulmuyorsun', 'Yönetim, taraftar ve basın maçtan ne bekleyeceğini gerçek kazanma oranlarından biliyor. Büyük takımla alınan her beraberlik güveni eskisi kadar düşürmüyor']],

@@ -26,6 +26,8 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.41.0: genç defteri, albüm ve rakip hoca (`defter.js`, `defter_ekran.js`), haftanın kulübü (`haftalik.js`), spiker (`ses/spiker/`, `araclar/spiker_uret.ps1`), İngilizce adlar (`dil_ad.js`), ekran denemesi (`araclar/ekran_dene.js`). Sırada: maç motorunun kalan eksikleri, alt ligler, sonra Astra ile puanlama.
+
 0.40.1 - 0.40.3: ofsayt ekranında iki oyuncu her uzaklıkta kadrajda (`saha.js`, `cizgi` kamerası gerçek perspektifle hesaplanır). Yönetimin beklentisi motorun kazanma oranlarına bağlandı (`macBek`, `BEKG`; denetimi `araclar/oran_dene.js`), ilk sezonda yönetim sabırlı, şampiyonluk yarışındaki hoca kovulmaz.
 
 0.40.0: üç raporun bulguları (Boğaç, Astra 7,6/10, Claude 84/100) düzeltildi: kulüp sayfası, oyuncu oyuncu antrenman, gelir-gider sayfası, kendi kalesine gol oranı, dışarı çıkan top, ofsayt ekranı, büyük farkta güç dengesi, uzun oyun, döneme göre diziliş, ligde süreklilik, 26 sezonda eksik takımlar. Ayrıntı ve ölçümler YOL_HARITASI.md sonunda. Yeni dosyalar: `oyun/kulup.js` (kulüp sayfası), `oyun/kulup/` (hoca, kupa, stat, şehir; üreten `araclar/kulup_verisi.py`), `oyun/antrenman.js`. Sırada: topu almaya geri gelen forvet (Messi santrfor oynayınca 38 maçta 45 adam geçiyor, kanattaki Ronaldinho 179), alt ligler (indirme onayı ister), gerçek telefonda deneme.

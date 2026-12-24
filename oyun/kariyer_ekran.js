@@ -372,7 +372,7 @@ function karSonu() {
 }
 /* Gerçek tarih ile oyuncunun yazdığı tarih yan yana */
 function tarihKutu(s) {
-  const c = KR.c, gs = KR.gecmis[0].gsam, g = c.takimlar.find(t => t.ger === 1) || gs && { ad: gs }, ben = c.takimlar.find(t => t.insan != null), sm = c.takimlar[c.sampiyon]; if (!g || !sm) return ''; const dg = g !== sm || ben.ger !== s.s;
+  const c = KR.c, gs = KR.gecmis[0].gsam, g = gs ? c.takimlar.find(t => t.ad === gs) || { ad: gs } : c.takimlar.find(t => t.ger === 1), ben = c.takimlar.find(t => t.insan != null), sm = c.takimlar[c.sampiyon]; if (!g || !sm) return ''; const dg = g !== sm || ben.ger !== s.s;
   return `<div class="pn tkt"><h2>${dg ? 'Tarihi değiştirdin' : 'Şampiyon da sıran da tarihteki gibi'}</h2><div><span></span><small>Gerçekte</small><small>Senin tarihinde</small><span>Şampiyon</span><b>${e(g.ad)}</b><b>${e(sm.ad)}</b><span>${e(KR.klp)}</span><b>${ben.ger ? `${ben.ger}. sıra` : 'bu ligde değildi'}</b><b>${s.s}. sıra</b></div></div>`;
 }
 /* Sezon sonunda: seneye Avrupa var mı */

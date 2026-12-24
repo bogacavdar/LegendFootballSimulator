@@ -18,8 +18,28 @@ const LIGA = {
   D2: ['Almanya 2.', 'Almanya', 'Almanya Kupası', { ust: 'DE', avr: 0 }], D3: ['Almanya 3.', 'Almanya', 'Almanya Kupası', { ust: 'D2', avr: 0 }],
   NL: ['Hollanda', 'Hollanda', 'Hollanda Kupası'], PT: ['Portekiz', 'Portekiz', 'Portekiz Kupası'], BE: ['Belçika', 'Belçika', 'Belçika Kupası'], SC: ['İskoçya', 'İskoçya', 'İskoçya Kupası'], GR: ['Yunanistan', 'Yunanistan', 'Yunanistan Kupası'], CH: ['İsviçre', 'İsviçre', 'İsviçre Kupası'], AT: ['Avusturya', 'Avusturya', 'Avusturya Kupası'],
   SE: ['İsveç', 'İsveç', 'İsveç Kupası', { tak: 9999 }], NO: ['Norveç', 'Norveç', 'Norveç Kupası', { tak: 9999 }], DK: ['Danimarka', 'Danimarka', 'Danimarka Kupası', { tak: 1991 }], PL: ['Polonya', 'Polonya', 'Polonya Kupası'], CZ: ['Çekya', 'Çekya', 'Çekya Kupası', { eski: [1993, 'Çekoslovakya'] }], RO: ['Romanya', 'Romanya', 'Romanya Kupası'],
-  RS: ['Sırbistan', 'Sırbistan', 'Sırbistan Kupası', { eski: [2006, 'Yugoslavya'] }], HR: ['Hırvatistan', 'Hırvatistan', 'Hırvatistan Kupası'], RU: ['Rusya', 'Rusya', 'Rusya Kupası', { tak: 2011, eski: [1992, 'Sovyetler Birliği'] }], UA: ['Ukrayna', 'Ukrayna', 'Ukrayna Kupası'],
+  RS: ['Sırbistan', 'Sırbistan', 'Sırbistan Kupası', { eski: [2006, 'Yugoslavya'] }], HR: ['Hırvatistan', 'Hırvatistan', 'Hırvatistan Kupası'], RU: ['Rusya', 'Rusya', 'Rusya Kupası', { tak: 2011, eski: [1992, 'Sovyetler Birliği'] }], UA: ['Ukrayna', 'Ukrayna', 'Ukrayna Kupası', { tak: 1992 }],
   BR: ['Brezilya', 'Brezilya', 'Brezilya Kupası', { tak: 9999, avr: 0 }], SA: ['Suudi Arabistan', 'Suudi Arabistan', 'Kral Kupası', { avr: 0 }] };
+/* Şampiyonun ligin ilk sırasındaki takım olmadığı sezonlar: çoğunda şampiyonu sezon sonundaki eleme maçları belirledi. null: unvan geri alındı, kimseye verilmedi */
+const SAMPX = {
+  BE: { 2010: 'Genk', 2013: 'Anderlecht', 2014: 'KAA Gent', 2021: 'Club Brugge', 2022: 'Antwerp', 2023: 'Club Brugge', 2024: 'Union Saint-Gilloise', 2025: 'Club Brugge' },
+  CH: { 1989: 'Grasshoppers', 1990: 'Grasshoppers', 1991: 'Sion', 1992: 'Aarau', 1993: 'Servette', 1996: 'Sion', 2000: 'Grasshoppers' },
+  AT: { 1986: 'Rapid Wien', 1990: 'Austria Wien', 1991: 'Austria Wien', 1992: 'Austria Wien', 2023: 'Sturm Graz', 2025: 'LASK' },
+  SE: { 1983: 'Göteborg', 1985: 'Örgryte IS', 1987: 'Göteborg', 1989: 'IFK Norrköping', 1992: 'AIK' },
+  DK: { 1991: 'Lyngby', 1994: 'Aalborg', 2017: 'Midtjylland', 2022: 'Kopenhag', 2024: 'Kopenhag' },
+  PL: { 2001: 'Legia Varşova', 2014: 'Lech Poznań', 2016: 'Legia Varşova', 2017: 'Legia Varşova', 2018: 'Piast Gliwice' },
+  SA: { 2003: 'Al-Shabab', 2004: 'Al Hilal', 2006: 'Al Ittihad' },
+  CZ: { 2021: 'Viktoria Plzeň' },
+  RS: { 1994: 'Kızılyıldız', 2016: 'Partizan' },
+  GR: { 2022: 'AEK Atina' },
+  RO: { 2020: 'CFR Cluj' },
+  HR: { 2000: 'Hajduk Split' },
+  IT: { 2004: null },
+  FR: { 1992: null },
+  NL: { 2019: null },
+  UA: { 2021: null } };
+/* Bir ligin o yılki gerçek şampiyonu */
+const sampiyonu = (l, y) => { const x = (SAMPX[l] || {})[y]; if (x !== undefined) return x; const t = ((g.LIGLER || {})[l] || {})[y]; return t ? Object.keys(t.t).find(u => t.t[u][1] === 1) || null : null; };
 const ligOz = l => LIGA[l][3] || {}, BUYUK = ['TR', 'EN', 'ES', 'IT', 'DE', 'FR'];
 const ligAd = (l, y) => { const o = ligOz(l).eski; return (o && y < o[0] ? o[1] : LIGA[l][0]) + ' Ligi'; };
 const sezonAd = (y, l) => l && y < (ligOz(l).tak || 0) ? String(y) : `${y}-${y === 1999 ? 2000 : String((y + 1) % 100).padStart(2, '0')}`;
@@ -177,6 +197,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { cezaK, hakY, puanY, LIGA, BUYUK, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { sampiyonu, cezaK, hakY, puanY, LIGA, BUYUK, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

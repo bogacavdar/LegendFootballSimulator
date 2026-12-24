@@ -41,7 +41,7 @@ const avrupa = (k, y) => KUPALAR.avrAd(k === 'cl' ? 'cl' : 'uefa', y), yerel = (
 const kupaAd = (s, k, y) => k === 'k' ? yerel(s.l, y) : k === 'cl' || k === 'ue' ? avrupa(k, y) : k === 'd2' || k === 'd3' ? SZ.ligAd(k.toUpperCase(), y) : KAD[k], yilAd = (s, y, k) => s.milli ? String(y) : SZ.sezonAd(y, k === 'cl' || k === 'ue' || k === 'kg' || k === 'kf' ? '' : s.l);
 /* Kulüp o kupayı o yıl aldı mı */
 function aldi(s, k, y) {
-  const ad = s.ad, b = s.V && s.V.b || {}, lig_ = k === 'l' || k === 'd2' || k === 'd3', birinci = l => { const G = LIGLER[l] && LIGLER[l][y]; return !!G && !!G.t[ad] && G.t[ad][1] === 1; };
+  const ad = s.ad, b = s.V && s.V.b || {}, lig_ = k === 'l' || k === 'd2' || k === 'd3', birinci = l => !!LIGLER[l] && SZ.sampiyonu(l, y) === ad;
   const gercek = y < s.y && (k === 'l' ? (b.l || []).includes(y) || Object.keys(LIGLER).some(l => UST(l) && birinci(l)) : lig_ ? birinci(k.toUpperCase()) : (b[k] || []).includes(y));
   if (!kariyerde(s, y)) return gercek; const K = yazili(y), g = K.g, bos = gercek && !s.ben.has(y), yarim = !!g && g.son === 'Görevden alındı';
   if (s.milli) return K.mt && K.mt[0] === k ? K.mt[1] === ad : bos; const gl = ligi(ad, y);

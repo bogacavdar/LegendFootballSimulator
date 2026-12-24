@@ -321,6 +321,8 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.40.0 (Boğaç, 24.12): dışarı çıkan top çizgiyi geçtikten sonra en az bir saniye görünür. Ofsayt ve VAR kararı normal hızda en az dört saniye kalır, dokununca geçilir.
 - 0.40.0, büyük güç farkının etkisi lig toplamlarına göre ayarlıdır (şampiyonun puanı ve averajı). Farkla ilgili bir katsayıyı değiştiren önce `kariyer_lig_dene.js` ile altı ligi ölçer.
 - 0.40.2, yönetim yeni hocaya ilk sezonunda sabırlıdır (`sabir`, `ilkYil`): kaçan hedefin bedeli %40 azalır. Düşme hattında bu yetmez. Ölçü: Konyaspor 2003-04, 12 sezon, iyi yönetimde kariyerlerin %40 kadarı kovulmayla biter.
+- 24.12.2026, çalışma kuralı: yalnızca Astra'nın ya da Boğaç'ın raporundaki işler yapılır. Kendi bulunan hata düzeltilmez, listelenip sorulur.
+- 0.43.1, kulüpler sezonun yılındaki adıyla yazılır (`DONEM`, sezon.js), kimlikleri değişmez. Emin olunmayan adlara dokunulmaz. Yönetimin görünen havası form ve sıradan çıkar, kovulma kuralı aynıdır. Aynı yıl iki takımda oyuncu olmaz, ikinci takım en son kurulur.
 - 0.43.0, oyun kuran forvet oyuncunun kendi pas, teknik ve şut dengesinden çıkar, isim ya da eşik yoktur ve takıma bedava gol vermez. Karşı karşıya pozisyon orta sahaya, pasöre ve koşana bağlıdır. Güç farkı freni küçük üstünlükte neredeyse yoktur, fark açıldıkça artar.
 - 0.42.0, alt ligler E2, E3, I2, S2, F2, T2. Bir sezon, kulüplerin en az %70'inin kadrosu gerçekse alınır. İspanya, İtalya, Fransa ve Türkiye 3. ligleri bu yüzden yok. İkinci takımlar yükselemez.
 - 0.41.0, Boğaç genç defteri, kariyer albümü, ezeli rakip hoca, haftanın kulübü, spiker ve alt ligleri onayladı. Rakip hoca kurgudur, gerçek kişi adına söz yazılmaz. Haftanın kulübünde sunucu ve sıralama yoktur.

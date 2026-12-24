@@ -1,0 +1,6 @@
+# Elle dogrulanan savunma yerleri: kimlik|mevkiler|ad|kaynak
+Q524390|STP|Basile Boli|fr.wikipedia.org: defenseur central
+Q923781|STP/BEK|Filippo Galli|en.wikipedia.org: usually centre-back, any defensive position
+Q719125|STP|Richard Gough|tottenhamhotspur.com: central defender
+Q263951|STP/BEK|Mark Lawrenson|en.wikipedia.org: favoured centre half, also full-back
+Q1738958|STP|Kenny Burns|en.wikipedia.org: converted back into a central defender in 1977

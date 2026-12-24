@@ -127,7 +127,17 @@ for g,t in {'KL':'Q201330 Q172964 Q1317534','STP':'Q268258 Q1489923 Q904289 Q352
     for q in t.split(): AM[q]=g
 GRUP={'KL':'K','STP':'D','BEK':'D','DOS':'O','OS':'O','OOS':'O','KNT':'F','SF':'F','d':'D','o':'O','f':'F'}
 def zar(p,k): return zlib.crc32(f'{p}/{k}'.encode())/2**32
-def mevki(p,go,bo):
+# 1975-1995'te oynayan savunmacilar: yeri yazidan okunanlar (savunma_mevki.py) ve elle dogrulananlar. Tahminde boy siniri kusaga gore, yeri kaynakta yazan 3.400 oyuncunun boylarindan (iki yerin dogru pay dengesi)
+SMV={a[0]:a[1].split('/') for f in('savunma_mevki.txt','elle_mevki.txt') for a in(l.split('|') for l in (pathlib.Path(__file__).resolve().parent/f).read_text('utf-8').splitlines()) if a[0][:1]=='Q'}
+def boysinir(d,son): return 183 if son<1975 or d>1975 else 180 if d<1955 else 181 if d<1965 else 182
+def savunma(p,l,mt):
+    if p not in SMV: return l,mt
+    m=SMV[p]
+    if m[0][0]=='+': return l+[x.lstrip('+') for x in m],mt
+    i=min((l.index(x) for x in('STP','BEK') if x in l),default=0); k=[x for x in l if x not in('STP','BEK')]; return k[:i]+m+k[i:],0
+def mevki(p,go,bo,d,son):
+    l,mt=mevki_(p,go,bo,boysinir(d,son)); return savunma(p,l,mt)
+def mevki_(p,go,bo,sinir):
     l=[AM[q] for q in mevq.get(p,[]) if q in AM]; w=VI[p]['mev'] if p in VI else []
     if w:                                                   # Vikipedi once; genel yazilmissa (d/o/f) Wikidata'daki ayni bolgenin kesin mevkisi
         l=[y for x in w for y in ([x] if x.isupper() or not any(i.isupper() and GRUP[i]==GRUP[x] for i in l) else [i for i in l if i.isupper() and GRUP[i]==GRUP[x]])]
@@ -136,7 +146,7 @@ def mevki(p,go,bo):
     if a: return a,0
     c=[]
     for x in dict.fromkeys(l):
-        if x=='d': c.append(('STP' if bo>=183 else 'BEK') if bo else ('STP' if zar(p,'d')<.55 else 'BEK'))
+        if x=='d': c.append(('STP' if bo>=sinir else 'BEK') if bo else ('STP' if zar(p,'d')<.55 else 'BEK'))
         elif x=='o': c.append('OOS' if (go or 0)>.17 else 'DOS' if go is not None and go<.05 else 'OS')
         else: c.append('KNT' if go is not None and go<.2 and (bo or 180)<182 else 'SF')
     return c,1
@@ -212,7 +222,7 @@ for p,d in dogum.items():
     gm=[(x[3],x[4]) for x in ku if x[3] and x[4] is not None]; M=sum(a for a,_ in gm); go=sum(b for _,b in gm)/M if M>=30 else None
     bp=sum(a for a,_ in odul.get(p,[]))
     sk=1.0*math.log1p(un.get(p,0))+.45*math.log1p(caps)+(.25 if A else 0)+.22*math.log1p(ust)+.05*math.log1p(top)+.45*kg+.35*math.log1p(bp)+.12*math.log1p(len(ty))
-    mv,mt=mevki(p,go,boy.get(p))
+    mv,mt=mevki(p,go,boy.get(p),d,son)
     O[p]=dict(d=d,ku=ku,mi=mi,ilk=ilk,son=son,sk=sk,kg=kg,go=go,mv=mv,mt=mt,oy=[y for _,y in odul.get(p,[]) if y],ty=ty,k=p in kadin,s=sezonlar(SEZ.get(p),d),
               gv=0 if not ku else 1 if not yb else 2 if not M else 3)
 print('oyuncu',len(O),flush=True)

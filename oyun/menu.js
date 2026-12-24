@@ -6,13 +6,16 @@ const TUT = DIL.en ? [['Liverpool', 'istanbul'], ['Manchester United', 'barselon
 /* Sıradaki an: önce tuttuğun takımınki, sonra henüz çevrilmemiş olanlar kolaydan zora */
 function siradakiAn(son) {
   const K = oku(KIRK) || {}, t = tuttugun(), bit = m => K[m.id] && K[m.id].b, L = [...KIR].filter(m => m.id !== son).sort((a, b) => (b.t[0].ad === t) - (a.t[0].ad === t) || !!bit(a) - !!bit(b) || a.zor - b.zor);
-  const o = TUT.find(x => x[0] === t), ilk = o && KIR.find(m => m.id === o[1]); return ilk && ilk.id !== son && !K[ilk.id] ? ilk : L.find(m => !K[m.id]) || L.find(m => !bit(m)) || L[0];   // oynanmamış an, kaybedilenden önce gelir
+  const o = TUT.find(x => x[0] === t), ilk = o && KIR.find(m => m.id === o[1]);
+  /* İlk maç hemen bitmesin: takımın en az 20 dakika oynanacak anı gelir, yoksa aynı an daha erken dakikadan başlar */
+  if (!son && !Object.keys(K).length) { const T = [ilk, ...KIR.filter(m => m.t[0].ad === t)].filter(Boolean), u = T.find(m => kirKalan(m) >= 20) || T[0] || L.find(m => kirKalan(m) >= 20); if (u) return kirKalan(u) < 20 ? kirErken(u) : u; }
+  return ilk && ilk.id !== son && !K[ilk.id] ? ilk : L.find(m => !K[m.id]) || L.find(m => !bit(m)) || L[0];   // oynanmamış an, kaybedilenden önce gelir
 }
 /* Unutulmaz maçı yazılmamış takım: ligde en iyi bitirdiği sezon, o yılın en yakın rakibine karşı */
 async function enIyiYil(t) {
   const Y = takimYil('k', t).filter(x => x.r && x.k).sort((a, b) => a.r - b.r || b.y - a.y)[0]; if (!Y) return false; const [l, y] = [Y.k.slice(0, 2), Y.k.slice(3)], R = Object.entries(LIGLER[l][y].t).filter(([a]) => a !== t[1]).sort((a, b) => Math.abs(a[1][1] - Y.r) - Math.abs(b[1][1] - Y.r))[0]; if (!R) return false;
   const H = await Promise.all([t[1], R[0]].map(a => yilKadro([0, a], Y))), r = renkAyar([t[1], R[0]]); D.iki = false; D.secme = false; D.sz = null;
-  D.tk = H.map((h, n) => { const L = h.L.map(M.oyuncu), o = M.otoDiz(L); return { ad: n ? R[0] : t[1], tur: n ? 'Bilgisayar' : 'Senin takımın', yil: Y.ad, renk: r[n], oyuncular: L, diz: o.diz, ilk: o.ilk, anlayis: 0, pas: 1, pres: 1, sert: 1 }; }); return true;
+  D.tk = H.map((h, n) => { const L = h.L.map(M.oyuncu), o = M.otoDiz(L, Y.y); return { ad: n ? R[0] : t[1], tur: n ? 'Bilgisayar' : 'Senin takımın', yil: Y.ad, renk: r[n], oyuncular: L, diz: o.diz, ilk: o.ilk, anlayis: 0, pas: 1, pres: 1, sert: 1 }; }); return true;
 }
 async function hemen(b) {
   const t = tuttugun(); if (!t) return tutSor(1); if (b) b.disabled = true;
@@ -30,7 +33,7 @@ function tutSor(oyna) {
 /* Yarım kalan tek maç */
 async function tekDevam(b) {
   if (b) b.disabled = true; const k = await YARIM.getir('tek'); if (!k) { YARIM.sil('tek'); return giris(); }
-  Z.gun = null; Z.gunS = 0; D.sz = null; if (k.kir) { const m = KIR.find(x => x.id === k.kir); if (m) await kirKur(m); }
+  Z.gun = null; Z.gunS = 0; D.sz = null; if (k.kir) { const m = kirBul(k.kir, k.mac && k.mac.durum && k.mac.durum.dk); if (m) await kirKur(m); }
   D.tk = k.tk; D.iki = k.iki; D.secme = k.secme; D.uzatma = k.uzatma; D.kod = k.kod; if (k.gun != null) { Z.gun = gunluk(k.gun); Z.gunS = 1; } macEkrani(k.mac);
 }
 /* ---------- ana ekran ---------- */

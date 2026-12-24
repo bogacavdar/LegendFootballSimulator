@@ -150,8 +150,14 @@ canvas{display:block;width:100%;aspect-ratio:105/68}
 .trs{margin-bottom:12px;padding:10px 12px;background:var(--panel2);border-radius:8px}.trs>div{max-width:460px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 18px;margin-top:8px}.trs>div b,.trs>div small{text-align:right}.trs small{color:var(--soluk)}
 @media(max-width:560px){.trf{grid-template-columns:minmax(0,1fr) auto}.trf input{grid-column:1/-1}.trb button{flex:1;padding-inline:6px;font-size:15px}}
 
-/* 0.19: yedek önerisi altta sabit durur, telefonda oyuncu listesi sade */
-.one{position:sticky;bottom:0;z-index:3;margin-top:12px;padding:10px 12px;background:#1b2747;border-top:2px solid var(--vurgu);display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}.one p{flex:1 0 calc(100% - 60px);margin:0;align-self:center}.one button{flex:1 1 90px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:8px 10px;text-align:left}.one button span{font-size:13px;color:var(--soluk)}.one .kpk{flex:0 0 auto;align-items:center;justify-content:center;padding:4px 12px}
+/* 0.19: yedek önerisi, telefonda oyuncu listesi sade */
+.one{position:relative;z-index:3;margin-top:8px;padding:8px 10px;background:#1b2747;border-top:2px solid var(--vurgu);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.one p{grid-column:1/-1;display:flex;align-items:center;gap:8px;min-height:30px;margin:0;padding-right:46px;white-space:nowrap}.one p>b{overflow:hidden;text-overflow:ellipsis;font-size:15px}.one .cks{gap:6px;flex:none}.one .cks .cub{width:34px}.one button{display:flex;flex-direction:column;gap:3px;align-items:stretch;min-width:0;min-height:0;padding:6px 8px;text-align:left}.one button>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.one button span{font-size:13px;color:var(--soluk)}.one strong{color:var(--yazi)}.one .kpk{position:absolute;right:6px;top:6px;width:40px;height:34px;padding:0;align-items:center;justify-content:center}
+/* Kutu sahadan seçilince sahanın altında durur, sahayı örtmez. Listeden seçilince (lst) ve yan tutulan telefonda altta sabit kalır */
+.one.lst{position:sticky;bottom:0}@media(max-height:500px){.one{position:sticky;bottom:0}}
+/* Maç öncesi: iki takımın gücü ve hatları */
+.hat{display:grid;gap:3px 32px;margin-top:6px}.hat p{margin:0}.hat div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px}.hat div b{font-size:18px}.hat small{color:var(--soluk);font-size:13px}.hat.uz small{flex-basis:100%}.hat .esl{grid-column:1/-1}@media(min-width:561px){.hat{grid-template-columns:repeat(2,max-content)}.hat small{font-size:14px;flex-basis:100%}}
+/* Kırılma anının hikâye ekranı: güçler arkada gelir, yeri baştan ayrılır. Düğmeler küçük ekranda da görünür kalır */
+#kirH{min-height:168px;align-content:start;margin-top:10px;padding-top:10px;border-top:1px solid var(--cizgi)}.kirm>.kum{position:sticky;bottom:0;z-index:2;margin:0;padding:10px 0;background:var(--zemin)}@media(min-width:561px){#kirH{min-height:96px}}
 .ayr{margin:0 0 12px}.ayr summary{cursor:pointer;padding:6px 0;color:var(--soluk)}.ayr .ayar{margin-top:6px}.tmb{display:none}
 @media(max-width:860px){.tmb{display:block;width:100%;margin:8px 0}.kay.gzl{display:none}.gt{display:none}.kay .tbl{font-size:14px}.kay .tbl td,.kay .tbl th{padding-left:4px;padding-right:4px}}
 .trz{margin-bottom:18px;padding:2px 14px 12px;border-left:3px solid var(--vurgu);background:#1b274766}.trz .hbr{margin:0}
@@ -246,7 +252,7 @@ td[data-oz]::before{content:attr(data-oz);display:block;font-size:10px;line-heig
 .tkw{position:relative;height:0;z-index:3}.tkw button{position:absolute;right:10px;bottom:10px;min-height:44px;background:#0b1326e6;border-color:var(--vurgu)}.macg.tam .tkw{position:absolute;right:calc(8px + env(safe-area-inset-right));top:50%}
 /* Telefonda maça çıkma düğmesi hep altta durur, kupa eşleşmeleri alt alta dizilir */
 .hzr{overflow-anchor:none}
-@media(max-width:560px){.hzr{padding-bottom:84px}.hzr>.ust #bas{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;min-height:52px;box-shadow:0 -6px 18px 6px var(--zemin)}.hzr .one{bottom:72px}.agac{flex-direction:column;overflow-x:visible}.agac>div{min-width:0;width:100%}}
+@media(max-width:560px){.hzr{padding-bottom:84px}.hzr>.ust #bas{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;min-height:52px;box-shadow:0 -6px 18px 6px var(--zemin)}.hzr .one.lst{bottom:72px}.agac{flex-direction:column;overflow-x:visible}.agac>div{min-width:0;width:100%}}
 .hty{max-height:120px;overflow:auto;white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.4;padding:10px;border-radius:4px;background:#0006;user-select:text}
 
 /* kariyer masası: doğrudan bir sekmeye götüren satırlar */

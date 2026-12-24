@@ -54,7 +54,7 @@ async function kodCoz(m) {
 /* Arkadaşın koduyla gelen kadroya karşı kendi kadronu kurarsın */
 async function kodOyna(m, hata) {
   let o = null; try { o = await kodCoz(m); } catch (h) { console.error(h); } if (!o) return hata('Bu kod tanınmadı. Eksiksiz kopyaladığından emin ol.');
-  const g_ = o.hazir ? (L => { const q = M.otoDiz(L); return M.guc(L, q.ilk, q.diz); })(o.hazir.L.map(M.oyuncu)) : o.k.slice(0, 11).reduce((a, x) => a + x.a.ov, 0) / 11; o.ark = { ad: `${o.t[1]}${o.hazir ? ' ' + o.hazir.ad : ''}`, g: Math.round(g_) };
+  const g_ = o.hazir ? (L => { const q = M.otoDiz(L, o.hazir.y); return M.guc(L, q.ilk, q.diz); })(o.hazir.L.map(M.oyuncu)) : o.k.slice(0, 11).reduce((a, x) => a + x.a.ov, 0) / 11; o.ark = { ad: `${o.t[1]}${o.hazir ? ' ' + o.hazir.ad : ''}`, g: Math.round(g_) };
   D.iki = false; D.secme = true; Z.o = [{ n: 0, ad: 'Sen' }, { ...o, n: 1, yz: true, sabit: true }]; takimSec(0);
 }
 
@@ -88,9 +88,9 @@ function gunBitti(m) {
 function gunPaylas() { const g = gunluk(), k = oku(GUNK); paylas({ ust: `Günün kadrosu ${g.n}`, baslik: k.kz ? 'Bugün kazandım' : k.s[0] === k.s[1] ? 'Bugün yenişemedik' : 'Bugün olmadı', sol: ['Kadromun gücü', Math.round(k.guc)], sag: ['Skor', k.s.join('-')], yazi: `Günün maçı ${g.n}: ${g.t[1]} ile ${g.R[0][1]} ${g.R[1].ad} karşısında ${k.s.join('-')}${k.pen ? `, penaltılar ${k.pen.join('-')}` : ''}. Sıra sende.`, satir: [`${g.t[1]} - ${g.R[0][1]} ${g.R[1].ad}`, k.pen ? `Penaltılar ${k.pen.join('-')}` : '', ...k.ad, k.seri > 1 ? `${k.seri} gün üst üste` : ''].filter(Boolean), renk: forma(g.t[1])[0] }); }
 
 function gunBagla() { const u = m => $('.uyari').textContent = m; $('#gunB').onclick = v => { v.target.disabled = true; if (gunYarim()) return tekDevam(); gunBasla(m => { v.target.disabled = false; u(m); }); }; if ($('#gunP')) $('#gunP').onclick = gunPaylas; }
-/* Bağlantıyla gelen: site.../#k=kadro kodu ya da #a=an-gol-gol-kazandı (arkadaşının kırılma anı sonucu) */
-const anKod = (m, q) => `${SITE}#a=${m.id}-${q.tk[0].gol}-${q.tk[1].gol}-${q.kazanan === 0 ? 1 : 0}`;
+/* Bağlantıyla gelen: site.../#k=kadro kodu ya da #a=an-gol-gol-kazandı (arkadaşının kırılma anı sonucu). Erken başlayan hâlde sonuna başlangıç dakikası eklenir */
+const anKod = (m, q) => `${SITE}#a=${m.id}-${q.tk[0].gol}-${q.tk[1].gol}-${q.kazanan === 0 ? 1 : 0}${m.erken && m.erken.dk === m.dk ? `-${m.dk}` : ''}`;
 const kodluGiris = () => {
   const m = location.hash.match(/^#([ka])=(.*)/); if (!m) return false; history.replaceState(null, '', location.pathname); const olmadi = () => mesaj('Bağlantı açılmadı', 'Bağlantı eksik kopyalanmış olabilir. Arkadaşından yeniden göndermesini iste.');
-  if (m[1] === 'a') { const [id, a, b, w] = m[2].split('-'), an = KIR.find(x => x.id === id); if (!an) { giris(); olmadi(); return true; } kirMac(an, 0, /^\d{1,2}$/.test(a) && /^\d{1,2}$/.test(b) ? { s: `${+a}-${+b}`, k: w === '1' } : null); return true; }
+  if (m[1] === 'a') { const [id, a, b, w, dk] = m[2].split('-'), an = kirBul(id, +dk); if (!an) { giris(); olmadi(); return true; } kirMac(an, 0, /^\d{1,2}$/.test(a) && /^\d{1,2}$/.test(b) ? { s: `${+a}-${+b}`, k: w === '1' } : null); return true; }
   giris(); kodOyna(m[2], olmadi); return true; };

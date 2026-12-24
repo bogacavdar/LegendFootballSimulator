@@ -171,7 +171,7 @@ Yönetimin güveni en az 30 ya da taraftarınki en az 60 ise takımda kalabilirs
 Puan tablosunda, fikstürde ya da maç kartında bir takıma basınca açılır (`oyun/kulup.js`, veri `oyun/kulup/<LİG>.js`). Kimlik (şehir, kuruluş, stat), teknik direktör ve öncekiler, bu sezon, kadro, başarılar, son on sezon. Sayfa oyunun o gününü gösterir, ileride olacakları bilmez: kariyerin başladığı yıla kadar gerçek tarih, sonrası kariyerde olanlardır (`KR.ksm`). Bilinmeyen bilgi yazılmaz, bölüm görünmez.
 
 ### Hoca profili ve rakip hocalar
-`oyun/hoca.js` kariyerin özetidir, oyunu etkilemez. Rakip hocaların huyu (denge, hücum, inat, kumar, temkin) kulüp ve yıla göre sabittir, yardımcı maçtan önce söyler. Kendinden çok zayıf rakibe karşı huy etki etmez.
+`oyun/hoca.js` kariyerin özetidir, oyunu etkilemez. Rakip hocaların huyu (denge, hücum, inat, kumar, temkin) kadronun lige göre gücünden, pasından, hücum ve savunma farkından ve yaşından çıkar, küçük bir kura payı vardır. Kulüp adına kural yoktur, yardımcı maçtan önce söyler. Kendinden çok zayıf rakibe karşı huy etki etmez.
 
 ### Yönetim
 Hedef, kadronun ligdeki sırasına göre belirlenir. Güven çok düşerse ya da takım küme düşerse görevden alınırsın ve başka kulüplerden teklif gelir. İtibar, gelecek teklifleri ve oyuncuların isteğini belirler.

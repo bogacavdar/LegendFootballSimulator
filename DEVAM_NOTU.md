@@ -26,6 +26,8 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.45.0: 0.44.0 raporunun doğrulanan büyük maddeleri (G2, G5-G9, G15, G17, G20). Boğaç'ın kararını bekleyen: yabancı sınırı (G11), Süper Kupa (G16), maaşlar (G19). Astra'nın üç yeni bulgusu doğrulanmadı.
+
 0.44.1: 0.44.0 raporunun doğrulanan küçük maddeleri (H1-H9, yönetim hedefi, ikili averaj, sarı kart sınırı). Sırada: maçın içi (değişiklik dakikaları, ev üstünlüğü, gol zamanı, rakip hoca, sakatlık, oyun tarzı), eski savunmacıların mevkisi, Şampiyon Kulüpler Kupası, İngiltere play-off.
 
 0.43.1: Astra (8,1/10) ve ana oturumun 0.43.0 bulguları düzeltildi. Kalan üç Astra önerisi 0.44.0 ile yapıldı (geçmişe bağlı konuşmalar, taktik özeti, transferde tek şart). Transfer şartlarının uzun kariyere etkisi ölçülmedi. Açık sapma: La Liga gol kralı 32 (gerçek 26), ceza sahası içi şut payı %64,5.

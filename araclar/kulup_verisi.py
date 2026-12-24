@@ -4,6 +4,7 @@ python -I -X utf8 araclar/kulup_verisi.py <veri klasoru> <yanit klasoru> [adim .
   kanit  Vikipedi (kulup, sezon, hoca listesi, kupa sayfalari, sablonlar) ve Wikidata -> <yanit>/kanit.pickle. Yanitlar <yanit>/api altinda kalir, ayni sey iki kez istenmez
   kur    kanitlari birlestirir -> oyun/kulup/<LIG>.js
   say    yazilan dosyalarin lig lig ozeti
+  yama   (tek basina calisir) yazilmis dosyalarda bos kalan hoca ve statlari EKSIK_H / EKSIK_ST listesinden doldurur, baska satira dokunmaz
 Adim verilmezse hepsi sirayla calisir. Yanit klasoru bossa ~200 istek atilir (saniyede en cok bir).
 """
 import sys,re,json,gzip,pathlib,collections,time,unicodedata,urllib.parse,difflib
@@ -1294,7 +1295,57 @@ def hazirla(V,Y):
             if b:=kupalar(G,PQ,d,ad,q,o.get('k')): o['b']=b
             C[d][ad]=o
     for d,ad in {**OKUNAN,**AYNI}: b,s=AYNI.get((d,ad),(None,0)); C[d][ad]=elle(C[d].get(ad,{}),OKUNAN.get((d,ad),{}),C[d][b] if b else None,s)
+    for d in C:
+        for ad in C[d]: C[d][ad]=eksik_tamamla(d,ad,C[d][ad])
     return G,C
+# Otomatik toplamanin bos biraktigi hoca ve statlar: kulubun kendi dilindeki Vikipedi sayfasi, stat sayfasi, sezon tablosu ve Wikidata (P115, P1083) okunarak yazildi.
+# Bicim: "ad ilk-son kapasite; ...", son bossa suruyor. Yalnizca bugunku stadi bilinen kulupte ilk yil 2026'dir; kapanmis kulupte sayfadaki stat oyundaki yillarina yazilir. Yalnizca bos alana islenir, dolu kayit degismez
+EKSIK_ST={'AT':{'Linz':'Linzer Stadion 1979-1996','Wiener Sport-Club':'Sportclub-Platz 1979-','Eisenstadt':'Lindenstadion 1980-2006 14700; Leichtathletik-Arena Eisenstadt 2020- 1500','Wacker Innsbruck':'Tivoli 1981-1992','Neusiedl am See 1919':'Sportzentrum Neusiedl 2026-','Favoritner':'FavAC-Platz 2026- 5000',
+  'St. Veit':'Jacques Lemans Arena 2005-2005 2420','DSV Leoben':'Stadion Donawitz 2000- 6000','SV Spittal':'Goldeck-Stadion 2026- 6500','Salzburger AK 1914':'SAK Sportanlage Nonntal 1985-2007; Sportzentrum Mitte 2026-','Swarovski Tirol':'Tivoli 1986-1991','Kremser':'Sepp-Doll-Stadion 1988-','Schwarz-Weiß Bregenz':'Casino-Stadion 1994-2004 12000; ImmoAgentur Stadion 2026- 5000',
+  'Rheindorf Altach':'Stadion Schnabelholz 2006-2006; Cashpoint Arena 2007- 8500','TSV Hartberg':'Profertil Arena Hartberg 2018-2024 4635; Profertil Arena Hartberg 2025- 5024'},
+ 'BE':{'Beveren':'Freethiel Stadion 1981-2009','K. Waterschei Thor Genk':'André Dumontstadion 1981-1985','Tongeren':'De Motten 1981-2004','K. Beringen':'Mijnstadion 1981-1983','K. Sint-Niklase':'Puyenbekestadion 1984-1984','K. Berchem Sport':'Ludo Coeckstadion 1986-2017','Eendracht Aalst':'Pierre Cornelisstadion 1991-2024',
+  'Lommel':'Stedelijk Sportstadion 1992-2002 12500','K. Boom':'Gemeentelijk Parkstadion 1992-1992 10000','Zuid-West-Vlaanderen':'Forestiersstadion 1995-2000 10000','K. Beringen-Heusden-Zolder':'Fenix Stadion 2003-2003; Mijnstadion 2004-2005 9416'},
+ 'CH':{'CS Chênois':'Stade des Trois-Chêne 1980-','Vevey-Sports 05':'Stade de Copet 1981-','Wettingen':'Stadion Altenburg 1982- 10000','Zug 94':'Herti Allmend Stadion 1984- 4900','Baden':'Scharten 1985-1987; Esp Stadyumu 1988- 7000','Kriens':'Stadion Kleinfeld 1993-2016 5100; Stadion Kleinfeld 2018- 5360','SR Delémont':'Stade de la Blancherie 1999- 5263'},
+ 'CZ':{'Hvězda Cheb':'Stadion Lokomotiva 1979-1995','Benešov':'Stadion U Konopiště 1994- 8300','Slovácká Slavia Uherské Hradiště':'Městský fotbalový stadion 1995-1995','AFK Atlantic Lázně Bohdaneč':'Na Bašte 1997-1997'},
+ 'DE':{'Freiburger':'Möslestadion 1981-1999 18000; Freiburger Stadion im Dietenbach 2008-','Remscheid':'Röntgen-Stadion 2026- 12463','VfR Bürstadt':'Waldstadion 1984-1989; Robert-Kölsch-Stadion 1990- 12000','Viktoria Aschaffenburg':'Stadion am Schönbusch 1985-','FSV Salmrohr':'Salmtalstadion 1986- 10000','SV Wacker Burghausen':'Wacker-Arena 2002- 10000',
+  'TuS Koblenz':'Stadion Oberwerth 2006-2008 13500; Stadion Oberwerth 2009-2010 15000; Stadion Oberwerth 2026- 9500','Kickers Emden':'Embdena-Stadion 2008-2008 7200; Ostfriesland-Stadion 2026- 7200'},
+ 'DK':{'Ikast FS':'Ikast Stadion 1990-1998','Boldklubben':'Gillested Park 2026- 6000'},
+ 'FR':{'Avignon Foot 84':"Parc des Sports d'Avignon 1975-2009; Stade Léon Dulcy 2010- 500",'Racing Club de France Football':'Stade Léo-Lagrange 2026- 3500'},
+ 'GR':{'Athinaikos':'Vyronas Millî Stadyumu 1990- 4340','Korinthos':'Korinthos Stadyumu 1991-','Naoussa':'Naoussa Belediye Stadyumu 1993-','Ethnikos Asteras Kaisarianis':'Michalis Kritikopoulos Stadyumu 1998-2001 4851; Michalis Kritikopoulos Stadyumu 2026- 3205','Panelefsiniakos':'Elefsina Belediye Stadyumu 1998-','Akratitos Ano Liosia':'Yiannis Pathiakakis Stadyumu 2001- 4944'},
+ 'HR':{'NK Marsonia':'Gradski stadion uz Savu 1995- 10000','HNK Suhopolje':'Stadion Park 1996-1998 5000','NK Samobor':'Gradski stadion 1997- 5000',"HNK Vukovar '91":'Gradski stadion u Borovu Naselju 1999-2011 6000','NK Pomorac Kostrena':'Stadion Žuknica 2001-2013 3000'},
+ 'NL':{'Eindhoven':'Jan Louwers Stadion 1975-','Volendam':'Kras Stadion 1977-2021; Kras Stadion 2022-2025 7384; Kras Stadion 2026- 6984','Den Bosch':'De Vliert 1983-','Schiedamse Voetbal Vereniging':'Stadion Harga 1990-1990'},
+ 'NO':{'Moss':'Melløs Stadion 1980-','Haugar':'Sakkestadbanen 1981-1981','Mjølner':'Narvik Stadion 1989- 2000'},
+ 'PL':{'ROW 1964 Rybnik':'MOSiR Stadyumu 1975- 10304','Szombierki Bytom':'Stadion Szombierek 1975-','Gwardia Warsaw':'Stadion Gwardii 1978-1982 9000','Górnik Wałbrzych':'Stadion 1000-lecia 2026-','Olimpia Poznań':'Stadion Olimpii 1986-1994 20000','Igloopol Dębica':'Stadion Igloopolu 1990-1991','Siarka Tarnobrzeg':'Tarnobrzeg Belediye Stadyumu 2026- 3770',
+  'Sokół Pniewy':'Pniewy Belediye Stadyumu 2026- 960','Olimpia-Lechia Gdańsk':'Stadion MOSiR 1995-1995 12244','Odra Wodzisław':'Stadion MOSiR 1996-2008 6620; Stadion MOSiR 2009-2011 7400','Ruch Radzionków':'Stadion Ruchu 1998-2017; SMS Radzionków 2026- 532','Szczakowianka Jaworzno':'Stadion Miejski 2026- 7000','KS Polkowice':'Stadion Miejski 2003-','Świt Nowy Dwór Mazowiecki':'Stadion Miejski 2026- 3200'},
+ 'PT':{'O Elvas':'Estádio Patalino 1986- 6200','Espinho':'Estádio Comendador Manuel Violas 1987-2017; Parque de Jogos Joaquim Domingos Maia 2026- 500','Tirsense':'Estádio Abel Alves de Figueiredo 1989- 8000','Leça':'Estádio do Leça FC 1995- 4529','Felgueiras':'Estádio Dr. Machado de Matos 1995-2004 7540','Campomaiorense':'Estádio Capitão César Correia 1995- 7500','Alverca':'Complexo Desportivo FC Alverca 1998- 6932','Vizela':'Estádio do FC Vizela 1989- 6000'},
+ 'RO':{'Sportul Studențesc București':'Regie Stadyumu 1993-2011 10020; Complexul Sportiv Tei 2026-','FCM Bacău':'Stadionul Municipal 1995-2000 17500; Stadionul Dumitru Sechelariu 2001-2004 17500; Stadionul Municipal 2005-2005 17500','CS Otopeni':'Astra Stadyumu 2008-2008; Stadionul Otopeni 2009-2012 1300'},
+ 'RS':{'Bečej':'Stadion kraj Tise 1995- 3000','Mladost Lučani':'Stadion Mladost 1996-2017 8000; Stadion Mladost 2018-2024 5944; SRC Mr Radoš Milovanović 2025- 6000','Železnik':'Železnik Stadyumu 1997-2004 8000','Hajduk Beograd':'Stadion Hajduk Lion 1999-2004 4500','Zvezdara':'Stadion FK Zvezdara 2001-2001 2000','Mladost Apatin':'SC Rade Svilar 2001-2006 6000','Radnički Obrenovac':'Stadion kraj Kolubare 2002-2003 5000',
+  'Radnički Beograd':'Stadion FK Radnički 2004-2004 5000','Bežanija':'Stadion FK Bežanija 2006-2007 9350; Stadion FK Bežanija 2026- 2500','Mačva Šabac':'Gradski stadion 2017-2017 8000; Mačva Stadyumu 2018- 5494','Železničar Pančevo':'SC Mladost Stadyumu 2023- 2967','Tekstilac Odžaci':'Gradski stadion 2024- 3000','Jedinstvo Ub':'Dragan Džajić Stadyumu 2024- 4000'},
+ 'RU':{'SKA Rostov-on-Don':'SKA SKVO Stadyumu 1975-','Tekstilshchik Kamyshin':'Tekstilşik Stadyumu 2026- 10000','KAMAZ Naberezhnye Chelny':'KAMAZ Stadyumu 1993-2014; KAMAZ Stadyumu 2016- 6248','Okean Nakhodka':'Vodnik Stadyumu 1992-2014 10000','Asmaral Moskova':'Krasnaya Presnya Stadyumu 1992-1993','Lada-Tolyatti':'Torpedo Stadyumu 2026- 18000','Chernomorets Novorossiysk':'Merkez Stadyumu 2026- 12500',
+  'Elista':'Spartak Stadyumu 1996-1997; Uralan Stadyumu 1998-2003 10300','Leon Saturn':'Saturn Stadyumu 1999-','Sokol Saratov':'Lokomotiv Stadyumu 2001-','PFC Spartak Nalchik':'Spartak Stadyumu 2006- 14194','Sibir Novosibirsk':'Spartak Stadyumu 2010-2018 12500'},
+ 'SA':{'Al-Ansar':'Prens Muhammed bin Abdülaziz Stadyumu 2004-2011 24000','Ohod Club':'Prens Muhammed bin Abdülaziz Stadyumu 2004- 24000'},
+ 'SE':{'IFK Sundsvall':'Baldershovs IP 2026- 5000','Enköpings':'Enavallen 2003- 4000'},
+ 'TR':{'Zonguldak Kömürspor':'Karaelmas Kemal Köksal Stadyumu 2026- 13795','Malatyaspor':'Malatya İnönü Stadyumu 1984-2005 13000','Kahramanmaraşspor':'12 Şubat Stadyumu 1988-1988 15000','Bakırköyspor':'Şenlikköy Stadyumu 1990-1992 8000','Aydınspor 1923':'Adnan Menderes Stadyumu 1990-1992','Vanspor':'Van Atatürk Stadyumu 1994-2013 10500','Dardanel Spor':'18 Mart Stadyumu 2026- 12692','Çamlıdere Şekerspor':'Polatlı İlçe Stadyumu 2016-2016 1500','Yimpaş Yozgatspor':'Bozok Stadyumu 2000-2014 8640','Bodrum':'Bodrum İlçe Stadyumu 2024- 3925'},
+ 'UA':{'Temp Shepetivka':'Temp Stadyumu 1993-1994 8000','Polissya Zhytomyr':'Merkez Stadyumu 2021- 5928'}}
+EKSIK_H={'SE':{'IFK Sundsvall':'Benny Lennartsson 1979-1980; Anders Grönhagen 1991'},'NO':{'Fyllingen Fotball':'Kjell Tennfjord 1990; Roy Wassberg 2006-2007','Eik Tønsberg':'Nils Johan Semb 1988-1991; Ronny Johnsen 2020-2021','Haugar':'Barry Salvage 1982-1983; Arild Andersen 2008-2009'},'PL':{'Olimpia-Lechia Gdańsk':'Hubert Kostka 1995; Stanisław Stachura 1995'},
+ 'CZ':{'Slovácká Slavia Uherské Hradiště':'Antonín Juran 1993-1995; Jiří Nevrlý 1995','AFK Atlantic Lázně Bohdaneč':'Luděk Zajíc 1997; Karel Krejčík 1997; Petr Pálka 1997'},'AT':{'SV Spittal':'Walter Ludescher 1989; Adolf Blutsch 1999'}}
+def eksik_tamamla(d,ad,o):
+    """bos hoca ve stat alanina EKSIK_H ve EKSIK_ST satirini yazar; dolu alana dokunmaz"""
+    r=dict(o)
+    if not r.get('st') and (s:=EKSIK_ST.get(d,{}).get(ad)): r['st']=[[m[1],int(m[2]),int(m[3] or 0),*([int(m[4])] if m[4] else [])] for q in s.split('; ') if (m:=re.fullmatch(r'(.+?) (\d{4})-(\d{4})?(?: (\d+))?',q))]
+    if not r.get('h') and (s:=EKSIK_H.get(d,{}).get(ad)): r['h']=[[m[1],int(m[2]),int(m[3] or m[2])] for q in s.split('; ') if (m:=re.fullmatch(r'(\D+?) (\d{4})(?:-(\d{4}))?',q))]
+    return {a:r[a] for a in ('k','s','st','h','b') if a in r}
+def yama(V,Y):
+    """yazilmis oyun/kulup/<LIG>.js dosyalarinda yalnizca bos hoca ve stat alanlarini doldurur; ag ve kanit gerekmez, oteki satirlar bayt bayt ayni kalir"""
+    n=[0,0]
+    for d in sorted({*EKSIK_ST,*EKSIK_H}):
+        f=KOK/f'oyun/kulup/{d}.js'; t=f.read_text('utf-8'); L=t.split('\n')
+        for ad,o in kulup_oku(d).items():
+            r=eksik_tamamla(d,ad,o)
+            if r==o: continue
+            b=json.dumps(ad,ensure_ascii=False)+':{'; i=[i for i,x in enumerate(L) if x.startswith(b)]; assert len(i)==1,(d,ad); L[i[0]]=satir(ad,r)+','; n[0]+='h' in r and 'h' not in o; n[1]+='st' in r and 'st' not in o
+        f.write_text('\n'.join(L),'utf-8',newline='\n')
+    print('hoca',n[0],'stat',n[1])
 STAD_AD={'Brentford Topluluk Stadyumu':'Gtech Community Stadyumu','Seramik Stadyumu':'Estadio de la Cerámica','MSV Arena Stadyumu':'MSV-Arena'}
 def stat_ad(G,W,n,p):
     """statin yazilacak adi: Turkce etiketi, yoksa sayfa adi. n o yillardaki adi (yonlendirme), p sayfanin bugunku adi"""
@@ -1320,7 +1371,7 @@ def say(V,Y):
         k=[len(A),*(sum(z in O.get(a,{}) for a in A) for z in('k','s','st','b'))]; T=[a+b for a,b in zip(T,[s,h,i,*k])]; print(l,s,round(100*h/s,1),round(100*i/s,1),'|',*k,'|','' if l in('D2','D3') else round((KOK/f'oyun/kulup/{l}.js').stat().st_size/1024))
     print('toplam',T[0],round(100*T[1]/T[0],1),round(100*T[2]/T[0],1),'|',*T[3:])
     for d in('AV','ULKE'): O=kulup_oku(d); print(d,len(O),'kayit',sum('h' in o for o in O.values()),'hocali',sum('b' in o for o in O.values()),'kupali',round((KOK/f'oyun/kulup/{d}.js').stat().st_size/1024),'KB')
-ADIM=dict(dok=dok,kanit=kanit,kur=kur,say=say)
+ADIM=dict(dok=dok,kanit=kanit,kur=kur,say=say); EK_ADIM=dict(yama=yama)
 if __name__=='__main__':
     V,Y=map(pathlib.Path,sys.argv[1:3]); Y.mkdir(exist_ok=True)
-    for a in sys.argv[3:] or list(ADIM): t=time.time(); ADIM[a](V,Y); print(a,round(time.time()-t),'sn',flush=True)
+    for a in sys.argv[3:] or list(ADIM): t=time.time(); {**ADIM,**EK_ADIM}[a](V,Y); print(a,round(time.time()-t),'sn',flush=True)

@@ -47,7 +47,12 @@ const ligOz = l => LIGA[l][3] || {}, BUYUK = ['TR', 'EN', 'ES', 'IT', 'DE', 'FR'
 const birinci = l => { while (ligOz(l).ust) l = ligOz(l).ust; return l; }, ZINCIR = ['DE', 'EN', 'ES', 'IT', 'FR', 'TR'].map(l => { const z = [l]; for (let a; (a = Object.keys(LIGA).find(x => ligOz(x).ust === z[z.length - 1]));) z.push(a); return z; });
 /* İkinci takımlar (Barcelona Atlètic, Bayern II) üst lige çıkamaz */
 const yedekMi = u => / (B|II|2)$|Castilla$|Barcelona Atlètic$|^Bilbao Athletic$|^Sevilla Atlético$|Amateure?$/.test(u);
-const cikan = (T, c) => T.filter(u => !yedekMi(u)).slice(0, c);
+/* p: son bileti play-off'la alan kulüp. undefined: o yıl play-off yok; null: play-off'u üst ligin takımı kazandı, üçüncü bilet boşa gitti */
+const cikan = (T, c, p) => { const L = T.filter(u => !yedekMi(u)); return p === undefined ? L.slice(0, c) : [...L.slice(0, c - 1), ...(p ? [p] : [])]; };
+/* Alt lig play-off'u: [o yıldan başlayarak, bu ligden kaç takım, üst ligden kaç takım]. İngiltere'de 1986-87'de başladı, ilk iki yıl dördüncü takım üst ligin düşme hattının hemen üstündeydi. 2026-27'den beri ikinci ligde altı takım (Vikipedi, EFL play-offs) */
+const PLAYOF = { E2: [[1986, 3, 1], [1988, 4, 0], [2026, 6, 0]], E3: [[1986, 3, 1], [1988, 4, 0]] };
+/* { oto: doğrudan çıkan, n, ust }. c: o yaz gerçekte çıkan kulüp sayısı */
+const playof = (l, y, c) => { const x = (PLAYOF[l] || []).filter(x => x[0] <= y).pop(); return x ? { oto: x[2] ? 2 : Math.max(1, c - 1), n: x[1], ust: x[2] } : null; };
 const ligAd = (l, y) => { const o = ligOz(l).eski; return (o && y < o[0] ? o[1] : LIGA[l][0]) + ' Ligi'; };
 const sezonAd = (y, l) => l && y < (ligOz(l).tak || 0) ? String(y) : `${y}-${y === 1999 ? 2000 : String((y + 1) % 100).padStart(2, '0')}`;
 const tekrar = n => n <= 10 ? 4 : n <= 13 ? 3 : 2;   // küçük ligler gerçekte de aynı rakiple 3-4 kez oynar
@@ -142,7 +147,7 @@ function kupaKur(ad, takimlar, ger) {
 }
 const TURAD = { 32: 'Son 32', 16: 'Son 16', 8: 'Çeyrek final', 4: 'Yarı final', 2: 'Final' };
 /* c.kar: kariyer kupası (takım durumu ligle ortak). c.cift: finalden önceki turlar iki maçlı */
-function elemeEkle(c, ids) { const m = []; for (let i = 0; i < ids.length; i += 2) m.push([ids[i], ids[i + 1], null]); const ad = TURAD[ids.length], ik = c.cift && ids.length > 2; c.tur.push({ ad: ik ? ad + ', ilk maç' : ad, tad: ad, eleme: ids.length, m, ...(ik ? { ayak: 1 } : {}), ...(c.kar && (ids.length === 2 || c.notr) ? { notr: 1 } : {}) }); if (ids.length === 4 && !c.kar) c.takimlar.forEach(t => t.d.forEach(d => d.sr = 0)); }
+function elemeEkle(c, ids) { const m = []; for (let i = 0; i < ids.length; i += 2) m.push([ids[i], ids[i + 1], null]); const ad = TURAD[ids.length], ik = c.cift && (ids.length > 2 || c.cf); c.tur.push({ ad: ik ? ad + ', ilk maç' : ad, tad: ad, eleme: ids.length, m, ...(ik ? { ayak: 1 } : {}), ...(c.kar && (ids.length === 2 && !ik || c.notr) ? { notr: 1 } : {}) }); if (ids.length === 4 && !c.kar) c.takimlar.forEach(t => t.d.forEach(d => d.sr = 0)); }
 function grupMac(c) { return c.tur.filter(t => t.grup).flatMap(t => t.m); }
 /* Gerçek turnuva ağaçları: sırayla eşleşmeler. A1 A grubunun birincisi, T en iyi üçüncülerden biri. Yan yana iki eşleşmenin galipleri bir sonraki turda karşılaşır */
 const AGAC4 = 'A1B2 C1D2 B1A2 D1C2', AGAC24 = 'B1T A1C2 F1T D2E2 E1T D1F2 C1T A2B2', AGAC8 = 'A1B2 C1D2 E1F2 G1H2 B1A2 D1C2 F1E2 H1G2';
@@ -245,8 +250,8 @@ function turBitir(c) {
   c.i++;
   if (c.tip === 'lig') { if (c.i === Math.floor(c.tur.length / 2)) ins.forEach(i => ver(i, c.cift ? 3 : 2)); if (c.i === c.tur.length) { c.bitti = true; c.sampiyon = tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m))[0].i; } return; }
   if (T.grup) { if (c.i < c.tur.length) return; gruptanCik(c); const v = c.tur[c.i].m.flat(); ins.forEach(i => v.includes(i) && ver(i, 1)); return; }
-  if (T.ayak === 1) { c.tur.push({ ad: T.tad + ', rövanş', tad: T.tad, eleme: T.eleme, ayak: 2, m: T.m.map(([x, y, s]) => [y, x, null, [s[1], s[0]]]) }); return; }
-  let k = (T.uc ? T.m.slice(0, 1) : T.m).map(m => m[m[2][4]]); if (T.bay) k = k.concat(T.bay); if (c.kura) k = karistir(k); if (k.length === 1) { c.bitti = true; c.sampiyon = k[0]; return; }
+  if (T.ayak === 1) { c.tur.push({ ad: T.tad + ', rövanş', tad: T.tad, eleme: T.eleme, ayak: 2, m: T.m.map(([x, y, s]) => [y, x, null, [s[1], s[0]]]), ...(T.bay ? { bay: T.bay } : {}) }); return; }
+  let k = (T.uc ? T.m.slice(0, 1) : T.m).map(m => m[m[2][4]]); if (T.sb) { /* play-off: 3. en alttaki galiple, 4. ötekiyle; ilk maç alttakinin sahasında */ k.sort((a, b) => T.sb.indexOf(b) - T.sb.indexOf(a)); k = [k[0], T.bay[0], k[1], T.bay[1]]; } else if (T.bay) k = karistir(k.concat(T.bay)); if (c.kura) k = karistir(k); if (k.length === 1) { c.bitti = true; c.sampiyon = k[0]; return; }
   elemeEkle(c, k); if (c.ucl && T.eleme === 4) { const F = c.tur[c.i]; F.uc = 1; F.m.push([...T.m.map(m => m[1 - m[2][4]]), null]); } ins.forEach(i => k.includes(i) && ver(i, 1));
 }
 /* İnsanın kupada nereye kadar geldiği */
@@ -266,6 +271,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { sampiyonu, cezaK, hakY, puanY, ikili, sonEk, sariSinir, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { sampiyonu, cezaK, hakY, puanY, ikili, sonEk, sariSinir, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, playof, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

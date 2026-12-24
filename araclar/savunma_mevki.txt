@@ -1,0 +1,1286 @@
+Q28704|STP/BEK|Kim Ho-kon
+Q31575|STP/BEK|Marcelo Bielsa
+Q43304|STP/BEK|Marcello Lippi
+Q47309|STP|Takeshi Motoyoshi
+Q47316|STP|Hiroshi Matsuda
+Q72779|STP/BEK|Dave McPherson
+Q120434|STP|Per Røntved
+Q129086|STP|Jean-Marc Furlan
+Q132450|BEK|Edevaldo de Freitas
+Q180276|BEK|Pascal Cygan
+Q183456|BEK/STP|Colin Irwin
+Q191634|BEK|Luiz Felipe Scolari
+Q195457|STP|Michihisa Date
+Q195466|STP|Masanaga Kageyama
+Q200933|STP|Ubaldo Righetti
+Q203781|BEK/STP|Roy Hodgson
+Q205499|STP|Fernando Hierro
+Q208020|STP/BEK|André Ooijer
+Q209990|STP|Masao Kiba
+Q214734|STP/BEK|Sol Campbell
+Q220581|STP|Zoran Vulić
+Q221793|STP|Riccardo Ferri
+Q235159|STP/BEK|Giuseppe Bergomi
+Q242193|BEK/STP|Dario Šimić
+Q246714|STP|Yoshinori Taguchi
+Q246765|STP|Atsuhiro Iwai
+Q247087|STP|Ippei Watanabe
+Q247525|BEK|Naohiko Minobe
+Q247586|STP|Michel Miyazawa
+Q248126|STP|Junji Koizumi
+Q248209|STP|Yūji Hashimoto
+Q248221|STP|Takahiro Shimada
+Q248278|STP|Shunzo Ono
+Q257330|STP|Ralf Loose
+Q263951|BEK/STP|Mark Lawrenson
+Q275634|STP/BEK|Earl Barrett
+Q289097|STP|Linda Medalen
+Q301550|STP/BEK|Gábor Puglits
+Q310615|BEK|Ivica Dragutinović
+Q312626|+STP/BEK|Marco Tardelli
+Q312999|BEK/STP|Mauro Tassotti
+Q313405|STP|Marius Trésor
+Q314053|+STP/BEK|Luigi Di Biagio
+Q314756|STP/BEK|Teddy Lucic
+Q315635|BEK|Thomas Kastenmaier
+Q315689|STP/BEK|Andrés Scotti
+Q315839|STP/BEK|Claudio Gentile
+Q316717|BEK/STP|Steve Staunton
+Q319543|BEK/STP|Gianluca Pessotto
+Q344139|BEK|İsmail Arca
+Q349585|STP|Radomir Antić
+Q350279|BEK/STP|José Chamot
+Q353046|STP/BEK|Mark Iuliano
+Q353534|STP|Matjaž Kek
+Q353890|STP|Kai Erik Herlovsen
+Q357901|BEK|Dennis van Wijk
+Q359387|STP|Walter Smith
+Q366493|STP|Olaf Thon
+Q368214|BEK|José Gutiérrez Fernández
+Q368406|STP|Nicola Caricola
+Q373572|STP|Fan Zhiyi
+Q373993|BEK|Adrian Popescu
+Q380700|STP/BEK|Masami Ihara
+Q384034|STP|Eoin Hand
+Q401839|STP|Ahmet Glavović
+Q434702|STP/BEK|Danny Blind
+Q446107|BEK|Jan Heintze
+Q451321|STP|Roberto Rosato
+Q453337|BEK|Emlyn Hughes
+Q459050|STP|Moreno Ferrario
+Q463936|STP|Dirk Schuster
+Q466398|BEK|Ronald Kreer
+Q472740|BEK|Maxime Bossis
+Q490006|BEK|Chang Woe-Ryong
+Q491645|BEK|Kim Pyung-seok
+Q497818|STP|Kim Hyun-soo
+Q500391|STP|Andreas Schiemann
+Q502150|BEK|Andrey Yevgenyeviç İvanov
+Q503281|STP/BEK|Wim Jansen
+Q503297|STP/BEK|Tarcisio Burgnich
+Q510299|STP/BEK|Angelo Anquilletti
+Q520333|STP|André Köhler
+Q521913|BEK|Camilo Romero
+Q523685|STP|Luigi Apolloni
+Q529241|BEK|Aldo Maldera
+Q529515|STP|Anette Hansson
+Q531694|BEK|Yves Eigenrauch
+Q532520|BEK|Marika Domanski-Lyfors
+Q540400|BEK|Ron Webster
+Q542270|STP|Jan Poortvliet
+Q549513|STP|Makoto Tanaka
+Q551633|BEK|Hans Pflügler
+Q552965|BEK/STP|Roberto Mussi
+Q553175|STP/BEK|Lorenzo Minotti
+Q555705|BEK|Dejan Stefanović
+Q556620|BEK|Joe Kinnear
+Q561227|STP/BEK|Paolo Negro
+Q568294|STP|Hans-Günter Bruns
+Q579681|BEK/STP|Salvador Carmona
+Q596902|BEK/STP|Antonello Cuccureddu
+Q610249|BEK|Pat Heard
+Q610366|STP|Andy Morrison
+Q629551|BEK|Mustafa Kuisi
+Q639630|BEK|Walter Bianchi
+Q647575|STP|Lionello Manfredonia
+Q648928|BEK/STP|Mal Donaghy
+Q649524|BEK|Tom Boyd
+Q657039|BEK/STP|Frank Sinclair
+Q657999|STP|Gerd Zewe
+Q667239|BEK|Ganim Aribi
+Q668029|STP|Alain Geiger
+Q671181|BEK|Didier Dheedene
+Q676946|STP|Yuri Kovtun
+Q679495|STP|Ugo Ferrante
+Q684263|STP|Khalil Ghanim
+Q687174|STP|Darío Pereyra
+Q690680|BEK|Bernhard Konik
+Q702233|BEK|Thomas Tuchel
+Q704840|BEK|Roland Nilsson
+Q710845|BEK|Jean-Paul Rostagni
+Q711084|STP|Paweł Janas
+Q713494|STP|Roy Aitken
+Q716756|STP|Gary Mabbutt
+Q717362|BEK|David Carabott
+Q719125|BEK|Richard Gough
+Q719703|BEK|Steve Morrow
+Q725570|STP|Byron Stevenson
+Q729021|STP|Robert Herbin
+Q733089|STP|Derek Johnstone
+Q734558|BEK|Roberto Perfumo
+Q741805|STP/BEK|David Régis
+Q767707|BEK|Augustin Deleanu
+Q769199|STP|Steve Trittschuh
+Q781385|BEK|Ricardo Pavoni
+Q782605|BEK|Mark Fish
+Q792005|STP|Axel Bergmann
+Q792362|BEK|Axel Smeets
+Q822332|STP/BEK|Bernard Bosquier
+Q823374|BEK|Bernd Dobermann
+Q824756|STP|Bernhard Bergmann
+Q826060|STP|Bernhard Trares
+Q828203|BEK|Berti Vogts
+Q843693|BEK|Xu Genbao
+Q863022|BEK|Billy Bonds
+Q870036|BEK|Klaus Müller
+Q879347|BEK|Bjarne Berntsen
+Q893814|BEK/STP|Boris Živković
+Q898414|BEK|Robin Fraser
+Q898451|STP/BEK|Michael Johnson
+Q898456|BEK/STP|Marc Edworthy
+Q910224|BEK|Raoul Iché
+Q912498|BEK|Brian Laws
+Q920250|STP|Ján Kocian
+Q923088|STP/BEK|Stefano Pioli
+Q923781|BEK/STP|Filippo Galli
+Q928394|BEK|Luis Carlos Cuartero
+Q929577|BEK|Jimmy Nicholl
+Q936306|BEK|Alan Wright
+Q940663|STP/BEK|Kevin Moran
+Q941300|STP/BEK|Sergio Porrini
+Q941611|STP|Peter Larsson
+Q945527|BEK|Luis Vallenilla
+Q950196|STP|Andy Crosby
+Q950467|STP|Paul Okon
+Q950682|STP|Hany Ramzy
+Q952401|BEK/STP|Kenny Cunningham
+Q954545|STP|Giorgio Mastropasqua
+Q955775|BEK|Frank Yallop
+Q957989|BEK/STP|Naoki Soma
+Q960833|STP|Mikio Manaka
+Q963888|BEK/STP|Mike Duxbury
+Q970045|STP|Manuel Vidrio
+Q970132|BEK|Mike Doyle
+Q972045|STP|Tomi Kinnunen
+Q973543|STP|Juan de Dios Ramírez Perales
+Q977033|BEK/STP|David Coromina i Pararols
+Q977814|STP|Naoki Mori (1972)
+Q979353|BEK|Nigel Worthington
+Q980189|BEK|Massimo Carrera
+Q981999|STP|Ryuzo Morioka
+Q982991|STP/BEK|Alessandro Renica
+Q984192|BEK|Henrik Dahl
+Q986146|BEK|Donato Anzivino
+Q986380|STP|Giuseppe Argentesi
+Q986525|BEK|Domenico Arnuzzo
+Q986731|BEK|Vincenzo Attrice
+Q987205|BEK|Claudio Azzali
+Q995237|BEK|Bryn Gunn
+Q1008088|STP/BEK|Ezra Hendrickson
+Q1024135|STP|Lorenzo Balestro
+Q1033728|BEK/STP|Ole Tobiasen
+Q1083975|STP|Aldo Bet
+Q1091577|STP|Salvatore Fresi
+Q1092038|STP|Hiroyuki Inagaki
+Q1092137|STP|Ryuji Fujiyama
+Q1092155|STP|Yasuyuki Sato
+Q1092351|STP|Takeshi Yonezawa
+Q1092437|STP|Yukio Tsuchiya
+Q1097566|STP|Stefano Torrisi
+Q1098851|STP|Claus Thomsen
+Q1108339|BEK/STP|Colin Barrett
+Q1113965|BEK|Sergio Zuccheri
+Q1117996|BEK|Michel Kaham
+Q1120153|STP|Luca Fusi
+Q1143251|STP|Marco De Marchi
+Q1175992|BEK|David Oteo
+Q1179411|BEK|Tommy Smith
+Q1185483|STP|Keiju Karashima
+Q1185542|STP|Hiroshi Miyazawa
+Q1185564|STP|Taku Watanabe
+Q1185650|STP|Tsutomu Nishino
+Q1185878|STP|Takashi Kiyama
+Q1185914|STP/BEK|Takayuki Nishigaya
+Q1185924|STP|Mitsuaki Kojima
+Q1185942|STP|Tetsuya Takada
+Q1185946|STP|Koji Maeda
+Q1185951|STP|Ryosuke Okuno
+Q1230954|STP/BEK|Gary Peters
+Q1254364|STP|Norihiro Satsukawa
+Q1254486|STP|Rikiya Kawamae
+Q1254812|BEK|Koichi Sugiyama
+Q1255920|STP|Shigeki Kurata
+Q1255993|STP|Hideaki Mori
+Q1256047|STP|Tetsuya Ito
+Q1263740|STP|Dudley Lincoln Steinwall
+Q1268780|STP|Peter Biesenkamp
+Q1284254|STP|Rainer Kaube
+Q1287851|BEK|Eduard Abazi
+Q1295050|STP|Edwin Westenberger
+Q1299801|BEK|Udo Fankhänel
+Q1304459|BEK|Massimo Filardi
+Q1317006|STP|Valeriano Barbiero
+Q1336530|BEK|Gary Sundgren
+Q1336534|STP/BEK|Emil Meisen
+Q1336885|BEK|Hugo Hovenkamp
+Q1337309|STP/BEK|Luciano Spinosi
+Q1353958|STP|Erik Hagen
+Q1361264|STP|Erol Togay
+Q1363813|BEK/STP|Giovanni Francini
+Q1371042|STP/BEK|Luciano Favero
+Q1372073|BEK/STP|Søren Busk
+Q1372677|BEK|Olivier De Cock
+Q1377648|BEK|Mihai Ivăncescu
+Q1382938|STP|Ewald Schäffner
+Q1385449|BEK/STP|Serhiy Fedorov
+Q1387182|STP|Francesco Morini
+Q1388844|BEK|Radouane Abbes
+Q1389800|STP|Yasunari Hiraoka
+Q1389821|STP|Seiichirō Okuno
+Q1393045|STP|Miguel Ángel Acosta
+Q1398845|BEK/STP|Roger Nilsen
+Q1402311|BEK|René Masclaux
+Q1404628|STP|Roberto Benincasa
+Q1407258|BEK|Claudio Berlanda
+Q1408112|STP|Giovanni Bertini
+Q1408871|BEK/STP|Alfonso Bertozzi
+Q1408910|STP|Arturo Bertuccioli
+Q1436471|STP|Herbert Stöckl
+Q1440389|STP|Noritada Saneyoshi
+Q1443169|STP|Frank Dünger
+Q1443530|STP|Frank Kastner
+Q1444719|STP|Roberto Biffi
+Q1445065|STP|Graziano Bini
+Q1445511|STP|Giorgio Bittolo
+Q1453252|BEK|Fredrik Espmark
+Q1466598|BEK|Paolo Bravo
+Q1485590|BEK|Massimo Brioschi
+Q1485629|STP|Giuseppe Brizi
+Q1486409|STP/BEK|Pasquale Bruno
+Q1486597|STP|Novilio Bruschini
+Q1487026|STP|Fabrizio Bucciarelli
+Q1490837|STP|Stefano Calcagni
+Q1514360|BEK/STP|Gernot Alms
+Q1524244|STP|Kensaku Omori
+Q1524509|STP|Junji Nishizawa
+Q1524520|STP/BEK|Megumu Yoshida
+Q1537906|BEK|Renato Caocci
+Q1541321|BEK|Stefano Carobbi
+Q1548823|STP|Olaf Dreßel
+Q1556690|STP|Torsten Peplow
+Q1560363|BEK|Günter Bräsel
+Q1577594|BEK|Hans-Jörg Stiller
+Q1583219|BEK|Lutz Radtke
+Q1587575|BEK/STP|Farkhad Magametov
+Q1606833|STP|Giorgio Carrera
+Q1607808|STP/BEK|Riccardo Castagna
+Q1610204|STP|Nunzio Cavazza
+Q1612741|STP|Aldo Cerantola
+Q1612767|STP|Angelo Cereser
+Q1613357|STP|Damiano Cesari
+Q1614626|STP/BEK|Roberto Chiti
+Q1614686|STP/BEK|Luigi Ciarlantini
+Q1618059|BEK|Ruben Svensson
+Q1622597|BEK|Manfred Cremer
+Q1624486|STP/BEK|Holger Bühner
+Q1636884|BEK|Chris Hutchings
+Q1637935|BEK|Michael Stolz
+Q1651396|STP|Jan Voß
+Q1656010|BEK|İbrahim Türkmen
+Q1682557|STP|Jörn Lenz
+Q1683874|BEK|Udo Preuße
+Q1687107|BEK|Jens-Uwe Penzel
+Q1687322|BEK|Jens Pahlke
+Q1697805|STP|Kurt Rettkowski
+Q1703800|BEK|Jorge Dominichi
+Q1717236|STP|Jürgen Haller
+Q1717821|BEK|Jürgen Werner
+Q1740174|BEK/STP|Vladimír Kinder
+Q1741481|BEK/STP|Kim Christofte
+Q1772972|BEK|Tom Henning Hovi
+Q1774453|BEK|Trond Pedersen
+Q1822983|BEK|Sije Visser
+Q1824258|BEK|Kozo Hosokawa
+Q1824691|STP|Kentaro Ishikawa
+Q1856061|STP|Alfredo Tena
+Q1869969|BEK|Mauro Colla
+Q1872325|BEK|Giuseppe Colombo
+Q1876270|BEK|Luigi Sartor
+Q1906091|BEK/STP|Marvin Hinton
+Q1909963|STP|Matthias Hemmersbach
+Q1933289|STP|Mike Lapper
+Q1945371|STP|Ronald Spelbos
+Q1948000|STP|Jimmy Sandison
+Q1974666|STP|Go Oiwa
+Q1974908|BEK/STP|Neil Young
+Q1984425|STP|Yousuf Hussain
+Q1984448|STP|Mubarak Ghanim
+Q1998757|BEK|Ephrem M'Bom
+Q1999960|BEK|Tomáš Janů
+Q2002377|STP|Baudilio Jáuregui
+Q2004656|BEK|Tsonyo Vasilev
+Q2026179|BEK|Rudy Moury
+Q2032450|STP/BEK|Mykhaylo Starostyak
+Q2033200|BEK|Serhiy Bezhenar
+Q2039733|STP|Otto Laszig
+Q2056230|STP|Stefan Leleu
+Q2064992|STP|Sergio Almaguer
+Q2074820|STP|Peter Fenten
+Q2077963|BEK/STP|Peter Rübenach
+Q2079053|STP|Linvoy Primus
+Q2092740|STP|Tsuyoshi Furukawa
+Q2092995|STP|Yoshinori Hurube
+Q2093195|STP/BEK|Shoji Nonoshita
+Q2120470|BEK|Pär Millqvist
+Q2129741|BEK/STP|Ralph Probst
+Q2162832|BEK|Roland Kiefaber
+Q2163498|STP|Rolf Kaemmer
+Q2163617|STP|Rolf Maier
+Q2185595|BEK/STP|Patricio Graff
+Q2217183|STP|Daniël Nassen
+Q2230624|STP|Nobuhisa Yamada
+Q2255084|BEK|Lee Bradbury
+Q2255418|STP/BEK|Massimo Paganin
+Q2256069|BEK|Roberto Galia
+Q2260514|BEK|Michele Paramatti
+Q2278157|BEK|Katsuo Kanda
+Q2291258|BEK|Zoran Mirković
+Q2298698|STP|William Prunier
+Q2314160|BEK|Takumi Horiike
+Q2320904|BEK|Steve Goossen
+Q2333250|BEK|Goran Đorović
+Q2347460|BEK|Pinga
+Q2352091|STP|Carlos Galván
+Q2356407|BEK|Jens Risager
+Q2371284|STP|Sven Meyer
+Q2421758|STP|Thom Åhlund
+Q2423412|STP|Thomas Dennstedt
+Q2424747|STP/BEK|Thomas Hinz
+Q2425875|STP|Thomas Ludwig
+Q2426078|BEK|Thomas Meichsner
+Q2427349|STP|Norio Omura
+Q2437973|STP|Cevad Zarinçe
+Q2440994|STP|Georges Arts
+Q2443694|BEK|Alon Harazi
+Q2449583|BEK|Lima
+Q2461947|STP|Jim Holton
+Q2485126|STP|Alpaslan Eradlı
+Q2497945|BEK|Ville Nylund
+Q2504805|STP|Uwe Szangolies
+Q2531438|STP/BEK|Luis García Plaza
+Q2535378|BEK|Jos Volders
+Q2552773|BEK|Daniel Šarić
+Q2604244|BEK|Hernán Díaz
+Q2606385|BEK|Ömer Kılıç
+Q2606882|STP|Juan Antonio Larrañaga
+Q2620741|BEK|Terry Lees
+Q2624136|BEK|Willem Jackson
+Q2626897|BEK|Markku Kanerva
+Q2628634|BEK|Rebi Yasin
+Q2628934|BEK|Jesús Ángel Solana
+Q2634613|BEK|Mario Galindo
+Q2635022|STP|John Blackley
+Q2636793|BEK/STP|Alan Neilson
+Q2638515|BEK|Albert Müller
+Q2640566|BEK|Ivan Zafirov
+Q2652902|STP|Younous Oumouri
+Q2676373|STP|Dieter Hentschel
+Q2704545|BEK|Volodimir Troşkin
+Q2707274|BEK|Raouf Bouzaiene
+Q2708120|BEK|Svein Grøndalen
+Q2711003|BEK|Terry Phelan
+Q2711426|STP|Ferid Şuşan
+Q2714696|STP|Roberto Cravero
+Q2733769|STP|Halid Bedra
+Q2773011|BEK|Lothar Dupke
+Q2792597|STP|Antoni Torres
+Q2829748|BEK|Alain Doaré
+Q2830138|BEK|Alain Olio
+Q2830206|BEK|Alain Ravera
+Q2835509|BEK|Alfred Vitalis
+Q2837710|BEK|Allan Harris
+Q2837887|BEK|Guadalupe Castañeda
+Q2849301|BEK|Ange Postecoglou
+Q2857034|STP/BEK|Anton Rogan
+Q2881146|BEK|Ricardo Lee
+Q2887278|STP/BEK|Ivo den Bieman
+Q2895346|BEK|Pedro Velázquez Campos
+Q2902376|BEK|Moshe Leon
+Q2911684|BEK|Adoram Keisi
+Q2926979|STP|Bruno Scipion
+Q2927563|STP/BEK|Budimir Vujačić
+Q2934907|BEK|Camille Delvigne
+Q2947955|STP|Dickson Makwaza
+Q2966234|STP|Christophe Forest
+Q2997474|BEK|Cornel Dobre
+Q3014380|BEK|Daniel Léopoldès
+Q3014575|BEK|Daniel Périault
+Q3014840|BEK|Daniel Zorzetto
+Q3024053|BEK|Des Lyttle
+Q3027074|BEK|Didier Le Tallec
+Q3035318|STP/BEK|Dominique Marais
+Q3048435|STP|Eric Young
+Q3081387|STP|Francis De Taddeo
+Q3098921|BEK|Gaston Boeckstaens
+Q3103469|STP|Georges Santos
+Q3106246|BEK|Gilles Gallou
+Q3106345|STP|Gilles Leclerc
+Q3112461|BEK|Warren Barton
+Q3121987|BEK|Guy Marchoul
+Q3123671|STP|Gérald Zamojski
+Q3128145|STP|Hassan Hormat Allah
+Q3130594|STP|Henri Augé
+Q3132416|BEK|Henri Émile
+Q3134487|STP|Hervé Flak
+Q3158453|BEK|Jacques Canosi
+Q3159585|BEK|Jacques Mogis
+Q3164739|BEK|Jean-Christophe Debu
+Q3166368|STP|Jean-Jacques Nono
+Q3167267|STP|Jean-Luc Sokal
+Q3168850|BEK|Jean-Philippe Primard
+Q3169008|STP|Jean-Pierre Betton
+Q3169681|BEK|Jean-Pierre Raczynski
+Q3170011|BEK|Jean-Sylvestre Auniac
+Q3175411|STP|Per Nielsen
+Q3186351|STP|José Lopez
+Q3186489|BEK|José Mota
+Q3187278|STP|João Augusto Alves
+Q3209637|BEK|Kalle Oranen
+Q3228949|STP|Lee Wai Man
+Q3245500|STP|Naoki Hommachi
+Q3245683|STP|Mitsunori Yamao
+Q3245695|STP|Tamotsu Komatsuzaki
+Q3245709|STP|Koichi Togashi
+Q3246112|STP|Yasuhide Ihara
+Q3246141|STP|Tetsuro Uki
+Q3247778|STP|Susumu Watanabe
+Q3247866|STP|Yoshihito Yamaji
+Q3259930|STP|Aad Mansveld
+Q3263396|STP|Daisuke Ishihara
+Q3284634|BEK|Amandio Malta da Silva
+Q3297077|BEK|Iván Rocha
+Q3323711|STP|Alberto Albístegi Zamacola
+Q3325137|BEK|Héctor Berenguel
+Q3337804|STP/BEK|Neil Aspin
+Q3368890|BEK|Patrice Buisset
+Q3372808|BEK|Paulo Miranda de Oliveira
+Q3378770|STP/BEK|Phil Dwyer
+Q3379294|BEK|Philippe Barot
+Q3380585|BEK|Philippe Rabouan
+Q3382975|STP/BEK|Pierre-Emmanuel Bourdeau
+Q3386803|STP|Pierre Richard Bruny
+Q3390610|BEK|José Carlos Granero
+Q3391777|STP|Alejo Indias Álvarez
+Q3420737|BEK|Raymond Camus
+Q3430920|STP/BEK|Richard Jézierski
+Q3431276|STP|Richard Toutain
+Q3434713|STP|Robert Cacchioni
+Q3455729|STP/BEK|Régis Durand
+Q3471035|BEK|Samuel Quina
+Q3476273|BEK|Scott Miller
+Q3496999|BEK|Ladislav Pecko
+Q3498965|BEK|Steve Jenkins
+Q3511126|BEK|Sérgio Lavos
+Q3524127|BEK|Thierry Bacconnier
+Q3569145|STP|Willy Bolivard
+Q3573506|BEK|Yves Bouger
+Q3591318|STP/BEK|Éric Prissette
+Q3591352|STP|Éric Scalia
+Q3605642|STP/BEK|Adrian Williams
+Q3607696|BEK|Alan Davidson
+Q3608324|STP|Alberto Giacomin
+Q3608398|BEK/STP|Alberto Mantelli
+Q3608399|STP/BEK|Alberto Mantovani
+Q3608644|STP/BEK|Alberto Vivian
+Q3610177|BEK|Alessandro Orlando
+Q3610863|STP|Alexei Ouskov
+Q3611169|STP|Alfonso Fraile
+Q3611427|STP|Alfredo Magni
+Q3611499|BEK|Alfredo Savoldi
+Q3615654|BEK|Andrea Da Rold
+Q3615678|BEK/STP|Andrea Di Cintio
+Q3615953|BEK|Andrea Poggi
+Q3616019|STP|Andrea Sandri
+Q3616965|STP|Angelo Deruggiero
+Q3617000|BEK|Angelo Frappampina
+Q3617477|STP/BEK|Aniello Parisi
+Q3618892|BEK|Anton Weissenbacher
+Q3619071|STP|Antonino Imborgia
+Q3620160|STP|Antonio Sassarini
+Q3645798|BEK|Bruno Incarbona
+Q3659671|BEK|Carlo Odorizzi
+Q3659782|BEK|Carlo Ripari
+Q3678167|STP/BEK|Ciro Ferrara
+Q3680163|STP|Claudio Onofri
+Q3697395|BEK|Cristian Silvestri
+Q3703259|STP|David McIntosh
+Q3703571|STP|Davide Lucarelli
+Q3703587|STP|Davide Moretti
+Q3713194|STP|Domenico Progna
+Q3723089|BEK|Elio Vanara
+Q3731059|BEK|Eraldo Mancin
+Q3734357|BEK|Eugenio Fumagalli
+Q3737282|STP|Kenan Yelek
+Q3737684|STP/BEK|Fabio Di Sauro
+Q3738048|BEK|Fabrizio Gorin
+Q3742223|BEK|Felice Secondini
+Q3745922|STP|Fiorino Pepe
+Q3750245|BEK|Francesco Marino
+Q3750976|STP|Francisco Cassiani
+Q3751330|STP/BEK|Franco Frassoldati
+Q3751460|BEK|Franco Nanni
+Q3751478|BEK|Franco Ogliari
+Q3754333|BEK|Fulvio Zuccheri
+Q3756637|BEK|Gabriele Matricciani
+Q3759228|BEK|Geir Bakke
+Q3760208|+BEK/STP|Geoff Aunger
+Q3762196|BEK|Giacomo Murelli
+Q3762516|BEK|Giampiero D'Angiulli
+Q3762627|STP/BEK|Gian Filippo Reali
+Q3762751|STP|Gian Pietro Martinelli
+Q3762834|BEK|Giancarlo D'Astoli
+Q3762864|BEK/STP|Giancarlo Galdiolo
+Q3762953|BEK|Giancarlo Raffaeli
+Q3762965|STP|Giancarlo Savoia
+Q3763285|STP|Gianluca Presicci
+Q3764603|BEK/STP|Gino Cossaro
+Q3764653|BEK|Gino Maes
+Q3765481|STP|Giorgio Garbarini
+Q3765592|BEK|Giorgio Melis
+Q3767587|STP|Giovanni Loseto
+Q3767727|BEK|Giovanni Mei
+Q3768138|BEK|Giovanni Simonato
+Q3770805|BEK|Giuseppe Lelj
+Q3770936|STP|Giuseppe Marino
+Q3770942|BEK|Giuseppe Marozzi
+Q3771135|STP|Giuseppe Pallavicini
+Q3771906|STP|Glauco Cozzi
+Q3775763|STP/BEK|Grant Murray
+Q3791593|BEK|Ibrahim Meer
+Q3791858|BEK|Ido Sgrazzutti
+Q3802505|STP|Isidro Villanova
+Q3808795|STP|Johan Hammarström
+Q3816001|BEK|Knut Aga jr.
+Q3824352|BEK|Juanmi Gelabert
+Q3830023|STP|Leighton Phillips
+Q3830367|BEK|Leonardo Generoso
+Q3838183|STP|Luca Marcato
+Q3838312|STP|Luca Villa
+Q3840059|STP|Luigi Punziano
+Q3840377|BEK|Luis María Zugazaga
+Q3844739|STP|Manlio Muccini
+Q3844751|BEK|Manlio Zanini
+Q3845027|BEK/STP|Manuel Milana
+Q3845696|STP|Marcello Tentorio
+Q3846055|BEK/STP|Marco De Simone
+Q3846267|STP|Marco Masi
+Q3846443|BEK/STP|Marco Rossinelli
+Q3848199|BEK|Marino Lombardo
+Q3848757|BEK/STP|Mario Manera
+Q3850568|STP/BEK|Marzio Lugnan
+Q3851018|BEK|Massimiliano Farris
+Q3852739|STP|Maurizio Turone
+Q3852807|STP/BEK|Mauro Della Bianchina
+Q3857443|BEK|Mike Peltola
+Q3858095|BEK|Milton Reyes
+Q3869264|STP/BEK|Müjdat Yetkiner
+Q3870622|STP|Natale Picano
+Q3876268|BEK|Nicola Marangon
+Q3880019|BEK|Néstor Montelongo
+Q3885552|STP/BEK|Oreste Lamagni
+Q3893957|STP|Paolo Dall'Oro
+Q3893995|STP|Paolo Doni
+Q3894273|STP|Paolo Montanari
+Q3894518|BEK/STP|Paolo Tomasoni
+Q3894541|BEK|Paolo Tramezzani
+Q3900858|BEK|Peter Hampton
+Q3903126|BEK|Pierluigi Prete
+Q3903829|BEK|Pietro De Sensi
+Q3904223|BEK|Pietro Sabatini
+Q3928918|BEK/STP|Rae Ingram
+Q3932772|STP|Renato Roffi
+Q3932782|STP|Renato Sali
+Q3932823|STP|Renato Villa
+Q3939059|BEK|Roberto Pidone
+Q3939083|STP/BEK|Roberto Ranghino
+Q3942537|BEK|Ruggero Radice
+Q3946037|STP|Salvatore Di Somma
+Q3949435|STP|Santiago Salazar
+Q3956210|STP|Sergio Paolinelli
+Q3956242|STP/BEK|Sergio Reggiani
+Q3960964|STP|Silvio Violante Iozzia
+Q3972575|STP/BEK|Stefano Marcucci
+Q3972712|STP/BEK|Stefano Salvatori
+Q3973415|STP|Steve Walford
+Q3978446|STP|Svein Enersen
+Q3993283|STP|Tony McAndrew
+Q3993563|STP|Tor Pedersen
+Q3993685|STP/BEK|Torben Boye
+Q4002470|STP|Ubaldo Spanio
+Q4002854|STP|Ugo Napolitano
+Q4013413|STP/BEK|Vincenzo Montalbano
+Q4015569|BEK|Vittorio Valentini
+Q4017906|BEK|Walter Dondoni
+Q4018097|BEK|Wanderson Luiz Oliveira
+Q4284290|STP|Nobuhiro Ueno
+Q4382565|STP|Ryoichi Fukushige
+Q4385259|STP|Masahide Kawamoto
+Q4387137|STP|Kenji Nakada
+Q4417612|STP|Sérgio Baresi
+Q4466925|BEK|Jerry-Christian Tchuissé
+Q4662441|STP/BEK|Aaron Skelton
+Q4671364|STP/BEK|Manny Andruszewski
+Q4674264|STP|Ackim Musenge
+Q4679417|BEK|Adam Locke
+Q4684876|STP|Adrian Bird
+Q4685425|BEK|Adrian Webster
+Q4702729|BEK|Al-Lal Mohamed Amar
+Q4703829|STP/BEK|Al Finucane
+Q4706519|STP|Alan Dodd
+Q4706838|BEK|Alan Hay
+Q4707797|BEK|Alan Sneddon
+Q4708042|STP|Alan Whitehead
+Q4712095|BEK|Alberto López Oliva
+Q4712098|STP|Alberto Macías
+Q4716857|STP|Alex Cottier
+Q4730923|BEK|Allan Preston
+Q4733406|BEK|Ally Dawson
+Q4760467|BEK|Andy Brockbank
+Q4760525|BEK|Andy Clement
+Q4760751|BEK/STP|Andy Gurney
+Q4760826|STP|Andy Holmes
+Q4760954|BEK|Andy Llewellyn
+Q4761026|BEK|Andy McMillan
+Q4772064|BEK|Anthony Barness
+Q4790647|BEK/STP|Arild Andersen
+Q4831597|BEK|Ayoub Odisho
+Q4846611|BEK/STP|Nick Holmes
+Q4863973|STP|Barry Ashby
+Q4864237|BEK|Barry Foster
+Q4864758|BEK/STP|Barry Smith
+Q4885535|STP/BEK|Ben Dixon
+Q4911062|STP|Bill Summerscales
+Q4912169|STP|Billy Baxter
+Q4931691|STP|Bob Atkins
+Q4932192|BEK|Bob Curtis
+Q4956336|BEK|Ann Jansson
+Q4962938|STP|Brian Albeson
+Q4963157|BEK|Brian Borrows
+Q4963319|BEK|Brian Caswell
+Q4963420|STP|Brian Connor
+Q4964258|BEK|Brian Joy
+Q4964350|STP|Brian Kilcline
+Q4965628|BEK|Brian Whittaker
+Q4993371|STP/BEK|Nikos Alavantas
+Q5085341|STP/BEK|Charlie Palmer
+Q5090789|BEK|Chen Jeng-i
+Q5105827|STP|Chris Bart-Williams
+Q5106513|BEK|Chris Evans
+Q5106804|STP/BEK|Chris Harrison
+Q5107384|BEK|Chris McCart
+Q5108052|BEK|Chris Short
+Q5108395|STP|Chris Walker
+Q5109563|STP|Christian Edwards
+Q5132561|BEK|Cliff Carr
+Q5133924|BEK|Clint Boulton
+Q5134693|BEK|Clive Walker
+Q5144884|BEK|Colin Bettany
+Q5145186|BEK|Colin Harrison
+Q5145198|STP/BEK|Colin Hill
+Q5145341|STP|Colin McAdam
+Q5145408|STP|Colin Methven
+Q5145603|BEK|Colin Sullivan
+Q5145643|STP|Colin Waldron
+Q5180699|STP/BEK|Craig Armstrong
+Q5181157|STP|Craig Liddle
+Q5186281|STP|Cristian Șchiopu
+Q5210605|STP|Dale Roberts
+Q5213226|STP|Dan Canter
+Q5224807|STP|Darren Bradshaw
+Q5225101|BEK|Darren Pitcher
+Q5225248|BEK|Darren Wood
+Q5226143|BEK|Daryl Burgess
+Q5226247|BEK|Daryl Sutch
+Q5228447|BEK|Dave Burgess
+Q5228921|BEK|Dave Hatton
+Q5229879|STP|Dave Smyth
+Q5229952|STP|Dave Sutton
+Q5230060|STP|Dave Walton
+Q5230101|BEK|Dave Wiggett
+Q5230153|BEK|Dave Worthington
+Q5232402|BEK|David Clarke
+Q5232521|BEK/STP|David Connor
+Q5236639|BEK|David Lindsay
+Q5246173|STP|Dean Glover
+Q5246487|BEK|Dean Stokes
+Q5246530|STP|Dean Walling
+Q5250728|STP|Yoshitaka Watanabe
+Q5257529|STP/BEK|Denis Smith
+Q5258853|BEK|Dennis Pearce
+Q5261957|BEK|Derek Fleming
+Q5262380|BEK|Derek Stark
+Q5273165|BEK|Dick Malone
+Q5336285|STP/BEK|Eddie May
+Q5336286|BEK|Eddie May
+Q5370874|BEK|Atilano Vecino Escuadra
+Q5388644|STP|Erik Imler
+Q5406140|STP|Segundo Cruz
+Q5467266|STP|Forbes Phillipson-Masters
+Q5483851|BEK|Francisco Rebelo
+Q5493702|BEK|Fraser Wishart
+Q5524687|BEK|Gary Bell
+Q5524743|STP|Gary Brabin
+Q5524860|BEK|Gary Coatsworth
+Q5525019|BEK|Gary Elkins
+Q5528209|STP|Gavin Maguire
+Q5539380|STP/BEK|George Foster
+Q5552788|BEK|Gerry Heaney
+Q5553797|BEK|Alejandro Varela López
+Q5576134|STP|Pedro Paredes
+Q5592758|STP|Graham Cross
+Q5592892|STP/BEK|Graham Hawkins
+Q5593136|BEK|Graham Pearce
+Q5593422|BEK|Grahame McGifford
+Q5607075|BEK|Gregory Messam
+Q5657560|STP|Adelmo Vallecilla
+Q5659087|BEK|Alejandro Montenegro
+Q5700784|STP|Aníbal Pérez
+Q5710811|STP|Atilio Marchioni
+Q5716774|BEK|Henrique da Silva
+Q5726106|BEK|Henry Mowbray
+Q5796236|BEK|César Mendiondo López
+Q5798170|STP|Daniel Buglione
+Q5799598|BEK|Mikael Hellström
+Q5800603|BEK|Ian Hendon
+Q5819281|STP|Eduardo Gómez
+Q5836741|STP|José Luis González China
+Q5840565|BEK|Francisco Muñoz Pérez
+Q5883036|STP|Gonzalo Luna
+Q5885559|STP|Gregorio Villalobos
+Q5896180|STP|Hernán Ibarra
+Q5915180|STP/BEK|Vito Knežević
+Q5930344|STP|Jesús Martínez Rivadeneira
+Q5930585|STP|Hugh Dowd
+Q5938630|STP|José Brescia Sánchez
+Q5948057|BEK|Juan Cabrejo
+Q5948172|STP|Juan Carlos Añón
+Q5948193|STP/BEK|Juan Carlos Blanco Peñalva
+Q5980993|BEK|Ian Brennan
+Q5980998|BEK|Ian Brightwell
+Q5981326|BEK|Ian Culverhouse
+Q5981378|BEK|Ian Davies
+Q5981679|STP|Ian Gore
+Q5981847|STP|Ian Hughes
+Q5982122|BEK|Luciano Murillo
+Q5982705|STP|Ian Richardson
+Q5982754|BEK|Ian Robertson
+Q5982774|BEK|Ian Rodgerson
+Q5995999|STP|Marcelo Zunino
+Q5998061|BEK|Ilie Baicu
+Q5998946|STP|Mario Oscar Maldonado
+Q6050546|BEK|Omar Rodríguez
+Q6067105|BEK|Arif Gözoğlu
+Q6071080|BEK|Ahmet Suphi Evke
+Q6095094|STP|Gökhan Gedikali
+Q6101515|STP|Enver Ürekli
+Q6110064|STP|Roberto da Silva
+Q6123820|BEK|Jaime Lopresti
+Q6147591|BEK|Jamie Victory
+Q6153893|STP|Jang Jung
+Q6162995|BEK|Jason Lydiate
+Q6163246|STP|Jason Perry
+Q6165431|STP|Víctor Chávez
+Q6167919|STP|Wilson Piedrahita
+Q6173769|STP|Jeff Eckhardt
+Q6183634|BEK|Jerry Gill
+Q6193694|STP|Jim Black
+Q6194602|BEK|Jim Denny
+Q6195339|STP|Jim Grummett, Jr.
+Q6196703|BEK|Jim McAlister
+Q6201062|STP|Jimmy Phillips
+Q6220687|BEK|John Barker
+Q6220970|BEK|John Barton
+Q6223029|BEK|John Breckin
+Q6223512|BEK|John Brown
+Q6223615|BEK|John Brownlie
+Q6226429|BEK|John Coady
+Q6228011|BEK|John Cutbush
+Q6252364|BEK|John Peacock
+Q6259294|BEK|John Stone
+Q6266925|BEK|Johnny Hore
+Q6275162|STP|Jones Chilengi
+Q6298704|STP|Ju Wen-bin
+Q6299689|BEK|Juan Espínola
+Q6306941|STP|Julian Alsford
+Q6308173|BEK|Julie Fletcher
+Q6348430|STP/BEK|Kaiser Hamid
+Q6348439|BEK|Kaiser Kalambo
+Q6384765|STP|Keith Millen
+Q6395754|STP/BEK|Kevin Austin
+Q6395765|BEK|Kevin Baddeley
+Q6395841|STP|Kevin Bird
+Q6396108|BEK|Kevin Dare
+Q6396147|BEK|Kevin Dickenson
+Q6396339|BEK|Kevin Gage
+Q6396494|STP|Kevin Hetherington
+Q6397478|BEK|Kevin Sharp
+Q6397546|BEK|Kevin Steggles
+Q6397796|STP|Kevin Wylie
+Q6504857|BEK|Lawrie Pearson
+Q6515084|BEK|Lee Sinnott
+Q6697130|BEK|Lucien Sergi
+Q6700373|BEK|Luis Bilro Pereira
+Q6739742|BEK|Makis Belevonis
+Q6742292|STP|Malcolm Dunford
+Q6743887|BEK|Malhaz Arziani
+Q6763343|STP/BEK|Marijan Brnčić
+Q6766657|BEK|Mark Barnard
+Q6766823|BEK|Mark Bradshaw
+Q6766970|STP|Mark Came
+Q6768835|STP/BEK|Mark McNally
+Q6769476|BEK|Mark Robinson
+Q6769655|BEK|Mark Seagraves
+Q6769677|STP|Mark Sertori
+Q6769771|BEK|Mark Smith
+Q6770030|BEK|Mark Treanor
+Q6770142|STP/BEK|Mark Venus
+Q6775150|STP|Martin Clark
+Q6775672|STP|Martin Hicks
+Q6778387|STP/BEK|Marvin Johnson
+Q6788443|STP|Matt Carmichael
+Q6788448|BEK/STP|Matt Carragher
+Q6791160|BEK/STP|Matthew Rose
+Q6793066|BEK|Maurice Farrell
+Q6809622|STP|Mehmet Hacıoğlu
+Q6828548|BEK|Michael Bell
+Q6838488|BEK|Mickael Marolany
+Q6838578|BEK|Mickey Barker
+Q6838902|BEK|Micky Cook
+Q6844633|BEK|Miguel Latín
+Q6844905|STP|Miguel Ángel Cornero
+Q6845230|BEK|Mihalj Keri
+Q6846629|BEK|Mike Duhaney
+Q6846866|STP|Mike Flynn
+Q6847064|STP|Mike Green
+Q6847147|STP|Mike Harrison
+Q6847530|BEK|Mike Kirmse
+Q6886242|STP|Mo Marley
+Q6901948|STP|Monoranjan Bhattacharya
+Q6950448|BEK|Müfit Erkasap
+Q6988433|BEK|Neil Cox
+Q6989319|BEK|Neil Slatter
+Q6990671|STP|Nelson Olveira
+Q7027739|BEK|Nick Platnauer
+Q7028647|STP|Nicky Marker
+Q7036638|BEK/STP|Niko Kovi
+Q7047084|BEK|Noel Luke
+Q7114572|BEK|Owen McGee
+Q7149209|STP|Paul Bannon
+Q7149997|BEK|Paul Cox
+Q7150030|BEK|Paul Cross
+Q7150207|BEK|Paul Deas
+Q7150228|STP/BEK|Paul Dempsey
+Q7150464|BEK|Paul Edwards
+Q7150826|BEK|Paul Garner
+Q7153260|BEK|Paul Roberts
+Q7154107|STP/BEK|Paul Underwood
+Q7172821|STP|Peter Billing
+Q7173803|STP|Peter Eccles
+Q7174469|STP/BEK|Peter Haddock
+Q7174525|BEK|Peter Hardcastle
+Q7174577|BEK|Peter Hatch
+Q7176973|BEK|Peter Skipper
+Q7182339|BEK|Phil Roberts
+Q7281708|STP|Radu Ciobanu
+Q7295550|BEK|Rateb Al-Awadat
+Q7297501|BEK|Ray Fulton
+Q7297855|STP/BEK|Ray Montgomerie
+Q7297905|BEK|Ray O'Brien
+Q7326016|STP|Richard Graham
+Q7327431|STP|Richard Logan
+Q7328188|STP|Richard Ord
+Q7340419|STP|Rob Newman
+Q7340889|BEK/STP|Robbie Elliott
+Q7345785|STP/BEK|Robert Iarusci
+Q7350885|STP|Robert Watiyakeni
+Q7357925|STP|Roger Brown
+Q7373220|BEK|Roy O'Brien
+Q7395550|BEK|Saad Benyamin
+Q7407785|BEK/STP|Sam Lenarduzzi
+Q7417394|BEK|Sandy Pate
+Q7436430|BEK|Scott Green
+Q7440962|STP|Sean Dunphy
+Q7490910|BEK|Shaun McGrory
+Q7490977|BEK|Shaun Smith
+Q7519942|BEK|Simon Uutoni
+Q7576225|BEK|Spencer Whelan
+Q7597677|STP|Stan Harland
+Q7606292|BEK|Stefan Szefer
+Q7606522|STP/BEK|Stefan Todoridis
+Q7609956|STP|Stephen McGuinness
+Q7611847|STP|Steve Baines
+Q7612345|STP/BEK|Steve Davey
+Q7612380|BEK|Steve Devine
+Q7612963|BEK/STP|Steve Jones
+Q7613590|BEK|Steve Perkins
+Q7613646|STP/BEK|Steve Potts
+Q7613688|BEK|Steve Ralbovsky
+Q7613710|STP|Steve Redmond
+Q7614374|BEK|Steve Yates
+Q7615865|STP/BEK|Stewart MacLaren
+Q7626307|BEK|Stuart Barfoot
+Q7626566|BEK/STP|Stuart Gauld
+Q7627174|STP/BEK|Stuart Tuck
+Q7634170|BEK|Sue Law
+Q7683927|STP/BEK|Tanveer Ahmed
+Q7693226|BEK|Ted Gillen
+Q7704539|BEK|Terry Howard
+Q7704901|STP|Terry Pathmanathan
+Q7708646|BEK|Teófilo Barrios
+Q7791952|BEK|Thomas Lowry
+Q7807925|STP|Tina Mapes
+Q7812432|BEK|Todd Hicks
+Q7815437|BEK|Tom Cowan
+Q7816780|BEK|Tom McCready
+Q7817627|BEK|Tom Smith
+Q7817675|BEK|Tom Stanton
+Q7819105|STP|Tommi Pikkarainen
+Q7819290|BEK|Tommy Carroll
+Q7822410|BEK|Tony Gallimore
+Q7822638|STP|Tony James
+Q7822847|BEK|Tony Macken
+Q7823537|BEK|Tony Taylor
+Q7839107|BEK|Trevor Croly
+Q7923181|STP|Veselin Đurasović
+Q7938958|STP/BEK|Vlado Komšić
+Q7959139|BEK|Wade Whitney
+Q7965348|BEK|Walter Kidd
+Q7967378|BEK|Wang Chao
+Q7970240|BEK|Warren Hackett
+Q8053832|BEK|Yisa Sofoluwe
+Q8055161|BEK|Yoo Kee-heung
+Q8065804|+STP|Zami Mohd Noor
+Q8080175|BEK/STP|İrfan Saraloğlu
+Q8083641|BEK|Željko Cupan
+Q8194202|BEK|Alejandro Rodríguez López
+Q8338668|STP|Carmelo José Navarro Careaga
+Q8853457|STP|Ray Harford
+Q8867268|BEK|Jamie Murphy
+Q8961393|STP|Fernando Tocornal Linares
+Q8962425|STP/BEK|Francisco Javier López Bravo
+Q8980933|BEK|Liu Yue
+Q9007939|BEK|Iker Sarriegi Etxabe
+Q9014140|STP/BEK|José Luis Santamaría Buitrago
+Q9196567|BEK|Craig Russell
+Q10325123|BEK|Marcelo Luís Pimentel
+Q10379591|STP|Justin Whittle
+Q10381872|STP/BEK|Nicky Reid
+Q10384206|BEK|Steen Nedergaard
+Q10388422|BEK|Harry Cripps
+Q10395449|BEK|Zé Nando
+Q10396796|BEK|Marvin Bryan
+Q10396811|BEK|David Burke
+Q10409543|STP|Dudley Lewis
+Q10415063|STP|Ian Cranson
+Q10429621|STP/BEK|Jamie Bates
+Q10433111|STP|Harrison Chongo
+Q10444137|BEK|Juan Zacarías Ramírez
+Q10453732|BEK|Terry Pashley
+Q10471855|STP|Matthew Fox
+Q10513778|BEK|Tommy Lynch
+Q10514727|BEK|Wyndham Evans
+Q10530807|STP|Nikos Kehagias
+Q10550646|BEK|Frank Hougaard
+Q10886975|STP|Carlos Rojas
+Q11698576|STP/BEK|Pedro González Martínez
+Q11762279|STP|Lloyd Chitembwe
+Q11813951|STP|Paweł Bocian
+Q11906039|STP|Antonio Castro Fernández
+Q11922982|STP|Francisco Javier Mulero Villena
+Q11934248|STP|Luis Fernando Dadie Fernández
+Q11936252|BEK|Mauro García Juncal
+Q11937159|STP|Modesto López Novoa
+Q11954889|BEK|Virgilio Hernández Paesa
+Q11955783|BEK|Ángel Blanco Pastor
+Q11955909|BEK|Óscar Montiel
+Q11974719|BEK|Heine Jenssen
+Q12176963|STP|Juan Carlos Segovia
+Q12881277|STP/BEK|Babis Intzoglou
+Q13972178|STP|Osvaldo Vargas
+Q14648138|BEK|Georgios Xenidis
+Q15140301|STP/BEK|Elisabetta Bavagnoli
+Q15613987|STP/BEK|Sotero López Clemente
+Q15617167|BEK|Antonino Fiorile
+Q15622174|BEK|Eloy Pérez García
+Q15622236|STP/BEK|Ricardo Cavas Merino
+Q15728661|BEK|Hugo Galeano
+Q15835003|STP|Michael Bunte
+Q15835188|BEK|Miguel Piazza
+Q15842910|STP|Rolf Höfert
+Q15847986|BEK|Sophie Ryckeboer-Charrier
+Q15974052|BEK|Gaëtan Brusseau
+Q15991542|BEK|Brian Smith
+Q16019593|BEK|M. Viatilingam
+Q16031395|BEK|Horst Remark
+Q16115356|BEK|Stewart Henderson
+Q16122368|STP|Peter Rafferty
+Q16186902|BEK|Eric Snookes
+Q16186927|BEK|Les Tibbott
+Q16187212|BEK|Tony Mitchell
+Q16189579|BEK|Yu Kwok Sum
+Q16192937|STP|Fighton Simukonda
+Q16194107|STP|Chris Hedworth
+Q16195031|BEK|Ian Dawes
+Q16215019|BEK|Stuart Myall
+Q16242191|BEK|Gustavo García
+Q16266612|BEK|Jozef Deckers
+Q16266811|BEK|José Miglietti
+Q16301140|STP|Jesús María Larrañaga
+Q16301749|BEK|Roberto Reynero
+Q16525744|BEK|Alain Noël
+Q16528729|BEK|Alfredo Pascual
+Q16554779|STP|Evagoras Christofi
+Q16559233|BEK|Yannis Kalotheou
+Q16566806|STP|Felipe Martín Martín
+Q16567857|STP|Jorge Floriano de Toledo
+Q16575875|BEK|Marco Marchi
+Q16583215|STP/BEK|José Luis Rico Ibáñez
+Q16585285|STP|Oscar Surián
+Q16596241|STP|Ricardo Toro Vergara
+Q16611099|BEK|Nelson Gallardo
+Q16658555|STP|Luis Tenorio
+Q16677967|BEK|Steve Laeremans
+Q16728082|STP|Paul Clarke
+Q16735508|BEK|Tatono
+Q16738811|BEK|José Cerveró
+Q16766200|BEK|Francisco Gorriti Sarasola
+Q16963583|BEK|Gabriele Zamagna
+Q16977491|BEK|Amedeo Crippa
+Q16977530|STP|Cristiano Giaretta
+Q17000057|BEK|José Antonio Mateos García
+Q17114075|BEK|Per Rune Wølner
+Q17285426|STP|Corrado Roma
+Q17478283|STP|Hernán Fernando Sosa Rivero
+Q17489877|BEK|Oscar Arévalo
+Q17517225|BEK|John Millar
+Q17630971|STP|Francesco Scoppa
+Q17635090|STP|Iván Azócar
+Q17639609|STP/BEK|Vincenzo Urbani
+Q17996658|STP|Raúl Llanes
+Q18224691|STP|Riccardo Talarini
+Q18419537|BEK|Diego Gastón Ordóñez
+Q18549063|STP|Vasile Popa
+Q18589552|STP|Ali Yavaş
+Q18610827|BEK/STP|Athos Bandini
+Q18639811|STP|Kiriakos Evangelou
+Q18683779|STP|Nuno Abreu
+Q18684920|BEK|David Boulter
+Q19594138|STP|David Wilson
+Q19598351|STP|Fotis Balopoulos
+Q19667250|BEK|Mark McAllister
+Q19950065|STP|José Juan Hernández
+Q19950562|BEK|Román Alcocer
+Q19959614|STP|Tabaré González
+Q19975771|STP|Bruno Canto
+Q20001381|BEK|Francisco José Figueroa Alonso
+Q20014910|BEK|Aldo Espinoza
+Q20016924|STP|Jaime Hernández
+Q20954174|STP/BEK|Maria Riboldi
+Q20954178|STP/BEK|Rosa Rocca
+Q21036752|BEK|Rolando Escudero
+Q21208194|STP/BEK|Cristiano Giuntoli
+Q21521387|STP|Hans-Jürgen Oehlenschläger
+Q21616248|STP|Dudu Dahan
+Q21669803|BEK|Luigi Podestà
+Q22277892|STP|Wilfred Garden
+Q23042165|BEK|Carlo Guasti
+Q23044122|STP|Vasco Marinelli
+Q23418596|STP|Bonny Madsen
+Q23561549|BEK|Steffen Gerstenberger
+Q23816900|BEK|Alain Philippe
+Q24038351|STP|Udi Ashash
+Q24053859|STP|Eric Holah
+Q24175488|STP|Ringo Herrig
+Q24701529|BEK|Fernando Kuyumchoglu
+Q24940544|STP|Moreno Giusto
+Q26996185|BEK|Cecilio Zunzunegi Lablanca
+Q27063317|BEK|Philemon Mulala
+Q27123113|STP|Wolfgang Schmidt
+Q27538276|BEK|Carol Thomas
+Q27712521|STP|Noel O'Mahony
+Q27988289|STP|José Luis Tesare
+Q28057688|BEK|Víctor Bottaniz
+Q28058647|BEK|Mario Fasano
+Q28114216|STP|Alfredo Morales El Harapos
+Q28122480|BEK|Brian Arrowsmith
+Q28501734|STP|Raúl Monroy
+Q28517232|BEK|William Morales
+Q28540437|BEK|Sergio Pirozzi
+Q28803068|BEK|Corrado Miglietta
+Q28812618|BEK|Wolfgang Andreßen
+Q28940967|BEK|Jon Davidson
+Q29042740|BEK|Allen Scotting
+Q29949526|BEK|Manuel Canelo
+Q30122510|STP/BEK|John Collins
+Q30505070|BEK|Roger Dierckx
+Q32405130|STP|Matthias Rose
+Q37560237|BEK|Walter Milera
+Q38202596|STP|Augusto Prado
+Q38244729|STP|Marcelo Rotti
+Q42905292|BEK|Fabio Radaelli
+Q43157282|BEK|Remus Ganea
+Q43198746|STP|Juan Alberto Bustillo
+Q43225520|STP|Fernando Aguilera Carvajal
+Q50821687|STP|Aniano Güembe Mañero
+Q55065044|BEK|Mark Wrench
+Q55188117|STP|David Charles Pérez
+Q55367784|BEK/STP|Darren Wright
+Q55598624|STP|Michel Rasquin
+Q55955774|BEK|Osborn Larsson
+Q56043409|STP|Liswa Nduti
+Q56222546|BEK|Stuart Munday
+Q56226224|BEK|Steve Kenworthy
+Q56253521|STP|Norman Gall
+Q56433859|BEK|Alan Dwyer
+Q58212513|BEK|Andy Alleyne
+Q60286872|BEK|Phil Dudley
+Q60734266|BEK|Scott Williams
+Q60734437|BEK|Andy Dixon
+Q60734448|BEK|Kevin Jones
+Q61549270|STP|Arif Hossain Moon
+Q63088651|BEK|Kevin Allen
+Q63194916|STP|Kurt Hartung
+Q63210736|STP|Óscar Posenatto
+Q63349438|STP|Stefanos Lysandrou
+Q63535575|STP|Helmut Gorka
+Q63982903|STP/BEK|Ademilton Pereira
+Q64010464|BEK|Christophe Remy
+Q64736731|BEK|Bob Glozier
+Q64840910|STP|Daniel Sanlaville
+Q65030013|BEK|Robert Barnes
+Q65030951|STP|Tore Nilsen
+Q65055431|STP/BEK|Sven Kloster
+Q65165413|STP|Vlaho Macan
+Q65744438|STP|Ulrik Pedersen
+Q65931021|STP/BEK|Ola Svensson
+Q66372379|BEK|João Batista Faria
+Q72488774|STP|Martín Ochandarte
+Q73621931|BEK|Teddy Caballero
+Q74833665|BEK|Claudiu Cornaci
+Q76760903|STP|Carlos Ríos Mora
+Q80593198|BEK|Adrian Stoicov
+Q81913390|STP/BEK|Jürgen Köberlein
+Q85851980|BEK|Steve Jones
+Q86451746|STP|Thomas Schmiecher
+Q87916698|STP|Manolis Papadopoulos
+Q88329953|BEK|Mircea Popa
+Q89098400|STP/BEK|Andreas Treske
+Q90393073|STP|Hugo Caballero
+Q90449238|STP|Isidro Sandoval
+Q91231879|STP|Frank Mappes
+Q96021057|BEK|Alan Niven
+Q96608220|BEK|Antonio Delgado García
+Q96625474|STP|Wilson Rojas
+Q96625476|STP|Carlos Fuentes Ramos
+Q96754669|BEK|Marco Opazo
+Q97000142|+BEK|Tor Åge Larsen
+Q97143700|STP|Jürgen Brinckmann
+Q97306968|BEK|Francisco Rodriguez
+Q97576710|BEK|Gustavo Cortés
+Q97579129|BEK|Txema Indias
+Q97705707|STP|Víctor Matthias
+Q97940506|STP|Filipe André Paula da Rocha
+Q98069556|STP|Mirjam Andrea Berz
+Q98152807|STP/BEK|Philemon Chisala
+Q98282413|STP/BEK|Latif Čičić
+Q98454851|STP|Tony Brown
+Q98532804|STP|Israel Quijandria
+Q98555003|BEK|Juan Carlos Hernández Escobar
+Q99216092|STP|Grigore Ciupitu
+Q99364209|BEK|Christos Vasilopoulos
+Q99509602|BEK|Iván Cañete
+Q100320581|BEK|Mohamed Amor Ayari
+Q100785273|BEK|Rudi Taeymans
+Q104108254|BEK|Leonel Pedreros
+Q104698330|STP/BEK|Ermes Nadalin
+Q104764341|STP|Daniel Salvi
+Q105165368|BEK|Phil Archer
+Q105871010|STP|Javier Villena
+Q105969609|STP|Francis Abascal
+Q106182514|STP|Henning Hardt
+Q106248357|STP|Bruno Lüthi
+Q106798082|BEK|Julie Chipchase
+Q107486516|STP|Tomislav Bošnjak
+Q107509365|BEK|Wilberth Barquero
+Q107580409|STP|James Kuuku Dadzie
+Q107608671|BEK|P.S.K. Paha
+Q108576326|BEK|Youssef Anbar
+Q108869251|BEK|Alan Tonge
+Q110945108|STP|Tasos Zachopoulos
+Q111810681|STP|Juan Pedro Ascery
+Q111819949|BEK|François Zdun
+Q111821526|BEK|Linda Gorman
+Q112339209|BEK|John Sparrow
+Q113323972|STP|Dennis Butler
+Q114014766|STP|Linda Coffin
+Q115492549|STP|Óscar Correa
+Q115700563|STP|Eduardo Soto
+Q116272181|STP|Jorge Barreto
+Q116457275|STP|Luis Vidal
+Q116586856|STP|Şakir Özkayımoğlu
+Q116588369|STP|Erdem Özkayımoğlu
+Q116738134|BEK|Peter Mwanza
+Q117832513|BEK|Luis Estrada
+Q118187238|STP|Nazir Ahmed Chowdhury
+Q120661454|BEK|Luis Gardella
+Q120962811|BEK|Sergio Cid
+Q121075824|STP|Óscar Villalobos
+Q121336890|STP|Danny Bach
+Q122028764|BEK|Deodoro
+Q122196314|BEK|Euclides González
+Q122809620|STP|Mike Uremovich
+Q122818467|STP|Carlos Valenzuela
+Q122877531|BEK|Remigio Avendaño
+Q123090962|BEK|Dragan Božović
+Q123384640|BEK|Ayupe
+Q123440086|STP|Manuel Ulloa
+Q123507801|BEK|Sergio Velasco
+Q124308535|BEK|Văn Sỹ Sơn
+Q124415698|BEK|Neném
+Q124655758|STP/BEK|Lúcio
+Q125914827|STP|Gustavo Laube
+Q125958742|STP|Guillermo Azócar
+Q126027340|STP|Fernando Astudillo
+Q126732300|BEK|Luis Valenzuela
+Q126975027|STP|Juan Rivera
+Q127411787|STP|Bernd Vesely
+Q129431479|BEK|Alberto Valenzuela Lavados
+Q129454127|STP|Óscar Lihn
+Q130614657|STP|Octavio Friz
+Q131703420|BEK|Nivaldo Gomes da Silva
+Q133567264|STP/BEK|Branko Žeravica
+Q133800795|STP|Juan José Ruiz Igartua
+Q133849182|BEK|Harun İlik
+Q133857673|BEK|Max Müller
+Q134369696|STP|Steffen Hartkopf
+Q135184869|BEK|Santiago Oñate
+Q135419593|STP|Jorge Ortega
+Q136386870|STP|Dimitris Argyros
+Q136522167|STP|Pablo Ortega
+Q137568893|BEK|Günter Leufgen
+Q137640152|BEK|Julio Núñez
+Q137825388|STP|Omar Delgadillo
+Q137925532|BEK|Badri Danelia
+Q138821364|BEK|Mercedes Sibanda
+Q139964875|STP|Jaime Muñoz
+Q140549431|STP|S.M. Salahuddin

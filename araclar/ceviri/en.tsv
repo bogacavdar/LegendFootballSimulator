@@ -2221,7 +2221,6 @@ Tekrar dene	Try again
 Bugünkü maçın yarıda kaldı.	Today's match is unfinished.
 Bugünkü maçın {0}. dakikada {1} durumda bekliyor.	Today's match is waiting in the {0o} minute at {1}.
 En iyi lig sırası {0}.	Best league finish {0o}
-Günün maçı {0}: {1} ile {2} {3} karşısında {4}{5}. Sıra sende.	Match of the day {0}: {4} with {1} against {2} {3}{5}. Your turn.
 Hoşça kal futbol	Farewell, football
 Veda kartın	Your farewell card
 kazandın	you won
@@ -4642,3 +4641,26 @@ Yönler arasında belirgin bir fark yoktu.	There was no clear difference between
 Oyuncular geçmişini hatırlıyor. Şampiyonluk golünü atan, gol kralı olan ya da sözünü tuttuğun oyuncu seninle farklı konuşuyor	Players remember their past. A title-winning scorer, a top scorer or a player you kept your promise to talks to you differently
 Maç sonunda taktiğin etkisi yazıyor: hangi yönden kaç atak, kaç şut çıktı	After the match you see what your tactics did: how many attacks and shots came from each side
 Bazı oyuncular imzadan önce tek bir şart koyuyor: düzenli oynamak, bir yıllık sözleşme ya da başka kulübün ilgisine karşı daha iyi maaş	Some players set one condition before signing: regular matches, a one-year contract, or better wages because another club is interested
+{0} {1}. Sende bu sezon kupalarla birlikte {2} maç{3}{4}.	{0} {1}. With you this season: {2} matches in all competitions{3}{4}.
+Sende bu sezon kupalarla birlikte {0} maç{1}{2}.	With you this season: {0} matches in all competitions{1}{2}.
+Kornerden {0} şut.	{0} shots from corners.
+{0} kornerden gol yedik, golü {1} attı.	We conceded from a corner in minute {0}, {1} scored.
+{0} kornerden gol yedik, yedekteki {1} havada {2} daha güçlü.	We conceded from a corner in minute {0}. {1} on the bench is stronger in the air than {2}.
+"{0} kupayı birlikte kaldırdık. Bana kalan yıllar belli, bir kupa daha istiyorum."	"{0} we lifted the cup together. I don't have many years left and I want one more cup."
+İlk maç {0} kazanıldı.	The first leg was won {0}.
+İlk maç {0} kaybedildi.	The first leg was lost {0}.
+İlk maç {0} berabere bitti.	The first leg ended {0}.
+Deplasman golü kuralı artık yok.	The away goals rule no longer applies.
+Bu skorla tur senin.	At this score you go through.
+Bu skorla maç uzar.	At this score it goes to extra time.
+Bu skorla penaltılara gidilir.	At this score it goes to penalties.
+Tur için {0} gol gerekiyor.	You need {0} goals to go through.
+Tur için bir gol gerekiyor.	You need one goal to go through.
+Uzatma için {0}, tur için {1} gol gerekiyor.	You need {0} for extra time and {1} goals to go through.
+Uzatma için bir, tur için iki gol gerekiyor.	You need one goal for extra time and two to go through.
+{0} {1} takımından geldi, {2}.	{0} joined from {1} for {2}.
+{0} {1} takımından geldi.	{0} joined from {1}.
+{0} bonservissiz geldi.	{0} joined on a free transfer.
+{0} bonservissiz geldi, {1}.	{0} joined as a free agent, {1}.
+Günün maçı {0}: {1} ile {2} {3} karşısında {4}. Sıra sende.	Match of the day {0}: {4} with {1} against {2} {3}. Your turn.
+Günün maçı {0}: {1} ile {2} {3} karşısında {4}, penaltılar {5}. Sıra sende.	Match of the day {0}: {4} with {1} against {2} {3}, penalties {5}. Your turn.

@@ -125,7 +125,7 @@ Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büy
 `oyun/basari.js`. Başarımlar kariyerler arasında kalır (`lfs-bas`), yenisi için `B` tablosuna satır eklemek yeter. Rekorlar kariyere aittir.
 
 ### Transfer
-- Yaz dönemi ligin ilk 5 haftasında da sürer, ara dönem sezon ortasında dört haftadır (kısa liglerde orantılı). "5 hafta ilerle" dönem açılınca ve son haftasında durur.
+- Yaz dönemi ligin ilk 5 haftasında da sürer, ara dönem sezon ortasında dört haftadır (kısa liglerde orantılı). "5 hafta ilerle" dönemin yalnızca son haftasında durur.
 - Önce kulüple bedel, sonra oyuncuyla maaş ve süre. Üç ret görüşmeyi bitirir.
 - Maaşlar lige ve yıla göre gerçeğe yakındır (0.47.0'dan sonra başlayan kariyerler). Sezon içinde alınan oyuncunun maaşı bütçeden çıkar, gönderilenin bu sezonki kalan maaşı ödenir.
 - Türkiye ve İtalya'da yabancı hakkı doluysa yeni yabancı alınamaz, uyarı nedenini söyler.

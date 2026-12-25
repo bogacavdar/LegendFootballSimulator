@@ -34,13 +34,15 @@ function bak(K, al) {
   for (const [id, ad, , f] of B) if (!al[id] && f(x)) { al[id] = `${K.klp}, ${KY.sezonAd(K.y, K.l)}`; Y.push(ad); KY.haber(K, `Başarım kazandın: ${ad}.`); }
   return Y;
 }
+/* Henüz sezon defterine geçmemiş, bu sezon kazanılan kupalar */
+const buSezon = K => K.gecmis[0] && K.gecmis[0].y === K.y ? [] : (K.kup || []).filter(c => c.bitti && c.sampiyon === 0).map(c => c.ad);
 /* Kariyerin rekorları: [başlık, değer] */
 function rekorlar(K) {
-  const R = [], r = K.rek || {}, en = (L, f) => L.slice().sort((a, b) => f(b) - f(a))[0], al = en(K.islem.filter(i => i.t === 'al' && i.b > 0), i => i.b * KY.kur(i.y)), sat = en(K.islem.filter(i => i.t === 'sat'), i => i.b * KY.kur(i.y)), gk = en(K.gecmis.filter(x => x.gs), x => x.gs), sr = K.gecmis.filter(x => x.son === 'Şampiyon').length, kp = K.gecmis.reduce((a, x) => a + (x.kup || []).filter(k => k[1] === 'Şampiyon').length, 0);
+  const R = [], r = K.rek || {}, en = (L, f) => L.slice().sort((a, b) => f(b) - f(a))[0], al = en(K.islem.filter(i => i.t === 'al' && i.b > 0), i => i.b * KY.kur(i.y)), sat = en(K.islem.filter(i => i.t === 'sat'), i => i.b * KY.kur(i.y)), gk = en(K.gecmis.filter(x => x.gs), x => x.gs), sr = K.gecmis.filter(x => x.son === 'Şampiyon').length, kp = K.gecmis.reduce((a, x) => a + (x.kup || []).filter(k => k[1] === 'Şampiyon').length, buSezon(K).length);
   if (sr || kp) R.push(['Kazandıkların', [sr && `${sr} lig`, kp && `${kp} kupa`].filter(Boolean).join(', ')]);
   if (r.fark) R.push(['En farklı galibiyet', `${r.fark.f} farkla ${r.fark.r} (${KY.sezonAd(r.fark.y)})`]); if (r.enSeri) R.push(['En uzun yenilmezlik', `${r.enSeri} maç`]);
   if (gk) R.push(['Sezonda en çok lig golü', `${gk.g}, ${gk.gs} gol (${KY.sezonAd(gk.y, gk.l)})`]); if (al) R.push(['En pahalı transfer', `${al.ad}, ${KY.para(al.b, al.y)}`]); if (sat && sat.b > 0) R.push(['En pahalı satış', `${sat.ad}, ${KY.para(sat.b, sat.y)}`]); return R;
 }
-const D = { B, bak, rekorlar };
+const D = { B, bak, rekorlar, buSezon };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.BASARI = D;
 })(typeof window !== 'undefined' ? window : globalThis);

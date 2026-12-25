@@ -4711,3 +4711,14 @@ Süper Kupa geldi: geçen sezonun şampiyonu ile kupayı alan, sezonu tarafsız 
 Türkiye ve İtalya'da yabancı sınırı: hakkın doluysa yeni yabancı alırken oyun uyarıyor. Eldeki kadrona dokunmuyor	Foreign player limits in Turkey and Italy: the game warns you when your slots are full and you try to sign another. Your current squad is untouched
 Oyuncu maaşları gerçeğe yaklaştı, lige ve yıla göre değişiyor. Artan maaşı sezon başında kulübün geliri karşılıyor, sezon içinde aldığın oyuncununki bütçenden çıkıyor	Player wages are now close to real life and depend on league and year. The club's income covers them when the season opens, but a player you sign during the season is paid from your budget
 Yeni maaşlar yalnızca yeni başlattığın kariyerlerde geçerli, süren kariyerin değişmedi	The new wages apply only to careers you start from now on. Your current career has not changed
+Kaleci artık topa dönük uzanıyor, sırtı dönük atlamıyor	Goalkeepers now dive facing the ball instead of with their back to it
+VAR yalnızca görünen bir temas ya da ofsayt şüphesi varsa devreye giriyor. Tekrarda temasın olduğu an yavaşlayıp işaretleniyor	VAR only steps in for visible contact or a possible offside. The replay slows down and marks the moment of contact
+Kendi kalesine goller kazara oluyor: top savunmacıya çarpıyor, sekiyor ya da yön değiştiriyor	Own goals now look accidental: the ball hits, rebounds off or is deflected by the defender
+Spiker cümlesini yarıda kesmiyor, sıradaki cümle onun bitmesini bekliyor	The commentator no longer gets cut off mid-sentence, the next line waits for the current one to end
+Dik tutulan telefonda tam ekran saha da dik çiziliyor ve ekranı dolduruyor	On a phone held upright, the full-screen pitch is drawn upright too and fills the screen
+Kupadaki rakiplerin sakatları da haftalar geçtikçe iyileşiyor. Güçlü takımla Avrupa kupası kazanmak zorlaştı	Injured players at your cup opponents also recover as weeks pass. Winning a European cup with a strong team is harder now
+5 hafta ilerle, sakatlıkta ve ara transfer açılınca durmuyor. Ezeli rakip oyuncusu için daha makul para istiyor	Advance 5 weeks no longer stops for injuries or when the winter window opens. Rivals ask a more reasonable price for their players
+Temas	Contact
+İlk maç {0}, rakip {1}.	First match: {0}, against {1}.
+{0} tek sezonda {1} kupa kazandı: {2} ve {3}.	{0} won {1} trophies in one season: {2} and {3}.
+{0} sakatlandı, {1} maç yok. Yerini yardımcın doldurdu.	{0} is injured and out for {1} matches. Your assistant filled the gap.

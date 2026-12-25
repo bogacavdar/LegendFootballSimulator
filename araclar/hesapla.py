@@ -202,9 +202,10 @@ def sezonlar(S,d):
             a=A[y2]; a[0]+=w*m; a[1]+=w*(lg or 0)
             a[2]+=w
     return {y:(min(1,a[0]/max(a[2],.5)/30) if a[2]<1.2 else min(1,a[0]/30),a[1]/a[0] if a[0]>=8 else None) for y,a in A.items() if a[0] or a[2]}
+AYNI={'Q61775442'}   # Wikidata'da iki kez acilmis oyuncu: Ismail Goksel Senyuz = Ismail Senyuz (Q2405236)
 O={}
 for p,d in dogum.items():
-    if not 1850<=d<=BU-15 or p not in ad: continue
+    if not 1850<=d<=BU-15 or p not in ad or p in AYNI: continue
     ds=sorted(donem.get(p,{}).values(),key=lambda x:(x[1] or 9999,x[2] or 9999))
     ku=[x for x in ds if TT[x[0]]=='k']; mi=[x for x in ds if TT[x[0]]in'AG']; ty=[x[0] for x in oyt.get(p,[])]
     if not ds and p not in mevq: continue

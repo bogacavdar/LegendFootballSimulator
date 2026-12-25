@@ -214,6 +214,7 @@ td[data-oz]::before{content:attr(data-oz);display:block;font-size:10px;line-heig
 .macg.tam .s3,.macg.tam canvas,.macg.tam canvas.canli{max-width:none;margin:0;border-radius:0}
 .macg.tam .s3{position:absolute;inset:0;display:grid;place-items:center}.macg.tam .s3 .uc{width:100%;height:100%}
 .macg.tam canvas:not(.uc){width:min(100vw,100svh*105/68);height:auto;aspect-ratio:105/68}
+/* dik telefonda saha da dik çizilir, ekranı doldurur */@media (orientation:portrait) and (max-aspect-ratio:4/5){.macg.tam canvas:not(.uc):not(.canli){width:min(100vw,(100svh - 150px)*68/105);aspect-ratio:68/105}}
 .macg.tam canvas.canli:not(.uc){width:100vw;height:100svh;aspect-ratio:auto}
 .macg.tam .skor{position:absolute;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(560px,88vw);z-index:3;background:#0b1326d9;border-radius:6px}
 .macg.tam .skor .t{padding:5px clamp(8px,1.6vw,12px);font-size:clamp(14px,2.2vw,20px)}.macg.tam .skor .t small{display:none}.macg.tam .skor .o{display:flex;gap:10px;align-items:center;padding:2px 12px}.macg.tam .skor .o b{font-size:24px}
@@ -255,6 +256,7 @@ td[data-oz]::before{content:attr(data-oz);display:block;font-size:10px;line-heig
 .macg>*{min-width:0}.macg #yan{overflow-x:auto}
 @media(min-width:561px) and (max-width:1100px){.macg .tbl :is(th,td){padding-inline:4px;font-size:14px}}
 .tkw{position:relative;height:0;z-index:3}.macg.okuyor .tkw{display:none}.tkw button{position:absolute;right:10px;bottom:10px;min-height:44px;background:#0b1326e6;border-color:var(--vurgu)}.tkw button{white-space:nowrap}/* tam ekranda kalenin üstüne gelmez: yazının hemen üstünde, sağ altta */.macg.tam .tkw{position:absolute;right:calc(2px + env(safe-area-inset-right));bottom:calc(58px + env(safe-area-inset-bottom));transition:bottom .12s}.macg.tam:not(.sakin) .tkw{bottom:calc(var(--mk,58px) + 66px + env(safe-area-inset-bottom))}
+.tkw.sol button{right:auto;left:10px}.macg.tam .tkw.sol{right:auto;left:calc(2px + env(safe-area-inset-left))}
 /* Telefonda maça çıkma düğmesi hep altta durur, kupa eşleşmeleri alt alta dizilir */
 .hzr{overflow-anchor:none}
 @media(max-width:560px){.hzr{padding-bottom:84px}.hzr>.ust #bas{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:5;min-height:52px;box-shadow:0 -6px 18px 6px var(--zemin)}.hzr .one.lst{bottom:72px}.agac{flex-direction:column;overflow-x:visible}.agac>div{min-width:0;width:100%}}

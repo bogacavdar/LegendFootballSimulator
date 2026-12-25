@@ -193,7 +193,7 @@ function pazar(K, V) {
 const sattin = (K, p) => p.klp ? (K.islem || []).filter(s => s.t === 'sat' && s.ad === p.ad && s.klp === p.klp && s.y >= K.y - 1).pop() || null : null;
 /* Kulüp yeni aldığı oyuncuyu ödediğinin altına bırakmaz: aynı sezon üstüne kâr ister, ertesi sezon zararına satmaz */
 function istenen(K, p) { if (!p.klp) return 0; const s = sattin(K, p), al = s ? s.b * (s.y === K.y ? 1.35 : 1) : 0; return Math.max(yuv(al), istenenT(K, p)); }
-function istenenT(K, p) { return yuv(p.dg * (p.sira < 3 ? 1.5 : p.sira < 11 ? 1.25 : p.sira < 17 ? 1.05 : .85) * (p.kal === 1 ? .65 : 1) * (p.l === K.l && !p.dl ? 1.15 : 1) * (derbi(K.klp, p.klp) ? 1.9 : 1) * (.94 + zar(p.id, K.y, 'f') * .16)); }
+function istenenT(K, p) { return yuv(p.dg * (p.sira < 3 ? 1.5 : p.sira < 11 ? 1.25 : p.sira < 17 ? 1.05 : .85) * (p.kal === 1 ? .65 : 1) * (p.l === K.l && !p.dl ? 1.15 : 1) * (derbi(K.klp, p.klp) ? 1.35 : 1) * (.94 + zar(p.id, K.y, 'f') * .16)); }
 const maasIste = (K, p) => yuv(maasN(K, p.ov) * (p.klp ? 1.12 : 1.3) * (.95 + zar(p.id, K.y, 'm') * .15) * (p.sv > guc11(K.P.map(x => satir(x, K.y))) + 3 ? 1.2 : 1));
 /* Gelmek ister mi? 50 ve üstü: evet. Nedeni de döner */
 function istek(K, p) {

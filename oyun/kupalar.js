@@ -153,10 +153,17 @@ function ozetle(K, c) {
   TK.forEach((t, i) => { if (typeof t === 'number' || t.oz || kalan.includes(i) || t.insan != null) return; t.oz = 1;
     const al = t.L.map((_, j) => j).filter(j => { const x = (t.d[j].kx || {})[c.ad]; return x && (x.g || x.a > 1 || x.n / x.o > 7.3 && x.o >= Math.max(2, enc * .5)); }); t.L = al.map(j => t.L[j].slice(0, 11)); t.d = al.map(j => ({ kx: { [c.ad]: t.d[j].kx[c.ad] } })); t.ilk = []; });
 }
+/* İki kupa maçı arasında haftalar geçer: kupadaki yabancı takımlar da kendi liginde oynar. Sakatları o haftalar kadar iyileşir, yenileri çıkar, maç temposundan gelirler.
+   Senin takımın bunu ligde zaten yaşıyor; olmasaydı rakiplerin sakatı bütün kupa boyunca dönmez, büyük takımlar tur tur zayıflardı */
+const HSAK = .022;
+function arada(c) {
+  if (c.bitti || !c.h) return; const n = kis((c.h[Math.min(c.i, c.h.length - 1)] ?? 0) - (c.h[Math.min(c.i - 1, c.h.length - 1)] ?? 0), 0, 16); if (!n) return;
+  for (const t of c.tk || []) if (typeof t !== 'number' && t.insan == null && !t.oz) for (const d of t.d) { for (let i = 0; i < n; i++) if (d.sk) d.sk--; else if (R() < HSAK) d.sk = S.sakSure(); d.k = 91 + Math.floor(R() * 8); }
+}
 /* Turu bitirir; oyuncunun maçı varsa para, taraftar, güven işlenir */
 function kapat(K, c) {
   if (c.kod === 'mt') return g.MILLI.kapat(K, c); const T = c.tur[c.i], m = benim(c, T), sk = c.kod === 'sk', yrl = c.kod === 'yk' || c.kod === 'po' || sk, key = yrl ? 'kupa' : 'avrupa'; if (!c.gir) { c.gir = 1; const o = odul(K, c.kod, 'gir'); if (o) KY.isle(K, key, o); }
-  S.turBitir(c); const Y = c.tur[c.i], ic = m && benim(c, Y) && !c.bitti;
+  S.turBitir(c); arada(c); const Y = c.tur[c.i], ic = m && benim(c, Y) && !c.bitti;
   if (m) { K.bq = null; K.bson = null; K.dlkS = null;   // basın sorusu o haftaya aittir, kupa maçından sonra kapanır
     const ev = m[0] === 0, r = c.takimlar[ev ? m[1] : m[0]], f = (m[2][0] - m[2][1]) * (ev ? 1 : -1), o = odul(K, c.kod, f > 0 ? 'gal' : f ? '' : 'ber'), b = K.c.takimlar[0]; KY.rekor(K, r.ad, f, c.ad); if (o) KY.isle(K, key, o);
     if (ev && !T.notr) { K.dolu = kis(KY.doluluk(K, r.guc - b.guc) + (c.kod === 'cl' ? 12 : 0), 15, 100); KY.isle(K, 'bilet', K.gelir * .36 / (K.c.tur.length / 2) * K.dolu / 72 * KY.BILET[K.bilet].c * (c.kod === 'cl' ? 1.4 : c.kod === 'uefa' ? 1.1 : .7) * KY.statC(K)); }

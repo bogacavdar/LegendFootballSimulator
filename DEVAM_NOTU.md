@@ -26,6 +26,8 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
+
 0.45.0: 0.44.0 raporunun doğrulanan büyük maddeleri (G2, G5-G9, G15, G17, G20). Boğaç üç maddeyi daha onayladı (25.12): Süper Kupa (G16) ve yabancı sınırı (G11) 0.46.0'da yapıldı, maaşlar (G19) 0.47.0'da, yalnızca yeni kariyerlerde. Astra'nın üç yeni bulgusu doğrulanmadı.
 
 0.44.1: 0.44.0 raporunun doğrulanan küçük maddeleri (H1-H9, yönetim hedefi, ikili averaj, sarı kart sınırı). Sırada: maçın içi (değişiklik dakikaları, ev üstünlüğü, gol zamanı, rakip hoca, sakatlık, oyun tarzı), eski savunmacıların mevkisi, Şampiyon Kulüpler Kupası, İngiltere play-off.

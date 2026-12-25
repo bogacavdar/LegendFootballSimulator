@@ -345,7 +345,7 @@ const biletTah = b => { const d = KY.doluluk({ ...KR, bilet: b }, 0); return { d
 /* Haftalık gelir ve giderler bu hızla sürerse sezon sonunda kasada kalan. Lig ödülü, kupa geliri ve transfer katılmaz */
 function kasaTahmin() {
   const c = KR.c, n = c.tur.length, kal = c.tur.slice(c.i), ev = kal.flatMap(t => t.m).filter(m => m[0] === 0 && !m[2]).length, sp = KR.sp || KY.sponsorlar(KR)[0], t = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)).find(x => x.i === 0);
-  return KR.para + (KR.gelir * .7 / n + (sp.sabit / n + (sp.gal && t && t.o ? sp.gal * t.g / t.o : 0)) * (1 - KY.giderPay(KR)) - KY.maasTop(KR) / n - KY.gozUcret(KR, KR.gz.sv) / n) * kal.length + ev * biletTah(KR.bilet).b;
+  return KR.para + ((KR.gelir * .7 + (KR.mek || 0)) / n + (sp.sabit / n + (sp.gal && t && t.o ? sp.gal * t.g / t.o : 0)) * (1 - KY.giderPay(KR)) - KY.maasTop(KR) / n - KY.gozUcret(KR, KR.gz.sv) / n) * kal.length + ev * biletTah(KR.bilet).b;
 }
 /* Masadaki bütçe kutusundan pencere olarak, Kulüp sekmesinde yerinde açılır. Sezon açılırken yönetimin kasadan çektiği para (KR.geri) mali'ye yazılmaz, burada gidere eklenir ki toplam tutsun */
 function kasaCiz() {

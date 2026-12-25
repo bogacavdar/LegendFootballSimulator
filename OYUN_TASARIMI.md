@@ -127,6 +127,8 @@ Kulüp sekmesinin başındaki özet: bu sezonki sıra ile gerçek sıra, en büy
 ### Transfer
 - Yaz dönemi ligin ilk 5 haftasında da sürer, ara dönem sezon ortasında dört haftadır (kısa liglerde orantılı). "5 hafta ilerle" dönem açılınca ve son haftasında durur.
 - Önce kulüple bedel, sonra oyuncuyla maaş ve süre. Üç ret görüşmeyi bitirir.
+- Maaşlar lige ve yıla göre gerçeğe yakındır (0.47.0'dan sonra başlayan kariyerler). Sezon içinde alınan oyuncunun maaşı bütçeden çıkar, gönderilenin bu sezonki kalan maaşı ödenir.
+- Türkiye ve İtalya'da yabancı hakkı doluysa yeni yabancı alınamaz, uyarı nedenini söyler.
 - Oyuncunun isteği: menajer itibarı, takımın gücü, ilk 11 şansı.
 - Kadro 15 ile 32 kişi arasındadır, en az bir kaleci bulunur.
 

@@ -253,7 +253,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Yaz istekleri `hikaye.js` içindeki `DLK`: her yaz en çok üç oyuncu, üçer cevap. Söz sezon içinde ölçülür, sonucu merkezde ve haberlerde yazar.
 - "5 hafta ilerle" eleme maçında yine durur; oyuncu isterse aynı düğmeyle yardımcıya bırakır.
 - Duran topta anlatım, topu kullanacak oyuncu yerini alınca yazılır. Gösterilmeyen hücumun yazısı soluk renktedir.
-- 0.33.0, ana ekran (`menu.js`): tek sarı düğme "Hemen oyna". İlk açılışta tutulan takım sorulur, ilk maç o takımın unutulmaz gecesidir. Seyrek açılan modlar "Diğer modlar" altındadır.
+- 0.33.0, ana ekran (`menu.js`): tek sarı düğme "Hemen oyna". İlk açılışta tutulan takım sorulur, ilk maç kazanılabilir unutulmaz bir gecedir (0.49.0'da değişti). Seyrek açılan modlar "Diğer modlar" altındadır.
 - Zayıf rakip kapanır (`DUVAR`, `motor.js`, yalnızca kariyer). Yardımcı en zayıf yeri söyler. Doğru yön ve hücum sezonda en az 6 puan getirir; ölçüldü: Galatasaray 1999 80 puandan 87,5'e.
 - Karşı karşıya pozisyon maç başına yaklaşık 3, üçte biri gol. Maç başına gol 2,5 ile 2,9 arasında kalmalı.
 - Devre arasında takımın havası yazıyla anlatılır, doğru konuşma ile yanlış konuşma arası ortalama 0,4 goldür. Doğru şık hiçbir yerde işaretlenmez.
@@ -324,6 +324,12 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 25.12.2026, dışarıdan gelen test raporu önce ölçülerek doğrulanır, yalnızca tutan maddeler yapılır. 0.44.0 raporundan geçilenler: şampiyonu sonradan güçlendirme (ölçüm 21 beklenen, 29 gerçek), ünlü takım diziliş listesi, 30 yaş kuralı, yağmurun etkisi, yedek sayısı, görevsiz milli ara. Yabancı sınırı, maaş ölçeği ve Süper Kupa kararı bekliyor.
 - 25.12.2026, 0.45.0: rakip hocanın huyu kadrodan çıkar, kulüp adına kural yok. Gol ve kart zamanı için hazır dakika çarpanı yok, yorgunluk ve skor belirler. Ev üstünlüğü yıla bağlı tek tablo. Play-off yalnız yılları kaynaktan kesin olan İngiltere 2. ve 3. liginde.
 - 24.12.2026, çalışma kuralı: yalnızca Astra'nın ya da Boğaç'ın raporundaki işler yapılır. Kendi bulunan hata düzeltilmez, listelenip sorulur.
+- 0.49.0, `macBek` katsayısı 0,75'ten 0,87'ye çıktı. Yönetim ve basın favori takımdan motorun gerçekten verdiği kadar galibiyet bekliyor (`oran_dene.js` sonuç sapması 0,11'den 0,06'ya).
+- 0.49.0, oyuncu puanı yalnızca üne bağlı kalmaz. `performans.py` içindeki `seviye` kuralı her ligde aynı üç kanıta bakar: orta saha ve kanadın maç başına golü, 31 yaşından sonra düzenli oynamak, güçlü takımın düzenli oyuncusu olmak. Ada göre düzeltme yazılmaz.
+- 0.49.0, yeni oyuncunun ilk maçı kazanılabilir bir andır (`KOLAY`, `menu.js`). Anların zorluğuna dokunulmadı, takımın kendi gecesi ikinci maçta gelir.
+- 0.49.0, turnuvalarda ev sahibi ülke kendi sahasında oynar (`EVLER`, `sezon.js`). Birden çok ülkede oynanan 2020 ile ev sahibi olmayan eski Copa América turnuvaları tarafsızdır.
+- 0.49.0, sahadaki forma deseni ve şort rengi `sahaForma` ile belirlenir (`kariyer_ekran.js`). Rakiple karışan desen çizilmez, numaranın arkası düz kalır.
+- 0.49.0, menajerin rol, kaptan ve penaltıcı seçmesi ile uzaktan canlı maç şimdilik yapılmıyor (dış raporun 9. ve 10. maddeleri).
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

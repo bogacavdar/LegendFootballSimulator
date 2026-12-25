@@ -55,7 +55,8 @@ def ad_duzelt(p,c):
     c['ad']=a
 def yukselt(c,lig):
     if c['yil']: uzat(c)
-    return 0 if elle_(c) else yukselt_(c,lig)
+    if elle_(c): return 0
+    n=yukselt_(c,lig); return seviye(c,lig) or n
 def yukselt_(c,lig):
     """lig: (kulup,yil)->lig kodu. Hucumcunun puani attigi gole gore cok dusukse o yil ve komsu yillar yukselir. Elle puanlananlara (guven 4) dokunmaz"""
     if c.get('guven')==4 or not c['yil'] or not set(c['mevki'])&{'SF','OOS','KNT'}: return 0
@@ -73,3 +74,41 @@ def yukselt_(c,lig):
         if d<2: continue
         v=c['yil'][str(y)]; c['yil'][str(y)]=[min(97,v[0]+d)]+[max(12,min(98,round(a+d*k))) for a,k in zip(v[1:],(.7,1.35,.7,.9,.2,.7))]
     return len(ek)
+# ---- sahada kanitlanan seviye: puan yalnizca une gore dusuk kalmasin (butun liglerde, ada bakmadan)
+_TG={}
+def takim_guc(lig):
+    """(kulup,sezon) -> o sezon oynayan en iyi 11 oyuncunun ham puan ortalamasi. Bir kez hesaplanir"""
+    if _TG: return _TG
+    import json,gzip
+    from ayni_kulup import asil
+    T=collections.defaultdict(list)
+    for f in (pathlib.Path(__file__).resolve().parent.parent/'veri/oyuncular').glob('*.gz'):
+        for c in json.loads(gzip.decompress(f.read_bytes())).values():
+            if c.get('kadin'): continue
+            for x in c.get('sezon',()):
+                if isinstance(x[0],int) and (x[3] or 0)>=8 and x[2]:
+                    q=x[2] if (x[2],x[0]) in lig else asil(x[2]); v=c['yil'].get(str(x[0]+1))
+                    if v and (q,x[0]) in lig: T[q,x[0]].append(v[0])
+    _TG.update({k:sum(sorted(v,reverse=True)[:11])/11 for k,v in T.items() if len(v)>=11}); return _TG
+def seviye(c,lig):
+    """Uc kanit: orta saha ve kanadin golu (mac basina), 31 yasindan sonra her hafta oynamak (dususun %40'i geri gelir), takiminin en iyi 11'i arasinda duzenli oynamak (takim ortalamasinin 5 alti taban). Yaz sonundaki puan (y+1) yukselir, komsu yillar yarisi kadar"""
+    if c.get('guven')==4 or not c['yil'] or c.get('kadin'): return 0
+    m0=set(c['mevki']); TG=takim_guc(lig); mt=collections.defaultdict(lambda:[0,0]); ek=collections.defaultdict(float); tep=max(v[0] for v in c['yil'].values())
+    for x in c.get('sezon',()):
+        if isinstance(x[0],int) and (x[2],x[0]) in lig: q=mt[x[0],x[2]]; q[0]+=x[3] or 0; q[1]+=x[4] or 0
+    for (s,q),(m,g) in mt.items():
+        k=LIGK.get(lig[q,s],-8); y=s+1; v=c['yil'].get(str(y)); h=0
+        if not v: continue
+        a=v[0]
+        if m0&{'SF','OOS','KNT'} and m>=16 and g<=m*1.4:
+            b=taban(g*min(1.5,max(1,34/m)),k+(0 if c['mevki'][0]=='SF' else 3)); h=a+.8*(b-a) if b else 0
+        if y-c['dog']>=31 and m>=20 and 'KL' not in m0 and k>=-4: h=max(h,a+.4*(tep-a))
+        if m>=22 and (q,s) in TG: h=max(h,a+.8*(TG[q,s]-5-a))
+        d=min(14,h-a)
+        if d>0:
+            for z,o in ((y,1),(y-1,.6),(y+1,.5)): ek[z]=max(ek[z],o*d)
+    n=0
+    for y,d in ek.items():
+        v=c['yil'].get(str(y)); d=round(d)
+        if v and d>0: c['yil'][str(y)]=[min(97,v[0]+d)]+[max(12,min(98,x+d)) for x in v[1:]]; n+=1
+    return n

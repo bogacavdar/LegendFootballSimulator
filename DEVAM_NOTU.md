@@ -1,6 +1,6 @@
 # Devam notu
 
-Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince günceller.
+Son güncelleme: 26.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince günceller.
 
 ## Şimdi neredeyiz
 
@@ -26,6 +26,7 @@ Son güncelleme: 24.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 ## Sonraki adım
 
+0.49.0: Dış raporun (0.47.0, 7,9/10) doğrulanan maddeleri yapıldı: 1-8 ve küçük maddeler. 9 (rol, kaptan, penaltıcı) ve 10 (uzaktan canlı maç) bekliyor. Nouma gibi maç kaydı olmayan oyuncuların puanı değişmedi.
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

@@ -19,7 +19,7 @@ Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjanti
 
 ## Ana ekran ve ilk maç
 
-Oyun ilk açılışta tuttuğun takımı sorar ve seni o takımın unutulmaz bir gecesine, gerçek dakikasına koyar. Ana ekranda tek sarı düğme vardır: "Hemen oyna". Altında kariyer, kupa ve lig, günün maçı; kalanı "Diğer modlar" içindedir. İlk maçta üç kısa ipucu çıkar.
+Oyun ilk açılışta tuttuğun takımı sorar ve seni kazanabileceğin unutulmaz bir geceye, gerçek dakikasına koyar: takımının kolay bir gecesi varsa ona, yoksa Osaka 2002'ye. Takımının kendi gecesi hemen ardından gelir. Ana ekranda tek sarı düğme vardır: "Hemen oyna". Altında kariyer, kupa ve lig, günün maçı; kalanı "Diğer modlar" içindedir. İlk maçta üç kısa ipucu çıkar.
 
 Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna varan ya da son sezonunda kovulan menajer veda kartını paylaşır.
 

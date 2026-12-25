@@ -227,9 +227,19 @@ const sonEk = c => ikili(c) ? [puanY(c), 1] : puanY(c) === 2 ? [2] : [];
 const golK = c => { const k = GOLK[c.lg]; return k && c.yl ? +k.split(' ')[Math.min(10, Math.max(0, Math.floor((c.yl - 1975) / 5)))] / 100 : 1; };
 /* VAR hangi kupada hangi yıl başladı: Şampiyonlar Ligi 2018-19 elemeleri, Avrupa Ligi 2019-20 elemeleri (gruplar 2021), milli elemeler 2021. Ligler motor.js VARY içinde */
 const varK = (c, T) => { const y = c.yl; if (!y) return {}; const v = c.eleme ? y > 2020 : c.kod === 'cl' ? y > 2018 || y === 2018 && !T.grup : c.kod === 'uefa' ? y > (T.grup ? 2020 : 2018) : c.kod === 'yk' ? y > 2018 : null; return v == null ? {} : { vr: v }; };
+/* Turnuvaların ev sahipleri. Kendi ülkesinde oynayan takım ev sahibi sayılır, öteki maçlar tarafsız sahadadır */
+const EVLER = {
+  'Dünya Kupası': '1978:Arjantin|1982:İspanya|1986:Meksika|1990:İtalya|1994:Amerika Birleşik Devletleri|1998:Fransa|2002:Güney Kore,Japonya|2006:Almanya|2010:Güney Afrika|2014:Brezilya|2018:Rusya|2022:Katar|2026:Amerika Birleşik Devletleri,Kanada,Meksika',
+  'Avrupa Şampiyonası': '1976:Yugoslavya|1980:İtalya|1984:Fransa|1988:Batı Almanya|1992:İsveç|1996:İngiltere|2000:Hollanda,Belçika|2004:Portekiz|2008:Avusturya,İsviçre|2012:Polonya,Ukrayna|2016:Fransa|2024:Almanya',
+  'Copa América': '1987:Arjantin|1989:Brezilya|1991:Şili|1993:Ekvador|1995:Uruguay|1997:Bolivya|1999:Paraguay|2001:Kolombiya|2004:Peru|2007:Venezuela|2011:Arjantin|2015:Şili|2016:Amerika Birleşik Devletleri|2019:Brezilya|2021:Brezilya|2024:Amerika Birleşik Devletleri',
+  'Afrika Uluslar Kupası': '1978:Gana|1980:Nijerya|1984:Fildişi Sahili|1986:Mısır|1988:Fas|1990:Cezayir|1992:Senegal|1994:Tunus|1996:Güney Afrika|1998:Burkina Faso|2000:Gana,Nijerya|2002:Mali|2004:Tunus|2006:Mısır|2008:Gana|2010:Angola|2012:Gabon,Ekvator Ginesi|2013:Güney Afrika|2015:Ekvator Ginesi|2017:Gabon|2019:Mısır|2021:Kamerun|2023:Fildişi Sahili|2025:Fas',
+  'Asya Kupası': '1976:İran|1980:Kuveyt|1984:Singapur|1992:Japonya|1996:Birleşik Arap Emirlikleri|2000:Lübnan|2004:Çin|2007:Endonezya,Malezya,Tayland,Vietnam|2011:Katar|2015:Avustralya|2019:Birleşik Arap Emirlikleri'
+};
+/* Maçın ev sahibi: 0 ya da 1, yoksa -1. c.ad '2002 Dünya Kupası' biçimindedir */
+const evSah = (c, m) => { if (c.tip !== 'kupa') return -1; const [, y, a] = /^(\d{4}) (.+)$/.exec(c.ad) || [], L = ((EVLER[a] || '').split('|').find(x => x.startsWith(y + ':')) || '').slice(5).split(','), v = [0, 1].map(i => L.includes(c.takimlar[m[i]].ad)); return v[0] === v[1] ? -1 : v[0] ? 0 : 1; };
 /* Maçın kuralları. ev: ev sahibi motora kaçıncı takım olarak veriliyor. Rövanşta m[3] = ilk maçın golleri, [m[0], m[1]] sırasıyla */
-function kural(c, m, ev = 0) { const T = c.tur[c.i]; return { ...(c.kar ? { duvar: ev || c.takimlar[m[0]].insan != null ? 0 : 1 } : {}), hak: hakY(c), gk: golK(c), lg: c.lg, yl: c.yl, ...varK(c, T), saha: T.notr || c.tip === 'kupa' && !c.kar ? -1 : ev, uzatma: !!T.eleme && T.ayak !== 1, ...(T.ayak === 2 ? { ilk: ev ? [m[3][1], m[3][0]] : m[3], dis: !!c.dis, ev } : {}) }; }
-function simule(c, m) { const el = !!c.tur[c.i].eleme, KS = [kadro(c, m[0], true, true), kadro(c, m[1], false, true)], ku = kural(c, m); isle(c, M.hizli(KS[0], KS[1], { ...ku, fark: ku.saha < 0 ? .5 : 1 }), KS, m, el); }
+function kural(c, m, ev = 0) { const T = c.tur[c.i], es = evSah(c, m); return { ...(c.kar ? { duvar: ev || c.takimlar[m[0]].insan != null ? 0 : 1 } : {}), hak: hakY(c), gk: golK(c), lg: c.lg, yl: c.yl, ...varK(c, T), saha: es >= 0 ? (es + ev) % 2 : T.notr || c.tip === 'kupa' && !c.kar ? -1 : ev, uzatma: !!T.eleme && T.ayak !== 1, ...(T.ayak === 2 ? { ilk: ev ? [m[3][1], m[3][0]] : m[3], dis: !!c.dis, ev } : {}) }; }
+function simule(c, m) { const el = !!c.tur[c.i].eleme, KS = [kadro(c, m[0], true, true), kadro(c, m[1], false, true)], ku = kural(c, m); isle(c, M.hizli(KS[0], KS[1], { ...ku, fark: ku.saha < 0 || evSah(c, m) >= 0 ? .5 : 1 }), KS, m, el); }
 const insanMac = c => c.bitti ? [] : c.tur[c.i].m.filter(m => !m[2] && [m[0], m[1]].some(i => c.takimlar[i].insan != null));
 
 /* Kar: karlı bir kış haftasında bazı maçlar oynanamaz, birkaç hafta sonra hafta arasına kalır.
@@ -276,6 +286,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { sakSure, sampiyonu, cezaK, hakY, puanY, ikili, sonEk, sariSinir, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, playof, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { evSah, sakSure, sampiyonu, cezaK, hakY, puanY, ikili, sonEk, sariSinir, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, playof, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

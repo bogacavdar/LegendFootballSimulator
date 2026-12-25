@@ -3,12 +3,14 @@
 const TTK = 'lfs-takim', tuttugun = () => oku(TTK);
 /* İlk soruda görünen takımlar ve onların unutulmaz maçı */
 const TUT = DIL.en ? [['Liverpool', 'istanbul'], ['Manchester United', 'barselona'], ['Real Madrid', 'lizbon'], ['Barcelona', 'campnou']] : [['Galatasaray', 'kopenhag'], ['Fenerbahçe', 'sevilla'], ['Beşiktaş', 'stamford'], ['Trabzonspor', 'trabzon']];
+/* İlk kez oynayanın kazanabileceği anlar (ölçülen kazanma payı %40 ve üstü). Takımınınki bunlardan biri değilse ilk maç sondaki olur, takımın gecesi hemen ardından gelir */
+const KOLAY = ['stamford', 'lizbon', 'manchester', DIL.en ? 'sarria' : 'osaka'];
 /* Sıradaki an: önce tuttuğun takımınki, sonra henüz çevrilmemiş olanlar kolaydan zora */
 function siradakiAn(son) {
   const K = oku(KIRK) || {}, t = tuttugun(), bit = m => K[m.id] && K[m.id].b, L = [...KIR].filter(m => m.id !== son).sort((a, b) => (b.t[0].ad === t) - (a.t[0].ad === t) || !!bit(a) - !!bit(b) || a.zor - b.zor);
   const o = TUT.find(x => x[0] === t), ilk = o && KIR.find(m => m.id === o[1]);
-  /* İlk maç hemen bitmesin: takımın en az 20 dakika oynanacak anı gelir, yoksa aynı an daha erken dakikadan başlar */
-  if (!son && !Object.keys(K).length) { const T = [ilk, ...KIR.filter(m => m.t[0].ad === t)].filter(Boolean), u = T.find(m => kirKalan(m) >= 20) || T[0] || L.find(m => kirKalan(m) >= 20); if (u) return kirKalan(u) < 20 ? kirErken(u) : u; }
+  /* İlk maç hemen bitmesin: 20 dakikadan az kalmışsa aynı an daha erken dakikadan başlar */
+  if (!son && !Object.keys(K).length) { const u = [ilk, ...KIR.filter(m => m.t[0].ad === t)].find(m => m && KOLAY.includes(m.id)) || KIR.find(m => m.id === KOLAY[KOLAY.length - 1]); if (u) return kirKalan(u) < 20 ? kirErken(u) : u; }
   return ilk && ilk.id !== son && !K[ilk.id] ? ilk : L.find(m => !K[m.id]) || L.find(m => !bit(m)) || L[0];   // oynanmamış an, kaybedilenden önce gelir
 }
 /* Unutulmaz maçı yazılmamış takım: ligde en iyi bitirdiği sezon, o yılın en yakın rakibine karşı */
@@ -25,7 +27,7 @@ async function hemen(b) {
 /* İlk açılış: tek soru, sonra doğrudan maç */
 function tutSor(oyna) {
   let acik = false; const sec = (ad, b) => { yazKayit(TTK, ad); oyna ? hemen(b) : giris(); };
-  const ciz = () => { kok.innerHTML = `<div class="sar gir"><h1>Hangi takımı tutuyorsun?</h1><p class="soluk">${oyna ? 'İlk maçın, onun unutulmaz bir gecesi olacak.' : 'Ana ekran onun renklerini giyer.'}</p><div class="tut">${TUT.map(([a]) => `<button data-a="${e(a)}">${formaSvg(...forma(a), '')}<b>${e(a)}</b></button>`).join('')}</div><div class="pn tutb" ${acik ? '' : 'hidden'}><input type="search" placeholder="Takım ara" aria-label="Takım ara"><div class="liste"></div></div><div class="kum">${acik ? '' : '<button id="tb">Başka bir takım</button>'}<button id="g">${oyna ? 'Şimdi değil' : 'Geri'}</button></div></div>`;
+  const ciz = () => { kok.innerHTML = `<div class="sar gir"><h1>Hangi takımı tutuyorsun?</h1><p class="soluk">${oyna ? 'Unutulmaz bir geceyle başlıyorsun.' : 'Ana ekran onun renklerini giyer.'}</p><div class="tut">${TUT.map(([a]) => `<button data-a="${e(a)}">${formaSvg(...forma(a), '')}<b>${e(a)}</b></button>`).join('')}</div><div class="pn tutb" ${acik ? '' : 'hidden'}><input type="search" placeholder="Takım ara" aria-label="Takım ara"><div class="liste"></div></div><div class="kum">${acik ? '' : '<button id="tb">Başka bir takım</button>'}<button id="g">${oyna ? 'Şimdi değil' : 'Geri'}</button></div></div>`;
     kok.querySelectorAll('[data-a]').forEach(b => b.onclick = () => sec(b.dataset.a, b)); $('#g').onclick = giris; if ($('#tb')) $('#tb').onclick = () => { acik = true; ciz(); $('.tutb input').focus(); };
     if (acik) { const nr = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'), l = () => { const q = nr($('.tutb input').value), L = TAKIM.k.filter(t => t[3] && (q ? SEZON.kulAdlar(t[1]).some(a => nr(a).includes(q)) : t[3] === (DIL.en ? 'EN' : 'TR'))).slice(0, 80); $('.tutb .liste').innerHTML = L.map(t => `<button data-b="${e(t[1])}"><span>${e(t[1])}</span></button>`).join('') || '<p class="soluk" style="padding:12px">Bu adla takım yok.</p>'; }; $('.tutb input').oninput = l; l(); $('.tutb .liste').onclick = v => { const b = v.target.closest('button'); if (b) sec(b.dataset.b, b); }; } };
   ciz(); scrollTo(0, 0);

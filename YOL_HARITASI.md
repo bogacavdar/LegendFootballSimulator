@@ -357,3 +357,9 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - Ön libero 90 / 60: rakibin şutu 11,3 / 14,2, karşı karşıyası 0,38 / 0,95.
 - Doğru değişiklik yakın maçta galibiyeti %22'den %36'ya, yanlış mevkiye yapılan %23'e çıkarır. Yıldızı iyi stoperle tutmak golünü 0,52'den 0,38'e indirir. 8 puan güçlü rakibe kapanıp kontra oynamak galibiyeti %17'den %30'a, 14 puan güçlüye %9'dan %14'e çıkarır.
 - Konyaspor 2003, 12 sezon: iyi yönetilince ortalama sıra 9,5'ten 4,3'e, küme düşme 0,17; dokunulmayınca küme düşme 1,57. Kovulma %33.
+
+## Dış rapor, 25.12.2026 (0.47.0 sürümüne 7,9/10)
+- [x] 1-8: ilk maç, kayıt uyarısı, sözleşme uyarısı, yabancı yıldızların puanı, formalar, kupa geçmişi, küme düşme, İngilizce (0.49.0)
+- [x] Küçükler: güç sırası, Koreli adları, Capone ve Sávio, turnuvada ev sahibi, maç hızının hatırlanması (0.49.0)
+- [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
+- [ ] 10: uzaktan canlı maç (bekliyor)

@@ -53,14 +53,14 @@ const IKF = 1.5;
 /* Topla oynama. w: pas gücünde mevkilerin ağırlığı, fark: sabrı 1 yapan pas gücü farkı, geri: geriye ve yana pasın payı, ileri: ileri pas isteğinin azalması, tut: kendi sahasında ve ortada pasın tutma payı */
 const TOPP = { w: { STP: .6, BEK: .8, DOS: 1.2, OS: 1.4, OOS: 1, KNT: .7 }, fark: 9, kisa: .2, pres: .12, geri: .21, ileri: .004, tut: .034 };
 const DUVAR = { es: 3, yok: -.2, yan: -.24, ac: .05 };
-const SECIM = { es: 11, k: .075, en: .8, x: .055, o: .22 }, TAC = .7, KIMYA = .001, SAV = { pas: 1.038, ist: .006, on: .258, cs: .36, cal: .046, xg: .762, kt: .23, dr: .019, ara: .43 }, SUT = { yakin: .9, ceza: .54, yay: .58, uzak: .53, azal: .105 }, EV = { sut: .08, pas: .025 }, FARK = { guc: .076, doy: 20, zay: .043, yer: .035, hat: .3, tek: .3, skor: .09 }, YORPRES = .0015, SUTROL = { SF: .93, OOS: .86, KNT: 1.22, OS: .95, DOS: .85, BEK: 1, STP: .8 }; /* uyum 100 iken bütün özelliklere +%10 */
+const SECIM = { es: 9, k: .09, en: .8, x: .055, o: .22 }, TAC = .7, KIMYA = .001, SAV = { pas: 1.12, ist: .006, on: .34, cs: .43, cal: .046, xg: .762, kt: .23, dr: .019, ara: .43 }, SUT = { yakin: .8, ceza: .4, yay: .68, uzak: .7, azal: .105 }, EV = { sut: .08, pas: .025 }, FARK = { guc: .055, doy: 20, zay: .028, yer: .035, hat: .3, tek: .3, skor: .09 }, YORPRES = .0015, SUTROL = { SF: .93, OOS: .86, KNT: 1.22, OS: .95, DOS: .85, BEK: 1, STP: .8 }; /* uyum 100 iken bütün özelliklere +%10 */
 /* Gerçek maçlarda uzaklığa (m) göre gol oranı: StatsBomb açık verisi, 2015/16 beş büyük lig, 1.823 maç. Karşı karşıya kalınan pozisyonlar burada değil, ayrıca hesaplanır. 10 m içi, savunmacı ve açı çarpanlarından sonra gerçek orana (5,5 m içi %36, 11 m içi %18) gelecek kadar yüksek yazılıdır */
-const ORAN = { ayak: [[2, .78], [4, .63], [7, .28], [9.6, .167], [12.8, .087], [16.5, .064], [20.5, .043], [25, .0245], [30, .0157], [36, .0128], [60, .0128]], kafa: [[3, .47], [5.5, .257], [8, .141], [11, .073], [14, .04], [20, .017]] };
+const ORAN = { ayak: [[2, .75], [4, .61], [7, .26], [9.6, .152], [12.8, .079], [16.5, .057], [20.5, .045], [25, .038], [30, .027], [36, .0145], [60, .0128]], kafa: [[3, .52], [5.5, .285], [8, .157], [11, .081], [14, .044], [20, .018]] };
 const oran = (L, u) => { for (let i = 1; i < L.length; i++) if (u < L[i][0]) { const [a, p] = L[i - 1], [b, q] = L[i], w = Math.max(0, (u - a) / (b - a)); return Math.exp(Math.log(p) * (1 - w) + Math.log(q) * w); } return L[L.length - 1][1]; };
 /* Maç başına görülme sıklıkları aynı veriden. blk: kapanan şut payı [ceza içi, dışı, kafa, baraj]; kose: uzaklaştırılan topun kornere gitme payı; iki: uzaklaştırılan topun hücuma dönmesi; rov: röveşataya uygun topta deneme; os: orta sahadan deneme; oli: kornerden doğrudan; kk: kendi kalesine (duran topta, ortada, dışarı giden şutta, kaleciden dönen ve direkten dönen topta; bir: maçta bir kez olmuşsa çarpanı) */
 const DURAN = { santra: 1, kale: 1, tac: 1, serbest: 1 };
 /* ortaP: çizgiye yakın ortalama payı, ortaE ve ortaY: ceza sahasının gerisinden erken orta, ortaK: önüne çıkan bekten kornere giden pay */
-const OLAY = { utac: .24, dt: .5, kisa: .15, blk: [.29, .37, .12, .32], kose: .13, iki: .2, ortaP: .9, ortaE: .5, ortaY: 25, ortaK: [.36, .08], faul: .0197, kan: 1.95, pen: 3.9, frk: [.62, .034], son: .54, rov: .072, uzk: [.14, .5], os: .0002, oli: .0006, kk: { dt: .0023, orta: .0032, sut: .0017, sek: .0135, direk: .0135, bir: .2 }, yor: [20, .034], dok: [.38, .06, .2, .03], bac: .036 };
+const OLAY = { utac: .24, dt: .5, kisa: .15, blk: [.29, .37, .12, .32], kose: .13, iki: .2, ortaP: .9, ortaE: .5, ortaY: 25, ortaK: [.36, .08], faul: .0197, kan: 1.95, pen: 3.9, frk: [.62, .034], son: .54, rov: .072, uzk: [.14, .5], os: .0002, oli: .0006, kk: { dt: .0018, orta: .0026, sut: .0014, sek: .0115, direk: .0115, bir: .2 }, yor: [20, .034], dok: [.38, .06, .2, .03], bac: .036 };
 
 /* Verilen oyuncuları dizilişe yerleştirir: takım gücü en yüksek olan dağılım, kaç kişinin yer değiştirmesi gerekirse gereksin bulunur (Macar yöntemi). Oyuncu 11'den azsa artan yer -1 kalır. Eşitlikte verilen sıra korunur */
 function yerlestir(L, idx, diz) {
@@ -140,7 +140,7 @@ const imza = T => { const s = [T.anlayis ?? 0, T.pas ?? 1, T.pres ?? 1, T.terc ?
 const ROL = { bit: [.355, .009], tek: [.0028, .0024], isb: .011, kad: [.17, .013], arka: .014, blk: .011, kur: .024, kil: .03, kos: [.026, .0028], adam: { KNT: .52, OOS: .44, OS: .23, DOS: .32, BEK: .75, STP: .8, SF: .9 }, sfc: [.21, .013], su: .012, kl: [.014, .0065], cik: 1, orb: [.15, .007], bire: .68, uzun: [.004, .014, .12], uz: { sure: 1500, oku: .16, iki: .7, tek: .2, yor: .5, arka: .05, tut: .47, don: .5, kon: .22 },
   duv: [.58, .008, 3, 13, .35], ind: .2, gel: { KNT: 13, OOS: 9, OS: 9, SF: 7, BEK: -4, DOS: -8 }, arkd: 12, ark: [1.45, .75], kosk: 2 };
 /* Vurmak yerine pas. dis: bu uzaklıktan (m) ötede zeki oyuncu vurmaktan vazgeçip oyunu sürdürür, içerisi gerçek şut yeridir. gor: sürdürürken gördüğü arkadaşını ne kadar çok arar. esik: arkadaşının yerinin kaç kat iyi olması gerektiği, k: üstündeki her katın payı, bit: bitiriciliğin her puanının vurmaktan yana ağırlığı */
-const IKRAM = { dis: 17, gor: 4, esik: 1.42, k: 1, bit: .02 };
+const IKRAM = { dis: 21, gor: 4, esik: 1.42, k: 1, bit: .02 };
 const HAT = { huc: { SF: 2.6, OOS: 2.3, KNT: 2, OS: 1.5, DOS: .5, BEK: .1 }, sav: { KL: 2.5, STP: 2, BEK: .5, DOS: 1.2, OS: .6 }, ort: { OS: 2.5, DOS: 1.3, OOS: 1.9, KNT: .7, BEK: .15, STP: .3, SF: .3 }, hg: { KL: 1, STP: 1, BEK: .25, DOS: 1, OS: 1, OOS: 1, KNT: 1, SF: 1 } };   /* hg: hatların kıyaslandığı takım ortalaması. Bekin payı küçük: işi zaten şut sayısını değiştirir, dengede bir daha sayılmaz */
 const SOZ = {
   gevsek: { ov: -.7, ates: .5, azar: -.3, sakin: 1 }, rahat: { ov: 1, ates: 0, azar: -1, sakin: .5 }, hevesli: { ov: .3, ates: 1, azar: -.8, sakin: -.3 },
@@ -157,7 +157,7 @@ const egil = z => z ? z[2] * .55 + z[3] * .45 - z[5] * .6 - z[1] * .4 : -99, loj
 /* Topu kazanınca dağınık yakalanan savunmanın arkasına atılan top (kontra) ve kendi kalesinin önünde topu kaptıran savunmacı (hata). p: deneme payı, ok: tutması, son: kaptıran savunmanın toparlanamaması, faul: arkasına kaçılan savunmacının çareyi faulde bulması, goz: çok vuran oyuncunun arkasına daha dikkatli bakılması, perde: savunmanın önündeki orta sahanın, kosan: koşanın, gorus: pasörün payı */
 const KONTRA = { p: .0042, ok: .42, son: .035, faul: .022, goz: .32, perde: .015, kosan: .012, gorus: .028 };
 /* Kafa golleri: gerçekte gollerin altıda biri kafayla gelir. xg: kafa vuruşu, ayak: ayakla vuruş çarpanı, orta: ortanın adamını bulması, dt: aynısı duran topta, stp: duran topta stoperin payı */
-const KAFA = { orta: .27, dt: .265, stp: 0 };
+const KAFA = { orta: .32, dt: .33, stp: 0 };
 /* Geride beklemek kendinden güçlüye karşı işe yarar (az + 6*k = .13). Denk ya da zayıf rakibe karşı topu ona bırakmak pek bir şey kazandırmaz; kap: kapanmanın o maçlarda kaybettiği pay */
 const GERI = { az: -.2, k: .0317, kap: .16 };
 const YORS = { es: 22, k: .008 };
@@ -408,7 +408,7 @@ class Mac {
     const yakin = (px, py, haric) => { let e = null, m = 1e9, kl = 0; for (const [o, k] of say(this.sahadakiler(D))) if (o !== haric) { const q = this.konum(D, k, 100 - px, 100 - py, false), d = Math.hypot((100 - q.x - px) * 1.05, (100 - q.y - py) * .68) + this.r() * 5; if (d < 17) kl++; if (d < m) { m = d; e = o; } } return [e, m, kl]; };
     const gol = (o, tip, metin, hy = 50 + (this.r() - .5) * 8, hz = .8, dr = false, ek_ = null) => {
       const H = karar(o, tip, hy, hz, dr, ek_); if (H && H.ip) return;
-      A.gol++; o.gol++; const as = tip === 'penalti' || this.r() < .04 ? null : sonPas && sonPas !== o ? sonPas : null; if (as) { as.asist++; this.puan(as, NOT.asist); as.mor = kis(as.mor + 6, 0, 97); }
+      A.gol++; o.gol++; const as = tip === 'penalti' || this.r() < .09 /* rakibe çarpıp gelen pas asist yazılmaz */ ? null : sonPas && sonPas !== o ? sonPas : null; if (as) { as.asist++; this.puan(as, NOT.asist); as.mor = kis(as.mor + 6, 0, 97); }
       this.puan(o, tip === 'penalti' ? .75 : NOT.gol); this.mor(A, 5, o, 13); this.mor(D, -5, null, 0);
       for (const [q, k] of this.sahadakiler(D)) { const m = DIZ[D.diz][k].m; this.puan(q, -(NOT.yen[m] || 0) - (m === 'KL' ? NOT.kl[1] * (1 - yk) : 0)); }
       for (const [q] of this.sahadakiler(A)) this.puan(q, .06);

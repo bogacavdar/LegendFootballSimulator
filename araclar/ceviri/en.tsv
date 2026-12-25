@@ -4741,3 +4741,15 @@ Emekli olmayı düşünen oyuncuyla sözleşme yenilerken oyun seni uyarıyor	Th
 Alt ligde çıkamazsan ertesi sezonu, o ligin kadroları varsa maç maç oynuyorsun	If you fail to go up from the lower league, you play the next season match by match when that league has squads
 Dünya Kupası ve Avrupa Şampiyonası gibi turnuvalarda ev sahibi ülke kendi sahasında oynuyor	Host nations have home advantage in tournaments such as the World Cup and the Euros
 Kariyer geçmişindeki kupalar gerçek tarihle karşılaştırılıyor. Maç hızı seçimin hatırlanıyor. Sezon sonunda kariyerini dosyaya kaydedebiliyorsun	The cups in your career history are compared with real history. Your match speed is remembered. You can save your career to a file at the end of a season
+Kariyer sayfası kısaldı: Kulüp sekmesinde yalnızca seçtiğin bölüm açılıyor. Tablette ve dar pencerede de sekmeler telefondaki gibi altta duruyor	The career page is shorter: the Club tab opens only the section you pick. On tablets and narrow windows the tabs now sit at the bottom, as on a phone
+Toplu görünümde isimler öteki oyuncuların üstüne binmiyor. Bir oyuncuya dokununca adı çıkıyor	In the dots view names no longer cover other players. Tap a player to see the name
+Ofsayt ekranı daha az yaklaşıyor, çizgiler daha belirgin	The offside screen zooms in less and the lines are clearer
+Maçlar gerçeğe biraz daha yakın: uzaktan ve kafayla atılan goller arttı, pas isabeti yükseldi, kendi kalesine goller azaldı	Matches are a little closer to real life: more goals from distance and from headers, better passing accuracy, fewer own goals
+Üç boyutu açamayan cihazlarda tekrar sırasında ekranı kaplayan dev yazı ve koyu kutu düzeldi	On devices that cannot run 3D, the giant text and dark box that covered the screen during replays are fixed
+Açılıştaki oyun adı her cihazda ekrana sığıyor. Transfer listesinde neye göre sıralandığı yazıyor	The title on the opening screen fits every device. The transfer list now says how it is sorted
+Kulübüne uygunluk	Best for your club
+Sıralama: kulübüne uygunluk	Sorted by: best for your club
+Sıralama: güce göre	Sorted by: rating
+Sıralama: gençler önce	Sorted by: youngest first
+Sıralama: ucuzlar önce	Sorted by: cheapest first
+Son dakikalarda yorgunduk, {0} değişiklik hakkımız duruyordu. Skor eşitken taze oyuncu sokalım.	We were tired in the last minutes and still had {0} changes left. With the score level, let's bring on fresh legs.

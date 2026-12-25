@@ -1,7 +1,7 @@
 // Kariyerdeki hızlı oranlar motoru tutuyor mu: node araclar/oran_dene.js [saniye]
 // kariyer.js sezon ortasında bırakılan ligin kalan maçlarını BEKG ile çeker, yönetim ve basın maçı macBek ile tartar. Motorun dengesi her değiştiğinde çalıştır:
 // "sapma" büyükse en iyi değerleri kariyer.js, kariyer_dene.js ve tirman_dene.js içine yaz.
-const fs = require('fs'), O = __dirname + '/../oyun/', LY = {}; global.window = global; global.LIGYIL = (k, d) => LY[k] = d; const M = require(process.env.MOTOR || O + 'motor.js'), sn = +process.argv[2] || 60, P = {}, R = {};
+const fs = require('fs'), O = __dirname + '/../oyun/', LY = {}; global.window = global; global.LIGYIL = (k, d) => LY[k] = d; const M = require('./ayar.js')(require(process.env.MOTOR || O + 'motor.js')), sn = +process.argv[2] || 60, P = {}, R = {};
 global.LIGLER ??= {}; (0, eval)(fs.readFileSync(O + 'sezon/dizin.js', 'utf8')); global.SEZON = require(O + 'sezon.js'); global.MOTOR = M; global.taraf = (0, eval)(fs.readFileSync(O + 'taraf.js', 'utf8') + ';taraf'); const D = require(O + 'kariyer.js');
 for (const f of ['TR-1999', 'TR-2010', 'EN-2004', 'EN-2015', 'ES-2008', 'IT-1999', 'DE-2012', 'FR-2010', 'NL-2005', 'PT-2008', 'SC-2004']) { if (!fs.existsSync(O + `sezon/${f}.js`)) continue; (0, eval)(fs.readFileSync(O + `sezon/${f}.js`, 'utf8')); const T = [];
   for (const u in LY[f]) { const L = LY[f][u].map(a => M.oyuncu(a.slice(0, 8))); if (L.length < 14) continue; const o = M.otoDiz(L, +f.slice(3)); T.push({ ad: u, yil: +f.slice(3), lg: f.slice(0, 2), oyuncular: L, diz: o.diz, ilk: o.ilk, g: M.guc(L, o.ilk, o.diz) }); }

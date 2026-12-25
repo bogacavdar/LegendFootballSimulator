@@ -205,7 +205,7 @@ function macEkrani(yarim) {
   });
   $('#tkr').onclick = () => { if (!tkB) return; tkI = true; $('#tkr').textContent = 'Birazdan'; };
   const anTek = async () => { const B = tkB; tkB = null; tkI = false; $('#tkr').hidden = true; if (!canli || atla || !B) return; let tk; await sh.kes(() => { metin = ''; metB = 0; yazi(); tk = sh.anTekrar(B); }, '#ffd84d', 'TEKRAR'); await tk; };
-  cv.onclick = () => sh.tekrarGec();
+  cv.onclick = v => { const r = cv.getBoundingClientRect(); sh.dokun(v.clientX - r.left, v.clientY - r.top); };
   /* Gösterilmeyen hücumdaki şut, kart ve sakatlık yalnızca son olaylara, kendi dakikasıyla yazılır; ekrandaki hareketin altında başka bir an anlatılmaz */
   const oynat = h => { spH = h; spVr = null; if (h.adim[0].tip === 'penalti' && !spPen) soyle('pen_ver', 2); spPen = false; const s = yon.oynat(h, kip); if (h.onem < 2) { const i = h.goruldu ? -1 : h.adim.findLastIndex(a => a.vurus); if (i >= 0 && h.adim[i + 1]) { const a = h.adim[i]; gosDk = mac.dakikaYazi(a.sn); son3(`${a.o.kisa} vurdu. ${h.adim[i + 1].metin}`); } const k = h.olay.find(o => o.tur === 'sari' || o.tur === 'sakat'); if (k && !h.adim.some(a => a.vurus)) { gosDk = k.dk; son3(k.metin); } gosDk = mac.dakikaYazi(); } return s; };
   /* Gol sevinci: golcü köşeye koşar, takımı peşinden gelir, rakip orta sahaya döner */

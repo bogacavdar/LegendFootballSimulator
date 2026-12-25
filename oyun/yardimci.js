@@ -375,7 +375,7 @@ function analiz(mac, t = 0) {
   /* Önce maçın hikâyesinden çıkan ders */
   if (K && !K.once && /ikinci sarı/.test(K.o.metin || '')) s = K.z < 40 ? 'Kırmızı ikinci sarıdan geldi. Sarı kartı olan oyuncu ikili mücadelede daha sakin olmalı.' : 'Kırmızı ikinci sarıdan geldi. Sarı kartlı oyuncuyu daha erken değiştirelim.';
   else if (K && !K.once && (t ? T.sert : ayarAn(mac, 'sert', K.z)) === 2) s = 'Sert oynadık ve eksik kaldık. Müdahaleyi biraz yumuşatalım.';
-  else if (sg && !sg.biz && gecGol(sg) && hak > 0 && T.yor > 30) s = `Son dakikalarda yorgunduk, ${sy(hak)} değişiklik hakkımız duruyordu. Skoru korurken taze oyuncu sokalım.`;
+  else if (sg && !sg.biz && gecGol(sg) && hak > 0 && T.yor > 30) s = `Son dakikalarda yorgunduk, ${sy(hak)} değişiklik hakkımız duruyordu. ${sg.e > 0 ? 'Skoru korurken' : 'Skor eşitken'} taze oyuncu sokalım.`;
   else if (eksik) s = 'Eksik oynadığımız bir maçtan taktik dersi çıkarmak zor. Planı buna bakıp değiştirmeyelim.';
   else if (mac.durum && son - bas < 25) s = g < 0 ? 'Bu kadar kısa bölümde sonucu tek bir an belirler. Yeniden oynarsan bambaşka bitebilir.' : 'Bu kadar kısa bölümde sonucu tek bir an belirler.';
   else if (T.ist.ofsayt >= 4) s = `${T.ist.ofsayt} kez ofsayta düştük. Ara pasını azaltmak ya da daha sabırlı oynamak iyi gelir.`;

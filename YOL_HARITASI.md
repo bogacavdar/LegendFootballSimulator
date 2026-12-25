@@ -361,5 +361,6 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 ## Dış rapor, 25.12.2026 (0.47.0 sürümüne 7,9/10)
 - [x] 1-8: ilk maç, kayıt uyarısı, sözleşme uyarısı, yabancı yıldızların puanı, formalar, kupa geçmişi, küme düşme, İngilizce (0.49.0)
 - [x] Küçükler: güç sırası, Koreli adları, Capone ve Sávio, turnuvada ev sahibi, maç hızının hatırlanması (0.49.0)
+- [x] 0.49.0 raporu: yedek çizim, başlık, kısa kariyer sayfası, gerçek oranlar, toplu görünümde isimler, ofsayt ekranı, küçük yazılar (0.50.0)
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
 - [ ] 10: uzaktan canlı maç (bekliyor)

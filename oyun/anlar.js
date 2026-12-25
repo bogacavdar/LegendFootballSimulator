@@ -115,7 +115,7 @@ function gazeteImza() {
 }
 /* Bu kulüple Avrupa'ya ilk kez gidiliyorsa. İlk sezondaki katılım önceki hocanın işidir, haber olmaz */
 function gazeteAvrupa() {
-  const x = (KR.kup || []).find(k => k.kod !== 'yk'), G = KR.gecmis.filter(g => g.klp === KR.klp), ev = Object.values(KUPALAR.YK), g = G[0]; if (!x || !g || g.y !== KR.y - 1 || G.some(q => (q.kup || []).some(([a]) => /^(Şampiyon|UEFA|Avrupa)/.test(a) && !ev.includes(a)))) return;
+  const x = (KR.kup || []).find(k => k.kod === 'cl' || k.kod === 'uefa'), G = KR.gecmis.filter(g => g.klp === KR.klp), ev = Object.values(KUPALAR.YK), g = G[0]; if (!x || !g || g.y !== KR.y - 1 || G.some(q => (q.kup || []).some(([a]) => /^(Şampiyon|UEFA|Avrupa)/.test(a) && !ev.includes(a)))) return;
   const m = x.tur[0] && x.tur[0].m.find(m => m[0] === 0 || m[1] === 0), r = m && x.takimlar[m[0] === 0 ? m[1] : m[0]].ad; gazeteKoy(`${gzB(KR.klp)} AVRUPA YOLUNDA`, `${g.s === 1 ? 'Geçen sezonun şampiyonu' : `Geçen sezonu ${g.s}. sırada bitiren takım`} bu yıl ${x.ad} maçlarına çıkıyor.`, [r ? `İlk rakip ${r}.` : '']);
 }
 /* Kovulma: o güne kadar toplanan puan */

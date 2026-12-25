@@ -226,6 +226,11 @@ function bonservis(K, p, oran) {
 const istenenSimdi = (K, p) => K.dene[p.id] ? K.dene[p.id].i : istenen(K, p);
 /* Oyuncuyla anlaşma: maaş oranı (istediğine göre) ve süre */
 const anlasRed = (K, p, bedel, oran, yil) => { const i = istek(K, p), s = i.s + (oran - 1) * 60 + (p.yas >= 31 && yil >= 3 ? 8 : 0) - (p.yas < 24 && yil >= 5 ? 5 : 0); return s < 50 ? { red: 1, neden: i.neden } : bedel > K.para + 1e-6 ? { red: 1, neden: 'Kasada bu para yok' } : K.P.length >= 32 ? { red: 1, neden: 'Kadron dolu. En çok 32 oyuncun olabilir' } : null; };
+/* Yabancı sınırı: kulübün en çok kaç yabancısı olabilir, [o yıldan başlayarak, sayı]; 99 sınır yok. Yalnızca yeni alımı durdurur, eldeki kadroya ve gerçekte gelenlere dokunmaz. Türkiye: TFF'nin basına verdiği tablo (2011'de transfer sınırı kalktı). İtalya: 1980'e kadar yasak, 1992'den beri sınır yalnızca maç kadrosunda. Yılları kaynaktan kesinleşmeyen ligler yazılmadı */
+const YAB = { TR: [[1977, 2], [1989, 3], [1996, 4], [1998, 5], [2001, 6], [2002, 8], [2004, 6], [2007, 8], [2010, 10], [2011, 99], [2013, 10], [2014, 8], [2015, 14], [2024, 12]], IT: [[1975, 0], [1980, 1], [1982, 2], [1988, 3], [1992, 99]] }, YERLI = { TR: ['Türkiye'], IT: ['İtalya', 'San Marino'] };
+const yabSinir = (l, y) => { const x = (YAB[l] || []).filter(x => x[0] <= y).pop(); return x && x[1] < 99 ? x[1] : null; };
+/* u: "Uruguay/İtalya" gibi, ikisinden biri yerliyse yerli sayılır */
+const yabanciMi = (u, l) => !!u && !!YERLI[l] && !u.split('/').some(x => YERLI[l].includes(x));
 /* Bazı oyuncular maaşta anlaştıktan sonra tek bir şart koyar: { t: 'oyna' düzenli oynama sözü | 'yil' bir yıllık sözleşme | 'ilgi' başka kulüp de istiyor, n: neden, u: kulüp, gel: şart reddedilse de gelir mi }. Oyuncunun yaşı, gücü ve takımındaki yeri belirler; aynı sezon hep aynı şartı koyar */
 const SARTP = .4;
 function sart(K, p, bedel, oran, yil) {
@@ -441,7 +446,7 @@ function teklifBak(V, l, u, y) {
 /* Tribünün sezona getirdiği hava (100 üstünden): biten sezonun karşılığı. Yeni kulüpte sıfırdan başlar */
 function tarHavasi(K) {
   const s = K.sat; if (!s) return 55; if (s.alt) return s.cik ? 68 : 40;
-  const d = s.hedef - s.s, kup = ((K.gecmis[0] || {}).kup || []).reduce((a, [, x]) => a + (x === 'Şampiyon' ? 4 : /final/i.test(x) ? 2 : 0), 0);
+  const d = s.hedef - s.s, kup = ((K.gecmis[0] || {}).kup || []).reduce((a, [, x, sk]) => a + (sk ? 0 : x === 'Şampiyon' ? 4 : /final/i.test(x) ? 2 : 0), 0);
   return kis((s.dustu ? 30 : s.s === 1 ? 79 : d > 0 ? 66 + Math.min(d, 4) * 3 : d === 0 ? 64 : d >= -2 ? 47 : d >= -5 ? 38 : 30) + Math.min(kup, 8), 28, 84);
 }
 /* Hafta içinde tribünün döndüğü yer: geçen sezonun izi yarı yarıya kalır, sezon ilerledikçe ligdeki yer öne geçer */
@@ -500,7 +505,7 @@ function hafta(K, V) {
   cagir(K);
 }
 function kovul(K, neden) { K.kov = { neden, h: K.c.i }; itb(K, -7); kaydaGec(K, 'Görevden alındı'); if (K.c.bitti) return; sonYaz(K); if (K.y >= SON) tabanYaz(K); yazHazir(K); }
-function kaydaGec(K, son) { const s = S.derece(K.c, 0); K.gecmis.unshift({ y: K.y, l: K.l, klp: K.klp, s, n: K.c.takimlar.length, ger: K.c.takimlar[0].ger || null, son, kup: (K.kup || []).map(c => [c.ad, S.derece(c, 0)]), g: K.c.bitti ? S.istatistik(K.c).enGol(0)?.ad : null, gs: K.c.bitti ? S.istatistik(K.c).enGol(0)?.g : null, sam: K.c.bitti ? (K.c.takimlar.find((_, i) => S.derece(K.c, i) === 1) || {}).ad : null, gsam: K.y === SON ? null : S.sampiyonu(K.l, K.y), bek: K.bekl, boy: Math.round(K.boy), yen: K.c.tur.every(t => t.m.every(m => !m[2] || (m[0] !== 0 && m[1] !== 0) || (m[0] === 0 ? m[2][0] >= m[2][1] : m[2][1] >= m[2][0]))) ? 1 : 0 }); }
+function kaydaGec(K, son) { const s = S.derece(K.c, 0); K.gecmis.unshift({ y: K.y, l: K.l, klp: K.klp, s, n: K.c.takimlar.length, ger: K.c.takimlar[0].ger || null, son, kup: (K.kup || []).filter(c => c.kod !== 'sk' || c.bitti && c.sampiyon === 0).map(c => [c.ad, S.derece(c, 0), ...(c.kod === 'sk' ? [1] : [])]), g: K.c.bitti ? S.istatistik(K.c).enGol(0)?.ad : null, gs: K.c.bitti ? S.istatistik(K.c).enGol(0)?.g : null, sam: K.c.bitti ? (K.c.takimlar.find((_, i) => S.derece(K.c, i) === 1) || {}).ad : null, gsam: K.y === SON ? null : S.sampiyonu(K.l, K.y), bek: K.bekl, boy: Math.round(K.boy), yen: K.c.tur.every(t => t.m.every(m => !m[2] || (m[0] !== 0 && m[1] !== 0) || (m[0] === 0 ? m[2][0] >= m[2][1] : m[2][1] >= m[2][0]))) ? 1 : 0 }); }
 /* Sezon bitti: ödül, itibar, güven. Bir kez çağrılır */
 function sezonSonu(K) {
   if (K.sat || !K.c.bitti) return K.sat; const vt = K.vaat, ilk = ilkYil(K); sonYaz(K); if (K.y >= SON) tabanYaz(K); yazHazir(K); const s = S.derece(K.c, 0), n = K.c.takimlar.length, d = s > n - duser(K), fark = K.hedef - s, odul = odulK(K, yuv(butce(72, K.l, K.y) * (.3 + 2.2 * Math.pow((n - s) / (n - 1), 2) + (s === 1 ? 1.2 : 0))));
@@ -635,7 +640,7 @@ function isAl(K, V, l, u, gercek, forma) {
   let ner = null; if (S.LIGA[l][1] === S.LIGA[K.l][1]) { ner = gelecek(K, V, 1); if (!V[l][u] && (V.dus_ || {})[u]) { const Y = { ...V[l] }; delete Y[Object.keys(Y).filter(x => x !== K.klp).pop()]; V[l] = { ...Y, [u]: V.dus_[u][1] }; } } else geriAl(V); K.altG = 0; K.alt = null;
   if (K.soz && K.soz.u !== u) sozBoz(K); if (!K.kov && K.sadik) itb(K, -5); K.y++; K.sat = null; K.plan = null; K.gercek = gercek; kulupKur(K, V, l, u); ligBasla(K, V, forma); ligHab(K, ner, 1);
 }
-const D = { huyOlc, sart, yonetim, sonDurum, playof, uygunluk, butceK, alir, kirAcik, macBek, BEKG, EVG, ani, sattin, emekli, kiraBed, kiraOlur, kirala, kiraTalip, kiraVer, tepki, derbi, itb, rekor, TESIS, tesisBed, tesisYap, statC, gencler, giderPay, isIlan, isYanit, moralOyna, isle, tarOyna, lg, satir, yuv, kis, ANT, GOZ, GOZT, BILET, SONK, kurguMu, altKur, altOyna, HUY, huy, gozUcret, gozAday, gozRapor, doluluk, tamamla, goc, sponsorlar, sponsorSec, boyBul, butce, SON, zar, kur, para, deger, maasT, guc11, yasi, kartP, dunya, pazar, istenen, istenenSimdi, maasIste, istek, donemKal, donem, orta, bonservis, anlas, satabilir, yeniGel, satPay, teklifUret, teklifYanit, birak, tazminat, yeniMaas, yenile, haber, maasTop, dusen, hedefAd, baslat, hafta, cagir, gencYap, eksikMv, onar, dolgu, sezonSonu, lazimKart, yazPay, DESTEK, yazPlan, yazUygula, isTeklif, isAl, teklifBak, enCokYil, sezonAd };
+const D = { yabSinir, yabanciMi, huyOlc, sart, yonetim, sonDurum, playof, uygunluk, butceK, alir, kirAcik, macBek, BEKG, EVG, ani, sattin, emekli, kiraBed, kiraOlur, kirala, kiraTalip, kiraVer, tepki, derbi, itb, rekor, TESIS, tesisBed, tesisYap, statC, gencler, giderPay, isIlan, isYanit, moralOyna, isle, tarOyna, lg, satir, yuv, kis, ANT, GOZ, GOZT, BILET, SONK, kurguMu, altKur, altOyna, HUY, huy, gozUcret, gozAday, gozRapor, doluluk, tamamla, goc, sponsorlar, sponsorSec, boyBul, butce, SON, zar, kur, para, deger, maasT, guc11, yasi, kartP, dunya, pazar, istenen, istenenSimdi, maasIste, istek, donemKal, donem, orta, bonservis, anlas, satabilir, yeniGel, satPay, teklifUret, teklifYanit, birak, tazminat, yeniMaas, yenile, haber, maasTop, dusen, hedefAd, baslat, hafta, cagir, gencYap, eksikMv, onar, dolgu, sezonSonu, lazimKart, yazPay, DESTEK, yazPlan, yazUygula, isTeklif, isAl, teklifBak, enCokYil, sezonAd };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.KARIYER = D;
 /* ligin tarihten ayrılması, ara dönem, derbi ve moral için dışarı açılanlar. yazUygula: ligimizin yeni listesi K daha değişmeden kurulur */
 Object.assign(D, { yazOz, yazUygula: (K, V, ...x) => { gelecek(K, V); yazUygula(K, V, ...x); }, kisSon, hepMoral, yazHazir, listele, isOzet, duser, uydur, kadroDiz, buyut, gerL, yazOz, havKod, tabanYaz });

@@ -29,7 +29,7 @@ function kulupYaz(K) {
   if (!K || !K.c) return false; let yeni = false; const L = K.ksm ||= [], c = K.c, S = K.sonSira, m = K.mt && K.mt.c;
   const koy = (y, d) => { let x = L.find(q => q.y === y); if (!x) { L.push(x = { y }); L.sort((a, b) => b.y - a.y); } for (const a in d) if (d[a] != null && JSON.stringify(x[a]) !== JSON.stringify(d[a])) { x[a] = d[a]; yeni = true; } };
   if (S && S.u && S.u.length) koy(S.y, { l: S.l, u: S.u }); if (c.bitti) koy(c.yl ?? K.y, { l: c.lg || K.l, u: SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)).map(x => c.takimlar[x.i].ad) });
-  if (K.sonKupa) koy(K.sonKupa.y, { k: K.sonKupa.u }); for (const q of K.kup || []) if (q.bitti && q.sampiyon != null) koy(q.yl ?? K.y, { [q.kod === 'yk' ? 'k' : q.kod === 'cl' ? 'cl' : 'ue']: q.takimlar[q.sampiyon].ad });
+  if (K.sonKupa) koy(K.sonKupa.y, { k: K.sonKupa.u }); for (const q of K.kup || []) if (q.bitti && q.sampiyon != null && q.kod !== 'sk') koy(q.yl ?? K.y, { [q.kod === 'yk' ? 'k' : q.kod === 'cl' ? 'cl' : 'ue']: q.takimlar[q.sampiyon].ad });
   if (m && m.bitti && !m.eleme && m.sampiyon != null) koy(K.mt.tr.y, { mt: [MTUR(K.mt.tr.s), m.takimlar[m.sampiyon].ad] }); return yeni;
 }
 /* Kariyerin o sezon için bildikleri. Kaydı olmayan eski sezonlarda oyuncunun kendi geçmişi kadarı */

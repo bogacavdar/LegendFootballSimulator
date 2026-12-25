@@ -22,7 +22,7 @@ function izHafta(K) {
     for (const p of K.P) { const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st), o = i < 0 ? 0 : t.d[i].o; if (c.sampiyon === 0 && o >= N * .4) izYaz(K, p, 'm', o); if (o >= N * .6) izYaz(K, p, 'o', o); } }
 }
 /* Kazanılan kupada maçların en az %40'ında oynayanlar. Yaz istekleri kurulurken bakılır: final ligden sonra oynanmış olabilir */
-function izKupa(K) { const t = K.c.takimlar[0]; for (const q of K.kup || []) if (q.bitti && q.sampiyon === 0) { const N = q.tur.reduce((a, x) => a + x.m.filter(m => m[2] && (m[0] === 0 || m[1] === 0)).length, 0); for (const p of K.P) { const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st), x = i >= 0 && (t.d[i].kx || {})[q.ad]; if (x && x.o >= N * .4) izYaz(K, p, 'c', x.o); } } }
+function izKupa(K) { const t = K.c.takimlar[0]; for (const q of K.kup || []) if (q.bitti && q.sampiyon === 0 && q.kod !== 'sk') { const N = q.tur.reduce((a, x) => a + x.m.filter(m => m[2] && (m[0] === 0 || m[1] === 0)).length, 0); for (const p of K.P) { const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st), x = i >= 0 && (t.d[i].kx || {})[q.ad]; if (x && x.o >= N * .4) izYaz(K, p, 'c', x.o); } } }
 /* Konuşmada anılabilecek geçmiş, en önemlisi başta: { k: tür, z: ne zaman, x: ayrıntı }. y: konuşulan sezon */
 function gecmis(K, p, y = K.y) {
   const zm = q => q === y ? 'Bu sezon' : q === y - 1 ? 'Geçen sezon' : `${S.sezonAd(q, K.l)} sezonunda`, R = []; for (const [q, t, x] of (p.iz || []).slice().reverse()) if (!R.some(r => r.k === t) && (t !== 'o' && t !== 'e' || q === (t === 'o' ? y - 1 : y))) R.push({ k: t, z: zm(q), x: t === 's' || t === 'e' ? S.kulAd(x, q) : x });

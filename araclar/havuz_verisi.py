@@ -86,7 +86,7 @@ if 1:
             if k_: YER[p,y]=max(k_,key=k_.get)
             for q in k_:
                 if (g_:=golu(c,q,y)): GG[p,q,y]=g_
-        KIM[p]=['/'.join(c.get('uyruk') or [])[:40],[[d[0],d[1],d[2],d[3],d[4]] for d in c['kulup'] if d[1] and d[0] in KU]]
+        KIM[p]=['/'.join(c.get('uyruk') or []),[[d[0],d[1],d[2],d[3],d[4]] for d in c['kulup'] if d[1] and d[0] in KU]]
         sz=collections.defaultdict(lambda:[0,0])
         for q in c.get('sezon',()):
             if isinstance(q[0],int) and q[0]>=ILK-1 and q[2] in KU and q[3] and (q[4] or 0)<=q[3]*1.4: sz[q[0]][0]+=q[3]; sz[q[0]][1]+=q[4] or 0

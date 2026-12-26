@@ -274,7 +274,7 @@ class Mac {
         if (o.kond < 50 && m !== 'KL' && this.r() < .0016 + (50 - o.kond) * .00016) this.sakatla(o, 'yorgunluk');
       }
     }
-    const dk = Math.floor(this.sn / 60); for (const T of this.tk) if (T.yz) this.yapayZeka(T, dk); else if (T.oto) this.yorgunDegis(T, dk);
+    const dk = Math.floor(this.sn / 60); for (const T of this.tk) if (T.yz) { this.yapayZeka(T, dk); const L = T.anG ||= []; if (!L.length || L[L.length - 1][1] !== T.anlayis) L.push([this.sn, T.anlayis]); } else if (T.oto) this.yorgunDegis(T, dk);
   }
   yapayZeka(T, dk) {
     const n = T === this.tk[0] ? 0 : 1, R = this.tk[1 - n], o_ = this.ilkMac ? this.onde() : -1, f0 = T.gol - R.gol + (this.ilkMac ? this.ilkMac[n] - this.ilkMac[1 - n] : 0), f = f0 || (o_ < 0 ? 0 : o_ === n ? 1 : -1);

@@ -4796,3 +4796,7 @@ Denk giden maçta yardımcın hangi taraftan verimli olduğunu ya da rakibin ner
 Yazın gücü değişen oyuncunun yanında nedeni yazıyor	In summer, players whose strength changed show the reason
 Hayal kadrosunda "Boşları doldur" ilk 11'e o yerin en güçlüsünü koyuyor	In the Dream squad, "Fill the gaps" now starts the strongest player for each spot
 5 hafta ilerlerken ara transferin kalan süresi doğru yazıyor	When you advance 5 weeks, the time left in the mid-season window is correct
+Canlı izlemede oyuncular topa gerçekten değiyor: pas alırken ayağını uzatıp topu karşılıyor, top sürerken her adımda ayağıyla itiyor	In the live view, players now really touch the ball: they stretch a foot to meet a pass and push the ball with each stride when dribbling
+Vuruşa hazırlanan oyuncunun önünde top kendi hızıyla yuvarlanıyor, kendiliğinden yer değiştirmiyor	The ball rolls at its own pace in front of a player about to strike it instead of shifting by itself
+Araya giren ya da kayan savunmacının ayağı topa değdiği anda top yön değiştiriyor	When a defender steps in or slides, the ball changes direction at the moment the foot touches it
+Alıcısına ulaşmayan pas bir anda yavaşlamıyor, çimde sönerek duruyor. Taç atan oyuncu topu iki eliyle tutuyor	A pass that misses its target no longer slows down all at once; it dies away on the grass. Throw-ins are held in both hands

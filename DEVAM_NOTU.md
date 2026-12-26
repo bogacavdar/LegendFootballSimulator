@@ -33,6 +33,9 @@ Son güncelleme: 26.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 0.51.0: Yıl yıl gerçek forma renkleri ve açılışta takım sorusu yerine dört maç. Forma verisini yenilemek için: `forma_cek.py liste`, `sezon`, `kulup`, `milli`, sonra `forma_verisi.py yaz`. Vikipedi dakikada birkaç istekten fazlasında bekletir.
 
 0.51.1: Astra 0.51.0'a 8,5 verdi, doğru çıkan dokuz bulgusu düzeltildi. Kalan büyük iş önerisi: maç görüntüsünde oyuncunun topa teması (Boğaç'ın onayı gerekir).
+
+0.52.0: Topa dokunma. `saha.js` ayağın topa değeceği anı `p.dk` (pas alma, top sürme) ve `p.poz.hd` (vuruş, müdahale, taç) ile verir; `sahne3b.js` `dokun` ve `tem` yakın ayağı oraya götürür. Yeni alan eklenirse tekrar kaydına (`bant`, `fot`) ve ikinci yarı aynasına (`cevir`) da eklenmeli. Ölçüm: `node araclar/temas_dene.mjs oyun 4`; ortanca 3 santim, 15 santimden uzak kalan %8 civarında olmalı.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

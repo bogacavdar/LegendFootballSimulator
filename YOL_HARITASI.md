@@ -364,5 +364,6 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] 0.49.0 raporu: yedek çizim, başlık, kısa kariyer sayfası, gerçek oranlar, toplu görünümde isimler, ofsayt ekranı, küçük yazılar (0.50.0)
 - [x] Boğaç'ın üç isteği: yıl yıl gerçek formalar, takım sorusunun kalkması, gerçekte birlikte oynamış olanlara küçük uyum payı (0.51.0)
 - [x] Astra'nın 0.51.0 raporunda (8,5) doğru çıkan dokuz bulgu (0.51.1)
+- [x] Canlı izlemede oyuncunun topa dokunuşu: pas alma, top sürme, vuruş, müdahale (0.52.0)
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
 - [ ] 10: uzaktan canlı maç (bekliyor)

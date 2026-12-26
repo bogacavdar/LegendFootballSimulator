@@ -48,8 +48,8 @@ for s_ in (pathlib.Path(__file__).resolve().parent/'elle_ad.txt').read_text('utf
 import re
 KUCUK_=re.compile(r"^(de|da|do|dos|das|del|di|du|la|le|van|von|der|den|ter|ten|bin|ibn|al|el|y|e|i|zu|af|of|[a-zçğıöşü]{1,3}[-'’].*|van-der-.*)$")
 def ad_duzelt(p,c):
-    """Kaynakta bozuk yazilmis adlar: once elle_ad.txt, sonra genel temizlik (parantezli yil, esittir isareti, kucuk harfle baslayan soyad)"""
-    a=AD_.get(p) or re.sub(r'\s*\(\d{4}\)$','',c['ad']).replace('=','').strip()
+    """Kaynakta bozuk yazilmis adlar: once elle_ad.txt, sonra genel temizlik (parantezli yil, esittir isareti, gorunmez karakter, kucuk harfle baslayan soyad)"""
+    a=AD_.get(p) or re.sub(r'\s*\(\d{4}\)$','',re.sub('[\u0307\ufe20\ufe21\xad]','',re.sub('[\xa0\u202f]',' ',c['ad']))).replace('=','').strip()
     k=a.split(' ')
     if p not in AD_ and any(w[:1].islower() and not KUCUK_.match(w) for w in k): a=' '.join(w if i and KUCUK_.match(w) else ('-'.join(q[:1].upper()+q[1:] for q in w.split('-')) if w[:1].islower() else w) for i,w in enumerate(k))
     c['ad']=a

@@ -10,11 +10,15 @@ let zar = 7; const r = () => (zar = zar * 16807 % 2147483647) / 2147483647;
 /* Vuruş anı: hareketin kaçıncı saniyesinde topa değiliyor */
 const VURUS = { vur: .4, pas: .333, kafa: .3, ucankafa: .24, vole: .3, rovesata: .42, tac: .45, itis: .17, elat: .3, kayma: .18, dalAL: .36, dalAR: .36, dalOL: .38, dalOR: .38, dalYL: .4, dalYR: .4, uzanL: .28, uzanR: .28, tutA: .3, tutG: .25, tutY: .34 };
 const ADIM = { yuru: 1.38, kosY: 2.1, kosO: 2.4, kosH: 3.98, surY: 2.1, surO: 2.4, surH: 3.98 }, HIZ = [['dur', .15], ['yuru', 1.3], ['kosY', 2.9], ['kosO', 4.2], ['kosH', 6.8]];
+/* İkili mücadele: p.mh sürdükçe oynar. Son harf rakibin yanı (L solda, R sağda; saklayanda arkada kalan omuz, baskı yapanda rakibin sırtına değen kol). Ad: [duran ya da yavaş, hızlı, ikisi arasında geçişin hızı, adım boyları] */
+const IKILI = { omuz: ['omuzO', 'omuzH', 4.2, 6.8, 2.4, 3.98], sakla: ['sakla', 'saklaY', .1, .5, .6, .6], baski: ['baski', 'baskiY', .1, .5, .6, .6] }; for (const s of 'LR') Object.assign(ADIM, { ['omuzO' + s]: 2.4, ['omuzH' + s]: 3.98, ['saklaY' + s]: .6, ['baskiY' + s]: .6 });
+/* Dosyada yalnızca sol hali olan hareketin sağ hali aynalanarak kurulur */
+const ayna = ad => { const k = ad.endsWith('R') && T.AnimationClip.findByName(model.animations, ad.slice(0, -1) + 'L'); if (!k) return null; const c = k.clone(); c.name = ad; for (const t of c.tracks) { t.name = t.name.replace(/_([lr])\./, (_, s) => s === 'l' ? '_r.' : '_l.'); const V = t.values, q = t.name.endsWith('quaternion'); for (let i = 0; i < V.length; i += q ? 4 : 3) if (q) { V[i + 1] *= -1; V[i + 2] *= -1; } else V[i] *= -1; } model.animations.push(c); return c; };
 let cizer = null, model = null, ortak = null, yuz = null;
 
 async function hazirla() {
   if (model) return;
-  const [g, y] = await Promise.all([new GLTFLoader().loadAsync(new URL('./futbolcu.glb?v=26', import.meta.url).href), new T.TextureLoader().loadAsync(new URL('./kafa.webp', import.meta.url).href)]); y.flipY = false; y.colorSpace = T.SRGBColorSpace; y.anisotropy = 4; yuz = y;
+  const [g, y] = await Promise.all([new GLTFLoader().loadAsync(new URL('./futbolcu.glb?v=27', import.meta.url).href), new T.TextureLoader().loadAsync(new URL('./kafa.webp', import.meta.url).href)]); y.flipY = false; y.colorSpace = T.SRGBColorSpace; y.anisotropy = 4; yuz = y;
   cizer = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); cizer.shadowMap.enabled = true; cizer.shadowMap.type = T.PCFShadowMap; cizer.toneMapping = T.ACESFilmicToneMapping; cizer.toneMappingExposure = 1.12;
   cizer.domElement.className = 'uc'; model = g; ortak = stat();
 }
@@ -115,16 +119,18 @@ class Oyuncu {
     this.k = clone(model.scene); this.m = []; const sil = []; this.k.traverse(o => { if (!o.isMesh) return; const kf = o.name.startsWith('kafa'); if (kf && o.name !== 'kafa' + Y.kafa) return sil.push(o); this.m.push(o); o.material = kf ? kafaMalzeme(Y) : forma(renk, sort, corap, i, no, Y, ds); o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }); for (const o of sil) o.removeFromParent(); this.k.scale.setScalar(.965 + (i * 37 % 11) * .007); sahne.add(this.k); this.gl = new T.Mesh(ortak.golgeG, ortak.golge); this.gl.renderOrder = 1; sahne.add(this.gl); this.k.rotation.order = 'YXZ'; this.by = ['neck_01', 'head'].map(n => { const b = this.k.getObjectByName(n); return b && { b, q: b.quaternion.clone() }; }).filter(Boolean); this.hv = [['spine_01', 0, .07], ['upperarm_l', 1, .16], ['upperarm_r', 2, .16]].map(([n, k, m]) => { const b = this.k.getObjectByName(n), h = Math.sin(i * 12.9 + k * (k ? 0 : 1) + 1) * m; return b && { b, q: b.quaternion.clone(), e: new T.Quaternion().setFromAxisAngle(k ? new T.Vector3(0, 0, 1) : new T.Vector3(1, 0, 0), k === 2 ? -h : h) }; }).filter(Boolean); this.bk = 0; this.ax = this.ay = 0;
     this.mx = new T.AnimationMixer(this.k); this.a = {}; this.f = i * .37 % 1; this.s = i * 1.3; this.v = 0; this.tek = null; this.tg = 0; this.tt = 0; this.i = i;
   }
-  ey(ad) { let a = this.a[ad]; if (!a) { const c = T.AnimationClip.findByName(model.animations, ad) || T.AnimationClip.findByName(model.animations, 'dur'); a = this.a[ad] = this.mx.clipAction(c); a.play(); a.setEffectiveTimeScale(0); } return a; }
+  ey(ad) { let a = this.a[ad]; if (!a) { const c = T.AnimationClip.findByName(model.animations, ad) || ayna(ad) || T.AnimationClip.findByName(model.animations, 'dur'); a = this.a[ad] = this.mx.clipAction(c); a.play(); a.setEffectiveTimeScale(0); } return a; }
   gor(v) { if (!v && !this.k.visible) this.gz = 1; this.k.visible = v; this.gl.visible = v; }
   kur(p, dt, kaleci, elde, t, L) {
     this.k.position.set(p.x, 0, p.y); this.gl.position.set(p.x, .014, p.y); this.k.rotation.y = Math.PI / 2 - p.yon; if (this.kesN !== p.kes || this.gz) { this.kesN = p.kes; this.gz = 0; if (!p.poz) { this.tek = null; this.tg = 0; } }   // sahne kesildi ya da oyuncu kadraj dışındaydı: önceki sahnenin sevinci üstünde kalmasın
     this.v += ((p.v || 0) - this.v) * Math.min(1, dt * 9); const v = this.v, w = {}, z = p.poz; this.s += dt;
     // hıza göre iki komşu hareket karışır, adımlar aynı fazda tutulur
-    let i = 0; while (i < 3 && v > HIZ[i + 1][1]) i++; const [a, va] = HIZ[i], [b, vb] = HIZ[i + 1], o = kis((v - va) / (vb - va), 0, 1); w[a] = 1 - o; w[b] = (w[b] || 0) + o; const by = (ADIM[a] || 1.1) * (1 - o) + ADIM[b] * o; 
+    let i = 0; while (i < 3 && v > HIZ[i + 1][1]) i++; const [a, va] = HIZ[i], [b, vb] = HIZ[i + 1], o = kis((v - va) / (vb - va), 0, 1); w[a] = 1 - o; w[b] = (w[b] || 0) + o; let by = (ADIM[a] || 1.1) * (1 - o) + ADIM[b] * o;
+    // ikili mücadele duruşu yumuşak girip çıkar; adımları da kendi boyuna uyar
+    if (p.mh) (this.mi ||= {})[p.mh] ??= 0; const mw = {}; let mk = 0; if (this.mi) for (const n in this.mi) { const k = this.mi[n] += ((n === p.mh ? 1 : 0) - this.mi[n]) * Math.min(1, dt * 8), d = IKILI[n.slice(0, -1)], s = n.slice(-1); if (!d || k < .004 && n !== p.mh) { delete this.mi[n]; continue; } const h = kis((v - d[2]) / (d[3] - d[2]), 0, 1), q = d === IKILI.omuz ? k * kis((v - 1.3) / 1.6, 0, 1) : k; mw[d[0] + s] = q * (1 - h); mw[d[1] + s] = q * h; mk += q; by += (d[4] + (d[5] - d[4]) * h - by) * q; } mk = Math.min(1, mk);
     // geri geri ve yana gitme: yüzü topa dönükken adımlar gittiği yöne uyar
     const cy = Math.cos(p.yon), sy_ = Math.sin(p.yon), vo = cy * (p.vx || 0) + sy_ * (p.vy || 0), vl = cy * (p.vy || 0) - sy_ * (p.vx || 0); this.ge = (this.ge ?? 1) + ((vo < -.25 ? -1 : 1) - (this.ge ?? 1)) * Math.min(1, dt * 7);
-    this.f = (this.f + dt * v * this.ge / Math.max(.8, by) + 1) % 1;
+    this.f = (this.f + dt * v * this.ge / Math.max(mk ? .6 : .8, by) + 1) % 1;
     // kaleci: hazır duruş, yüzü topa dönük yan adım ve topu göğsünde tutma birbirine yumuşak geçer
     const yk = (a, b, h) => a + (b - a) * Math.min(1, dt * h); this.kh = yk(this.kh || 0, kaleci && !elde ? 1 : 0, 4); this.ke = yk(this.ke || 0, elde ? 1 : 0, 9);
     if (!kaleci && !elde && this.kh < .01) { const y = v < 4.2 ? kis((Math.abs(vl) - .5) / .8, 0, 1) * (Math.abs(vl) > Math.abs(vo) ? .85 : .25) : 0; this.yo = yk(this.yo || 0, y, 7); if (this.yo > .01) { for (const n in w) w[n] *= 1 - this.yo; w.yanS = this.yo; } }
@@ -133,8 +139,9 @@ class Oyuncu {
     // topu süren öne eğilip kollarını açar; topa yakın duran dizlerini kırıp bekler, uzaktaki rahat durur
     this.su = yk(this.su || 0, L && L.surer ? 1 : 0, 5); if (this.su > .01) for (const [a, b] of [['kosY', 'surY'], ['kosO', 'surO'], ['kosH', 'surH']]) if (w[a]) { w[b] = w[a] * this.su; w[a] *= 1 - this.su; }
     this.cn = yk(this.cn || 0, L ? L.canli || 0 : 0, 1.6); if (w.dur > .002 && !kaleci) { const d = w.dur, c = kis(this.cn * 1.3, 0, 1), bl = this.i % 3 === 1 ? 1 : 0; w.bekle = d * c; w.dur = d * (1 - c) * (1 - bl); if (bl) w.belde = d * (1 - c); }
+    if (mk) { for (const n in w) w[n] *= 1 - mk; Object.assign(w, mw); }
     // tek seferlik hareket: vuruş anı oyunun söylediği ana denk gelir
-    if (z) { let ad = z.tip; if (ad.startsWith('dal') || ad === 'uzan') ad += z.yon > 0 ? 'R' : 'L'; if (ad === 'sevin') ad = v > 2 ? 'sevK' : this.i % 2 ? 'sevin1' : 'sevin2'; if (this.tek !== ad) { if (!(ad.startsWith('sev') && this.tg > .2)) this.tg = Math.min(this.tg, .25); this.tek = ad; } const e = z.t * z.sn; this.tt = Math.max(0, e + (VURUS[ad] != null && z.vt != null ? VURUS[ad] - z.vt : 0)); this.tg = Math.min(1, this.tg + dt / (AYAK[ad] ? .075 : .11)); }
+    if (z) { let ad = z.tip; if (ad.startsWith('dal') || ad === 'uzan') ad += z.yon > 0 ? 'R' : 'L'; if (ad === 'savrul') { if (!(this.tek || '').startsWith(ad)) { this.sb = this.f > .25 && this.f < .75 ? .5 : 0; this.sf = kis(this.f - this.sb, 0, .1) * .7333; } ad += (this.sb ? 'Y' : '') + (z.yon > 0 ? 'R' : 'L'); } /* yük gelirken hangi ayak yerdeyse oradan sendeler */ if (ad === 'sevin') ad = v > 2 ? 'sevK' : this.i % 2 ? 'sevin1' : 'sevin2'; const yn = this.tek !== ad, sv = ad.startsWith('savrul'); if (yn) { if (!(ad.startsWith('sev') && this.tg > .2)) this.tg = Math.min(this.tg, .25); this.tek = ad; } const e = z.t * z.sn; this.tt = sv && !yn ? this.tt + dt * kis(v / 3.27, .8, 1.6) : Math.max(0, e + (sv ? this.sf : VURUS[ad] != null && z.vt != null ? VURUS[ad] - z.vt : 0)); if (sv && this.tg > .9) this.f = (this.tt / .7333 + this.sb) % 1; /* sendeleyenin adımları gittiği yola uyar, bitince koşu aynı adımdan sürer */ this.tg = Math.min(1, this.tg + dt / (AYAK[ad] ? .075 : .11)); }
     else if (this.tek) { this.tt += dt; this.tg -= dt / .28; if (this.tg <= 0) { this.tg = 0; this.tek = null; } }
     const g = this.tek ? this.tg * this.tg * (3 - 2 * this.tg) : 0;
     for (const n in this.a) if (!(w[n] > .002) && n !== this.tek) this.a[n].setEffectiveWeight(0);
@@ -143,12 +150,12 @@ class Oyuncu {
     for (const h of this.by) h.b.quaternion.copy(h.q); for (const h of this.hv) h.b.quaternion.copy(h.q); if (this.geri) { for (const [b, q] of this.geri) b.quaternion.copy(q); this.geri = null; }
     this.mx.update(0); for (const h of this.by) h.q.copy(h.b.quaternion);
     // herkesin kendi koşusu: gövdenin eğimi ve kolların açıklığı oyuncudan oyuncuya biraz değişir
-    for (const h of this.hv) { h.q.copy(h.b.quaternion); if (g < .9) h.b.quaternion.premultiply(Q1.identity().slerp(h.e, (1 - g) * kis(v / 3, .25, 1))); }
+    for (const h of this.hv) { h.q.copy(h.b.quaternion); if (g < .9 && mk < .9) h.b.quaternion.premultiply(Q1.identity().slerp(h.e, (1 - g) * (1 - mk) * kis(v / 3, .25, 1))); }
     // gövde ivmeye ve dönüşe doğru yatar
     if (dt > 0) { const x = ((p.vx || 0) - (this.vx0 ?? p.vx ?? 0)) / dt, y = ((p.vy || 0) - (this.vy0 ?? p.vy ?? 0)) / dt, e = Math.min(1, dt * 5); this.vx0 = p.vx || 0; this.vy0 = p.vy || 0; this.ax += (kis(cy * x + sy_ * y, -9, 9) - this.ax) * e; this.ay += (kis(cy * y - sy_ * x, -9, 9) - this.ay) * e; }
-    this.k.rotation.x = kis(this.ax * .024, -.13, .2) * (1 - g); this.k.rotation.z = kis(this.ay * .03, -.24, .24) * (1 - g);
+    this.k.rotation.x = kis(this.ax * .024, -.13, .2) * (1 - g) * (1 - mk * .8); this.k.rotation.z = kis(this.ay * .03, -.24, .24) * (1 - g) * (1 - mk * .8);
     // baş topu izler
-    if (t) { let a = Math.atan2(t.y - p.y, t.x - p.x) - p.yon; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(t.y - p.y, t.x - p.x), he = Math.abs(a) > 2.3 ? 0 : kis(a, -1.15, 1.15) * (d < 1 ? .3 : 1) * (1 - g * .9); this.bk += (he - this.bk) * Math.min(1, dt * 6); if (Math.abs(this.bk) > .02) { this.k.updateMatrixWorld(true); for (const h of this.by) { h.b.parent.getWorldQuaternion(Q1); Q2.setFromAxisAngle(E1.set(0, 1, 0), -this.bk * .5); h.b.quaternion.premultiply(Q1).premultiply(Q2).premultiply(Q1.invert()); h.b.updateMatrixWorld(true); } } }
+    if (t) { let a = Math.atan2(t.y - p.y, t.x - p.x) - p.yon; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(t.y - p.y, t.x - p.x), he = Math.abs(a) > 2.3 ? 0 : kis(a, -1.15, 1.15) * (d < 1 ? .3 : 1) * (1 - g * .9) * (1 - mk * .85); this.bk += (he - this.bk) * Math.min(1, dt * 6); if (Math.abs(this.bk) > .02) { this.k.updateMatrixWorld(true); for (const h of this.by) { h.b.parent.getWorldQuaternion(Q1); Q2.setFromAxisAngle(E1.set(0, 1, 0), -this.bk * .5); h.b.quaternion.premultiply(Q1).premultiply(Q2).premultiply(Q1.invert()); h.b.updateMatrixWorld(true); } } }
     if (z && z.vt != null && (z.hd || z.eg || z.kz)) this.tem(z); else this.dokun(p.dk);
   }
   /* Bacağı topa götürür: s hangi ayak, hd değilecek nokta, w ne kadar, en gövdenin kapatabileceği en çok yol */

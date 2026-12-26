@@ -141,9 +141,9 @@ function yanit(K, i) {
   if (i === 1) { const s = S.derece(c, 0); if (Math.random() < kis(.35 + K.itibar * .004 + (s <= K.hedef ? .2 : -.15), .15, .9)) { gonlu(K, p); p.sz = { h: c.i + MRK_H, o: p.mo || 0, n: MRK_M }; return son(`${p.ad} ikna oldu ama gözü sende. ${MRK_H} haftada ${MRK_M} maç oynatmazsan sözünü boş sayacak.`, 14); } p.kir = 1; return kir(`${p.ad} sözlerine inanmadı.`, -4, 'ayrılmak istiyor'); }
   hep(K, 1); p.kir = Math.random() < .5 ? 1 : p.kir || 0; return kir(`${p.ad} çok bozuldu ama takım kararlılığını gördü.`, -12, 'gitmesine izin vermedin');
 }
-/* Haftalar hızlı geçerken: takımın ilk sekizinde olmayan oyuncunun derdiyle yardımcı ilgilenir. Ne söz verir ne kapıyı çarpar; ne dediğini yazar */
+/* Haftalar hızlı geçerken: takımın ilk sekizinde ve son ilk 11'de olmayan oyuncunun derdiyle yardımcı ilgilenir, ayrılmak isteyen ilk on dörtteyse o da sana kalır. Ne söz verir ne kapıyı çarpar; ne dediğini yazar */
 function yardimci(K) {
-  const d = K.dert, p = d && K.P.find(x => x.id === d.id); if (!p || K.P.filter(x => x.ov > p.ov).length < 8) return null;
+  const d = K.dert, p = d && K.P.find(x => x.id === d.id); if (!p || K.P.filter(x => x.ov > p.ov).length < (d.tur === 'git' ? 14 : 8)) return null; const t = K.c.takimlar[0]; if (t.ilk.some(i => t.L[i] && t.L[i][10] === p.id)) return null;
   const { tur } = K.dert, iyi = Math.random() < kis(.3 + K.itibar * .006, .3, .85); K.dert = null;
   if (tur === 'sure') { mor(K, p, iyi ? 3 : -4); if (iyi) p.gp = (p.gp || 0) + .4; return `${p.ad} neden oynamadığını sordu. Yardımcın "formayı antrenmanda kazanırsın" dedi, ${iyi ? 'hırslandı' : 'biraz bozuldu'}.`; }
   if (tur === 'maas') { p.mz = K.y; p.mzy = 1; return `${p.ad} zam istedi. Yardımcın "bunu hocayla yazın konuşursun" dedi, söz vermedi.`; }

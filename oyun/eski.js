@@ -23,5 +23,5 @@ function eskiKarma(T) { ESK = {}; if (!window.YGECMIS) return; for (const t of T
 /* Oyuncu kartına: kadrodaki eski takım arkadaşları */
 async function eskiYaz(kt, id) {
   const K = KR; if (!K || !K.P || !(id > 0)) return; const ben = K.P.find(p => p.id === id), D_ = K.P.filter(p => p.id !== id && p.id > 0 && (!ben || ben.dnm || p.dnm)); if (!D_.length) return; await esYukle([id, ...D_.map(p => p.id)]); if (!kt.isConnected || KR !== K) return;
-  const L = D_.map(p => [p, birlikte(gercekK(id), gercekK(p.id), Math.max(K.bas, ben && ben.dnm ? ben.gel : ben ? p.gel : K.y))]).filter(x => x[1]).sort((a, b) => b[1].n - a[1].n).slice(0, 4); if (L.length) kt.insertAdjacentHTML('beforeend', `<br>Eski takım arkadaşı: ${L.map(([p, x]) => `<b>${e(p.ad)}</b> <span class="soluk">${e(x.u)}</span>`).join(', ')}. Uyumları biraz daha iyi.`);
+  const L = D_.map(p => [p, birlikte(gercekK(id), gercekK(p.id), Math.max(K.bas, ben && ben.dnm ? ben.gel : ben ? p.gel : K.y))]).filter(x => x[1]).sort((a, b) => b[1].n - a[1].n).slice(0, 4); if (L.length) kt.insertAdjacentHTML('beforeend', `<br>Eski takım ${L.length > 1 ? 'arkadaşları' : 'arkadaşı'}: ${L.map(([p, x]) => `<b>${e(p.ad)}</b> <span class="soluk">${e(x.u)}</span>`).join(', ')}. Uyumları biraz daha iyi.`);
 }

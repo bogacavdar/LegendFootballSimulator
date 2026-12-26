@@ -366,5 +366,7 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Astra'nın 0.51.0 raporunda (8,5) doğru çıkan dokuz bulgu (0.51.1)
 - [x] Canlı izlemede oyuncunun topa dokunuşu: pas alma, top sürme, vuruş, müdahale (0.52.0)
 - [x] Astra'nın 0.52.0 raporunda doğru çıkan on iki madde: maaş, sponsor, imza özeti, yaz kısayolları, sekme, pas alma (0.52.1)
+- [x] Omuz omuza mücadele, top saklama ve şut engellemede gerçek uzaklık (0.53.0)
+- [x] Astra'nın 0.52.1 raporunda doğru ya da kısmen doğru çıkan 19 madde (0.53.0)
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
 - [ ] 10: uzaktan canlı maç (bekliyor)

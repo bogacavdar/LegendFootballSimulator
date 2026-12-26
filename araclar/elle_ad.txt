@@ -12,3 +12,28 @@ Q64358900 | El Montillano
 Q118696949 | Soma Anzai
 Q109010291 | Fathullah bin Rahmat
 Q562705 | Capone
+Q587554 | Piotr Świerczewski
+Q2635227 | Nenad Džodić
+Q3103507 | Jiří Šefelín
+Q16158782 | Fu'ad el-Dżamil
+Q83750159 | Ignacio Fernández
+Q97728686 | Christine Heeb
+Q119477938 | Vilhelmas Žardenikas
+Q123740992 | Leonardo Vonić
+Q133858831 | Artēmijs Podnieks
+Q133868537 | Aleksandrs Bubnovičs
+Q134105985 | Arvīds Vanags
+Q134435344 | Voldemārs Liepa
+Q134475922 | Reinholds Kalējs
+Q134691090 | Ismail Salihović
+Q136992722 | Amina Muratović
+Q137710832 | Indriķis Eihmanis
+Q137718764 | Voldemārs Liepiņš
+Q138049807 | Voldemārs Bruks
+Q138298576 | Marko Soldić
+Q139549756 | Alberts Brūveris
+Q140427666 | Rūdolfs Lērums
+Q140694420 | Vasīlijs Kļimenko
+Q140738922 | Kārlis Kauke-Dauge
+Q140797923 | Muhammed Tazı
+Q141555807 | Harijs Šmits

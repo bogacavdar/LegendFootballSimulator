@@ -4,7 +4,126 @@
 # Kafa vuruşu, uçuş, kayma gibi kaydı olmayan hareketler aşağıda POZ tablosunda elle yazılıdır. uv.x = bölge * 2 + u: oyun renkleri bölgeye göre verir.
 import bpy, sys, math, os
 from mathutils import Matrix, Vector, Quaternion
-A = sys.argv[sys.argv.index('--') + 1:]; RB, CIK, CMU, FG = A[:4]; ON = A[4] if len(A) > 4 else None
+A = sys.argv[sys.argv.index('--') + 1:]
+# ---- ikili mücadele: omuz omuza koşu, top saklama, arkadan baskı, omuz yiyip sendeleme. Bitmiş GLB'ye en sona eklenir, öteki hareketler olduğu gibi kalır.
+# Yalnızca bunları yenilemek için: blender -b --python yap.py -- ikili <girdi.glb> <çıktı.glb>. Eksen GLB'nin eksenidir: +z öne, +x sola, y yukarı. Rakip hep soldadır (ad L ile biter); sağ hali sahne3b.js aynalayarak kurar.
+# Ayaklar yere iki kemikli çözümle bağlanır: basan ayak, oyuncu o hızla giderken yerinde kalır (ADIM: omuzO 2.4, omuzH 3.98, saklaY ve baskiY .6, savrul 2.4 m).
+def ikili(gir, cik):
+    import json, struct
+    b = open(gir, 'rb').read(); n = struct.unpack_from('<I', b, 12)[0]; J = json.loads(b[20:20 + n]); BIN = bytearray(b[28 + n:28 + n + J['buffers'][0]['byteLength']]); AD = ('omuzOL', 'omuzHL', 'saklaL', 'saklaYL', 'baskiL', 'baskiYL', 'savrulL', 'savrulYL')
+    es = [i for i, a in enumerate(J['animations']) if a['name'] in AD]
+    if es:   # önceki ekleme sondadır, kesilip atılır
+        a0 = min(s[k] for i in es for s in J['animations'][i]['samplers'] for k in ('input', 'output')); v0 = J['accessors'][a0]['bufferView']; del BIN[J['bufferViews'][v0]['byteOffset']:]; del J['accessors'][a0:], J['bufferViews'][v0:], J['animations'][es[0]:]
+    ND = J['nodes']; IX = {x.get('name'): i for i, x in enumerate(ND)}; PR = {ND[c]['name']: x['name'] for x in ND for c in x.get('children', [])}; TY = {x['name']: Vector(x.get('translation', (0, 0, 0))) for x in ND}; q_ = lambda v: Quaternion((v[3], *v[:3])); R0 = {x['name']: q_(x.get('rotation', (0, 0, 0, 1))) for x in ND}
+    SI = ['pelvis', 'spine_01', 'spine_02', 'spine_03', 'neck_01', 'head'] + [k + s for s in ('_l', '_r') for k in ('clavicle', 'upperarm', 'lowerarm', 'hand', 'thigh', 'calf', 'foot')]; KQ = R0['Root']; KT = TY['Root']
+    def al(i): a = J['accessors'][i]; v = J['bufferViews'][a['bufferView']]; m = {'SCALAR': 1, 'VEC3': 3, 'VEC4': 4}[a['type']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); d = struct.unpack_from('<%df' % (m * a['count']), BIN, o); return [d[k:k + m] for k in range(0, len(d), m)]
+    def klip(ad):   # t -> (kemiklerin dünya dönüşü, kalçanın yeri)
+        a = [x for x in J['animations'] if x['name'] == ad][0]; Y = {}
+        for c in a['channels']: s = a['samplers'][c['sampler']]; Y[ND[c['target']['node']]['name'], c['target']['path']] = ([x[0] for x in al(s['input'])], al(s['output']))
+        sn = max(x[0][-1] for x in Y.values())
+        def f(t):
+            def o(k, p):
+                X, V = Y[k, p]; i = max([0] + [j for j, x in enumerate(X) if x <= t]); j = min(i + 1, len(X) - 1); w = max(0, min(1, (t - X[i]) / (X[j] - X[i]))) if j > i else 0
+                if p == 'translation': return Vector(V[i]).lerp(Vector(V[j]), w)
+                A_, B_ = q_(V[i]), q_(V[j]); return A_.slerp(-B_ if A_.dot(B_) < 0 else B_, w)
+            D = {}
+            for k in SI: D[k] = (D.get(PR[k]) or KQ) @ o(k, 'rotation')
+            return D, KT + KQ @ o('pelvis', 'translation')
+        return f, sn
+    def yer(D, p):
+        W = {'pelvis': p.copy()}
+        for k in SI[1:]: W[k] = W[PR[k]] + D[PR[k]] @ TY[k]
+        for s in 'lr': W['ball_' + s] = W['foot_' + s] + D['foot_' + s] @ TY['ball_' + s]
+        return W
+    def eul(a): X, Y, Z_ = [math.radians(v) for v in a]; return Quaternion((0, 1, 0), Z_) @ Quaternion((0, 0, -1), Y) @ Quaternion((1, 0, 0), X)   # derece: öne eğilme, sola yatma, sola dönme
+    T0, p0 = klip('dur')[0](0); W0 = yer(T0, p0); YT_ = min(W0['foot_l'].y, W0['foot_r'].y); BY = min(W0['ball_l'].y, W0['ball_r'].y); FN = {}
+    for s in 'lr': d = W0['ball_' + s] - W0['foot_' + s]; FN[s] = Quaternion((0, 1, 0), -math.atan2(d.x, d.z)) @ T0['foot_' + s]
+    def cat(a, p): a = a.normalized(); p = (p - a * p.dot(a)).normalized(); return Matrix((a, p, a.cross(p))).transposed().to_quaternion()
+    def bacak(D, W, s, bil, kut):   # kalçadan bileğe: dizin baktığı yön kut
+        A, B_, C_ = 'thigh_' + s, 'calf_' + s, 'foot_' + s; h = W[A]; d = bil - h; a, c = TY[B_].length, TY[C_].length; l = min(d.length, (a + c) * .992); u = d.normalized(); ca = (a * a + l * l - c * c) / (2 * a * l); k = (kut - u * kut.dot(u)).normalized(); dz = h + u * a * ca + k * a * math.sqrt(max(0, 1 - ca * ca)); on = Vector((0, 0, 1))
+        for t, y in ((A, dz - h), (B_, h + u * l - dz)): e = T0[t] @ Vector((0, 1, 0)); D[t] = cat(y, kut) @ cat(e, on).inverted() @ T0[t]
+        return d.length - l
+    def ayak(x, z, yaw, kal=0, yuk=0):   # tarağın yeri, ayağın açısı, topuğun kalkışı (derece), yerden yükseklik
+        def f(s): D = eul((kal, 0, yaw)) @ FN[s]; o = D @ TY['ball_' + s]; return D, Vector((x, BY + yuk + max(0, math.sin(math.radians(kal))) * .01, z)) - o, Vector((math.sin(math.radians(yaw)), 0, math.cos(math.radians(yaw))))
+        return f
+    UZ = {'spine_01': 'pelvis', 'spine_02': 'spine_01', 'spine_03': 'spine_02', 'neck_01': 'spine_03', 'head': 'neck_01'}; ADK = {'bel': 'spine_01', 'sirt': 'spine_03', 'boyun': 'neck_01', 'bas': 'head'}
+    def kollar(D, a):
+        g = D['spine_03'] @ T0['spine_03'].inverted()
+        for s, S in (('l', 'L'), ('r', 'R')):
+            o = g @ eul(a.get('om' + S, (0, 0, 0))); D['clavicle_' + s] = o @ T0['clavicle_' + s]; k = g @ eul(a['kol' + S]); D['upperarm_' + s] = k @ T0['upperarm_' + s]; e = k @ eul(a['dir' + S]); D['lowerarm_' + s] = e @ T0['lowerarm_' + s]; D['hand_' + s] = e @ eul(a.get('el' + S, (0, 0, 0))) @ T0['hand_' + s]
+    def durus(a, p, L, R):   # gövde açıları + iki ayağın yeri
+        G = {'pelvis': eul(a['ust'])}; ek = {ADK[k]: eul(v) for k, v in a.items() if k in ADK}
+        for k in SI[1:6]: G[k] = G[UZ[k]] @ ek.get(k, Quaternion())
+        D = {k: G[k] @ T0[k] for k in SI[:6]}; kollar(D, a); W = yer({**T0, **D}, Vector(p)); en = 0
+        for s, f in (('l', L), ('r', R)): q, bil, kut = f(s); en = max(en, bacak(D, W, s, bil, kut)); D['foot_' + s] = q
+        return D, Vector(p), en
+    KAY = []
+    def yaz(ad, sn, f, adim=1):
+        n = round(sn * 30); F = sorted({*range(0, n, adim), n}); X = [sn * i / n for i in F]; K = {k: [] for k in SI}; P_ = []; en = 0
+        for i, t in zip(F, X):
+            D, p, e = f(i / n); en = max(en, e); P_.append(KQ.inverted() @ (p - KT))
+            for k in SI:
+                q = (D[PR[k]].inverted() if k != 'pelvis' else KQ.inverted()) @ D[k]; q.normalize()
+                if K[k] and K[k][-1].dot(q) < 0: q.negate()
+                K[k].append(q)
+        def ac(d, tip, ct, kac, **e):
+            while len(BIN) % 4: BIN.append(0)
+            J['bufferViews'].append({'buffer': 0, 'byteOffset': len(BIN), 'byteLength': len(d)}); BIN.extend(d); J['accessors'].append({'bufferView': len(J['bufferViews']) - 1, 'componentType': ct, 'count': kac, 'type': tip, **e}); return len(J['accessors']) - 1
+        g = ac(struct.pack('<%df' % len(X), *X), 'SCALAR', 5126, len(X), min=[0], max=[X[-1]]); S_, C_ = [], []
+        def kn(o, k, y): S_.append({'input': g, 'output': o}); C_.append({'sampler': len(S_) - 1, 'target': {'node': IX[k], 'path': y}})
+        kn(ac(struct.pack('<%df' % (3 * len(P_)), *[v for p in P_ for v in p]), 'VEC3', 5126, len(P_)), 'pelvis', 'translation')
+        for k in SI: Q_ = K[k] if max(1 - abs(K[k][0].dot(q)) for q in K[k]) > 1e-7 else None; Q_ = Q_ or [K[k][0]] * len(X); kn(ac(struct.pack('<%dh' % (4 * len(Q_)), *[round(max(-1, min(1, v)) * 32767) for q in Q_ for v in (q.x, q.y, q.z, q.w)]), 'VEC4', 5122, len(Q_), normalized=True), k, 'rotation')
+        J['animations'].append({'name': ad, 'channels': C_, 'samplers': S_}); print('IKILI', ad, 'süre', round(X[-1], 3), 'kare', len(X), 'yetişmeyen bacak m', round(en, 3))
+    ss = lambda v: (lambda x: x * x * (3 - 2 * x))(max(0, min(1, v))); C2 = lambda f, k=0: math.cos(2 * math.pi * (f - k))
+    # koşudan türeyenler: ayaklar koşu kaydının bastığı yerde kalır, gövde ve kollar değişir
+    def kosu(D, p, dp, a, kay, kw=1, en_=None):   # a: gövdeye eklenen açılar, kay: ayakların yana kayması (sol, sağ), kw: kolların yazılı duruşa uyma payı, en_: sol omuzun ya da dirseğin dış yüzü hep bu kadar yanda kalır
+        W = yer(D, p); E = dict(D); g = Quaternion()
+        for k in SI[:6]: g = g @ eul(a.get({'pelvis': 'ust', **{v: u for u, v in ADK.items()}}.get(k, '-'), (0, 0, 0))); E[k] = g @ D[k]
+        o = E['spine_03'] @ D['spine_03'].inverted(); Y = {k: o @ D[k] for k in SI if k.split('_')[0] in ('clavicle', 'upperarm', 'lowerarm', 'hand')}; kollar(E, a)
+        for k in Y: q = E[k]; E[k] = Y[k].slerp(-q if Y[k].dot(q) < 0 else q, kw)
+        p2 = p + Vector(dp); W2 = yer(E, p2); en = 0
+        if en_: p2.x += en_ - max(W2['upperarm_l'].x + .066, W2['lowerarm_l'].x + .048); W2 = yer(E, p2)
+        for s, x in zip('lr', kay): h, k_, f_ = W['thigh_' + s], W['calf_' + s], W['foot_' + s]; u = (f_ - h).normalized(); kt = (k_ - h) - u * (k_ - h).dot(u) + Vector((0, 0, .02)); en = max(en, bacak(E, W2, s, f_ + Vector((x, 0, 0)), kt))
+        return E, p2, en
+    for ad, kay, eg in (('omuzOL', 'kosO', 5), ('omuzHL', 'kosH', 3)):
+        f, sn = klip(kay)
+        def g(w, f=f, sn=sn, eg=eg, h=ad == 'omuzHL'):
+            D, p = f(w % 1 * sn); s = 24 if h else 19
+            return kosu(D, p, (.045, -.014, 0), {'ust': (1, 9, 0), 'bel': (eg, 5, -4), 'sirt': (2, 4, -5), 'boyun': (-3, -7, 5), 'bas': (-2, -6, 3), 'omL': (0, -8, -8), 'kolL': (-14 + s * .55 * C2(w, .02), 4, 0), 'dirL': (-78 - 8 * C2(w, .02), 0, -30), 'kolR': (-4 - s * C2(w, .02), 40, 0), 'dirR': (-58 + 12 * C2(w, .02), 0, 8)}, (-.05, -.08), 1, .3)
+        yaz(ad, sn, g)
+    # top saklama: rakip arkadadır (-z), gövde yarım döner, sol omuz ve kalça rakibe dayanır; top öndeki sağ ayaktadır (z .55)
+    def sak(w, yu=0):
+        c, d = C2(w), C2(w, .25); return {'ust': (9, 7 + 1.5 * c, 52 + 2 * d), 'bel': (15 + 1.5 * d, 2, -4), 'sirt': (9, 0, -6), 'boyun': (6, 0, -18), 'bas': (8, 0, -14), 'omL': (0, -4, 0), 'kolL': (4 + 3 * d, -66 - 3 * c, 0), 'dirL': (-34 - 4 * c, 0, 0), 'kolR': (-20 - 4 * c, 44 + 3 * d, 0), 'dirR': (-52 + 4 * d, 0, 0)}
+    yaz('saklaL', 2.4, lambda w: durus(sak(w), (-.02 + .008 * C2(w, .25), .815 + .008 * C2(2 * w), -.05 + .022 * C2(w)), ayak(-.13, -.27, 66), ayak(.06, .35, 38, 4 + 4 * C2(w, .5))), 4)
+    def basan(w, o, x, yaw, S=.6, du=.62, yk=.055):   # o: adımın orta yeri; basarken geriye S hızıyla akar, sonra öne taşınır
+        w %= 1; y = S * du / 2
+        if w < du: return ayak(x, o + y - S * w, yaw, 20 * ss((w / du - .72) / .28))
+        u = (w - du) / (1 - du); v = 2 * y / (1 - du); sl = -S * (1 - du); H = (2 * u ** 3 - 3 * u * u + 1) * -y + (u ** 3 - 2 * u * u + u) * sl + (3 * u * u - 2 * u ** 3) * y + (u ** 3 - u * u) * sl; return ayak(x, o + H, yaw, 20 * (1 - ss(u / .6)), yk * math.sin(math.pi * u))
+    yaz('saklaYL', 16 / 30, lambda w: durus(sak(w, 1), (-.02, .825 + .01 * C2(2 * w, .1), -.04 + .012 * C2(w)), basan(w, -.21, -.09, 50), basan(w + .5, .25, .07, 38)))
+    # arkadan baskı: yüzü rakibe, hafif çömelik, sol ön kolu rakibin sırtında, sağ ayak araya girmeye hazır
+    def bas_(w): c, d = C2(w), C2(w, .25); return {'ust': (8, -2 + 1.5 * c, 6), 'bel': (13 + 1.5 * d, 0, -4), 'sirt': (7, 0, -8), 'boyun': (-9, 0, 4), 'bas': (-3, 0, 2), 'omL': (0, 0, -6), 'kolL': (-34 + 2 * d, -20, 0), 'dirL': (-86 - 3 * d, 0, -16), 'kolR': (4 + 4 * c, 38 + 3 * d, 0), 'dirR': (-50 + 4 * c, 0, 0)}
+    yaz('baskiL', 2.4, lambda w: durus(bas_(w), (.012 * C2(w), .845 + .01 * C2(2 * w), -.04 + .012 * C2(w, .25)), ayak(.17, -.16, 14), ayak(-.19, .16, -14, 5 + 5 * C2(w, .5))), 4)
+    yaz('baskiYL', 16 / 30, lambda w: durus(bas_(w), (.012 * C2(w, .3), .85 + .01 * C2(2 * w, .1), -.04), basan(w, -.24, .2, 12), basan(w + .5, -.02, -.21, -10)))
+    # omuz yiyen: soldan gelen yükle sağa savrulur, sağ ayağı geniş basar, sol ayağı toparlar, koşuya döner. Oyuncunun kendisi bu sürede .35 m sağa kayar: x(t) = -.35 * ss(t / .6)
+    f, sn = klip('kosO'); TUR = 1.5; X_ = lambda w: -.35 * ss(w * sn / .6)
+    def ara(w, *n):   # n: (tur, değer) noktaları arasında yumuşak geçiş
+        for (a, x), (b_, y) in zip(n, n[1:]):
+            if w <= b_: k = ss((w - a) / (b_ - a)); return x + (y - x) * k
+        return n[-1][1]
+    ZM = [f(i / 60 * sn) for i in range(60)]; BS = {}
+    for s in 'lr': H = [yer(*z)['ball_' + s] for z in ZM]; al_ = min(h.y for h in H); BS[s] = [h.y < al_ + .03 for h in H]; print('BASMA', s, ''.join('#' if v else '.' for v in BS[s]))
+    def basis(s, w, ek, fz=0):   # basan ayağın yana yeri yere sabit kalır, havadaki ayak bir sonraki basışa taşınır
+        i = round(w * 60); t = lambda j: BS[s][round(j + fz * 60) % 60]; x = lambda j, m: X_(m / 60) + ek(m / 60)
+        def orta(j): a = b_ = j; a = next(k for k in range(j, j - 90, -1) if not t(k)) + 1; b_ = next(k for k in range(j, j + 90) if not t(k)) - 1; return a, b_, (a + b_) / 2
+        if t(i): a, b_, m = orta(i); return (x(i, m) if m > 0 else ek(0)) - X_(w)
+        a = next(k for k in range(i, i - 90, -1) if t(k)); b_ = next(k for k in range(i, i + 90) if t(k)); q = [(x(0, m) if m > 0 else ek(0)) for m in (orta(a)[2], orta(b_)[2])]; return q[0] + (q[1] - q[0]) * ss((w * 60 - a) / (b_ - a)) - X_(w)
+    def sav(u, fz=0):   # fz .5: yük gelirken sağ ayak yerdedir, önce sol ayak çaprazlar
+        w = u * TUR; D, p = f((w + fz) % 1 * sn); k = ara(w, (0, 0), (.22, 1), (.7, .85), (1.35, 0)); y = ara(w, (0, 0), (.22, -13), (.5, -9), (.85, 4), (1.3, 0)); e = ara(w, (0, 0), (.5, 10), (.9, 6), (1.4, 0)); c = ara(w, (0, 0), (.25, 1), (.8, -.35), (1.3, 0))
+        return kosu(D, p, (ara(w, (0, 0), (.3, -.07), (.8, .02), (1.3, 0)), ara(w, (0, 0), (.62, -.05), (1.1, -.01), (1.4, 0)), 0), {'ust': (e * .3, y * .5, -5 * c), 'bel': (e * .5, y * .5, -5 * c), 'sirt': (e * .3, y * .35, -6 * c), 'boyun': (-e * .5, -y * .5, 7 * c), 'bas': (-e * .2, -y * .3, 4 * c), 'kolL': (-26 + 14 * c, -52 - 10 * c, 0), 'dirL': (-48, 0, 0), 'kolR': (-14 - 20 * c, 62 + 8 * c, 0), 'dirR': (-38, 0, 0)}, (basis('l', w, lambda v: -.15 * (.4 < v < 1.1), fz), basis('r', w, lambda v: -.05 * (v > .9), fz)) if fz else (basis('l', w, lambda v: -.03 * (.6 < v < 1.4)), basis('r', w, lambda v: -.13 * (.3 < v < 1.1))), k)
+    yaz('savrulL', TUR * sn, sav); yaz('savrulYL', TUR * sn, lambda u: sav(u, .5))
+    J['buffers'][0]['byteLength'] = len(BIN); j = json.dumps(J, separators=(',', ':'), ensure_ascii=False).encode(); j += b' ' * (-len(j) % 4); BIN.extend(b'\0' * (-len(BIN) % 4)); open(cik, 'wb').write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(j) + len(BIN), len(j), 0x4E4F534A) + j + struct.pack('<II', len(BIN), 0x004E4942) + BIN); print('GLB', os.path.getsize(cik))
+if A[0] == 'ikili': ikili(A[1], A[2]); sys.exit()
+RB, CIK, CMU, FG = A[:4]; ON = A[4] if len(A) > 4 else None
 bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.preferences.addon_enable(module='bl_ext.user_default.mpfb')
 from bl_ext.user_default.mpfb.services.humanservice import HumanService
 o = HumanService.create_human(mask_helpers=False, macro_detail_dict={'gender': 1, 'age': .48, 'muscle': .82, 'weight': .42, 'proportions': .8, 'height': .62, 'cupsize': .5, 'firmness': .5, 'race': {'asian': .1, 'caucasian': .8, 'african': .1}})
@@ -333,6 +452,7 @@ for t in rig.animation_data.nla_tracks: t.mute = False
 for x in bpy.data.objects: x.select_set(x in (rig, y, *KAFA))
 bpy.ops.export_scene.gltf(filepath=CIK, export_format='GLB', use_selection=True, export_animation_mode='NLA_TRACKS', export_force_sampling=False, export_optimize_animation_size=True, export_morph=False, export_materials='NONE' if not ON else 'EXPORT')
 import os; print('GLB', os.path.getsize(CIK))
+if not ON: ikili(CIK, CIK)
 if ON:
     for t in rig.animation_data.nla_tracks: t.mute = True
     sc = bpy.context.scene; sc.render.engine = 'BLENDER_EEVEE' if 'BLENDER_EEVEE' in [e.identifier for e in sc.render.bl_rna.properties['engine'].enum_items] else 'BLENDER_EEVEE_NEXT'

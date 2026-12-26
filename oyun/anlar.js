@@ -135,8 +135,8 @@ function manset(s) {
   else if (KR.sat.cik) { const m = T.find(x => x.i === 0); h = `${gzB(KR.klp)} ÜST LİGDE`; a = `${m.o} maçta ${m.p} puan topladılar, şehir sabaha kadar uyumadı.`; }
   else if (s.s === 2) { h = `KUPA ${fark} PUANLA KAÇTI`; a = `${KR.klp} sezonu ${c.takimlar[T[0].i].ad} takımının arkasında bitirdi.`; if (fark < 2) h = fark ? 'KUPA TEK PUANLA KAÇTI' : 'KUPA AVERAJLA KAÇTI'; }
   else if (ger && ger - s.s >= 4) { h = `${gzB(KR.klp)} HERKESİ ŞAŞIRTTI`; a = `Kimse bunu beklemiyordu: ligi ${s.s}. sırada bitirdi.`; }
-  else if (!s.tut) { h = 'HAYAL KIRIKLIĞI'; a = `Hedef "${KY.hedefAd(s.hedef, s.n).toLocaleLowerCase('tr')}" idi, takım ${s.s}. oldu.`; }
-  else { h = s.s > s.n - 6 ? `${gzB(KR.klp)} LİGDE KALDI` : 'HEDEF TAMAM'; a = `${KR.klp} ligi ${s.s}. sırada bitirdi.`; }
+  else if (!s.tut) { h = 'HAYAL KIRIKLIĞI'; a = `Hedef "${KY.hedefAd(s.hedef, s.n, c.dus).toLocaleLowerCase('tr')}" idi, takım ${s.s}. oldu.`; }
+  else { h = c.dus !== 0 && s.s > s.n - 6 ? `${gzB(KR.klp)} LİGDE KALDI` : 'HEDEF TAMAM'; a = `${KR.klp} ligi ${s.s}. sırada bitirdi.`; }
   /* Sezonun hamlesi bedeline göre değil, sahadaki katkısına göre seçilir. Yoksa sezonun en farklı galibiyeti yazılır */
   const hamle = () => { const t = c.takimlar[0], x = KR.islem.filter(x => x.y === KR.y && x.t === 'al').map(x => { const i = t.L.findIndex((o, j) => o[0] === x.ad && !t.d[j].st), d = t.d[i]; return d && d.o >= 10 ? { ad: x.ad, d, k: d.g * 2 + d.a * 1.4 + d.o * .12 + (d.n / d.o - 6.6) * 8 } : null; }).filter(x => x && x.k >= 5).sort((x, y) => y.k - x.k)[0]; return x ? x.d.g > 2 ? `Sezonun hamlesi: ${x.ad} geldi, ligde ${x.d.o} maçta ${x.d.g} gol attı.` : `Sezonun hamlesi: ${x.ad} geldi, ligde ${x.d.o} maçta formayı bırakmadı.` : ''; };
   const macSec = () => { const x = c.tur.flatMap(t => t.m).filter(m => m[2] && (m[0] === 0 || m[1] === 0)).map(m => { const n = m[0] === 0 ? 0 : 1, f = m[2][n] - m[2][1 - n], r = c.takimlar[m[1 - n]]; return { f, r: r.ad, s: `${m[2][n]}-${m[2][1 - n]}`, k: f + r.guc * .08 }; }).filter(x => x.f > 1).sort((x, y) => y.k - x.k)[0]; return x ? `Sezonun maçı: ${x.r} karşısında ${x.s}.` : ''; };

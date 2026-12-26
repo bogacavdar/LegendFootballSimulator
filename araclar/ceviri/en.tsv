@@ -4834,3 +4834,53 @@ Milyonlar iki ondalıkla yazılıyor: 1,8 M yerine 1,76 M	Millions are shown wit
 Beş maçtır kazanamıyorsan kulüp ekranı nedenini kısaca söylüyor: goller, eksikler ve kadro gücündeki değişim	If you have not won in five matches, the club screen briefly says why: goals, missing players and the change in squad rating
 Top ayağa, direğe ya da kaleciye çarpınca geldiği yöne göre sekiyor	When the ball hits a foot, the post or the keeper, it bounces according to where it came from
 Koşarak pas alan oyuncu topa dönüyor, tekrar düğmesi artık yazının üstüne binmiyor	A player receiving a pass on the run turns to the ball, and the replay button no longer covers the text
+Omuz omuza mücadele ve top saklama geldi: güçlü oyuncu rakibini omuzla geçiyor ya da gövdesini araya koyup arkadaşını bekliyor	Shoulder-to-shoulder battles and shielding are here: a strong player holds off his man, or puts his body in the way and waits for support
+Şuta yalnızca topa gerçekten yetişebilen savunmacı giriyor, serbest vuruş barajı düz bir duvar gibi duruyor	Only a defender who can really reach the ball blocks a shot, and the free-kick wall now stands in a straight line
+5 hafta ilerlerken ilk 11'deki oyuncunun derdi sana soruluyor, yardımcın senin yerine cevap vermiyor	When you skip 5 weeks, a starting player's problem comes to you instead of being answered by your assistant
+Sözleşme uzatırken de imzadan önce kasayı ve maaşları görüp onaylıyorsun	Contract renewals now show the bank balance and wages and ask you to confirm before signing
+Yaz ekranında transferlerden sonra kasada ne kalacağı yazıyor, bölüm düğmeleri üstte sabit duruyor	The summer screen shows what will be left in the bank after transfers, and its section buttons stay at the top
+Yardımcının maç raporu yorgunluğu değişikliği yaptığın andaki duruma göre söylüyor, kanat sayıları Taktik ekranıyla aynı	Your assistant's match report judges tiredness at the moment you made the change, and its wing numbers match the Tactics screen
+Küme düşme olmayan ligde yönetim artık "Ligde kal" demiyor	The board no longer asks you to stay up in a league without relegation
+Adında bozuk harf olan oyuncular düzeltildi	Players with broken letters in their names have been fixed
+Son {0} sıradan uzak dur	Finish outside the bottom {0}
+DİREK! {0} penaltısı direğe çarpıp dışarı çıktı!	POST! {0}'s penalty hits the post and goes out!
+{0} omuz omuza mücadeleyi kazandı!	{0} wins the shoulder-to-shoulder battle!
+{0} omuz omuza mücadeleyi kazandı.	{0} wins the shoulder-to-shoulder battle.
+{0} ayakta kaldı, kanattan kaçtı!	{0} stays on his feet and gets away down the wing!
+{0} topu sakladı, {1} geliyor!	{0} shields the ball, here comes {1}!
+{0} sırtına yapıştı, topu söktü.	{0} gets tight to his back and wins the ball.
+{0} omuz omuza mücadeleden topla çıktı.	{0} comes out of the shoulder battle with the ball.
+{0} ayakta kaldı, ilerliyor.	{0} stays on his feet and drives forward.
+{0} topu sakladı, arkadaşını bekledi.	{0} shields the ball and waits for support.
+Sonlara doğru yorulduk, bu oyunu maçın sonuna kadar koşamadık.	We tired towards the end and couldn't keep this up for the whole match.
+Böyle oynayacaksak değişiklikleri daha erken yapalım.	If we're going to play like this, let's make our substitutions earlier.
+İlk bölümde iyi geldi, şutlar {0}-{1}.	It worked well at first, with shots at {0}-{1}.
+Sonra rakip dengeledi.	Then the opposition evened things out.
+Sonra aynı oyunu sürdüremedik.	After that we couldn't keep it going.
+İkinci yarı başladı.	The second half is under way.
+Uzatma başladı.	Extra time is under way.
+Uzatmanın ikinci yarısı başladı.	The second half of extra time is under way.
+{0}, ilk 11 gücü {1}	{0}, starting XI rating {1}
+İlk 11 gücü {0}	Starting XI rating {0}
+kadro gücü {0}, gerçekte {1}.	squad rating {0}, {1o} in reality.
+kadro gücü {0}, şu an {1}.	squad rating {0}, currently {1o}.
+Kupayı alan zaten Avrupa'ya gidiyorsa yeri sıradaki takıma geçer.	If the cup winners have already qualified for Europe, their place goes to the next team in the league.
+Kupayı alan takım zaten Avrupa'ya gittiği için yeri sana geçti.	The cup winners had already qualified for Europe, so their place went to you.
+Onayla: {0}, {1} yazına kadar	Confirm: {0}, until the summer of {1}
+Onaylarsan:	If you confirm:
+Gidenlerden {0} gelir.	Departures bring in {0}.
+Transferlerden sonra kasada {0} kalır.	After transfers you will have {0} in the bank.
+Yönetimin sezon başında ekleyeceği ve keseceği para hariç.	Not counting what the board adds or takes at the start of the season.
+Gücü değişen {0} oyuncu	Players whose rating changed: {0}
+Eski takım arkadaşları:	Former teammates:
+Ayakta kaldı, kanattan kaçtı!	He stays on his feet and gets away down the wing!
+Ayakta kaldı, ilerliyor.	He stays on his feet and drives forward.
+Omuz omuza mücadeleyi kazandı!	He wins the shoulder-to-shoulder battle!
+Omuz omuza mücadeleyi kazandı.	He wins the shoulder-to-shoulder battle.
+Omuz omuza mücadeleden topla çıktı.	He comes out of the shoulder battle with the ball.
+Sırtına yapıştı, topu söktü.	He gets tight to his back and wins the ball.
+Topu sakladı, {0} geliyor!	He shields the ball, here comes {0}!
+Topu sakladı, arkadaşını bekledi.	He shields the ball and waits for support.
+İlk bölümde iyi geldi, şutlar {0}-{1}. Sonra rakip dengeledi.	It worked well at first, with shots at {0}-{1}. Then the opposition evened things out.
+İlk bölümde iyi geldi, şutlar {0}-{1}. Sonra aynı oyunu sürdüremedik.	It worked well at first, with shots at {0}-{1}. After that we couldn't keep it going.
+İlk bölümde iyi geldi, şutlar {0}-{1}. Sonlara doğru yorulduk, bu oyunu maçın sonuna kadar koşamadık.	It worked well at first, with shots at {0}-{1}. We tired towards the end and couldn't keep this up for the whole match.

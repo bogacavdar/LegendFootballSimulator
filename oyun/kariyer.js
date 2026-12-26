@@ -10,7 +10,7 @@ const yuv = v => +v.toFixed(3), ince = v => +v.toFixed(6);   // ince: küçük k
 /* ---- para ---- */
 const KUR = [[1975, .02], [1980, .03], [1985, .05], [1990, .1], [1995, .2], [2000, .5], [2005, .5], [2010, .55], [2015, .8], [2020, 1], [2026, 1.1]];
 function kur(y) { for (let i = 1; i < KUR.length; i++) if (y <= KUR[i][0]) { const [a, p] = KUR[i - 1], [b, q] = KUR[i]; return p + (q - p) * (y - a) / (b - a); } return 1.1; }
-function para(v, y) { const m = v * kur(y), a = Math.abs(m), n = (x, d) => x.toLocaleString('tr', { maximumFractionDigits: d }); return a >= 100 ? n(Math.round(m), 0) + '\u00a0M\u00a0€' : a >= 9.995 ? n(m, 1) + '\u00a0M\u00a0€' : a >= .995 ? n(Math.round(m * 100) / 100, 2) + '\u00a0M\u00a0€' : a >= .1 ? n(Math.round(m * 100) * 10, 0) + '\u00a0bin\u00a0€' : a >= .001 || !m ? n(m * 1000, a < .00995 ? 1 : 0) + '\u00a0bin\u00a0€' : n(Math.round(m * 1e5) * 10, 0) + '\u00a0€'; }
+function para(v, y) { const m = v * kur(y), a = Math.abs(m), n = (x, d, e = 0) => x.toLocaleString('tr', { minimumFractionDigits: e, maximumFractionDigits: d }), k = Math.round(m * 100) / 100; return a >= 100 ? n(Math.round(m), 0) + '\u00a0M\u00a0€' : a >= 9.995 ? n(m, 1) + '\u00a0M\u00a0€' : a >= .995 ? n(k, 2, k % 1 ? 2 : 0) + '\u00a0M\u00a0€' : a >= .1 ? n(Math.round(m * 100) * 10, 0) + '\u00a0bin\u00a0€' : a >= .001 || !m ? n(m * 1000, a < .00995 ? 1 : 0) + '\u00a0bin\u00a0€' : n(Math.round(m * 1e5) * 10, 0) + '\u00a0€'; }
 const taban = ov => 18 * Math.exp((ov - 80) * .15);
 const yasC = a => a <= 19 ? 1.9 : a <= 22 ? 1.5 : a <= 26 ? 1.2 : a <= 28 ? 1.05 : a === 29 ? .95 : a === 30 ? .88 : a === 31 ? .79 : a === 32 ? .7 : a === 33 ? .6 : a === 34 ? .42 : .25;
 const deger = (ov, yas) => taban(ov) * yasC(yas);
@@ -456,20 +456,21 @@ const haber = (K, m) => { K.haber.unshift({ h: K.c ? K.c.i + 1 : 0, m }); K.habe
 const maasTop = K => K.P.reduce((a, p) => a + p.maas * (p.krl ? .5 : 1), 0);
 function hedefBul(sira, n, fark, d) { return sira === 1 && fark > 1.5 ? 1 : sira <= 3 ? 3 : sira <= 6 ? 6 : sira <= n / 2 - 1 ? Math.ceil(n / 2) : n - (d || dusen(n)); }
 const dusen = n => n >= 18 ? 3 : 2;
-const hedefAd = (h, n) => h === 1 ? 'Şampiyon ol' : h === Math.ceil(n / 2) && h > 6 ? 'Ligi üst yarıda bitir' : h > n / 2 && h > 6 ? 'Ligde kal' : `İlk ${h} içinde bitir`;
+/* d: ligden düşen kulüp sayısı. Küme düşülmeyen sezonda (0) eşik aynı kalır, ligde kalmak yerine son sıralardan uzak durmak istenir */
+const hedefAd = (h, n, d) => h === 1 ? 'Şampiyon ol' : h === Math.ceil(n / 2) && h > 6 ? 'Ligi üst yarıda bitir' : h > n / 2 && h > 6 ? d === 0 ? `Son ${n - h} sıradan uzak dur` : 'Ligde kal' : `İlk ${h} içinde bitir`;
 /* Yönetimin beklentisi: yalnızca bugünkü kadroya değil kulübün büyüklüğüne de bakar, büyüyen küçük kulüpten hemen kupa istenmez. gucler[0] senin takımın */
 /* gs: kulübün aynı ligde geçen sezonki sırası. Güç sırasından iyiyse hedefe yarıdan az payla (GSP) girer; ilk altılık kadroda yukarı, daha zayıfta aşağı yuvarlanır (son şampiyon Napoli'den ilk 3, Leicester'dan yine ligde kalmak istenir) ve hedefi en çok bir basamak yükseltir; beklenen sıra (sr) değişmez */
 const GSP = .42;
 /* Geçen sezonun sırası: bizim tablomuz varsa oradan, yoksa gerçek tablodan. O ligde değilse 0 */
 const gecSira = (ss, y, l, u) => { if (ss && ss.y === y - 1 && ss.l === l) return ss.u.indexOf(u) + 1; const r = y - 1 < SON && LIG_(l)[y - 1] && LIG_(l)[y - 1].t[u]; return r && r[1] || 0; };
-function beklenti(gucler, boy, d, gs) { const g = gucler.slice(); g[0] = Math.min(g[0], g[0] * .4 + (boy + 1.5) * .6); const sr = g.filter(x => x > g[0]).length + 1, n = g.length, sira2 = g.slice(1).sort((a, b) => b - a)[0]; const f = g[0] - sira2; let hedef = hedefBul(sr, n, f, d); if (gs && gs < sr) { const y = hedefBul(Math[sr > 6 ? 'ceil' : 'floor'](sr * (1 - GSP) + gs * GSP), n, f, d); if (y < hedef) hedef = Math.max(y, [...(n > 12 ? [Math.ceil(n / 2)] : []), 6, 3, 1].find(x => x < hedef)); } return { sr, n, hedef }; }
+function beklenti(gucler, boy, d, gs) { const g = gucler.slice(); g[0] = Math.min(g[0], g[0] * .4 + (boy + 1.5) * .6); const sr = g.filter(x => x > g[0]).length + 1, n = g.length, sira2 = g.slice(1).sort((a, b) => b - a)[0]; const f = g[0] - sira2; let hedef = hedefBul(sr, n, f, d); if (gs && gs < sr) { const y = hedefBul(Math[sr > 6 ? 'ceil' : 'floor'](sr * (1 - GSP) + gs * GSP), n, f, d); if (y < hedef) hedef = Math.max(y, [...(n > 12 ? [Math.ceil(n / 2)] : []), 6, 3, 1].find(x => x < hedef)); } return { sr, n, hedef, dus: d }; }
 /* Kulübün biten sezonda bizim ligdeki yeri { l, s }, bizim ligde değilse null */
 const bizSira = (K, u) => { const s = K && K.sonSira && K.sonSira.y === K.y ? K.sonSira : null, i = s ? s.u.indexOf(u) : -1; return i < 0 ? null : { l: s.l, s: i + 1 }; };
 /* İş teklifine imzadan önce bakış (y: başlayacağın sezon): bütçe, beklenti, geçen sezon gerçekte nerede bitirdiği (son) ve bizim tabloda nerede bitirdiği (bz) */
 function teklifBak(V, l, u, y) {
   const q = SU && SU.y + 1 === y ? gelecek(SU, V) : null, G = g.LIGLER || {}, T = ((G[l] || {})[y] || { t: {} }).t, L_ = x => V[l][x] || ((V.dus_ || {})[x] || [])[1] || (q && x === SU.klp ? SU.P.map(p => satir(p, y)) : []), boy = boyBul(l, u, y, T[u] ? T[u][0] : guc11(L_(u))), gucler = [u, ...(q && q.A[l] || Object.keys(V[l])).filter(x => x !== u)].map(x => S.takim({ ad: x, yl: y, L: L_(x).map(lg) }).guc);
   let son = null; if (y - 1 < SON) for (const a in G) { const r = G[a][y - 1] && G[a][y - 1].t[u]; if (r && r[1]) son = { l: a, s: r[1] }; }
-  return { butce: butce(boy, l, y, u), son, bz: SU && SU.y + 1 === y ? bizSira(SU, u) : null, ...beklenti(gucler, boy, kurguMu(y) ? 0 : yazOz(l, y).d, gecSira(SU && SU.sonSira, y, l, u)) };
+  return { butce: butce(boy, l, y, u), son, bz: SU && SU.y + 1 === y ? bizSira(SU, u) : null, ...beklenti(gucler, boy, kurguMu(y) ? null : yazOz(l, y).d, gecSira(SU && SU.sonSira, y, l, u)) };
 }
 /* Tribünün sezona getirdiği hava (100 üstünden): biten sezonun karşılığı. Yeni kulüpte sıfırdan başlar */
 function tarHavasi(K) {
@@ -630,9 +631,9 @@ function isListe(K) {
 }
 /* Kulübün y yılındaki gücü: o yılın dizininden, orada yoksa bu sezonki kadrosundan */
 const gucu = (K, l, y, u) => { for (const x of [l, ...ulkeLig(l, y)]) { const t = LIG_(x)[y] && LIG_(x)[y].t[u]; if (t) return t[0]; } const t = K.c && K.c.takimlar.find(t => t.ad === u); return t ? Math.round(guc11(t.L)) : 60; };
-/* İş teklifinin özeti, kadrolar yüklenmeden: { butce, hedef, n, sr, son, bz }. hedefAd(hedef, n) ile yazılır. son: { l, s, an }, an varsa ligimizdeki şimdiki sırası, yoksa en son biten sezonda gerçekte bitirdiği yer. bz: { l, s }, biten sezonda bizim tablodaki yeri ya da null */
+/* İş teklifinin özeti, kadrolar yüklenmeden: { butce, hedef, n, dus, sr, son, bz }. hedefAd(hedef, n, dus) ile yazılır. son: { l, s, an }, an varsa ligimizdeki şimdiki sırası, yoksa en son biten sezonda gerçekte bitirdiği yer. bz: { l, s }, biten sezonda bizim tablodaki yeri ya da null */
 function isOzet(K, t, biz = kurguMu(K.y + 1) ? null : isListe(K)) {
-  const y = K.y + 1, yl = kurguMu(y) ? K.y : y, U = K.c.bitti && biz && biz[t.l] || gerL(t.l, yl), gc = gucu(K, t.l, yl, t.u), boy = boyBul(t.l, t.u, y, gc), z = kurguMu(y) ? 0 : yazOz(t.l, y).d, bt = K.c.bitti || K.kov, son0 = bt ? K.y : K.y - 1;
+  const y = K.y + 1, yl = kurguMu(y) ? K.y : y, U = K.c.bitti && biz && biz[t.l] || gerL(t.l, yl), gc = gucu(K, t.l, yl, t.u), boy = boyBul(t.l, t.u, y, gc), z = kurguMu(y) ? null : yazOz(t.l, y).d, bt = K.c.bitti || K.kov, son0 = bt ? K.y : K.y - 1;
   let son = null; const i = K.c.takimlar.findIndex(x => x.ad === t.u); if (i > 0 && !bt) son = { l: K.l, s: anTablo(K).indexOf(t.u) + 1, an: 1 }; else if (son0 < SON) for (const a in g.LIGLER) { const r = LIG_(a)[son0] && LIG_(a)[son0].t[t.u]; if (r && r[1]) son = { l: a, s: r[1] }; }
   const G = U.filter(u => u !== t.u).slice(0, U.length - 1).map(u => gucu(K, t.l, yl, u)); return { butce: butceK(boy, t.l, y, t.u), son, bz: bizSira(K, t.u), ...beklenti([gc, ...G], boy, z, bt ? gecSira(K.sonSira, y, t.l, t.u) : 0) };
 }

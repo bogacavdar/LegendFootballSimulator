@@ -31,11 +31,12 @@ function biletler(l, y, L, kupa, sam, biz, ue) {
 const sahip = (K, l, y) => { if (K.avrSam && K.avrSam.y === y - 1) return K.avrSam.l === l ? K.avrSam.u : null; const s = (SAHIP_[y - 1975] || '').split(':'); return s[0] === l ? s[1] : null; };
 /* UEFA Kupası'nı (Avrupa Ligi'ni) biz aldıysak: 2015'ten beri Şampiyonlar Ligi'ne, önceki yıllarda yeniden UEFA Kupası'na gidilir */
 const ueSahip = (K, l, y) => K.ueSam && K.ueSam.y === y - 1 && K.ueSam.l === l ? K.ueSam.u : null;
-/* Kendi ligimizin gelecek sezonki biletleri: { cl, uefa, ben: 'cl' | 'uefa' | null }. Sezon bitince çağrılır */
+/* Kendi ligimizin gelecek sezonki biletleri: { cl, uefa, ben: 'cl' | 'uefa' | null, kay }. kay: bilet, kupayı alan zaten ligdeki sırasıyla (ya da Şampiyonlar Ligi sahibi olarak) Avrupa'da olduğu için geldi. Sezon bitince çağrılır */
 function bilet(K) {
   const s = K.sonSira, y = K.y + 1; if (!s || s.y !== K.y || !avrVar(s.l) || yasak(s.l, y)) return { cl: [], uefa: [], ben: null };
   /* O yaz lig baştan kurulduysa (Sovyet liginden Rusya ligine) bilet yeni ligde olanlarındır */ const N = y <= KY.SON && KY.yazOz(s.l, K.y).sf ? g.LIGLER[s.l][y] : null, hak = N ? s.u.filter(u => N.t[u] || u === K.klp) : s.u.slice(0, s.u.length - (s.d || 0));
-  const b = biletler(s.l, y, hak, K.sonKupa && K.sonKupa.l === s.l && K.sonKupa.y === K.y ? K.sonKupa.u : null, sahip(K, s.l, y), 1, ueSahip(K, s.l, y)); return { ...b, ben: b.cl.includes(K.klp) ? 'cl' : b.uefa.includes(K.klp) ? 'uefa' : null };
+  const kp = K.sonKupa && K.sonKupa.l === s.l && K.sonKupa.y === K.y ? K.sonKupa.u : null, b = biletler(s.l, y, hak, kp, sahip(K, s.l, y), 1, ueSahip(K, s.l, y)), k0 = biletler(s.l, y, hak, null, sahip(K, s.l, y), 0, ueSahip(K, s.l, y)), v0 = u => k0.cl.includes(u) || k0.uefa.includes(u);
+  return { ...b, ben: b.cl.includes(K.klp) ? 'cl' : b.uefa.includes(K.klp) ? 'uefa' : null, kay: !!kp && kp !== K.klp && v0(kp) && !v0(K.klp) && b.uefa.includes(K.klp) };
 }
 /* Kendi ligimizin biletleri geçen sezonun bizim tablomuza ve kupamıza göre dağılır, öteki ülkelerinki gerçek sıraya göre */
 function katilim(K, V) {

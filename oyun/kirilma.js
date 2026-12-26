@@ -141,9 +141,9 @@ function kirMac(m, hizli, ark) {
 /* Anın iki takımı: kadro, diziliş ve sahadakiler o günkü gibi */
 const kirAy = s => (s || '').split(',').filter(Boolean);
 async function kirTk(m) {
-  const ay = kirAy, H = await Promise.all(m.t.map(t => yilKadro([0, t.ad], { ...t, y: +(t.k || t.s).match(/\d{4}/)[0] }))), R = renkAyar(m.t.map(t => t.ad));
+  const ay = kirAy, H = await Promise.all(m.t.map(t => yilKadro([0, t.ad], { ...t, y: +(t.k || t.s).match(/\d{4}/)[0] }))); 
   for (const [n, t] of m.t.entries()) for (const x of ay(t.ek)) { const [ad, k, u] = x.split(':'), q = (await yilKadro([0, u], { k, y: +k.slice(3) })).L.find(o => o[0] === ad); if (q && !H[n].L.some(o => o[0] === ad)) H[n].L.push(q); }   // ek: devre arasında gelenler, ligin öteki takımının listesinden
-  return m.t.map((t, n) => { const L = H[n].L.map(M.oyuncu); return { ad: t.ad, tur: n ? 'Bilgisayar' : 'Senin takımın', yil: '', renk: R[n], oyuncular: L, diz: t.diz, ilk: ay(t.on).map(a => L.findIndex(p => p.ad === a)), anlayis: n && m.gol[1] > m.gol[0] ? -1 : 0, pas: 1, pres: 1, sert: 1 }; });
+  const TK = m.t.map((t, n) => { const L = H[n].L.map(M.oyuncu); return { ad: t.ad, tur: n ? 'Bilgisayar' : 'Senin takımın', yil: '', oyuncular: L, diz: t.diz, ilk: ay(t.on).map(a => L.findIndex(p => p.ad === a)), anlayis: n && m.gol[1] > m.gol[0] ? -1 : 0, pas: 1, pres: 1, sert: 1 }; }); giydir(TK, m.t.map(t => [t.ad, (t.k || t.s).match(/\d{4}/)[0]])); return TK;
 }
 async function kirKur(m) {
   const ay = kirAy, T = await kirTk(m); D.iki = false; D.secme = false; D.tk = T;
@@ -151,6 +151,6 @@ async function kirKur(m) {
     geri: () => kirMac(m), taktik() {}, not: m.ilk ? ' ' : '' /* maç ekranı doldurur: YARDIMCI.turNotu */, devam: kirilma,
     bitti: q => { const K = oku(KIRK) || {}, k = K[m.id] || (K[m.id] = { d: 0, b: 0 }); if (!k.b) { k.d++; if (q.kazanan === 0) k.b = k.d; } yazKayit(KIRK, K); },
     sonNot: q => q.kazanan === 0 ? `Başardın. ${m.ger}` : `Bu kez olmadı. ${m.ger}`,
-    toren: m.kupa ? (q, dv) => { const A = q.tk[0], L = q.sahadakiler(A).map(([o]) => o), k = L.find(o => o.ad === m.kpt) || kaptan({ ad: m.t[0].ad, ilk: L.map((_, i) => i), L: L.map(o => [o.ad, 0, 0, o.yas, o.ov]) }); torenCiz({ r: forma(m.t[0].ad), ust: 'Tarihi sen yazdın', ad: m.t[0].ad, alt: m.kupa, kpt: k.ad || k[0], yazi: `${e(m.t[1].ad)} karşısında ${kirSkor(m)} iken aldın, ${A.gol}-${q.tk[1].gol} bitti.${q.penalti ? ` Penaltılar ${q.penalti.g.join('-')}.` : ''}`, L: L.map(o => o.ad) }, dv); } : null,
+    toren: m.kupa ? (q, dv) => { const A = q.tk[0], L = q.sahadakiler(A).map(([o]) => o), k = L.find(o => o.ad === m.kpt) || kaptan({ ad: m.t[0].ad, ilk: L.map((_, i) => i), L: L.map(o => [o.ad, 0, 0, o.yas, o.ov]) }); torenCiz({ r: forma(m.t[0].ad, +(m.t[0].k || m.t[0].s).match(/\d{4}/)[0]), ust: 'Tarihi sen yazdın', ad: m.t[0].ad, alt: m.kupa, kpt: k.ad || k[0], yazi: `${e(m.t[1].ad)} karşısında ${kirSkor(m)} iken aldın, ${A.gol}-${q.tk[1].gol} bitti.${q.penalti ? ` Penaltılar ${q.penalti.g.join('-')}.` : ''}`, L: L.map(o => o.ad) }, dv); } : null,
     ekBtn: 'Paylaş', ekYap: q => paylas({ url: anKod(m, q), ust: m.ad, baslik: q.kazanan === 0 ? 'Tarihi ben yazdım' : 'Tarihe yetişemedim', sol: [kirDk(m), kirSkor(m)], sag: ['Maç sonu', `${q.tk[0].gol}-${q.tk[1].gol}`], yazi: `${m.ad}: ${kirDk(m).toLocaleLowerCase('tr')} ${kirSkor(m)} iken aldım, ${q.tk[0].gol}-${q.tk[1].gol} bitti. ${q.kazanan === 0 ? 'Sen de çevirebilir misin?' : 'Sen çevirebilir misin?'}`, satir: [`${m.t[0].ad} - ${m.t[1].ad}`, q.penalti ? `Penaltılar ${q.penalti.g.join('-')}` : '', ...q.olay.filter(o => o.tur === 'gol' && o.t === 0 && !m.ol.some(z => z[1] === o.o.ad && '' + z[2] === o.dk)).slice(0, 5).map(o => `${o.dk}' ${o.o.ad}${o.kendi ? ' (kendi kalesine)' : ''}`)].filter(Boolean), renk: D.tk[0].renk }) };
 }

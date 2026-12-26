@@ -28,10 +28,15 @@ const YOR = { KL:.22, STP:.82, BEK:1.12, DOS:1.02, OS:1.1, OOS:1.02, KNT:1.14, S
 
 /* Oyuncu uyumu. Bağ: aynı takımda birlikte geçen yıllar (yl). 2+ yıl 1, tek yıl .6, en çok 2 yıl arayla .3.
    Yılları bilinmeyenler gerçek turnuva kadrolarıdır, hepsi eşit ve orta düzeyde uyumludur. */
-const bag = (a, b) => { if (!a || !b) return 0; if (!a.yl || !b.yl) return .3; let n = 0, y = 99; for (const p of a.yl) for (const q of b.yl) { const f = Math.abs(p - q); if (!f) n++; if (f < y) y = f; } return n > 1 ? 1 : n ? .6 : y <= 2 ? .3 : 0; };
+/* Transferle ya da karma kadroda bir araya gelenler: eskiden gerçekten aynı takımda oynamışlarsa bağları küçük bir pay artar (bir sezon .55, daha çoğu .75). Kimin kiminle oynadığını sayfa söyler (eski.js) */
+let ESKI = null; const eskiKur = f => { ESKI = f; }, eskiBag = (a, b) => { const n = ESKI ? ESKI(a.kim, b.kim) : 0; return n > 1 ? .75 : n ? .55 : 0; };
+const bag = (a, b) => { if (!a || !b) return 0; if (!a.yl || !b.yl) return Math.max(.3, eskiBag(a, b)); let n = 0, y = 99; for (const p of a.yl) for (const q of b.yl) { const f = Math.abs(p - q); if (!f) n++; if (f < y) y = f; } return n > 1 ? 1 : n ? .6 : y <= 2 ? .3 : 0; };
 const KOM = {}; /* dizilişte yan yana oynayanlar: her görev için en yakın üç görev */
 const komsu = d => KOM[d] || (KOM[d] = (() => { const S = DIZ[d], P = new Set(); S.forEach((a, i) => S.map((b, j) => [Math.hypot(a.x - b.x, (a.y - b.y) * .65), j]).filter(x => x[1] !== i).sort((x, y) => x[0] - y[0]).slice(0, 3).forEach(([, j]) => P.add(Math.min(i, j) * 11 + Math.max(i, j)))); return [...P].map(v => [Math.floor(v / 11), v % 11]); })());
-function kimya(L, ilk, diz) { const t = Array(11).fill(0), n = Array(11).fill(0), B = []; for (const [a, b] of komsu(diz)) { const v = bag(L[ilk[a]], L[ilk[b]]); B.push([a, b, v]); t[a] += v; t[b] += v; n[a]++; n[b]++; } const k = t.map((v, i) => Math.round(v / n[i] * 100)); return { k, B, ort: Math.round(k.reduce((a, v) => a + v, 0) / 11) }; }
+function kimya(L, ilk, diz) { const t = Array(11).fill(0), n = Array(11).fill(0), B = []; for (const [a, b] of komsu(diz)) { const v = bag(L[ilk[a]], L[ilk[b]]); B.push([a, b, v]); t[a] += v; t[b] += v; n[a]++; n[b]++; }
+  /* Eski takım arkadaşları yan yana olmasa da birbirini bilir: bağları, yükseltiyorsa hesaba girer */
+  if (ESKI) for (let a = 0; a < 11; a++) for (let b = a + 1; b < 11; b++) { const p = L[ilk[a]], q = L[ilk[b]]; if (!p || !q || p.yl && q.yl || B.some(x => x[0] === a && x[1] === b)) continue; const v = eskiBag(p, q); if (!v) continue; B.push([a, b, v]); for (const i of [a, b]) if (v > t[i] / n[i]) { t[i] += v; n[i]++; } }
+  const k = t.map((v, i) => Math.round(v / n[i] * 100)); return { k, B, ort: Math.round(k.reduce((a, v) => a + v, 0) / 11) }; }
 /* Gol dağılımı: arkadan koşu yapan mevkiler, son bölgede santrfora giden pasın payı, ortada kime oynanır */
 const KOSU = { KNT: .75, OOS: .18, OS: .42, DOS: .14, BEK: .36 }, SF_PAY = .4, /* ortada kim ceza sahasında: akan oyunda stoper geride kalır, duran topta öne çıkar, bek geride bekler */ ORTA = { SF: 9, KNT: 8, OOS: 6, OS: 5, DOS: -4, STP: -14, BEK: -2 }, ORTAD = { SF: 9, KNT: 3, OOS: 3, OS: 4, DOS: 2, STP: 1, BEK: -9 }, MARKAJ = 1.05;   // şut çektikçe daha sıkı tutulur
 /* Kanat oyuncusu olmayan dizilişte öne bekler ve orta sahalar koşar, ikili forvet topu daha çok alır. sf: santrfora giden pasın payı */
@@ -106,7 +111,7 @@ const AGR = { KL: [.22, .18, .05, .25, .1, .2], STP: [.1, 0, .08, .04, .53, .25]
 const katsay = (g, z, m) => z && AGR[m] ? kis(g / (AGR[m].reduce((a, w, k) => a + w * z[k], 0) || g), .97, 1.14) : 1;
 /* Sahada ve kartlarda yazan kısa ad */
 const kisaAd = ad => ad.length <= 15 ? ad : soy(ad);
-function oyuncu(a) { return { kat: katsay(a[4], a[5], a[2][0]), ad: a[0], kisa: kisaAd(a[0]), no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], yl: a[9], gy: a[5] ? lojis((egil(a[5]) - KURF.sf[0]) / KURF.sf[1]) : 0, go: a[5] ? lojis((egil(a[5]) - KURF.oos[0]) / KURF.oos[1]) : .5, trf: typeof taraf === 'undefined' ? '' : taraf(a[10]) /* bek ve kanadın tarafı: L, R, B (iki taraf) ya da boş */, yt: a[5] ? ustalik(a) : null }; }
+function oyuncu(a) { return { kat: katsay(a[4], a[5], a[2][0]), ad: a[0], kisa: kisaAd(a[0]), no: a[1], mv: a[2], yas: a[3], ov: a[4], oz: a[5], klp: a[6], tahmin: !!a[7], kim: a[10] || 0, yl: a[9], gy: a[5] ? lojis((egil(a[5]) - KURF.sf[0]) / KURF.sf[1]) : 0, go: a[5] ? lojis((egil(a[5]) - KURF.oos[0]) / KURF.oos[1]) : .5, trf: typeof taraf === 'undefined' ? '' : taraf(a[10]) /* bek ve kanadın tarafı: L, R, B (iki taraf) ya da boş */, yt: a[5] ? ustalik(a) : null }; }
 
 /* Türkçe ekler: ek('Hagi','de') -> Hagi'de */
 /* Yazıldığı gibi okunmayan adlar: ek okunuşa göre gelir (Keane'in, Cole'un, Henry'nin) */
@@ -205,7 +210,7 @@ class Mac {
   takim(T, n) {
     const L = T.oyuncular.map((o, i) => ({ ...o, i, t: n, kond: o.kond0 ?? 100, mor: kis((o.mor0 ?? 55) + this.n() * 5, o.mor0 == null ? 40 : 15, o.mor0 == null ? 70 : 92), form: kis(this.n() * .028, -.07, .07), not: 6.4, gol: 0, asist: 0, sari: 0, kirmizi: false, sakat: false, sahada: false, cikti: false, girdi: null, dk: 0 }));
     const o = T.diz && T.ilk ? T : otoDiz(L);
-    const R = { ad: T.ad, renk: T.renk, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yon: T.yon ?? 0, terc: T.terc ?? 0, mark: T.mark ?? -1, ezb: 0, tz: T.tz || null, yor: 0, yz: T.yz !== false, huy: T.huy || '', deg: 0, gol: 0,
+    const R = { ad: T.ad, renk: T.renk, fr: T.fr, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yon: T.yon ?? 0, terc: T.terc ?? 0, mark: T.mark ?? -1, ezb: 0, tz: T.tz || null, yor: 0, yz: T.yz !== false, huy: T.huy || '', deg: 0, gol: 0,
       ist: { sut: 0, ksut: 0 /* kornerle başlayan hücumdaki şutlar */, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 }, tac: { h: [0, 0, 0], s: [0, 0, 0], o: [0, 0], ob: {}, a: [0, 0], m: [0, 0, 0], mi: -1 } };
     R.ilk.forEach(i => { if (i >= 0) L[i].sahada = true; }); this.kimyaKur(R); R.guc = guc(L, R.ilk, R.diz); this.yorul(R);
     return R;
@@ -694,6 +699,6 @@ class Mac {
 }
 /* Ekransız hızlı maç */
 function hizli(ev, dep, ay) { const m = new Mac(ev, dep, ay); let k = 0; while (!m.bitti && k++ < 5000) m.ilerle(); return m; }
-const D = { KURF, TOPP, KRT, EV, evKat, DEGK, DEG, KONTRA, YIG, AGR, KOSD, INIS, katsay, HAKEM, NOT, IKRAM, golYaz, varMi, derbi, GERI, KAFA, ORAN, OLAY, ROL, FARK, HAT, SECIM, zayif, DUVAR, SOZ, imza, ustalik, SAV, SUT, soy, soyad, kisaAd, DIZ, UY, uyum, yerUy, TERS, bag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
+const D = { KURF, TOPP, KRT, EV, evKat, DEGK, DEG, KONTRA, YIG, AGR, KOSD, INIS, katsay, HAKEM, NOT, IKRAM, golYaz, varMi, derbi, GERI, KAFA, ORAN, OLAY, ROL, FARK, HAT, SECIM, zayif, DUVAR, SOZ, imza, ustalik, SAV, SUT, soy, soyad, kisaAd, DIZ, UY, uyum, yerUy, TERS, bag, eskiKur, eskiBag, komsu, kimya, KIMYA, yerlestir, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
 if (typeof module !== 'undefined') module.exports = D; else g.MOTOR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

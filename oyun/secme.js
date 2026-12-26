@@ -99,7 +99,7 @@ async function secmeBasla() {
   const alinan = new Set(), T = Z.o; await tarafYukle(); if (T[1] && T[1].sabit) { (T[1].kk || []).forEach(x => alinan.add(kimlik(x.a.r))); }
   else if (T[1] && T[1].yz && T[0].hazir) { const [r, x] = yakinRakip(T[0].tur, T[0].t, M.guc(...(L => { const d = M.otoDiz(L, T[0].hazir.y); return [L, d.ilk, d.diz]; })(T[0].hazir.L.map(M.oyuncu)))); T[1].t = r; T[1].hazir = await yilKadro(r, x); }
   else if (T[1] && T[1].yz) { T[1].hazir = null; T[1].t = rs(TAKIM[T[0].tur].filter(t => t[0] !== T[0].t[0] && Math.abs(t[4] - T[0].t[4]) <= 5 && (T[0].tur === 'm' || t[3] || T[0].t[3] === ''))) || rs(TAKIM[T[0].tur]); T[1].diz = rs(Object.keys(M.DIZ)); await havuzYukle(T[1].t[0]); }
-  T.forEach(o => { o.k = o.kk ? o.kk.slice() : []; o.r = forma(o.t[1]); }); if (T[1]) renkAyar(T.map(o => o.t[1])).forEach((r, i) => T[i].renk = r); else T[0].renk = T[0].r[0];
+  T.forEach(o => { o.k = o.kk ? o.kk.slice() : []; o.r = forma(o.t[1], o.hazir && o.hazir.y || 2026); }); if (T[1]) giydir(T, T.map(o => [o.t[1], o.hazir && o.hazir.y || 2026])); else T[0].renk = T[0].r[0];
   const adim = () => {
     const B = T.filter(o => !o.hazir), k = Math.min(16, ...B.map(o => o.k.length)), o = B.find(x => x.k.length === k && !x.yz) || B.find(x => x.k.length === k);
     if (k === 16) return bitir(); if (o.yz) { yzAl(o, k, alinan); return adim(); }
@@ -111,7 +111,7 @@ async function secmeBasla() {
     ${!R ? '' : `<p class="kck soluk" style="margin-top:8px">Rakip ${e(R.t[1])} (${R.hazir ? R.hazir.ad : R.diz})${R.k.length ? `. Son seçimi: ${e(R.k[R.k.length - 1].a.r[0])} ${R.k[R.k.length - 1].a.y}, gücü ${R.k[R.k.length - 1].a.ov}` : ''}</p>`}</div></div></div>`;
     scrollTo(0, 0); $('#cik').onclick = giris; kok.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { al(o, k, c[+b.dataset.i], alinan); adim(); });
   };
-  const bitir = () => { if (Z.bitir) return Z.bitir(T, alinan); D.tk = T.map(o => ({ ad: o.t[1], tur: o.yz ? o.ad : D.iki ? o.ad : 'Senin takımın', yil: '', renk: o.renk, oyuncular: o.k.map(({ no, a }) => M.oyuncu([a.r[0], no, a.r[1], a.y - a.r[2], a.ov, a.oz, `${o.t[1]} ${a.y}`, 0, a.y, a.yl, tNo(a.r[0], a.r[2])])), diz: o.diz, ilk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], anlayis: 0, pas: 1, pres: 1, sert: 1 })); D.tk.forEach((t, n) => { const h = T[n].hazir; if (!h) return t.oyuncular.forEach((p, i) => p.yil = T[n].k[i].a.y); const L = h.L.map(M.oyuncu), d = M.otoDiz(L, h.y); Object.assign(t, { gk: Z.gun ? null : h.gk, oyuncular: L, diz: d.diz, ilk: d.ilk, yil: T[n].tur === 'm' ? String(h.y) : h.ad }); }); D.kod = Z.gun ? '' : kadroKod(T[0]); taktikEkrani(); };
+  const bitir = () => { if (Z.bitir) return Z.bitir(T, alinan); D.tk = T.map(o => ({ ad: o.t[1], tur: o.yz ? o.ad : D.iki ? o.ad : 'Senin takımın', yil: '', renk: o.renk, fr: o.fr, oyuncular: o.k.map(({ no, a }) => M.oyuncu([a.r[0], no, a.r[1], a.y - a.r[2], a.ov, a.oz, `${o.t[1]} ${a.y}`, 0, a.y, a.yl, tNo(a.r[0], a.r[2])])), diz: o.diz, ilk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], anlayis: 0, pas: 1, pres: 1, sert: 1 })); D.tk.forEach((t, n) => { const h = T[n].hazir; if (!h) return t.oyuncular.forEach((p, i) => p.yil = T[n].k[i].a.y); const L = h.L.map(M.oyuncu), d = M.otoDiz(L, h.y); Object.assign(t, { gk: Z.gun ? null : h.gk, oyuncular: L, diz: d.diz, ilk: d.ilk, yil: T[n].tur === 'm' ? String(h.y) : h.ad }); }); D.kod = Z.gun ? '' : kadroKod(T[0]); taktikEkrani(); };
   adim();
 }
 const soyad = a => M.kisaAd(a);

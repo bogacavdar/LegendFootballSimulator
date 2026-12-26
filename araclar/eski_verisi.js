@@ -1,0 +1,7 @@
+/* Hayal kadrosundaki futbolcuların kulüp geçmişi: node araclar/eski_verisi.js -> oyun/yildiz_gecmis.js. Kim kiminle aynı takımda oynadı sorusu için (oyun/eski.js). Yıldız ya da kimlik verisi yenilenince yeniden çalıştır */
+'use strict';
+const fs = require('fs'), O = __dirname + '/../oyun/', ID = new Map(), KM = {}; global.window = global; global.LIG = global.LIGYIL = (k, d) => { for (const L of Object.values(d)) for (const o of L) if (o[8] > 0) ID.set(o[0] + '|' + o[7], o[8]); }; global.KIMLIK = (k, o) => Object.assign(KM, o);
+for (const f of fs.readdirSync(O + 'sezon')) if (/^[A-Z0-9]{2}-\d{4}\.js$/.test(f)) (0, eval)(fs.readFileSync(O + 'sezon/' + f, 'utf8')); for (const f of ['yildiz.js', 'yildiz2.js']) (0, eval)(fs.readFileSync(O + f, 'utf8'));
+const Y = [...YILDIZ.o, ...YILDIZ2.o].map(o => o[0] + '|' + o[2]), T = [], R = {}; let yok = 0;
+for (const k of new Set(Y)) { const id = ID.get(k); if (!id) { yok++; continue; } if (!KM[id]) (0, eval)(fs.readFileSync(`${O}kimlik/${id % 1024}.js`, 'utf8')); const L = (KM[id] || [0, []])[1]; if (!L.length) continue; R[k] = L.map(([u, a, b]) => { let i = T.indexOf(u); if (i < 0) i = T.push(u) - 1; return `${i.toString(36)}.${(a - 1900).toString(36)}${b ? '.' + (b - 1900).toString(36) : ''}`; }).join(' '); }
+fs.writeFileSync(O + 'yildiz_gecmis.js', `/* araclar/eski_verisi.js üretir, elle değiştirme */\nwindow.YGECMIS=${JSON.stringify({ t: T, o: R })};\n`); console.log('futbolcu', Object.keys(R).length, 'kimliği bulunamayan', yok, 'boyut', fs.statSync(O + 'yildiz_gecmis.js').size);

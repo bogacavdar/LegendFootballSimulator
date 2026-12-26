@@ -98,7 +98,7 @@ function sirasi(s, y) {
 /* ---------- sayfa ---------- */
 const sayi = n => n.toLocaleString(DIL.en ? 'en' : 'tr'), inci = n => DIL.en ? DIL.sira(n) : `${n}.`, kont_ = (a, b) => (Math.max(isik(a), isik(b)) + .05) / (Math.min(isik(a), isik(b)) + .05);
 /* Kulübün rengi masadaki başlıkla aynı yerden gelir */
-const renkler = ad => { if (typeof renkTakim === 'function') return renkTakim(ad); const [a, b] = forma(ad), y = ustyazi(a); return { kb: a, ky: y, km: y, kd: b, kc: [a, b].find(x => kont_(x, '#16203a') >= 4.5) || '#f4f4f4' }; };
+const renkler = (ad, yl) => { if (typeof renkTakim === 'function') return renkTakim(ad, yl); const [a, b] = forma(ad, yl), y = ustyazi(a); return { kb: a, ky: y, km: y, kd: b, kc: [a, b].find(x => kont_(x, '#16203a') >= 4.5) || '#f4f4f4' }; };
 /* 1905'te, 1907'de, 1910'da */
 const yilEki = y => { const n = y % 10, t = y % 100; return n ? ['', 'de', 'de', 'te', 'te', 'te', 'da', 'de', 'de', 'da'][n] : t ? { 10: 'da', 20: 'de', 30: 'da', 40: 'ta', 50: 'de', 60: 'ta', 70: 'te', 80: 'de', 90: 'da' }[t] : 'de'; };
 /* 1996-2000: ilk sezonun başından son sezonun bitişine */
@@ -111,7 +111,7 @@ const otekiAd = s => { const y = s.y, a = SZ.kulAd(s.ad, y), L = SZ.kulAdlar(s.a
 function kimlik(s, K) {
   const V = s.V || {}, t = s.t, st = (V.st || []).filter(x => x[1] <= s.y && (!x[2] || x[2] >= s.y)).pop(), k = V.k && V.k <= s.y ? `${V.k}'${yilEki(V.k)} kuruldu` : '', G = s.c && s.c.tip === 'lig' ? s.c.takimlar.filter(x => x.guc > t.guc).length + 1 : 0, v = n => Math.round(n);
   const yer = s.milli ? 'Milli takım' : V.s ? e(sehir(V.s)) : t.yil ? `${t.yil} kadrosu` : '', oteki = s.milli ? '' : otekiAd(s), S = [yer && `<p class="klb">${yer}</p>`, oteki && `<p>${oteki}</p>`, k && !s.milli && `<p>${k}</p>`, st && `<p><span>${e(SZ.kulupYer(st[0]))}</span>${st[3] ? `, <span class="klw">${sayi(yeri(s, st[3]))} kişilik</span>` : ''}</p>`].filter(Boolean);
-  return `<section class="klk${S.length || s.yuk ? '' : ' klz'}">${formaSvg(...forma(s.ad), '')}<div class="kly">${t.insan != null ? `<p class="klm">${s.hoca === 'Sen' ? 'Senin takımın' : e(s.hoca)}</p>` : ''}${S.join('')}</div>${K ? `<ul class="kln"><li><b>${v(K.g)}</b><span>Güç</span></li><li><b>${v(K.h.sav)}</b><span>Savunma</span></li><li><b>${v(K.h.ort)}</b><span>Orta saha</span></li><li><b>${v(K.h.huc)}</b><span>Hücum</span></li></ul>` : ''}${K && G ? `<p class="klr">${G === 1 ? 'Kâğıt üstünde ligin en güçlüsü.' : `Kâğıt üstünde ligin ${G}. gücü.`}</p>` : ''}</section>`;
+  return `<section class="klk${S.length || s.yuk ? '' : ' klz'}">${formaSvg(...forma(s.ad, s.y || undefined), '')}<div class="kly">${t.insan != null ? `<p class="klm">${s.hoca === 'Sen' ? 'Senin takımın' : e(s.hoca)}</p>` : ''}${S.join('')}</div>${K ? `<ul class="kln"><li><b>${v(K.g)}</b><span>Güç</span></li><li><b>${v(K.h.sav)}</b><span>Savunma</span></li><li><b>${v(K.h.ort)}</b><span>Orta saha</span></li><li><b>${v(K.h.huc)}</b><span>Hücum</span></li></ul>` : ''}${K && G ? `<p class="klr">${G === 1 ? 'Kâğıt üstünde ligin en güçlüsü.' : `Kâğıt üstünde ligin ${G}. gücü.`}</p>` : ''}</section>`;
 }
 /* Kupa kulüpte sezonun son hocasına, milli takımda o yılın ilk hocasına yazılır: kulüp hocayı sezon içinde, milli takım turnuvadan sonra değiştirir. Sezon içindeki değişimin günü bilinmez, sezon ilerledikçe görünür (iki hocada ikincisi yarı sezonda) */
 function hocaBolum(s) {
@@ -166,7 +166,7 @@ function onBolum(s) {
   return `<section class="pn kly_"><h3>Son ${say(X.length)} sezon</h3><p class="kl_s" aria-live="polite"></p><svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Ligdeki sıraları"><path class="cz" d="${[1, N, ...kat.slice(1).map(q => q.b + .5)].map(v => `M${a} ${ys(v).toFixed(1)}H${W - b}`).join('')}"/>${cok ? kat.map(q => yazi(a - 10, ys(q.b + (q.n + 1) / 2) + 4, `${q.k}. lig`, 1)).join('') : yazi(a - 10, ys(1) + 4, inci(1), 1) + yazi(a - 10, ys(N) + 4, inci(N), 1)}<path class="se" d=""/><path class="yl" d="${yol}"/>${X.map((x, n) => `<g data-n="${n}" data-t="${yilAd(s, x.y)}|${oku(x)}" role="button" tabindex="-1" aria-label="${yilAd(s, x.y)}: ${oku(x)}"><rect x="${xs(n) - ge / 2}" y="0" width="${ge}" height="${H - 4}"/>${x.r ? x.r.s === 1 ? `<path class="sm" transform="translate(${xs(n)} ${yer(x.r)})" d="${YILDIZ}"/>` : `<circle cx="${xs(n)}" cy="${yer(x.r)}" r="4.5"/>` : `<path class="bo" d="M${xs(n) - 3} ${ys(N)}h6"/>`}</g>`).join('')}${yazi(a - 6, H - 4, yilAd(s, X[0].y))}${yazi(W - 4, H - 4, yilAd(s, X[X.length - 1].y), 1)}</svg></section>`;
 }
 function sayfa(s) {
-  const K = onBir(s), r = renkler(s.ad), u = s.ad.length; s.K = s.y ? kupalari(s) : {}; s.r = r;
+  const K = onBir(s), r = renkler(s.ad, s.y || undefined), u = s.ad.length; s.K = s.y ? kupalari(s) : {}; s.r = r;
   return `<header class="klu"><h2 id="klA"${u > 24 ? ' class="ky2"' : u > 15 ? ' class="ky1"' : ''}>${e(s.ad)}</h2><button class="kpt">Kapat</button></header>${kimlik(s, K)}<div class="kli">${hocaBolum(s)}${sezonBolum(s, K)}${kadroBolum(s, K)}${basariBolum(s)}${onBolum(s)}</div>`;
 }
 

@@ -1,0 +1,164 @@
+"""veri/forma_ham -> oyun/forma.js. Her takimin bilinen yillari: yil(2) + ic saha [ana, ikinci, desen, sort] + deplasman [ana, ikinci, sort] (yoksa ---). Desen: c cubuklu, p parcali, y yatay, - duz.
+Kaynakta govde rengi beyaz birakilip renk resimle verilmis olabilir: oyle yillarda takimin bilinen rengi (kariyer_ekran.js, secme.js) ya da komsu yillar kullanilir."""
+import json,re,sys,subprocess,collections,pathlib
+sys.path.insert(0,str(pathlib.Path(__file__).parent)); import forma_cek as F
+D=F.D
+PAL={'K':'c8202f','B':'f4f4f4','S':'1b1b1f','L':'1b2a5a','M':'1c4fae','G':'6db7e8','Y':'0f8a4a','R':'f5d000','A':'f5a11c','T':'f0701a','D':'7d1d2f','E':'5f2c86','H':'5a3a28','P':'f2a9c4','g':'8d949c','k':'0f5132','c':'2f8fe0','m':'e6529a','t':'16a3a3','n':'9ed36a','b':'e9dcb0','o':'b8923a','d':'4a4f57','f':'d9f03c','l':'22309a','N':'17307a'}
+def lab(h):
+    r=[int(h[i:i+2],16)/255 for i in(0,2,4)]; r=[x/12.92 if x<=.04045 else ((x+.055)/1.055)**2.4 for x in r]
+    X=[(.4124*r[0]+.3576*r[1]+.1805*r[2])/.9505,.2126*r[0]+.7152*r[1]+.0722*r[2],(.0193*r[0]+.1192*r[1]+.9505*r[2])/1.089]; f=[x**(1/3) if x>.008856 else 7.787*x+16/116 for x in X]
+    return(116*f[1]-16,500*(f[0]-f[1]),200*(f[1]-f[2]))
+PL={k:lab(v) for k,v in PAL.items()}; AD={'white':'B','black':'S','red':'K','blue':'M','navy':'L','green':'Y','yellow':'R','gold':'A','sky':'G','claret':'D','maroon':'D','purple':'E','orange':'T','skyblue':'G','darkblue':'L','lightblue':'G'}
+# Vikipedi'nin cig tonlari: parlak mavi/kirmizi sahadaki gercek tona cekilir
+CIG={'0000ff':'M','ff0000':'K','ffff00':'R','00ff00':'Y','ffffff':'B','000000':'S'}; onb={}
+def renk(h):
+    h=(h or '').lower().strip()
+    if re.fullmatch('[0-9a-f]{3}',h): h=''.join(x*2 for x in h)
+    if not re.fullmatch('[0-9a-f]{6}',h): return ''
+    if h in CIG: return CIG[h]
+    if h not in onb:
+        a=lab(h); onb[h]=min(PL,key=lambda k:(a[0]-PL[k][0])**2*.6+(a[1]-PL[k][1])**2+(a[2]-PL[k][2])**2)
+    return onb[h]
+def desen(b):
+    b=(b or '').lower().replace(' ','')
+    if re.search('shoulder|sleeve|adidas|neck|collar',b): return '',''
+    m=re.search(r'(?:^|_|\d|thin|wide)(white|black|red|blue|navy|green|yellow|gold|sky|claret|maroon|purple|orange)?_?(stripes|hoops|halves|half|vertical)',b)
+    if not m: return '',''
+    return {'stripes':'c','hoops':'y','halves':'p','half':'p','vertical':''}[m[2]],AD.get(m[1] or '','')
+def kit(k):
+    g,l=renk(k.get('g')),renk(k.get('k')); d,s=desen(k.get('b')); return {'g':g,'k':l if l!=g else '','s':renk(k.get('s')),'d':d,'i':s if s!=g else '','b':k.get('b') or ''}
+def ayir(v):
+    """Ilk forma ic saha, ikincisi deplasman; basliklari varsa onlara bakilir"""
+    v=[k for k in v if renk(k.get('g')) and not re.search(r'annivers',k.get('a') or '')]; bas=lambda k:(k.get('a') or '').lower(); e=next((k for k in v if re.search(r'home|domestic|first|1st',bas(k))),v[0] if v else None); a=next((k for k in v if re.search(r'away|second|2nd|change',bas(k))),None)
+    if not a: a=next((k for k in v if k is not e and not re.search(r'third|3rd|gk|goal|keeper|cup|europ|alter',bas(k)) and not (renk(k.get('g'))==renk(e.get('g')) and renk(k.get('k'))==renk(e.get('k')))),None)
+    if e and not bas(e) and re.search(r'\d ?_?(a|away)\d?$',(e.get('b') or '').lower()): a,e=e,None      # sayfada yalnizca deplasman var
+    return (kit(e) if e else None),(kit(a) if a else None)
+def kimlik():
+    js="const fs=require('fs');global.window=global;let a=fs.readFileSync('oyun/oyun.js','utf8').split('\\n').find(l=>l.startsWith('const FORMA'));let s=fs.readFileSync('oyun/secme.js','utf8');let i=s.indexOf('const KFORMA = '),j=s.indexOf('Object.assign(FORMA, KFORMA);');let k=fs.readFileSync('oyun/kariyer_ekran.js','utf8');let p=k.indexOf('const BOYA = '),q=k.indexOf('/* Sahadaki forma.');console.log(JSON.stringify(eval('(()=>{'+a+s.slice(i,j)+'Object.assign(FORMA,KFORMA);'+k.slice(p,q)+'return {F:FORMA,D:DESEN,S:SORT,B:BOYA}})()')))"
+    x=json.loads(subprocess.run(['node','-e',js],cwd=D,capture_output=True,text=True,encoding='utf-8',check=True).stdout); T={v:k for k,v in x['B'].items()}; R={}
+    for u,(a,b) in x['F'].items():
+        d=x['D'].get(u,''); R[u]=[renk(a[1:]),d[1:] or renk(b[1:]),d[:1],T.get(x['S'].get(u,''),'')]
+    return R
+def adlar():
+    """(kimlik, yil) -> oyundaki ad; oyundaki ad -> (kimlik, sayfa)"""
+    d=(D/'oyun/sezon/dizin.js').read_text('utf-8'); dz=json.JSONDecoder().raw_decode(d[d.index('{'):])[0]; A={}; S={}
+    for l,Y in dz.items():
+        for y,v in Y.items():
+            w=F.LG_[l].get(y) or []
+            for u,(_,r,*_x) in v['t'].items(): q,a=w[r-1]; A[(q or 'N:'+a,int(y))]=u; S.setdefault(u,collections.Counter())[a]+=1
+    return A,S
+YAKIN=[set('KD'),set('MLc'),set('Gc'),set('YK'[:1]+'k'),set('RAb'),set('AT'),set('Sd'),set('Sg'),set('Bg'),set('LS'),set('LE')]
+YAKIN+=[set('NL'),set('NM'),set('Nl'),set('Ml'),set('Ll'),set('El')]
+yk=lambda a,b:a==b or any(a in s and b in s for s in YAKIN)
+benzer=lambda e,k:yk(e['g'],k[0]) or bool(k[2] and yk(e['g'],k[1]))
+def kur():
+    F.LG_=F.LG(); KM=kimlik(); A,S=adlar(); SZ=F.oku('sezon.json'); KL=F.oku('kulup.json',{}); H=collections.defaultdict(dict); R={}; N=collections.Counter(); bos=[]
+    for t,L in F.eslesme().items():
+        if SZ.get(t):
+            for q,y in L:
+                if (q,y) in A: H[A[q,y]][y]=ayir(SZ[t])
+    for u in S:
+        for a,_ in S[u].most_common():
+            if KL.get(a): H[u].setdefault(2026,ayir(KL[a])); break
+    for u in S:
+        h={y:v for y,v in H[u].items() if v[0] or v[1]}; k=KM.get(u); O=[]
+        if not k and h:      # taninmayan kulup: govde ve kol renklerinin cogunlugu; desenli beyaz yillar az sayilir
+            c=collections.Counter()
+            for e,_ in h.values():
+              if e: c[e['g']]+=.3 if e['g']=='B' and e['b'] and not e['d'] and len(h)>1 else 1
+            if not c: bos.append(u); continue
+            h={y:v for y,v in h.items() if v[0]}; g=c.most_common(1)[0][0]; c2=collections.Counter(x for e,_ in h.values() for x in(e['i'],e['k'],e['s']) if x and x!=g); d=collections.Counter(e['d'] for e,_ in h.values() if e['d']).most_common(1)
+            k=[g,c2.most_common(1)[0][0] if c2 else 'S' if g=='B' else 'B',d[0][0] if d and d[0][1]*2>=len(h) else '','']; N['cogunluk']+=1
+        elif k: N['taninan']+=1
+        else: bos.append(u); N['bos']+=1; continue
+        ys=sorted(h); bz=[not h[y][0] or benzer(h[y][0],k) or bool(h[y][1] and benzer(h[y][1],k)) or h[y][0]['g']=='B' for y in ys]
+        for j,y in enumerate(ys):
+            e,a=h[y]
+            if e and u in KM and k[0]!='S' and e['g']=='S' and e['b'] and not k[2] or e and e['g'] in 'GR' and e['g']==k[1] and e['b'] and k[0] in 'SD': e=dict(g=k[0],k='',s=e['s'],d='',i='',b='')      # govde rengi resmin altinda kalan zemin
+            if e and not bz[j]:      # takimin renginden uzak ic saha: art arda en az iki yil surmuyor ya da resmin adi ic sahaya benzemiyorsa sayfa eksiktir
+                p=j; q=j
+                while p>0 and not bz[p-1]: p-=1
+                while q<len(ys)-1 and not bz[q+1]: q+=1
+                if q-p<1 or (u in KM and not re.search(r'h(ome)?\d?$',e['b'].lower())): a=a or e; e=None; N['aykiri']+=1
+            if not e: e=dict(g=k[0],k='',s='',d='',i='',b='')
+            if a and not benzer(e,k) and benzer(a,k): e,a=a,e      # sayfada sirasi karismis
+            g,i,d,s=e['g'],e['i'] or e['k'],e['d'],e['s']
+            if yk(g,k[0]) or (k[2] and yk(g,k[1])) or (g=='B' and e['b'] and k[0]!='B'):
+                # ayni kulup kimligi: cubuklu/parcali forma her yil ayni sirayla yazilir, tonu yilin tonudur
+                if g=='B' and k[0]!='B' and not (k[2] and k[1]=='B'): N['resimle verilen beyaz']+=1
+                g,i,d=k[0],k[1],k[2]
+            elif d: i=i or (k[1] if k[1]!=g else k[0])
+            else: i=i or (k[1] if k[1]!=g else k[0]); N['kimlikten farkli']+=1
+            if i==g: i=k[1] if k[1]!=g else 'B' if g!='B' else 'S'
+            s=s or k[3] or ('B' if g!='B' else 'S'); z='---'
+            if a and a['g']:
+                ag,ai=a['g'],a['i'] or a['k']; ai=ai if ai and ai!=ag else (g if g!=ag else i); z=ag+ai+(a['s'] or ag)
+                if yk(ag,g) and not d: z='---'
+            O.append((y,g+i+(d or '-')+s+z))
+        if not O: O=[(2026,k[0]+k[1]+(k[2] or '-')+(k[3] or ('B' if k[0]!='B' else 'S'))+'---')]
+        P=[]      # art arda ayni olan yillar tek satir
+        for n,(y,x) in enumerate(O):
+            if P and P[-1][1]==x: P[-1][2]=y
+            else: P.append([y,x,y])
+        R[u]=''.join(f'{y%100:02}{b%100:02}{x}' for y,x,b in P); N['kayit']+=len(P); N['yil']+=len(h)
+    for u in list(bos):      # sezon ve kulup sayfasinda formasi yazmayanlar: kulubun metninde yazan renkleri
+        x=EKRENK.get(u); x=R.get(x,'')[-11:][4:8] if x and len(x)>4 else x and x[:2]+(x[2:] or '-')+('B' if x[0]!='B' else 'S')
+        if x: R[u]='2626'+x[:4]+'---'; bos.remove(u)
+    return R,bos,N
+EK={'Türkiye':'Turkey','CIS':'CIS','Sovyet Sosyalist Cumhuriyetler Birliği':'Soviet Union','Amerika Birleşik Devletleri':'United States','Cabo Verde':'Cape Verde','Çekya':'Czech Republic','Kuzey İrlanda':'Northern Ireland','İrlanda':'Republic of Ireland','Yugoslavya':'Yugoslavia','FR Yugoslavia':'FR Yugoslavia','Sırbistan-Karadağ':'Serbia and Montenegro','Fildişi Sahili':'Ivory Coast','Demokratik Kongo Cumhuriyeti':'DR Congo','Zaire':'Zaire','Batı Almanya':'West Germany','Çin':'China','İran':'Iran','Güney Kore':'South Korea','Kuzey Kore':'North Korea'}
+ESAD={'USA':'United States','China PR':'China','Korea Republic':'South Korea','IR Iran':'Iran','Côte d\'Ivoire':'Ivory Coast','Czechia':'Czech Republic','Ireland':'Republic of Ireland','Cote d\'Ivoire':'Ivory Coast','Congo DR':'DR Congo','Türkiye':'Turkey','USSR':'Soviet Union','Bosnia & Herzegovina':'Bosnia and Herzegovina'}
+# Kaynak: kulubun Vikipedi sayfasi (metin, lakap ya da halef kulubun formasi) ve Wikidata. Iki harf: ana renk ve ikinci renk, ucuncu harf c cubuklu. Uzun ad: ikinci takim ana takimin formasini giyer
+EKRENK={'York City':'KB','Astra Giurgiu':'BS','Viitorul Constanța':'MS','Orléans':'KR','Mantova':'BK','Poitiers':'SB','Dacia Unirea Brăila':'BM','Nitra':'MB','Inter Sibiu':'MSc','ACS Poli Timișoara':'BE','Torpedo Zaporizhzhia':'BM','Minaur Baia Mare':'RM','Al Wehda':'KB','Al Hazem':'RM','Cavese':'MB','Linz':'MB','Wettingen':'MB','Goiás':'YB','Tondela':'RY','Vaslui':'RY','Sportul Studențesc București':'BS','Fakel Voronezh':'MB','CS Mioveni':'RY','Swarovski Tirol':'BM','Concarneau':'KB','Arles':'MR',
+'Celta B':'Celta de Vigo','Real Zaragoza B':'Real Zaragoza','Bucaspor':'RM','Tirsense':'SBc','Felgueiras':'MKc','Lommel':'YB','Waasland-Beveren':'RM','Clydebank':'BK','Assyriska FF':'KB','Třinec':'KB','1. FC Tatran Prešov':'YB','CS Turnu Severin':'MB','Mogren':'RM','Javor Ivanjica':'BK','Luch-Energiya Vladivostok':'RM','Volga Nizhny Novgorod':'MB','1. FC Schweinfurt 05':'YB','Kolos Kovalivka':'BS','Torquay United':'RM','Cosenza 1914':'NK','Alicante':'MB','Mardinspor':'NKc','1461 Trabzon':'MDc','Mons':'KB','K. Beerschot':'EB','FCM Bacău':'KM'}
+def milliler(KM):
+    """Turnuvada giyilenler: en cok giyilen ve milli takimin rengine uyan ic saha, oteki deplasman"""
+    M=F.oku('milli.json',{}); T=F.oku('milli_liste.json',{}); tr=collections.defaultdict(set); TV=json.loads((D/'veri/turnuvalar.json').read_text('utf-8')); EN={}
+    AD=next(x for x in (D/'oyun/dil_en.js').read_text('utf-8').splitlines() if x.startswith('DIL_AD=')); EN.update(json.JSONDecoder().raw_decode(AD[7:])[0])      # ulke adlarinin Ingilizcesi
+    U={u for t in TV if int(t[:4])>=1975 for u in TV[t]}
+    for u in U:
+        z=re.sub(r' [A-Z]{3}$','',u); z=EK.get(z) or EN.get(z) or z; tr[ESAD.get(z,z)].add(u)
+    G=collections.defaultdict(lambda:collections.defaultdict(collections.Counter)); yok=collections.Counter()
+    for t,v in M.items():
+        for k in v or []:
+            a=re.sub(r'\[\[(?:[^\]|]*\|)?([^\]|]*)\]\]',r'\1',k.get('a') or ''); m=re.search(r'\{\{\s*[Ff]b?[\w-]*\|([A-Za-z ]+)',k.get('a') or ''); a=re.sub(r'\{\{\s*nowrap\|([^}]*)\}\}',r'\1',a); a=re.sub(r"[\'\[\]]|<.*|\(.*",'',a).strip() or (m[1] if m else ''); a=ESAD.get(a,a)
+            if a not in tr: yok[a[:30]]+=1; continue
+            q=kit(k)
+            if q['g']:
+                for u in tr[a]: G[u][int(T[t][:4])][q['g'],q['k'],q['s'],q['d'],q['i']]+=1
+    AC=lambda e:f'{e} '+("men's national soccer team" if e in('United States','Canada','Australia') else 'national soccer team' if e=='South Africa' else 'national football team')
+    if 'ulke' in sys.argv: F.cek('ulke.json',[AC(e) for e in tr])
+    UL=F.oku('ulke.json',{})
+    for e,W in tr.items():
+        v=UL.get(AC(e))
+        if v:
+            h,d=ayir(v)
+            for u in W:
+                if 2026 not in G[u]:
+                    for q,n in((h,2),(d,1)):
+                        if q and q['g']: G[u][2026][q['g'],q['k'],q['s'],q['d'],q['i']]+=n
+    R={}
+    for u in U:
+        k=KM.get(re.sub(r' [A-Z]{3}$','',u)) or KM.get(u); O=[]; Y=G.get(u,{}); top=collections.Counter(x[0] for c in Y.values() for x in c.elements())
+        if not k:
+            if not top: continue
+            g=top.most_common(1)[0][0]; n=sum(top.values())
+            for q in map(kit,UL.get(AC(next(e for e in tr if u in tr[e]))) or []):      # takimin sayfasindaki ic saha formasi turnuvalarda da yeterince giyildiyse renk odur
+                if q['g'] and re.search(r'h\w?$',(q.get('b') or '').lower()) and sum(c for x,c in top.items() if yk(x,q['g']))>=n*(.35 if q['g']=='B' else .15): g=max((x for x in top if yk(x,q['g'])),key=lambda x:top[x]); break
+            i=collections.Counter(z for c in Y.values() for x in c.elements() for z in(x[4],x[1],x[2]) if z and z!=g).most_common(1); k=[g,i[0][0] if i else('S' if g=='B' else 'B'),'','']
+        for y in sorted(Y):
+            c=Y[y]; ic=[x for x,_ in c.most_common() if yk(x[0],k[0])]; ds=[x for x,_ in c.most_common() if not yk(x[0],k[0])]; h=ic[0] if ic else (k[0],'',k[3],'',''); d=ds[0] if ds else None
+            i=h[4] or h[1] or k[1]; i=i if i!=k[0] else k[1] if k[1]!=k[0] else('B' if k[0]!='B' else 'S'); O.append((y,k[0]+(k[1] if k[2] else i)+(k[2] or h[3] or '-')+(h[2] or k[3] or('B' if k[0]!='B' else 'S'))+((d[0]+(d[1] or(k[0] if k[0]!=d[0] else k[1]))+(d[2] or d[0])) if d else '---')))
+        if not O: O=[(2026,k[0]+k[1]+(k[2] or '-')+(k[3] or('B' if k[0]!='B' else 'S'))+'---')]
+        P=[]
+        for y,x in O:
+            if P and P[-1][1]==x: P[-1][2]=y
+            else: P.append([y,x,y])
+        R[u]=''.join(f'{y%100:02}{b%100:02}{x}' for y,x,b in P)
+    print('milli',len(R),'turnuvadan',sum(1 for u in U if u in G),'/',len(U),'eslesmeyen baslik',yok.most_common(25),'YOK',[u for u in U if u not in R]); return R
+if __name__=='__main__':
+    R,bos,N=kur(); R.update(milliler(kimlik())); print(dict(N)); print('BOS',len(bos),', '.join(bos)[:3000])
+    if 'yaz' in sys.argv:
+        m=json.dumps(R,ensure_ascii=False,separators=(',',':')); b=json.dumps({k:'#'+v for k,v in PAL.items()},separators=(',',':'))
+        (D/'oyun/forma.js').write_text("'use strict';\n/* Takimlarin yil yil ic saha ve deplasman formalari (araclar/forma_verisi.py). Kaynak: Vikipedi sezon sayfalari */\nconst FBOYA="+b+',\nYFORMA='+m+';\n','utf-8',newline='\n'); print((D/'oyun/forma.js').stat().st_size)
+    for u in sys.argv[1:]:
+        if u in R: print(u,re.findall(r'(\d\d)(\d\d)(.{4})(.{3})',R[u]))

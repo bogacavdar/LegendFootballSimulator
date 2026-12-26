@@ -18,7 +18,7 @@ async function formaYil(p) {
 }
 async function gecmisYaz(kt, id, y) {
   if (!kt || !(id > 0)) return; try { await kimlikYukle(id); } catch { return; } const o = KM[id]; if (!o || !kt.isConnected) return; if (KY.dolgu(id)) { kt.innerHTML = `${o[0] ? `<b>${e(o[0])}</b>. ` : ''}Tamamlama oyuncusu: ${e(o[1][0][0])} o yıllarda bu ligdeydi ama kadrosundaki herkesin kaydı bulunamadı. Boş kalan yer bu oyuncuyla dolduruldu.`; return; } const [ulke, kl, sz] = o, K_ = kl.filter(x => x[1] <= y).reduce((L, x) => { const z = L[L.length - 1]; if (z && z[0] === x[0]) L[L.length - 1] = [z[0], z[1], x[2]]; else L.push(x); return L; }, []), s = (sz || []).find(x => x[0] === y - 1), tek = K_.map(([u, b, s_], i) => `${e(u)} <span class="soluk">${b}${s_ && s_ <= y ? s_ > b ? `-${s_}` : '' : !s_ && K_.slice(i + 1).some(x => x[1] > b) ? '' : '-'}</span>`);
-  kt.innerHTML = `${ulke ? `<b>${e(ulke.split('/').join(', '))}</b>. ` : ''}${tek.length ? `Gerçekte oynadığı yerler: ${tek.join(', ')}.` : ''}${s ? ` Geçen sezon ligde ${s[1]} maç${s[2] ? `, ${s[2]} gol` : ''}.` : ''}`;
+  kt.innerHTML = `${ulke ? `<b>${e(ulke.split('/').join(', '))}</b>. ` : ''}${tek.length ? `Gerçekte oynadığı yerler: ${tek.join(', ')}.` : ''}${s ? ` Geçen sezon ligde ${s[1]} maç${s[2] ? `, ${s[2]} gol` : ''}.` : ''}`; eskiYaz(kt, id).catch(() => {});
 }
 const karKaydet = () => yazKayit(KAR, KR), kp = v => KY.para(v, KR.y), bed = v => v > .0005 ? kp(v) : 'bedelsiz';
 const kartYukle = async ids => { const n = [...new Set(ids.filter(i => i > 0 && !KC[i]).map(i => i % 1024))]; for (let i = 0; i < n.length; i += 8) await Promise.all(n.slice(i, i + 8).map(k => new Promise((ok, no) => { const x = document.createElement('script'); x.src = veriYolu(`kart/${k}.js`); x.onload = () => { x.remove(); ok(); }; x.onerror = no; document.head.append(x); }))); return KC; };
@@ -27,7 +27,7 @@ const AVR = {}; window.AVRUPA = (y, d) => AVR[y] = d;
 const avrupaYukle = y => y > KY.SON ? Promise.all([yilYukle(y), avrupaYukle(KY.SON)]).then(([, a]) => KURGU.avrupa(y, KR.kg, a)) : AVR[y] ? Promise.resolve(AVR[y]) : new Promise((ok, no) => { const x = document.createElement('script'); x.src = veriYolu(`avrupa/${y}.js`); x.onload = () => ok(AVR[y]); x.onerror = no; document.head.append(x); });
 const kupaKurul = async (y, av) => { KUPALAR.kur(KR, KV, av, karForma); KR.sonM = null; await milSezon(); };
 const gercekSira = y => y > KY.SON ? {} : Object.fromEntries(Object.keys(LIGLER).filter(l => LIGLER[l][y]).map(l => [l, Object.fromEntries(Object.entries(LIGLER[l][y].t).map(([u, x]) => [u, x[1]]))]));
-const karForma = u => forma(u)[0];
+const karForma = (u, y) => forma(u, y)[0];
 /* ---------- kulübün rengi ---------- */
 /* Kulüplerin gerçek renkleri. Anahtarın ilk iki harfi ana ve ikinci renk, üçüncüsü forma deseni: c çubuklu, p parçalı, y yatay çizgili. Rengi secme.js'te yazılı olana yalnızca desen eklenir. Burada da olmayanın rengi eskisi gibi adından türer */
 const BOYA = { K: '#c8202f', B: '#f4f4f4', S: '#1b1b1f', L: '#1b2a5a', M: '#1c4fae', G: '#6db7e8', Y: '#0f8a4a', R: '#f5d000', A: '#f5a11c', T: '#f0701a', D: '#7d1d2f', E: '#5f2c86', H: '#5a3a28', P: '#f2a9c4' };
@@ -59,13 +59,14 @@ const SORT = {}; for (const [k, L] of Object.entries({
 DESEN.Arjantin = 'cB';
 /* Sahadaki forma. T, R: iki takım { ad, renk }. Kendi formasını giyen takımın deseni ve şortu gerçektir; deseni rakiple karışacaksa düz kalır. { d: desen ya da '', s: ikinci renk, sort } */
 function sahaForma(T, R) {
+  if (T.fr) return T.fr;
   const F = forma(T.ad), ev = !T.renk || T.renk === F[0], d = ev && DESEN[T.ad] || '', s = d[1] ? BOYA[d[1]] : F[1], sr = ustyazi(T.renk) === '#fff' ? '#f4f4f2' : '#1b2233';
   return { d: d && !(R && uzak(s, R.renk) < 90) ? d[0] : '', s, sort: ev && SORT[T.ad] || sr };
 }
 const kont = (a, b) => (Math.max(isik(a), isik(b)) + .05) / (Math.min(isik(a), isik(b)) + .05), karis = (a, b, k) => '#' + rgb(a).map((v, i) => Math.round(v * k + rgb(b)[i] * (1 - k)).toString(16).padStart(2, '0')).join('');
 /* Bir kulübün ekran renkleri. kb: başlık bandı, ky: bandın yazısı, km: bandın soluk yazısı, kd: bandın altındaki forma şeridi, kc: koyu zeminde vurgu, kz: tablodaki kendi satırı. Yazı her kulüpte okunur: açık ve koyu yazıdan iyisi seçilir, ikisi de yetmezse bant biraz koyulaşır */
-function renkTakim(ad) {
-  const [a, b] = forma(ad), d = DESEN[ad] || '', s = d[1] ? BOYA[d[1]] : b, P_ = '#16203a'; let kb = a, ky = kont(a, '#10131c') > kont(a, '#ffffff') ? '#10131c' : '#ffffff'; for (let i = 0; i < 20 && kont(kb, ky) < 6.4; i++) { ky = '#ffffff'; kb = karis(kb, '#000000', .95); }
+function renkTakim(ad, y = simdiYil()) {
+  const { r: a, s: b, d } = kitler(ad, y).ic, s = b, P_ = '#16203a'; let kb = a, ky = kont(a, '#10131c') > kont(a, '#ffffff') ? '#10131c' : '#ffffff'; for (let i = 0; i < 20 && kont(kb, ky) < 6.4; i++) { ky = '#ffffff'; kb = karis(kb, '#000000', .95); }
   const kc = kont(a, P_) >= 4.5 ? a : kont(b, P_) >= 4.5 ? b : '#f4f4f4', z = isik(a) < .035 ? b : a; let k = .5; while (k > .1 && kont(karis(z, P_, k), '#97a4c6') < 4.5) k -= .02;
   const kd = d[0] === 'c' ? `repeating-linear-gradient(90deg,${s} 0 12px,${kb} 12px 24px)` : d[0] === 'p' ? `linear-gradient(90deg,${kb} 50%,${s} 50%)` : d[0] === 'y' ? `repeating-linear-gradient(180deg,${s} 0 3px,${kb} 3px 6px)` : s;
   return { kb, ky, km: karis(ky, kb, .86), kd, kc, kz: karis(z, P_, k) };

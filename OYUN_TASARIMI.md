@@ -19,7 +19,7 @@ Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjanti
 
 ## Ana ekran ve ilk maç
 
-Oyun ilk açılışta tuttuğun takımı sorar ve seni kazanabileceğin unutulmaz bir geceye, gerçek dakikasına koyar: takımının kolay bir gecesi varsa ona, yoksa Osaka 2002'ye. Takımının kendi gecesi hemen ardından gelir. Ana ekranda tek sarı düğme vardır: "Hemen oyna". Altında kariyer, kupa ve lig, günün maçı; kalanı "Diğer modlar" içindedir. İlk maçta üç kısa ipucu çıkar.
+İlk açılışta takım sorulmaz (Boğaç, 26.12.2026: oyunu globalden uzaklaştırıyor). Oyuncu dört unutulmaz geceden birini seçer: Mexico City 1986, Lizbon 2014, Osaka 2002, Barselona 1982. Her dilde aynıdır, isteyen "Hepsini gör" ile öbür gecelere geçer. Takım tutmak yalnızca ana ekranın rengidir, sağ üstteki formadan seçilir. Ana ekranda tek sarı düğme vardır: "Hemen oyna". Altında kariyer, kupa ve lig, günün maçı; kalanı "Diğer modlar" içindedir. İlk maçta üç kısa ipucu çıkar.
 
 Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna varan ya da son sezonunda kovulan menajer veda kartını paylaşır.
 

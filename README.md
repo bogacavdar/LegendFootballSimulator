@@ -47,6 +47,7 @@ Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanını
 - Mevki, boy, kulüp ve milli takım dönemleri, sezon tabloları, turnuva kadroları: İngilizce, Türkçe ve öteki dillerdeki [Vikipedi](https://www.wikipedia.org) katkıcıları, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bilgiler sayfalardan ayıklandı ve değiştirildi. Bu yüzden `veri/`, `oyun/kadro/`, `oyun/havuz/`, `oyun/sezon/` ve `oyun/kart/` klasörleri de CC BY-SA 4.0 ile paylaşılır
 - Eski Türkiye Ligi maçlarında kimin oynadığı: [Maç Anıları](https://www.macanilari.com) ve [TFF](https://www.tff.org) maç kadroları. Yalnızca ad, takım, maç sayısı ve gol bilgisi alındı (`veri/mac_kadro.json`)
 - Kulüp sayfaları (teknik direktörler, kupalar, stat, şehir, kuruluş): İngilizce [Vikipedi](https://www.wikipedia.org) (CC BY-SA 4.0) ve [Wikidata](https://www.wikidata.org) (CC0). `oyun/kulup/` da CC BY-SA 4.0 ile paylaşılır
+- Kulüplerin ve milli takımların yıl yıl forma renkleri: İngilizce [Vikipedi](https://www.wikipedia.org) sezon, kulüp ve turnuva sayfaları (CC BY-SA 4.0). Yalnızca renkler kullanıldı, arma ve sponsor yok.
 - Kaydı bulunamayan yerlerdeki "tamamlama oyuncuları" gerçek kişi değildir, kartlarında yazar
 - Hazır oyun puanları (EA/FIFA vb.) kullanılmadı
 - Maç spikeri: [ElevenLabs](https://elevenlabs.io) konuşma modeli (eleven_v4_turbo), hazır ses "Daniel", ücretli abonelikle üretildi. Cümleler ve üretim: araclar/spiker_uret.ps1

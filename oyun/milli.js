@@ -49,7 +49,7 @@ function sezonAc(K, H) {
   const e = m.H.map((r, i) => eski.includes(r[0] + r[2]) ? i : -1).filter(i => i >= 0); m.el = e.length > 10 ? m.el : 0; m.sec = oto(m.H, m.el ? e : []); m.as = !m.tr ? 'bos' : dogrudan(m.u, m.tr) ? 'hazir' : 'eleme';
   if (m.as === 'eleme' && ((g.ELEME || {})[m.tr.s] || { d: [] }).d.includes(m.u)) { m.as = 'hazir'; KY.haber(K, `${m.u}, ${m.tr.ad} turnuvasına eleme oynamadan katılıyor.`); }
 }
-const takimYap = (u, L, y, forma, insan) => S.takim({ ad: u, yl: y, alt: 'Milli takım', renk: forma(u), L: satirlar(L, y), ...(insan ? { insan: 'Milli takımın' } : {}) });
+const takimYap = (u, L, y, forma, insan) => S.takim({ ad: u, yl: y, alt: 'Milli takım', renk: forma(u, y), L: satirlar(L, y), ...(insan ? { insan: 'Milli takımın' } : {}) });
 const kendi = (K, forma) => { const m = K.mt, t = takimYap(m.u, m.sec.map(i => m.H[i]), K.y + 1, forma, 1); const o = m.c && m.c.takimlar[0]; if (o) for (const x of ['anlayis', 'pas', 'pres', 'sert']) t[x] = o[x]; return t; };
 
 /* ---------- elemeler ---------- */
@@ -78,7 +78,7 @@ function turnuvaKur(K, KD, forma) {
     m.sec = gercekSec(m.H, KD[ben], m.tr.y); if (m.sec.length < 18 || !m.sec.some(i => m.H[i][1].includes('KL'))) m.sec = oto(m.H, m.sec); }
   const SR = Object.keys(D[2]).filter(u => KD[u] && !(D[0].startsWith('1992-avrupa') && u === 'FR Yugoslavia' && ben !== u)); let yr = ben; if (!SR.includes('FR Yugoslavia')) U = U.filter(u => SR.includes(u));
   if (ben) U = U.filter(u => u !== ben); else { const ay = U.filter(u => konf[adDuz(u)] === konf[m.u]), z = (ay.length ? ay : U).sort((a, b) => D[2][a] - D[2][b])[0]; U = U.filter(u => u !== z); m.yer = adDuz(z); yr = z; }
-  const tk = [kendi(K, forma), ...U.map(u => S.takim({ ad: adDuz(u), yl: K.y + 1, alt: m.tr.ad, renk: forma(adDuz(u)), L: KD[u].map(o => [...o.slice(0, 7), 0, '']) }))], c = S.kupaKur(m.tr.ad, tk, SR.map(u => u === yr ? 0 : U.indexOf(u) + (U.includes(u) ? 1 : 0))), n = tk.filter(t => t.guc > tk[0].guc).length + 1;
+  const tk = [kendi(K, forma), ...U.map(u => S.takim({ ad: adDuz(u), yl: K.y + 1, alt: m.tr.ad, renk: forma(adDuz(u), K.y + 1), L: KD[u].map(o => [...o.slice(0, 7), 0, '']) }))], c = S.kupaKur(m.tr.ad, tk, SR.map(u => u === yr ? 0 : U.indexOf(u) + (U.includes(u) ? 1 : 0))), n = tk.filter(t => t.guc > tk[0].guc).length + 1;
   Object.assign(c, { kar: 1, kod: 'mt', notr: 1, h: [0], ...(/Avrupa/.test(m.tr.ad) && m.tr.y > 1980 ? {} : { ucl: 1 }) }); c.tur.forEach(t => t.notr = 1); const b = c.gruplar.length ? c.K : 4; m.hd = n <= 2 && b >= 8 ? 4 : n <= 5 && b >= 16 ? 8 : n <= b * .8 ? b : 99; m.c = c; m.as = 'turnuva'; m.yeni = 1; return c;
 }
 const HAD = { 2: 'Finale çık', 4: 'Yarı finale çık', 8: 'Çeyrek finale çık', 16: 'Son 16\'ya kal', 32: 'Gruptan çık', 99: 'Ülkeni onurla temsil et' };

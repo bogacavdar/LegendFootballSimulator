@@ -196,7 +196,7 @@ function macEkrani(yarim) {
     else if (a.tip === 'faul' && !a.devam && /ceza sahasında/.test(a.metin) && i >= 0 && !(S[i + 1] && S[i + 1].tip === 'var')) { spPen = true; soyle('pen_ver', 2); } };
   const soySonuc = a => { const S = spH ? spH.adim : [], i = S.indexOf(a), pen = !!mac.pen || i > 1 && S[i - 1].vurus && S[i - 2].tip === 'penalti'; if (a.gol0) return; if (a.gol) { if (a.onay) return; const [x, y] = [mac.tk[a.h].gol, mac.tk[1 - a.h].gol], dk = parseInt(mac.dakikaYazi(a.sn));
       soyle(a.kendi ? 'gol_kk' : pen ? 'pen_gol' : x - y < 2 && x >= y && (dk > 87 && dk < 91 || dk > 117) ? 'gol_son' : x === y ? 'gol_esit' : mac.saha < 0 || Math.random() < .35 ? 'gol' : mac.saha === a.h ? 'gol_ev' : 'gol_dep', 2); }
-    else if (pen) soyle(a.tip === 'kurtaris' ? 'pen_kur' : 'pen_kac', 2); else if (a.tip === 'direk') soyle('direk'); else if (a.tip === 'kurtaris') soyle('kurtar'); else if (a.yakin) soyle('kacan'); };
+    else if (pen) soyle(a.tip === 'kurtaris' ? 'pen_kur' : a.tip === 'direk' && !a.don ? 'direk_dis' : 'pen_kac', 2); else if (a.tip === 'direk') soyle(a.don ? 'direk' : 'direk_dis'); else if (a.tip === 'kurtaris') soyle('kurtar'); else if (a.yakin) soyle('kacan'); };
   /* Ekrana giden karar tabelada göründüğü an söylenir */
   { const k = sh.karar; sh.karar = (...x) => { soyKarar(); return k(...x); }; }
   let sutAn = 0, yavas = false, tkB = null, tkI = false, tkT = 0;

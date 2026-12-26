@@ -101,7 +101,7 @@ Tutarlar içeride 2020 fiyatıyla tutulur, ekranda o yılın fiyatına çevrilir
 | Gelir | Neye bağlı |
 | --- | --- |
 | Yönetim bütçesi | Kulübün son 10 yılı, ligin o dönemki zenginliği, zengin sahip dönemleri, yönetimin güveni |
-| Sponsor | Her yaz üç tekliften biri: garantili, galibiyet primli, kupa primli |
+| Sponsor | Her yaz üç tekliften biri: garantili, galibiyet primli, hedef primli. Primliler takımın beklentisine göre hesaplanır, beklenenden iyi giden takıma daha çok kazandırır |
 | Yayın ve ürün | Kulübün yıllık geliri |
 | Bilet | Doluluk ve bilet fiyatı |
 | Lig ödülü | Sıra, şampiyonlukta ek prim |

@@ -341,6 +341,9 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.51.1, rakibin geri çekilmesi ancak hamleden sonraki 15 dakikada olduysa ve dönemin yarısını kapladıysa o hamleye bağlanır (`cekildi`, motorda `T.anG`).
 - 0.51.1, Hayal kadrosunda boş yerler o yerdeki güce göre dolar (`hyDoldur`), rakip de aynı kuralla kurulur. Eşitlikte yerin asıl adamı öndedir.
 - 0.52.0, topa dokunma (Astra'nın isteği, Boğaç onayladı): top yalnızca bir uzuv ona değdiği anda yön değiştirir. Top büyütülmez, izleme yavaşlatılmaz. Ölçüsü `araclar/temas_dene.mjs`: temasların 15 santimden uzak kalanı %38'den %8'e indi.
+- 0.52.1, sponsor: primli iki anlaşmanın beklenen değeri garantilinin 1,03 katıdır ve takımın kendi beklentisine göre hesaplanır. Yarısı sabit gelir. Kupa primli kalktı, yerine hedef primli geldi: olasılığı üçte biri geçen en zor lig hedefi. Teklif o günkü kadroya göre çıkar; imzadan sonra takımını güçlendiren daha çok kazanır.
+- 0.52.1, yaz sözleşmeleri kulübün gerçekçi maaş katsayısıyla ve yeni sezonun yılıyla hesaplanır.
+- 0.52.1, sekme: top direk, ayak ya da kaleciden geliş yönüne göre seker. Sonucu yine motor belirler, sahne yalnızca o sonuca giden doğal yönü seçer.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

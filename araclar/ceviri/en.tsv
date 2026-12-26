@@ -314,7 +314,7 @@ cezalı	suspended
 Federasyon: {0} {1}	Federation: {0} {1}
 Kadro	Squad
 Milli takımı bırak	Leave the national team
-Federasyonun beklentisi:	The federation expects:
+Federasyonun beklentisi:	Federation target:
 Görevine son verdi	You have been dismissed
 Maçların	Your matches
 Eleme grubun	Your qualifying group
@@ -800,7 +800,7 @@ Gözlemci ekibi	Scouting
 Stat, personel ve vergi	Stadium, staff and tax
 Tesis yatırımı	Investment in facilities
 Tazminat	Compensation
-Yönetimin beklentisi:	The board expects:
+Yönetimin beklentisi:	Board target:
 . Kadron kâğıt üstünde ligin {0}. gücü.	. On paper your squad is the league's {0o} strongest.
 Menajer itibarın: {0}	Your reputation as a manager: {0}
 . İyi oyuncular ve büyük kulüpler buna bakar.	. Good players and big clubs look at this.
@@ -2658,7 +2658,7 @@ Bütçe	Budget
 Kadro gücü	Squad strength
 Geçen sezon gerçekte	Last season in reality
 {0}. sıra, {1}	Position {0}, {1}
-Yönetimin beklentisi	Board expects
+Yönetimin beklentisi	Board target
 İmzala	Sign
 Geçen sezonun keyfi sürüyor, yeni sezonu iple çekiyorlar.	They are still enjoying last season and can't wait for the new one.
 Geçen sezonu unutmadılar, yeni sezona huzursuz giriyorlar.	They haven't forgotten last season and start the new one restless.
@@ -4800,3 +4800,37 @@ Canlı izlemede oyuncular topa gerçekten değiyor: pas alırken ayağını uzat
 Vuruşa hazırlanan oyuncunun önünde top kendi hızıyla yuvarlanıyor, kendiliğinden yer değiştirmiyor	The ball rolls at its own pace in front of a player about to strike it instead of shifting by itself
 Araya giren ya da kayan savunmacının ayağı topa değdiği anda top yön değiştiriyor	When a defender steps in or slides, the ball changes direction at the moment the foot touches it
 Alıcısına ulaşmayan pas bir anda yavaşlamıyor, çimde sönerek duruyor. Taç atan oyuncu topu iki eliyle tutuyor	A pass that misses its target no longer slows down all at once; it dies away on the grass. Throw-ins are held in both hands
+Bir sezon geçerli. Takım beklenenden iyi giderse primli anlaşmalar daha çok kazandırır. Seçmezsen ilk maçta garantili anlaşma imzalanır.	Valid for one season. If the team does better than expected, bonus deals pay more. If you do not choose, the guaranteed deal is signed at the first match.
+Beklenen galibiyet: {0}	Expected wins: {0}
+Hedef primli	Target bonus deal
+Yeni sponsorla imzalandı: hedef primli.	Signed with a new sponsor: target bonus deal.
+Hedef: {0}	Target: {0}
+Tutarsa {0} daha	{0} more if you hit it
+Tutarsa {0} daha.	{0} more if you hit it.
+İstediğini verirsen:	If you give what he wants:
+Kiralarsan:	If you loan him:
+Kasada {0} kalır.	{0} left in the bank.
+Yıllık maaşlar {0} olur.	Yearly wages become {0}.
+Sezon sonu tahmini {0}, ödüller hariç.	Season-end forecast {0}, prize money not included.
+Konuşmalar	Talks
+Son beş maçı kazanamadık: {0} gol attık, {1} gol yedik.	No win in our last five matches: we scored {0} and conceded {1}.
+Maç başına ortalama {0} oyuncumuz sakat ya da cezalıydı.	On average {0} of our players were injured or suspended per match.
+Bu maçlarda sakatımız ya da cezalımız yoktu.	We had no injuries or suspensions in those matches.
+Şu an {0} oyuncumuz sakat ya da cezalı.	Right now {0} of our players are injured or suspended.
+Şu an sakatımız ya da cezalımız yok.	We have no injuries or suspensions right now.
+En iyi 11'imizin gücü sezon başındakiyle aynı.	The rating of our best XI is the same as at the start of the season.
+En iyi 11'imizin gücü sezon başına göre {0} puan yüksek.	The rating of our best XI is {0} points higher than at the start of the season.
+En iyi 11'imizin gücü sezon başına göre {0} puan düşük.	The rating of our best XI is {0} points lower than at the start of the season.
+ÜST DİREK! Top dışarı çıktı!	CROSSBAR! And it goes out!
+{0} üst direğe vurdu, top dışarıda!	{0} hits the crossbar and it goes out!
+Direğe çarpıp dışarı çıktı!	It hits the post and goes out!
+DİREK! {0} şutu direkten dışarı çıktı!	POST! {0}'s shot comes off the post and goes out!
+DİREK! Top dışarıda!	POST! And it's out!
+Sözleşmesi biten ya da uzayan oyuncular artık kulübünün maaş düzeyine uygun maaş istiyor	Players whose contract runs out or is extended now ask for a wage that fits your club
+İmzadan önce kasada ne kalacağını, yıllık maaşların ne olacağını ve sezon sonu tahminini görüyorsun	Before you sign a player, you see what is left in the bank, your yearly wages and the season-end forecast
+Primli sponsorlar her takıma göre hesaplanıyor: takımın beklenenden iyi giderse garantili anlaşmadan çok kazandırıyor	Bonus sponsor deals are worked out for each team: do better than expected and they pay more than the guaranteed deal
+Yaz ekranının başında bölümlere giden düğmeler var, oyuncuların yaşı da doğru yazıyor	The summer screen starts with buttons that take you to each section, and player ages are now correct
+Milyonlar iki ondalıkla yazılıyor: 1,8 M yerine 1,76 M	Millions are shown with two decimals: 1.76M instead of 1.8M
+Beş maçtır kazanamıyorsan kulüp ekranı nedenini kısaca söylüyor: goller, eksikler ve kadro gücündeki değişim	If you have not won in five matches, the club screen briefly says why: goals, missing players and the change in squad rating
+Top ayağa, direğe ya da kaleciye çarpınca geldiği yöne göre sekiyor	When the ball hits a foot, the post or the keeper, it bounces according to where it came from
+Koşarak pas alan oyuncu topa dönüyor, tekrar düğmesi artık yazının üstüne binmiyor	A player receiving a pass on the run turns to the ball, and the replay button no longer covers the text

@@ -36,6 +36,8 @@ Son güncelleme: 26.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.52.0: Topa dokunma. `saha.js` ayağın topa değeceği anı `p.dk` (pas alma, top sürme) ve `p.poz.hd` (vuruş, müdahale, taç) ile verir; `sahne3b.js` `dokun` ve `tem` yakın ayağı oraya götürür. Yeni alan eklenirse tekrar kaydına (`bant`, `fot`) ve ikinci yarı aynasına (`cevir`) da eklenmeli. Ölçüm: `node araclar/temas_dene.mjs oyun 4`; ortanca 3 santim, 15 santimden uzak kalan %8 civarında olmalı.
 
+0.52.1: Astra'nın 0.52.0 raporundan doğrulanan on iki madde. Sponsor hesabı `kariyer.js` `sezonBek` içinde (`BEKG`, `EVG` eğrileriyle), eski kayıttaki kupa primli anlaşma ödenmeye devam eder. Sekme `saha.js` `sh.gelis` ve `sh.sekme`, kullanan `yonetmen.js` blok, celdi ve direk dalları. Yapılmayan ve Boğaç'ın kararını bekleyenler: omuz omuza mücadele ile top saklama, Hayal kadrosunda yüksek gol sayısı.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

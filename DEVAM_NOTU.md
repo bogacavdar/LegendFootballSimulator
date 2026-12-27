@@ -42,6 +42,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.54.0: Astra'nın 0.53.0 raporundan 16 madde (`yardimci.js` neden, etki, izle; `yonetmen.js` ve `saha.js` şut hazırlığı, `S.niyet`, `S.kapat`, dik kamera; `anlar.js` gazeteTur ve manşet; `hoca.js`, `dert.js` sozler). Bekleyen: spikerin her olayı anlatması (`araclar/spiker_uret.ps1` listesi, `spiker_dinle.py` ve `spiker_sec.py` Whisper denetimi).
 
+0.55.0: Astra ve üç Opus'un 0.54.0 raporları. Açılış `oyun/acilis.js`, `menu.js`, `kirilma.js` ve `oyun/gorsel/` (kareler kendi motorumuzdan). Spiker `anlar.js` `SES.SPK` ve `SPIKER`: sayı ile `oyun/ses/spiker` içindeki dosya birebir uymalı. Yeni ses: `spiker_uret.ps1` listesine satır, sonra `spiker_sec.py` (üretir, Whisper'a dinletir, geçerse koyar). Canlı model giysisi `uc/sahne3b.js` `bolla`. Link önizlemesi `oyun/paylas.jpg` değişirse `?v=` artar. Karar bekleyen: 1986 maçında gerçek formalar (Arjantin koyu mavi, İngiltere beyaz).
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

@@ -3,7 +3,7 @@
 const TTK = 'lfs-takim', tuttugun = () => oku(TTK);
 /* Renk ayarında önde duran takımlar ve onların unutulmaz maçı. Liste her dilde aynıdır */
 const TUT = [['Real Madrid', 'lizbon'], ['Barcelona', 'campnou'], ['Liverpool', 'istanbul'], ['Manchester United', 'barselona'], ['Galatasaray', 'kopenhag'], ['Fenerbahçe', 'sevilla'], ['Beşiktaş', 'stamford'], ['Trabzonspor', 'trabzon']];
-/* İlk kez oynayana sunulan dört gece: dünyanın dört yanından, hepsi yeni başlayanın kazanabileceği anlar. Her dilde aynı */
+/* İlk kez oynayana sunulan dört maç: dünyanın dört yanından, hepsi yeni başlayanın kazanabileceği anlar. Her dilde aynı */
 const ILKAN = ['azteca', 'lizbon', 'osaka', 'sarria'], ilkHal = m => kirKalan(m) < 20 ? kirErken(m) : m, hicYok = () => !Object.keys(oku(KIRK) || {}).length;
 /* İlk kez oynayanın kazanabileceği anlar (ölçülen kazanma payı %40 dolayı ve üstü). Takımınınki bunlardan biri değilse ilk maç sondaki olur, takımın gecesi hemen ardından gelir */
 const KOLAY = ['stamford', 'lizbon', 'manchester', 'azteca'];
@@ -24,13 +24,16 @@ async function enIyiYil(t) {
 async function hemen(b) {
   const t = tuttugun(); if (!t && hicYok()) return anSec(); if (b) b.disabled = true;
   if (t && !KIR.some(m => m.t[0].ad === t) && !oku('lfs-ilkmac')) { const T = TAKIM.k.find(x => x[1] === t && x[3]); try { if (T && await enIyiYil(T)) { yazKayit('lfs-ilkmac', 1); return macEkrani(); } } catch (h) { console.error(h); } }
-  kirMac(siradakiAn());
+  kirMac(siradakiAn(), 0, null, giris);
 }
-/* İlk açılış: dört unutulmaz geceden biri, sonra doğrudan maç */
+/* İlk açılış: dört unutulmaz maçtan biri, sonra doğrudan maç. Sorular yönettiğin takıma göredir */
+const ILKSORU = { azteca: 'Maradona topu istiyor. Bu kilidi açabilir mi?', lizbon: 'Kupa için 45 dakikan var. Çevirebilir misin?', osaka: 'Yarı finali getiren golü atabilir misin?', sarria: 'Zico\'lu Brezilya\'yı eve gönderebilir misin?' };
+/* Dokunulan kartın görüntüsü maç önü ekranına büyüyerek geçer. Desteklemeyen tarayıcıda ekran doğrudan açılır */
+const gorselGec = (g, f) => { if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return f(); g.style.viewTransitionName = 'an'; const v = document.startViewTransition(() => { f(); const y = $('.kmg img'); if (y) y.style.viewTransitionName = 'an'; }); for (const p of [v.ready, v.finished]) p.catch(() => {}); /* art arda dokunuşta yarım kalan geçiş hata sayılmaz */ };
 function anSec() {
-  const L = ILKAN.map(id => ilkHal(KIR.find(m => m.id === id))), yl = t => +(t.k || t.s).match(/\d{4}/)[0];
-  kok.innerHTML = `<div class="sar gir"><h1>Hangi geceyi değiştirmek istersin?</h1><p class="soluk">Gerçek maç, gerçek kadrolar. Kalan dakikalar senin.</p><div class="ans">${L.map((m, i) => `<button data-n="${i}"><span class="anf">${m.t.map(t => formaSvg(...forma(t.ad, yl(t)), '')).join('')}</span><b>${e(m.ad)}</b><span>${e(m.t[0].ad)} - ${e(m.t[1].ad)}</span><small>${kirDk(m)}, ${kirSkor(m)}</small></button>`).join('')}</div><div class="kum"><button id="hps">Hepsini gör</button><button id="g">Ana menü</button></div></div>`;
-  kok.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { b.disabled = true; kirMac(L[+b.dataset.n]); }); $('#hps').onclick = kirilma; $('#g').onclick = giris; scrollTo(0, 0);
+  const L = ILKAN.map(id => ilkHal(KIR.find(m => m.id === id)));
+  kok.innerHTML = `<div class="yol asc"><div class="asu"><b class="aca" lang="en"><i>Legend</i> Football Simulator</b><button id="g">Ana menü</button></div><div class="asb"><h1>Hangi maçı değiştireceksin?</h1><p class="asa">Gerçek maç, gerçek kadrolar. Kalan dakikalar senin.</p></div><div class="ans">${L.map((m, i) => `<button data-n="${i}">${kirImg(m, i ? 'loading="lazy"' : '')}<span class="anu"><b>${e(m.ad)}</b><em>${kirDk(m)}</em></span><span class="ank"><b>${e(m.t[0].ad)}</b><strong>${kirSkor(m)}</strong><b>${e(m.t[1].ad)}</b></span><span class="anq">${ILKSORU[m.id]}</span></button>`).join('')}</div><button id="hps">Hepsini gör</button></div>`;
+  kok.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { b.disabled = true; const y = scrollY; gorselGec($('img', b), () => kirMac(L[+b.dataset.n], 0, null, () => { anSec(); scrollTo(0, y); })); }); $('#hps').onclick = kirilma; $('#g').onclick = giris; scrollTo(0, 0);
 }
 /* İsteyenin açtığı ayar: ana ekran bir takımın renklerini giyer */
 function takimRenk() {
@@ -47,16 +50,18 @@ async function tekDevam(b) {
   D.tk = k.tk; D.iki = k.iki; D.secme = k.secme; D.uzatma = k.uzatma; D.kod = k.kod; if (k.gun != null) { Z.gun = gunluk(k.gun); Z.gunS = 1; } macEkrani(k.mac);
 }
 /* ---------- ana ekran ---------- */
+/* Skor satır sonunda tireden bölünmesin: görünmeyen birleştirici */
+const bolunmez = s => s.replace(/-/g, '\u2060-\u2060');
 const satirB = (id, ad, alt, ek = '') => `<button class="mnb" id="${id}">${ek}<span><b>${ad}</b><small>${alt}</small></span></button>`;
 function giris() {
   if (iptal) { iptal(); iptal = null; } D.sz = null; Z.bitir = null; Z.gun = null; Z.gunS = 0; document.title = 'Legend Football Simulator';
   const t = tuttugun(), R = t ? forma(t) : null, K = bolum(() => oku(KAR)) || null, y = YARIM.var_('tek'), an = siradakiAn(), g = bolum(gunluk), gk = oku(GUNK), gb = g && gk && gk.n === g.n && gk.s, Y = ['kupa', 'lig'].map(x => oku(KYT[x])).filter(c => c && !c.bitti);
   kok.innerHTML = `<div class="sar gir mnu" ${R ? `style="--k1:${R[0]};--k2:${R[1]}"` : ''}><div class="mnt"><button class="mrkd" id="mrk" lang="en" title="Açılış ekranı"><i>Legend</i> Football Simulator</button><button id="tkD" aria-label="Takım renkleri">${R ? formaSvg(R[0], R[1], '') : formaSvg('#8d97a8', '#56627f', '')}<span>${t ? e(t) : 'Takım renkleri'}</span></button></div>
-  ${y ? `<div class="pn yrm"><p>Yarım kalan maçın: <b>${e(y.ad[0])} ${y.g.join('-')} ${e(y.ad[1])}</b>, ${y.dk}. dakika.</p><button id="tekD">Kaldığın yerden sür</button></div>` : ''}
-  <button class="ana hmn" id="hmn"><b>Hemen oyna</b><small>${t || !hicYok() ? `${e(an.ad)}. ${e(an.t[0].ad)} - ${e(an.t[1].ad)}, ${kirDk(an).toLocaleLowerCase('tr')}, ${kirSkor(an)}` : 'Unutulmaz bir gece seç, gerisini sen yaz'}</small></button>
+  ${y ? `<div class="pn yrm"><p>Yarım kalan maçın: <b>${e(y.ad[0])} ${bolunmez(y.g.join('-'))} ${e(y.ad[1])}</b>, ${y.dk}. dakika.</p><button id="tekD">Kaldığın yerden sür</button></div>` : ''}
+  <button class="ana hmn" id="hmn"><b>Hemen oyna</b><small>${t || !hicYok() ? `${e(an.ad)}. ${e(an.t[0].ad)} - ${e(an.t[1].ad)}, ${kirDk(an).toLocaleLowerCase('tr')}, ${bolunmez(kirSkor(an))}` : 'Unutulmaz bir maç seç, gerisini sen yaz'}</small></button>
   ${satirB('mKar', 'Kariyer', K ? `${e(SEZON.kulAd(K.klp, K.y))}, ${KY.sezonAd(K.y, K.l)}. Kaldığın yerden sürer.` : 'Bir kulübün başına geç, futbol tarihini değiştir.', K ? formaSvg(...forma(K.klp, K.y), '') : '')}
   ${satirB('mKl', 'Kupa ve lig', Y.length ? `${Y.map(c => e(c.ad)).join(', ')} sürüyor.` : 'Dünya Kupası ya da gerçek bir lig sezonu oyna.')}
-  ${g ? satirB('mGun', 'Günün maçı', gb ? `Bugünkü sonucun ${gk.s.join('-')}.` : `${e(g.t[1])} kadrosunu kur, ${e(g.R[0][1])} ${e(g.R[1].ad)} ile oyna.`) : ''}
+  ${g ? satirB('mGun', 'Günün maçı', gb ? `Bugünkü sonucun ${bolunmez(gk.s.join('-'))}.` : `${e(g.t[1])} kadrosunu kur, ${e(g.R[0][1])} ${e(g.R[1].ad)} ile oyna.`) : ''}
   ${satirB('mHf', 'Haftanın kulübü', haftaAlt())}
   <details class="dgm" ${giris.acik ? 'open' : ''}><summary>Diğer modlar</summary><div>
   ${satirB('kirB', 'Kırılma anları', `${KIR.length} gerçek maç, gerçek dakikasında. Gerisini sen yaz.`)}

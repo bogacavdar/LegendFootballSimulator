@@ -14,7 +14,7 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 
 ## Açılış ekranı
 
-Işıklı sahaya gerçek turnuva kadroları dizilir (2002 Türkiye, 1986 Arjantin...), 7-8 saniyede bir takım değişir. Üstünde oyunun adı ve "Başla" vardır; kariyer kaydı varsa "Kariyerine devam et" öne geçer. Kod `oyun/acilis.js`, takım listesi `EFSANE`.
+Oyun Meksiko 1986'da, 51. dakikada ve 0-0 iken, top 10 numaradayken açılır: "TARİHİ DEĞİŞTİR." Kısa bir canlı görüntü oynar, sonra futbolcular numaralı toplara döner. Kariyer kaydı varsa "Kariyerine devam et" öne geçer. Maç seçiminde ve maç önünde her maçın kendi sahnesi vardır, maç ekranı da aynı koyu yeşil dünyadadır. Kareler ve videolar `oyun/gorsel/`, kendi motorumuzdan çıkmıştır. Kod `oyun/acilis.js`, `menu.js`, `kirilma.js`.
 
 
 ## Ana ekran ve ilk maç

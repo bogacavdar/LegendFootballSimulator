@@ -14,7 +14,7 @@ function hyDoldur(diz, var_, sans) {
   const O = YILDIZ.o, al = new Set(var_.filter(Boolean).map(hyKey)), R = var_.slice(), Y = [['KL'], ['STP', 'BEK'], ['OS', 'DOS', 'OOS'], ['KNT'], ['SF']];
   const sec = f => { const L = O.filter(o => !al.has(hyKey(o)) && f(o)).slice(0, sans || 1), o = L[Math.floor(Math.random() * L.length)]; if (o) al.add(hyKey(o)); return o; };
   /* İlk 11: o yerde en güçlü oynayan. Yakın mevkiden gelen ancak oranın asıl adamından iyiyse seçilir, eşitlikte yerin adamı öndedir */
-  const enIyi = s => { const L = O.filter(o => !al.has(hyKey(o)) && (o[1].includes(s.m) || (YAKIN[s.m] || []).includes(o[1][0]))).slice(0, 160).map(o => [o, o[4] * M.yerUy(s, { mv: o[1], trf: hyT(o) }) + (o[1][0] === s.m ? .4 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, sans || 1), x = L[Math.floor(Math.random() * L.length)]; if (x) al.add(hyKey(x[0])); return x && x[0]; };
+  const enIyi = s => { const L = O.filter(o => !al.has(hyKey(o)) && (o[1].includes(s.m) || (YAKIN[s.m] || []).includes(o[1][0]))).slice(0, 160).map(o => [o, o[4] * M.yerUy(s, { mv: o[1], trf: hyT(o) }) + (o[1].includes(s.m) ? 12 : 0) + (o[1][0] === s.m ? .4 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, sans || 1), x = L[Math.floor(Math.random() * L.length)]; if (x) al.add(hyKey(x[0])); return x && x[0]; };
   M.DIZ[diz].forEach((s, i) => { if (!R[i]) R[i] = enIyi(s); }); Y.forEach((m, i) => { if (!R[11 + i]) R[11 + i] = sec(o => m.includes(o[1][0])); }); return R;
 }
 async function hayal() {

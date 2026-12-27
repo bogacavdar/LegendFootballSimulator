@@ -2,7 +2,10 @@
 /* ruh: o günün inancı; şutların gol olma şansını büyütür, atılan her golle artar, öne geçince biter. hak: maçtaki TOPLAM değişiklik hakkı (çıkmış olanlar dahil). ag: altın gol kuralı, uzatmada ilk gol bitirir */
 /* erken: aynı maçın daha erken başlayan hâli, o dakikada sahada olanlarla. Yalnızca ilk açılışta, takımın en az 20 dakika oynanacak bir anı yoksa kullanılır */
 /* Kırılma anları: gerçek maçlar, gerçek dakikasında ve gerçek skoruyla başlar. O andan sonrası oyuncunun elinde.
+   fr: takımın o gün giydiği forma [ana, ikinci renk, desen, şort], yalnızca giydir'in seçtiği doğru değilse yazılır
    Kadro: k = lig sezonu, s = turnuva. on: o dakikada sahada olanlar (diziliş sırasıyla), cik: oyundan çıkmış olanlar, kir: kırmızı kart görenler */
+/* Gün ışığında oynanan anlar (yerel başlama saati: Azteca 12.00, Barselona 1982 17.15, Manchester 2012 15.00). Ötekiler gece */
+const GUNDUZ = ['azteca', 'sarria', 'manchester'];
 const KIR = [
   { id: 'istanbul', kupa: 'Şampiyonlar Ligi', ruh: 0.75, ad: 'İstanbul, 2005', alt: 'Şampiyonlar Ligi finali, Atatürk Olimpiyat Stadı', dk: 45, gol: [0, 3], hak: 3, uz: 1, zor: 2,
     oyku: 'Devre arası. Milan 3-0 önde, tribündeki Liverpool taraftarı yine de şarkı söylüyor. Soyunma odasındasın.', ger: 'Gerçekte Liverpool altı dakikada üç gol attı, kupayı penaltılarla aldı.',
@@ -14,7 +17,7 @@ const KIR = [
     t: [{ ad: 'Galatasaray', k: 'TR-1999', diz: '4-4-2', on: 'Cláudio Taffarel,Ergün Penbe,Bülent Korkmaz,Gheorghe Popescu,Capone,Hakan Ünsal,Suat Kaya,Ümit Davala,Gheorghe Hagi,Arif Erdem,Hakan Şükür', cik: 'Okan Buruk', kir: 'Gheorghe Hagi' },
       { ad: 'Arsenal', k: 'EN-1999', diz: '4-4-2', on: 'David Seaman,Sylvio Mendes Campos Júnior,Tony Adams,Martin Keown,Lee Dixon,Marc Overmars,Emmanuel Petit,Patrick Vieira,Ray Parlour,Thierry Henry,Nwankwo Kanu', cik: 'Dennis Bergkamp' }], ol: [] },
   { id: 'cenevre', ruh: 1.05, ad: 'Cenevre, 2008', alt: 'Avrupa Şampiyonası, son grup maçı', dk: 62, gol: [0, 2], hak: 3, pen: 1, zor: 2,
-    oyku: 'Son yarım saat. Çekya 2-0 önde, kalede Čech var. Kazanan çeyrek finale çıkar, beraberlikte doğrudan penaltılara gidilir.', ger: 'Gerçekte Arda 75\'te, Nihat 87 ve 89\'da attı, Türkiye 3-2 kazandı.',
+    oyku: 'Çekya 2-0 önde, kalede Čech var. Kazanan çeyrek finale çıkar, beraberlikte doğrudan penaltılara gidilir.', ger: 'Gerçekte Arda 75\'te, Nihat 87 ve 89\'da attı, Türkiye 3-2 kazandı.',
     t: [{ ad: 'Türkiye', s: '2008-avrupa-sampiyonasi', diz: '4-3-3', on: 'Volkan Demirel,Hakan Balta,Emre Güngör,Servet Çetin,Hamit Altıntop,Mehmet Aurélio,Arda Turan,Sabri Sarıoğlu,Tuncay Şanlı,Nihat Kahveci,Colin Kazim-Richards', cik: 'Semih Şentürk,Mehmet Topal' },
       { ad: 'Çekya', s: '2008-avrupa-sampiyonasi', diz: '4-5-1', on: 'Petr Čech,Marek Jankulovski,David Rozehnal,Tomáš Ujfaluši,Zdeněk Grygera,Jaroslav Plašil,David Jarolím,Tomáš Galásek,Jan Polák,Libor Sionko,Jan Koller', cik: 'Marek Matějovský' }],
     ol: [[1, 'Jan Koller', 34], [1, 'Jaroslav Plašil', 62]] },
@@ -29,32 +32,32 @@ const KIR = [
       { ad: 'Bayern Münih', k: 'DE-1998', diz: '3-4-3', on: 'Oliver Kahn,Samuel Kuffour,Lothar Matthäus,Thomas Linke,Michael Tarnat,Stefan Effenberg,Jens Jeremies,Markus Babbel,Alexander Zickler,Carsten Jancker,Mario Basler', yok: 'Bixente Lizarazu,Élber Giovane' }],
     ol: [[1, 'Mario Basler', 6]] },
   { id: 'manchester', kupa: 'Premier Lig', ruh: 0.8, ad: 'Manchester, 2012', alt: 'Premier Lig, son hafta', dk: 80, gol: [1, 2], hak: 3, zor: 2, ev: 1,
-    oyku: 'On dakika kaldı. Şampiyonluk için kazanman gerekiyor, on kişilik Queens Park Rangers 2-1 önde. Beraberlik yetmez.', ger: 'Gerçekte Džeko 90+2\'de, Agüero 90+4\'te attı, 44 yıl sonra şampiyonluk geldi.',
+    oyku: 'Şampiyonluk için kazanman gerekiyor, on kişilik Queens Park Rangers 2-1 önde. Beraberlik yetmez.', ger: 'Gerçekte Džeko 90+2\'de, Agüero 90+4\'te attı, 44 yıl sonra şampiyonluk geldi.',
     t: [{ ad: 'Manchester City', k: 'EN-2011', diz: '4-4-2', on: 'Joe Hart,Gaël Clichy,Joleon Lescott,Vincent Kompany,Pablo Zabaleta,Samir Nasri,Nigel de Jong,David Silva,Mario Balotelli,Edin Džeko,Sergio Agüero', cik: 'Yaya Touré,Gareth Barry,Carlos Tévez' },
       { ad: 'Queens Park Rangers', k: 'EN-2011', diz: '4-5-1', on: 'Paddy Kenny,Taye Taiwo,Clint Hill,Anton Ferdinand,Nedum Onuoha,Armand Traoré,Joey Barton,Shaun Derry,Jamie Mackie,Shaun Wright-Phillips,Jay Bothroyd', kir: 'Joey Barton', cik: 'Djibril Cissé', ek: 'Djibril Cissé:IT-2011:Lazio' }],
     ol: [[0, 'Pablo Zabaleta', 39], [1, 'Djibril Cissé', 48], [1, 'Jamie Mackie', 66]],
-    erken: { dk: 66, ruh: 0.3, zor: 1, oyku: 'Son yirmi beş dakika. Şampiyonluk için kazanman gerekiyor, on kişilik Queens Park Rangers az önce 2-1 öne geçti. Beraberlik yetmez.',
+    erken: { dk: 66, ruh: 0.3, zor: 1, oyku: 'Şampiyonluk için kazanman gerekiyor, on kişilik Queens Park Rangers az önce 2-1 öne geçti. Beraberlik yetmez.',
       t: [{ on: 'Joe Hart,Gaël Clichy,Joleon Lescott,Vincent Kompany,Pablo Zabaleta,Samir Nasri,Nigel de Jong,Gareth Barry,David Silva,Carlos Tévez,Sergio Agüero', cik: 'Yaya Touré' },
         { on: 'Paddy Kenny,Taye Taiwo,Clint Hill,Anton Ferdinand,Nedum Onuoha,Armand Traoré,Joey Barton,Shaun Derry,Jamie Mackie,Shaun Wright-Phillips,Bobby Zamora', ek: 'Djibril Cissé:IT-2011:Lazio,Bobby Zamora:EN-2011:Fulham' }] } },
   { id: 'campnou', ruh: 2.1, ad: 'Camp Nou, 2017', alt: 'Şampiyonlar Ligi son 16, rövanş', dk: 85, gol: [3, 1], hak: 3, uz: 1, zor: 3, ev: 1, ilk: [0, 4],
-    oyku: 'İlk maç 4-0 kaybedildi, burada 3-1 öndesin. Deplasman golü yüzünden üç gol daha lazım, beş dakika var.', ger: 'Gerçekte Neymar 88 ve 90+1\'de, Sergi Roberto 90+5\'te attı: 6-1.',
+    oyku: 'İlk maç 4-0 kaybedildi, burada 3-1 öndesin. Deplasman golü yüzünden üç gol daha lazım.', ger: 'Gerçekte Neymar 88 ve 90+1\'de, Sergi Roberto 90+5\'te attı: 6-1.',
     t: [{ ad: 'Barcelona', k: 'ES-2016', diz: '3-4-3', on: 'Marc-André ter Stegen,Samuel Umtiti,Gerard Piqué,Javier Mascherano,Arda Turan,Sergio Busquets,André Gomes,Sergi Roberto,Neymar,Luis Suárez,Lionel Messi', cik: 'Ivan Rakitić,Andrés Iniesta,Rafael Alcântara' },
       { ad: 'Paris Saint-Germain', k: 'FR-2016', diz: '4-3-3', on: 'Kevin Trapp,Layvin Kurzawa,Thiago Emiliano da Silva,Marcos Aoás Corrêa,Thomas Meunier,Adrien Rabiot,Marco Verratti,Blaise Matuidi,Ángel Di María,Edinson Cavani,Serge Aurier', cik: 'Lucas Moura,Julian Draxler' }],
     ol: [[0, 'Luis Suárez', 3], [1, 'Layvin Kurzawa', 40, 'kendi kalesine attı'], [0, 'Lionel Messi', 50, 'penaltı'], [1, 'Edinson Cavani', 62]],
-    erken: { dk: 65, ruh: 1.6, zor: 2, oyku: 'İlk maç 4-0 kaybedildi, burada 3-1 öndesin. Cavani\'nin deplasman golü yüzünden üç gol daha lazım, yirmi beş dakikan var.',
+    erken: { dk: 65, ruh: 1.6, zor: 2, oyku: 'İlk maç 4-0 kaybedildi, burada 3-1 öndesin. Cavani\'nin deplasman golü yüzünden üç gol daha lazım.',
       t: [{ on: 'Marc-André ter Stegen,Samuel Umtiti,Gerard Piqué,Javier Mascherano,Arda Turan,Sergio Busquets,Ivan Rakitić,Rafael Alcântara,Neymar,Luis Suárez,Lionel Messi', cik: 'Andrés Iniesta' },
         { on: 'Kevin Trapp,Layvin Kurzawa,Thiago Emiliano da Silva,Marcos Aoás Corrêa,Thomas Meunier,Adrien Rabiot,Marco Verratti,Blaise Matuidi,Julian Draxler,Edinson Cavani,Ángel Di María', cik: 'Lucas Moura' }] } },
   { id: 'trabzon', tut: 'Trabzonspor', ruh: 0.5, ad: 'Trabzon, 1976', alt: 'Şampiyon Kulüpler Kupası, Avni Aker', dk: 61, gol: [0, 0], hak: 2, zor: 2, ev: 1,
-    oyku: 'Rakip Liverpool, o yılın sonunda Avrupa şampiyonu olacak takım. Bir saattir gol yok, tribünler taşıyor. Son yarım saat senin.', ger: 'Gerçekte Cemil Usta 62\'de penaltıyı attı, Trabzonspor Liverpool\'u 1-0 yendi.',
+    oyku: 'Rakip Liverpool, o yılın sonunda Avrupa şampiyonu olacak takım. Bir saattir gol yok, tribünler taşıyor.', ger: 'Gerçekte Cemil Usta 62\'de penaltıyı attı, Trabzonspor Liverpool\'u 1-0 yendi.',
     t: [{ ad: 'Trabzonspor', k: 'TR-1976', diz: '4-4-2', on: 'Şenol Güneş,Cemil Usta,Kadir Özcan,Necati Özçağlayan,Turgay Semercioğlu,Ahmet Ceyhan,Bekir Barçın,Güngör Şahinkaya,Ali Kemal Denizci,Hüseyin Tok,Necmi Perekli' },
       { ad: 'Liverpool', k: 'EN-1976', diz: '4-4-2', on: 'Ray Clemence,Joey Jones,Emlyn Hughes,Phil Thompson,Tommy Smith,Ray Kennedy,Terry McDermott,Ian Callaghan,Steve Heighway,Kevin Keegan,John Benjamin Toshack' }], ol: [] },
   { id: 'stamford', tut: 'Beşiktaş', ruh: 0.3, ad: 'Londra, 2003', alt: 'Şampiyonlar Ligi grup maçı, Stamford Bridge', dk: 51, gol: [2, 0], hak: 3, zor: 1, sahaR: 1,
-    oyku: 'Sergen iki tane attı, Chelsea şaşkın. Ama İlhan az önce kırmızı kart gördü. On kişiyle kırk dakika dayanman gerekiyor.', ger: 'Gerçekte Beşiktaş on kişi gol yemedi, Stamford Bridge\'den 2-0\'la döndü.',
+    oyku: 'Sergen iki tane attı, Chelsea şaşkın. Ama İlhan az önce kırmızı kart gördü. Bu farkı on kişiyle koruman gerekiyor.', ger: 'Gerçekte Beşiktaş on kişi gol yemedi, Stamford Bridge\'den 2-0\'la döndü.',
     t: [{ ad: 'Beşiktaş', k: 'TR-2003', diz: '4-4-2', on: 'Óscar Córdoba,İbrahim Üzülmez,Ronaldo Guiaro,Antônio Carlos Zago,Emre Aşık,Okan Koç,Tayfur Havutçu,Federico Giunti,Sergen Yalçın,Daniel Gabriel Pancu,İlhan Mansız', kir: 'İlhan Mansız' },
       { ad: 'Chelsea', k: 'EN-2003', diz: '4-4-2', on: 'Carlo Cudicini,Wayne Bridge,Marcel Desailly,John Terry,William Gallas,Damien Duff,Claude Makelélé,Frank Lampard,Geremi Njitap,Juan Sebastián Verón,Jimmy Floyd Hasselbaink', cik: 'Celestine Babayaro,Adrian Mutu,Hernán Crespo' }],
     ol: [[0, 'Sergen Yalçın', 24], [0, 'Sergen Yalçın', 29]] },
   { id: 'sevilla', tut: 'Fenerbahçe', ruh: 0.7, ad: 'Sevilla, 2008', alt: 'Şampiyonlar Ligi son 16, rövanş', dk: 70, gol: [1, 3], hak: 3, uz: 1, zor: 2, sahaR: 1, ilk: [3, 2],
-    oyku: 'İstanbul\'da 3-2 kazandın, burada 3-1 geridesin. Yirmi dakika var ve bir gol daha maçı uzatmaya götürür.', ger: 'Gerçekte Deivid 79\'da attı, Volkan üç penaltı kurtardı, Fenerbahçe çeyrek finale çıktı.',
+    oyku: 'İstanbul\'da 3-2 kazandın, burada 3-1 geridesin. Bir gol daha maçı uzatmaya götürür.', ger: 'Gerçekte Deivid 79\'da attı, Volkan üç penaltı kurtardı, Fenerbahçe çeyrek finale çıktı.',
     t: [{ ad: 'Fenerbahçe', k: 'TR-2007', diz: '4-2-3-1', on: 'Volkan Demirel,Gökçek Vederson,Edu Dracena,Diego Lugano,Gökhan Gönül,Mehmet Aurelio,Alexsandro de Souza,Uğur Boral,Semih Şentürk,Deivid de Souza,Mateja Kežman', cik: 'Selçuk Şahin' },
       { ad: 'Sevilla', k: 'ES-2007', diz: '4-4-2', on: 'Andrés Palop,Adriano Correia,Ivica Dragutinović,Julien Escudé,Dani Alves,Diego Capel,Seydou Keita,Christian Poulsen,Jesús Navas,Luís Fabiano,Frédéric Kanouté' }],
     ol: [[1, 'Dani Alves', 5], [1, 'Seydou Keita', 9], [0, 'Deivid de Souza', 20], [1, 'Frédéric Kanouté', 41]] },
@@ -98,7 +101,7 @@ const KIR = [
       { ad: 'Fransa', s: '1982-dunya-kupasi', diz: '4-4-2', on: 'Jean-Luc Ettori,Maxime Bossis,Marius Trésor,Gérard Janvion,Manuel Amoros,Christian Lopez,Jean Tigana,Michel Platini,Alain Giresse,Didier Six,Dominique Rocheteau', cik: 'Bernard Genghini,Patrick Battiston' }],
     ol: [[0, 'Pierre Littbarski', 17], [1, 'Michel Platini', 27, 'penaltı'], [1, 'Marius Trésor', 92], [1, 'Alain Giresse', 98]] },
   { id: 'azteca', ruh: 0.4, ad: 'Meksiko, 1986', alt: 'Dünya Kupası çeyrek finali, Azteca', dk: 50, gol: [0, 0], hak: 2, uz: 1, zor: 1,
-    oyku: 'Arjantin - İngiltere, ellinci dakika, gol yok. Maradona topu istiyor.', ger: 'Gerçekte Maradona dört dakikada önce eliyle, sonra yedi kişiyi geçip attı: 2-1.',
+    oyku: 'Maradona topu istiyor, İngiltere ona yer bırakmıyor. Kilidi açacak hamleyi sen yapacaksın.', ger: 'Gerçekte Maradona dört dakikada önce eliyle, sonra yedi kişiyi geçip attı: 2-1.',
     t: [{ ad: 'Arjantin', s: '1986-dunya-kupasi', diz: '4-4-2', on: 'Nery Pumpido,Julio Olarticoechea,José Luis Brown,Oscar Ruggeri,José Luis Cuciuffo,Héctor Enrique,Sergio Batista,Jorge Burruchaga,Ricardo Giusti,Diego Maradona,Jorge Valdano' },
       { ad: 'İngiltere', s: '1986-dunya-kupasi', diz: '4-4-2', on: 'Peter Shilton,Kenny Sansom,Terry Butcher,Terry Fenwick,Gary M. Stevens,Steve Hodge,Glenn Hoddle,Peter Reid,Trevor Steven,Peter Beardsley,Gary Lineker' }], ol: [] },
   { id: 'amsterdam', ruh: 1.2, ad: 'Amsterdam, 2019', alt: 'Şampiyonlar Ligi yarı finali, rövanş', dk: 45, gol: [0, 2], hak: 3, uz: 1, zor: 2, sahaR: 1, ilk: [0, 1],
@@ -109,7 +112,7 @@ const KIR = [
   { id: 'lizbon', kupa: 'Şampiyonlar Ligi', ruh: 0.9, ad: 'Lizbon, 2014', alt: 'Şampiyonlar Ligi finali', dk: 88, gol: [0, 1], hak: 3, uz: 1, zor: 3,
     oyku: 'Atlético Madrid kupaya iki dakika uzakta. Real Madrid on iki yıldır onuncu kupasını bekliyor. Son kornerler senin.', ger: 'Gerçekte Sergio Ramos 90+3\'te kafayı vurdu, Real Madrid uzatmada 4-1 kazandı.',
     t: [{ ad: 'Real Madrid', k: 'ES-2013', diz: '4-3-3', on: 'Iker Casillas,Marcelo Vieira,Sergio Ramos,Raphaël Varane,Dani Carvajal,Luka Modrić,Isco Suarez,Ángel Di María,Cristiano Ronaldo,Álvaro Morata,Gareth Bale', cik: 'Fábio Coentrão,Sami Khedira,Karim Benzema', yok: 'Xabi Alonso' },
-      { ad: 'Atlético Madrid', k: 'ES-2013', diz: '4-4-2', on: 'Thibaut Courtois,Toby Alderweireld,Diego Godín,Miranda,Juan Francisco Torres,Koke Resurrección,Gabriel Fernández Arenas,Tiago Mendes,José Sosa,David Villa,Adrián López Álvarez', cik: 'Filipe Luís Kasmirski,Raúl García,Diego Costa', yok: 'Arda Turan' }],
+      { ad: 'Atlético Madrid', k: 'ES-2013', fr: ['#c8202f', '#f4f4f2', 'c', '#1f3f8f'], diz: '4-4-2', on: 'Thibaut Courtois,Toby Alderweireld,Diego Godín,Miranda,Juan Francisco Torres,Koke Resurrección,Gabriel Fernández Arenas,Tiago Mendes,José Sosa,David Villa,Adrián López Álvarez', cik: 'Filipe Luís Kasmirski,Raúl García,Diego Costa', yok: 'Arda Turan' }],
     ol: [[1, 'Diego Godín', 36]],
     erken: { dk: 45, ruh: 0.2, zor: 1, oyku: 'Devre arası. Godín\'in kafasıyla Atlético Madrid 1-0 önde. Real Madrid on iki yıldır onuncu kupasını bekliyor, soyunma odası seni dinliyor.',
       t: [{ on: 'Iker Casillas,Fábio Coentrão,Sergio Ramos,Raphaël Varane,Dani Carvajal,Luka Modrić,Sami Khedira,Ángel Di María,Cristiano Ronaldo,Karim Benzema,Gareth Bale', cik: '' },
@@ -129,25 +132,38 @@ const ZORLUK = ['', 'Zor', 'Çok zor', 'Neredeyse imkânsız'];
 const kirGiris = () => { const K = oku(KIRK) || {}, n = KIR.filter(m => K[m.id] && K[m.id].b).length; return `<div class="pn"><h2>Kırılma anları</h2><p>İstanbul 2005, devre arası, 3-0 gerideyiz. Gerçek maçlara gerçek dakikasında gir, gerisini sen yaz.</p>${n ? `<p class="kay1">${KIR.length} maçın ${n} tanesini çevirdin.</p>` : ''}<div class="kum"><button id="kirB">Maçını seç</button></div></div>`; };
 function kirilma() {
   if (iptal) { iptal(); iptal = null; } D.sz = null; const K = oku(KIRK) || {};
-  kok.innerHTML = `<div class="sar gir"><div class="ust"><h1>Kırılma anları</h1><button id="g">Geri</button></div><div class="kir">${KIR.map((m, i) => { const k = K[m.id]; return `<button data-i="${i}" class="${k && k.b ? 'ok' : ''}"><span class="ks"><b>${kirSkor(m)}</b><small>${kirDk(m)}</small></span><span><b>${e(m.ad)}</b><small>${e(m.t[0].ad)} - ${e(m.t[1].ad)}</small><small>${ZORLUK[m.zor]}${k ? k.b ? `, ${k.b}. denemede çevirdin` : `, ${k.d} kez denedin` : ''}</small></span></button>`; }).join('')}</div></div>`;
-  $('#g').onclick = giris; kok.querySelectorAll('[data-i]').forEach(b => b.onclick = () => kirMac(KIR[+b.dataset.i])); scrollTo(0, 0);
+  const n = KIR.filter(m => K[m.id] && K[m.id].b).length;
+  kok.innerHTML = `<div class="yol asc"><div class="asu"><b class="aca" lang="en"><i>Legend</i> Football Simulator</b><button id="g">Ana menü</button></div><div class="asb"><h1>Kırılma anları</h1>${n ? `<p class="asa">${KIR.length} maçın ${n} tanesini çevirdin.</p>` : '<p class="asa">Gerçek maç, gerçek kadrolar. Kalan dakikalar senin.</p>'}</div><div class="kir">${KIR.map((m, i) => { const k = K[m.id]; return `<button data-i="${i}" class="${k && k.b ? 'ok' : ''}">${kirImg(m, i > 3 ? 'loading="lazy"' : '')}<strong>${kirSkor(m)}</strong><span><b>${e(m.ad)}</b><span>${e(m.t[0].ad)} - ${e(m.t[1].ad)}</span><small><em>${kirDk(m)}</em><i>${k ? k.b ? `${k.b}. denemede çevirdin` : `${k.d} kez denedin` : ZORLUK[m.zor]}</i></small></span></button>`; }).join('')}</div></div>`;
+  $('#g').onclick = giris; kok.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { const y = scrollY; gorselGec($('img', b), () => kirMac(KIR[+b.dataset.i], 0, null, () => { kirilma(); scrollTo(0, y); })); }); scrollTo(0, 0);
 }
-/* ark: arkadaşının paylaştığı sonuç { s: skor, k: kazandı mı } */
-function kirMac(m, hizli, ark) {
-  kok.innerHTML = `<div class="sar gir kirm"><p class="soluk">${e(m.alt)}</p><h1>${e(m.ad)}</h1><div class="pn sonuc kirs"><h2>${e(m.t[0].ad)} - ${e(m.t[1].ad)}</h2><b>${kirSkor(m)}</b><p>${kirDk(m)}</p></div>${ark ? `<div class="pn"><p>${ark.k ? `Arkadaşın bu maçı ${ark.s} ile çevirdi.` : `Arkadaşının maçı ${ark.s} bitti, yetmedi.`}</p><p>Sıra sende.</p></div>` : ''}<div class="pn"><p>${e(m.oyku)}</p><p class="soluk">${e(m.ger)}</p><p>${e(m.t[0].ad)} senin. Kadro, yedekler ve kalan değişiklik hakkı o günkü gibi. O günün havası da öyle: takımın her zamankinden inançlı, attığın her gol bu inancı büyütür.</p><div class="hat uz" id="kirH"></div></div><p class="uyari" role="alert"></p><div class="kum"><button id="g">Geri</button><button class="ana" id="bas">Sahaya çık</button></div></div>`;
-  $('#g').onclick = giris; $('#bas').onclick = async () => { const b = $('#bas'); b.disabled = true; try { await kirKur(m); } catch (h) { console.error(h); b.disabled = false; $('.uyari').textContent = 'Kadrolar yüklenemedi. Bağlantını kontrol edip yeniden dokun.'; return; } macEkrani(); }; scrollTo(0, 0); if (hizli) return $('#bas').click();
-  const k = $('#kirH'); kirTk(m).then(T => { if (k.isConnected) k.innerHTML = hatKutu(T.map((t, n) => ({ ...t, ilk: t.ilk.map(i => i >= 0 && kirAy(m.t[n].kir).includes(t.oyuncular[i].ad) ? -1 : i) }))); }).catch(() => k.remove());
+/* Anın sahnesi: gorsel/an-<kimlik>.webp, oyunun kendi motorundan, o maçın formalarıyla. Görseli olmayan anda gece ya da gündüz çekilmiş ortak sahne görünür */
+const kirImg = (m, ek = '') => `<img src="gorsel/an-${m.id}.webp" alt="" ${ek} onerror="this.onerror=null;this.src='gorsel/an-${GUNDUZ.includes(m.id) ? 'gun' : 'gece'}.webp'">`;
+/* Kalan süre ekrandaki dakikayla tutar: 51. dakikada 39. Sona iki dakika kala gerçek süre yazılır */
+const kirSure = m => { if (m.dk >= 90 && m.ag) return 'İlk golü atan kazanır.'; const r = (m.dk < 90 ? 90 : 120) - m.dk, n = m.dk === 45 ? 45 : r < 3 ? Math.round(r) : Math.ceil(r) - 1; return n > 1 ? `${n} dakikan var.` : 'Son dakikan.'; };
+/* İki takımın gücü aynı 0-100 ölçeğinde: beş puanlık fark beş puan kadar görünür */
+function kirGuc(T) {
+  const H = T.map(t => { const v = t.ilk.filter(i => i >= 0).length || 11; return { v, g: Math.round(M.guc(t.oyuncular, t.ilk, t.diz) * 11 / v), h: YARDIMCI.hat(t.oyuncular, t.ilk, t.diz) }; }), [A, B] = H, sat = ([x, a, b], i) => `<div class="gks${i ? ' ht' : ''}"><b>${a}</b><i><u style="width:${a}%"></u></i><span>${x}</span><i><u style="width:${b}%"></u></i><b>${b}</b></div>`, S = [['Güç', A.g, B.g], ...(A.h && B.h ? ['Savunma', 'Orta saha', 'Hücum'].map((x, i) => [x, A.h[i], B.h[i]]) : [])];
+  return `<div class="gkb"><b>${e(T[0].ad)}</b><b>${e(T[1].ad)}</b></div>${S.map(sat).join('')}${A.h && B.h && A.v === B.v ? `<p>${e(YARDIMCI.esles(A.h, B.h))}</p>` : ''}`;
+}
+/* ark: arkadaşının paylaştığı sonuç { s: skor, k: kazandı mı }. gel: Geri'nin açacağı ekran; verilmezse en son nereden gelindiyse orası */
+let kirGel = () => giris();
+function kirMac(m, hizli, ark, gel) {
+  if (gel) kirGel = gel;
+  const [A, B] = m.t;
+  kok.innerHTML = `<div class="yol kirm"><div class="kmg">${kirImg(m, 'fetchpriority="high"')}<button id="g">Geri</button><p class="kmy"><b>${e(m.ad)}</b><span>${e(m.alt)}</span></p><div class="kmb"><div class="kmk"><span><b>${e(A.ad)}</b><small>Senin takımın</small></span><strong>${kirSkor(m)}</strong><span><b>${e(B.ad)}</b><small>Bilgisayar</small></span></div><p class="kmd">${kirDk(m)}</p></div></div><div class="kmi"><div class="kmc"><h1>${kirSure(m)}</h1>${ark ? `<div class="kma"><p>${ark.k ? `Arkadaşın bu maçı ${ark.s} ile çevirdi.` : `Arkadaşının maçı ${ark.s} bitti, yetmedi.`}</p><p>Sıra sende.</p></div>` : ''}<p class="kmh">${e(m.oyku)}</p><section class="gkr" id="kirH" aria-label="Takımların gücü"></section><details><summary>Gerçekte ne oldu?</summary><p>${e(m.ger)}</p></details><details><summary>Kadro ve kurallar</summary><p>${e(A.ad)} senin. Kadro, yedekler ve kalan değişiklik hakkı o günkü gibi. O günün havası da öyle: takımın her zamankinden inançlı, attığın her gol bu inancı büyütür.</p><div id="kirK"></div></details></div><div class="kmt"><p class="uyari" role="alert"></p><button class="ana" id="bas">Sahaya çık</button></div></div></div>`;
+  $('#g').onclick = () => kirGel(); $('#bas').onclick = async () => { const b = $('#bas'); b.disabled = true; try { await kirKur(m); } catch (h) { console.error(h); b.disabled = false; $('.uyari').textContent = 'Kadrolar yüklenemedi. Bağlantını kontrol edip yeniden dokun.'; return; } macEkrani(); }; scrollTo(0, 0); if (hizli) return $('#bas').click();
+  const k = $('#kirH'); kirTk(m).then(T => { if (!k.isConnected) return; k.innerHTML = kirGuc(T.map((t, n) => ({ ...t, ilk: t.ilk.map(i => i >= 0 && kirAy(m.t[n].kir).includes(t.oyuncular[i].ad) ? -1 : i) }))); $('#kirK').append(...[...k.querySelectorAll('.ht')].map(x => x.cloneNode(true))); }).catch(() => k.remove());
 }
 /* Anın iki takımı: kadro, diziliş ve sahadakiler o günkü gibi */
 const kirAy = s => (s || '').split(',').filter(Boolean);
 async function kirTk(m) {
   const ay = kirAy, H = await Promise.all(m.t.map(t => yilKadro([0, t.ad], { ...t, y: +(t.k || t.s).match(/\d{4}/)[0] }))); 
   for (const [n, t] of m.t.entries()) for (const x of ay(t.ek)) { const [ad, k, u] = x.split(':'), q = (await yilKadro([0, u], { k, y: +k.slice(3) })).L.find(o => o[0] === ad); if (q && !H[n].L.some(o => o[0] === ad)) H[n].L.push(q); }   // ek: devre arasında gelenler, ligin öteki takımının listesinden
-  const TK = m.t.map((t, n) => { const L = H[n].L.map(M.oyuncu); return { ad: t.ad, tur: n ? 'Bilgisayar' : 'Senin takımın', yil: '', oyuncular: L, diz: t.diz, ilk: ay(t.on).map(a => L.findIndex(p => p.ad === a)), anlayis: n && m.gol[1] > m.gol[0] ? -1 : 0, pas: 1, pres: 1, sert: 1 }; }); giydir(TK, m.t.map(t => [t.ad, (t.k || t.s).match(/\d{4}/)[0]])); return TK;
+  const TK = m.t.map((t, n) => { const L = H[n].L.map(M.oyuncu); return { ad: t.ad, tur: n ? 'Bilgisayar' : 'Senin takımın', yil: '', oyuncular: L, diz: t.diz, ilk: ay(t.on).map(a => L.findIndex(p => p.ad === a)), anlayis: n && m.gol[1] > m.gol[0] ? -1 : 0, pas: 1, pres: 1, sert: 1 }; }); giydir(TK, m.t.map(t => [t.ad, (t.k || t.s).match(/\d{4}/)[0]])); m.t.forEach((t, n) => { if (t.fr) { const [r, s, d, sort] = t.fr; TK[n].renk = r; TK[n].fr = { r, s, d, sort }; } }); return TK;
 }
 async function kirKur(m) {
   const ay = kirAy, T = await kirTk(m); D.iki = false; D.secme = false; D.tk = T;
-  D.sz = { kir: m.id, an: m, hava: { gece: m.id !== 'manchester', yag: false }, yazi: m.ad + '.', kural: { lg: 'X', yl: +(m.t[0].k || m.t[0].s).match(/\d{4}/)[0], hak: m.hak, altin: !!m.ag, saha: m.ev ? 0 : m.sahaR ? 1 : -1, uzatma: !!m.uz, ...(m.ilk ? { ilk: m.ilk, dis: m.dg !== 0, ev: m.sahaR ? 1 : 0 } : {}), durum: { ruh: m.ruh, dk: m.dk, gol: m.gol, ol: m.ol, pen: m.pen, tk: m.t.map(t => ({ cik: ay(t.cik), kir: ay(t.kir), yok: ay(t.yok) })) } },
+  D.sz = { kir: m.id, an: m, hava: { gece: !GUNDUZ.includes(m.id), yag: false }, yazi: m.ad + '.', kural: { lg: 'X', yl: +(m.t[0].k || m.t[0].s).match(/\d{4}/)[0], hak: m.hak, altin: !!m.ag, saha: m.ev ? 0 : m.sahaR ? 1 : -1, uzatma: !!m.uz, ...(m.ilk ? { ilk: m.ilk, dis: m.dg !== 0, ev: m.sahaR ? 1 : 0 } : {}), durum: { ruh: m.ruh, dk: m.dk, gol: m.gol, ol: m.ol, pen: m.pen, tk: m.t.map(t => ({ cik: ay(t.cik), kir: ay(t.kir), yok: ay(t.yok) })) } },
     geri: () => kirMac(m), taktik() {}, not: m.ilk ? ' ' : '' /* maç ekranı doldurur: YARDIMCI.turNotu */, devam: kirilma,
     bitti: q => { const K = oku(KIRK) || {}, k = K[m.id] || (K[m.id] = { d: 0, b: 0 }); if (!k.b) { k.d++; if (q.kazanan === 0) k.b = k.d; } yazKayit(KIRK, K); },
     sonNot: q => q.kazanan === 0 ? `Başardın. ${m.ger}` : `Bu kez olmadı. ${m.ger}`,

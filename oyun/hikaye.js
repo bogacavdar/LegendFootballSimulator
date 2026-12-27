@@ -93,11 +93,13 @@ const TUR = {
   },
 };
 const ARA = 4, EN = 3;   // iki hikâye arası en az dört hafta, sezonda en çok üç hikâye
+const BEKLE = 5;   // cevap kaç hafta beklenir: ilerleme çoğunlukla kendi biter, hikâye onu yarıda kesmez
 function hafta(K) {
   const c = K.c; if (K.kov || c.bitti) { K.hik = null; return; } const h = c.i, N = c.tur.length; let H = K.hik; K.hikB ||= [];
   if (H) {
     const p = K.P.find(x => x.id === H.id), o = p && oyn(K, H.id); if (!p || p.krl || !o) { K.hik = null; K.hikH = h; return; }
-    if (H.bek) { if (h - H.h < 3) return; cevap(K, p, H, 1, o, 1); H = K.hik; if (!H) return; }   // cevap gelmezse orta yol
+    if (H.bek && !H.a && (H.t === 'oruc' && o.g > H.g || H.t === 'genc' && o.o > H.o)) { K.hik = null; K.hikH = h; K.hikB.pop(); return; }   // cevap beklerken konu kendiliğinden kapandı: forvet attı, genç oynadı. Anlatılmış sayılmaz
+    if (H.bek) { if (h - H.h < BEKLE) return; cevap(K, p, H, 1, o, 1); H = K.hik; if (!H) return; }   // cevap gelmezse orta yol
     if (!H.bek && TUR[H.t].ne(K, H, N, o)) { H.bek = 1; H.h = h; } return;
   }
   if (h - (K.hikH ?? -9) < ARA || K.hikB.filter(x => x[2] === K.y).length >= EN) return;
@@ -142,15 +144,16 @@ const dilekYaz = (x) => { const v = x.v || { k: 0 }, [f, c] = DLK[x.t].t[v.k] ||
 function dilekKur(K, L) {
   K.dlk = []; K.dlkS = null; for (const x of L || []) { const p = K.P.find(q => q.id === x.id); if (!p || x.c == null) continue; if (x.t === 'kupa') p.kpi = 1;
     mor(K, p.id, { forma: [8, 0, 0], gol: [6, -2, 0], kupa: [7, 2, -2] }[x.t][x.c]); if (x.t === 'forma' && x.c === 2) { p.lis = 1; continue; } if (x.t === 'gol' && x.c === 2) { x.n = Math.min(x.n + 4, Math.round(x.n * 1.2)); p.gp = (p.gp || 0) + .3; } K.dlk.push({ id: x.id, t: x.t, c: x.c, n: x.n }); } }
-function dilekBak(K) {
+/* son: sezon kapanırken (lig ve play-off bitti) yarım kalan gol sözü de sonuca bağlanır */
+function dilekBak(K, son) {
   K.dlkS = null; if (!K.dlk || !K.dlk.length || K.kov) return; const h = K.c.i, N = K.c.tur.length, S_ = [], kal = [];
-  for (const x of K.dlk) { const p = K.P.find(q => q.id === x.id), o = p && oyn(K, x.id); if (!o) continue; const sk = o.sk > 4 && x.t !== 'kupa'; let m = null;
+  for (const x of K.dlk) { const p = K.P.find(q => q.id === x.id), o = p && oyn(K, x.id), sil = () => { if (K.ani && x.t === 'gol') K.ani = K.ani.filter(a => x.ara ? a.m !== x.ara : !p || !a.m.startsWith(`${p.ad} ilk yarıda `) && !(a.m.startsWith(`${p.ad} `) && a.m.endsWith('golde. "Önce takım demiştin hocam, ben de öyle oynuyorum."'))); }; if (!o) { sil(); continue; } const sk = o.sk > 4 && x.t !== 'kupa'; let m = null;
     if (x.t === 'forma') { if (o.o >= 6) { mor(K, p.id, x.c ? 8 : 10); if (!x.c) DR().izYaz(K, p, '+'); m = x.c ? `${p.ad} formayı kazandı: ${o.o} maç. "Sen istedin, ben çalıştım hocam."` : `${p.ad} ${o.o}. maçına çıktı. "Yazın verdiğin sözü tuttun hocam."`; } else if (h >= Math.floor(N / 2)) { if (x.c || sk) m = x.c ? '' : null; else { mor(K, p.id, -16); DR().izYaz(K, p, '-'); p.kir = (p.kir || 0) + 1; m = `${p.ad} devre arasında ${o.o} maçta kaldı. "Yazın bana oynayacaksın demiştin."`; } if (!m) continue; } }
-    else if (x.t === 'gol') { if (o.g >= x.n) { mor(K, p.id, 12); m = `${p.ad} sözünü tuttu: ${o.g} gol. "Yaz bir kenara demiştim hocam."`; } else if (!x.y && h >= Math.floor(N / 2)) { x.y = 1; const iyi = o.g >= x.n * .45; mor(K, p.id, iyi ? 5 : x.c === 1 ? 0 : -5); S_.push(iyi ? `${p.ad} ilk yarıda ${o.g} gol attı, yazın söylediği ${x.n} gole doğru gidiyor.` : x.c === 1 ? `${p.ad} ${o.g} golde. "Önce takım demiştin hocam, ben de öyle oynuyorum."` : `${p.ad} ilk yarıda ${o.g} golde kaldı, yazın ${x.n} demişti. Kendine kızıyor.`); } }
+    else if (x.t === 'gol') { if (o.g >= x.n) { sil(); mor(K, p.id, 12); m = `${p.ad} sözünü tuttu: ${o.g} gol. "Yaz bir kenara demiştim hocam."`; } else if (son) { sil(); m = `${p.ad} ${x.c === 2 ? `için ${x.n} gol istemiştin` : `yazın ${x.n} gol demişti`}, sezonu ${o.g ? `${o.g} golle bitirdi` : 'gol atamadan bitirdi'}.`; } else if (!x.y && h >= Math.floor(N / 2)) { x.y = 1; const iyi = o.g >= x.n * .45; mor(K, p.id, iyi ? 5 : x.c === 1 ? 0 : -5); S_.push(x.ara = iyi ? `${p.ad} ilk yarıda ${o.g} gol attı, yazın ${x.c === 2 ? 'istediğin' : 'söylediği'} ${x.n} gole doğru gidiyor.` : x.c === 1 ? `${p.ad} ${o.g} golde. "Önce takım demiştin hocam, ben de öyle oynuyorum."` : `${p.ad} ilk yarıda ${o.g} golde kaldı, yazın ${x.n} ${x.c === 2 ? 'istemiştin' : 'demişti'}. Kendine kızıyor.`); } }
     else { const sm = (K.kup || []).some(q => q.bitti && q.sampiyon === 0 && q.kod !== 'sk'); if (sm) { mor(K, p.id, 15); hep(K, 3); m = x.c === 0 ? `${p.ad} kupayı kaldırırken seni işaret etti. "Söz verdi, tuttu."` : `${p.ad} sonunda bir kupa kaldırdı. Soyunma odasında en son o kaldı.`; } else if (h >= N - 1) { const s = g.SEZON.derece(K.c, 0); if (s === 1) m = `${p.ad} son haftaya lider giriyor. "Hocam, bu sefer olacak."`; else if (x.c === 0) { mor(K, p.id, -10); m = `${p.ad} sessiz. "Bu yıl kaldıracağız demiştin hocam. Belki seneye."`; } else continue; } }
     if (m) S_.push(m); else kal.push(x); }
   K.dlk = kal; if (S_.length) { K.dlkS = S_; S_.forEach(m => { KY.haber(K, m); KY.ani(K, m); }); }
 }
-const D = { dilekler, dilekYaz, dilekKur, dilekBak, hafta, oku, yanit, yeniSezon(K) { K.hik = null; K.hikH = -9; }, sonu, TUR };
+const D = { dilekler, dilekYaz, dilekKur, dilekBak, hafta, oku, yanit, yeniSezon(K) { K.hik = null; K.hikH = -9; }, sonu, TUR, /* son hafta mı: süre bu maçtan sonra doluyor ya da konu sıradaki maçın kendisi */ son: K => { const H = K.hik; return !!H && (K.c.i - H.h >= BEKLE - 1 || H.t === 'eski' && !H.a); } };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.HIKAYE = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -5,6 +5,8 @@
    V: { lig: { kulüp: [satır] } }, satır: [ad, no, mevkiler, yaş, güç, özellikler, not, doğum, kimlik, altyapı mı] */
 (function (g) {
 const M = g.MOTOR || require('./motor.js'), S = g.SEZON || require('./sezon.js'), kis = M.kis, SON = 2026, SONK = 2036, kurguMu = y => y > SON;   // SON: gerçek verinin son yılı, SONK: kurgu yıllarla birlikte kariyerin sonu
+/* Verideki yazımı yanlış kulüp adları: anahtar (kayıt, forma, veri dosyası) aynı kalır, ekranda ve aramada doğrusu geçer (sezon.js, kulAd) */
+for (const [u, ad] of [['Standart Liège', 'Standard Liège']]) S.DONEM[u] ??= [[2100, ad]];
 const zar = (...a) => { let h = 2166136261; for (const c of a.join('|')) h = Math.imul(h ^ c.charCodeAt(0), 16777619); h ^= h >>> 15; h = Math.imul(h, 2246822507); return ((h ^ h >>> 13) >>> 0) / 4294967296; };   // aynı girdiye hep aynı sayı
 const yuv = v => +v.toFixed(3), ince = v => +v.toFixed(6);   // ince: küçük kulübün sponsor sözleşmesi, kasaya yuv ile girer
 /* ---- para ---- */
@@ -199,27 +201,32 @@ const sattin = (K, p) => p.klp ? (K.islem || []).filter(s => s.t === 'sat' && s.
 function istenen(K, p) { if (!p.klp) return 0; const s = sattin(K, p), al = s ? s.b * (s.y === K.y ? 1.35 : 1) : 0; return Math.max(yuv(al), istenenT(K, p)); }
 function istenenT(K, p) { return yuv(p.dg * (p.sira < 3 ? 1.5 : p.sira < 11 ? 1.25 : p.sira < 17 ? 1.05 : .85) * (p.kal === 1 ? .65 : 1) * (p.l === K.l && !p.dl ? 1.15 : 1) * (derbi(K.klp, p.klp) ? 1.35 : 1) * (.94 + zar(p.id, K.y, 'f') * .16)); }
 const maasIste = (K, p) => yuv(maasN(K, p.ov) * (p.klp ? 1.12 : 1.3) * (.95 + zar(p.id, K.y, 'm') * .15) * (p.sv > guc11(K.P.map(x => satir(x, K.y))) + 3 ? 1.2 : 1));
+/* Önü dolu mu: oynadığı her mevkide, dizilişteki yer sayısı kadar daha güçlü oyuncu varsa. Yalnızca asıl işi o mevki olanlar sayılır, dizilişte olmayan mevkide YERI geçer */
+const onuDolu = (K, p) => { const t = K.c && K.c.takimlar && K.c.takimlar[0], S_ = t && M.DIZ[t.diz] || []; return p.mv.every(m => { let n = 0; for (const x of K.P) if (x.mv[0] === m && x.ov > p.ov) n++; return n >= (S_.filter(y => y.m === m).length || YERI[m]); }); };
+/* Bu sezon kendi yaptığın alımların cezası: dördüncüden başlar, en çok 30. Gerçekte gelenler, altyapıdan çıkanlar ve kiralıklar sayılmaz */
+const cokAlim = K => Math.min(30, Math.max(0, (K.islem || []).filter(x => x.y === K.y && x.t === 'al').length - 3) * 3);
 /* Gelmek ister mi? 50 ve üstü: evet. Nedeni de döner */
 function istek(K, p) {
-  const L = K.P.map(x => satir(x, K.y)), b = guc11(L), u = p.ov - b, ayni = K.P.filter(x => x.ov > p.ov && M.uyum(p.mv[0], { mv: x.mv }) > .85).length;
+  const L = K.P.map(x => satir(x, K.y)), b = guc11(L), u = p.ov - b;
   let s = 62 + (K.itibar - 50) * .35; const N = [];
   if (u > 3) { s -= (u - 3) * 4.2; N.push([-(u - 3) * 4.2, 'Kulübünü kendi seviyesinin altında görüyor']); }
   if (p.klp) { const f = b - p.sv; s += kis(f * 2.2, -38, 22); if (f < -2) N.push([f * 2.2, `${p.klp} daha güçlü bir takım`]); else if (f > 2) N.push([f * 2.2, 'Daha büyük bir takıma gelmek istiyor']); if (p.sira > 13) { s += 14; N.push([14, 'Şimdiki takımında oynayamıyor']); } }
   else { s += 16; N.push([16, 'Kulübü yok']); }
   if (p.klp && derbi(K.klp, p.klp)) { s -= 24; N.push([-24, `${p.klp} formasından sonra ezeli rakibe gelmek istemiyor`]); }
-  if (ayni >= 2) { s -= 14; N.push([-14, 'Sende ilk 11\'e giremeyeceğini düşünüyor']); }
+  if (onuDolu(K, p)) { s -= 14; N.push([-14, 'Sende ilk 11\'e giremeyeceğini düşünüyor']); }
   if (p.l && p.l !== K.l && b < 74) { s -= 6; }
-  const yn = (K.P || []).filter(x => x.gel === K.y && !x.krl && x.dnm).length; if (yn >= 4) { s -= (yn - 3) * 12; N.push([-(yn - 3) * 12, 'Bu yıl çok oyuncu aldın, yerinden emin değil']); }
+  const ca = cokAlim(K); if (ca) { s -= ca; N.push([-ca, 'Bu yıl çok oyuncu aldın, yerinden emin değil']); }
   s += (zar(p.id, K.y, 'i') - .5) * 22; N.sort((a, c) => s >= 50 ? c[0] - a[0] : a[0] - c[0]);
   return { s: Math.round(s), neden: N[0] && (s >= 50) === (N[0][0] > 0) ? N[0][1] : s >= 50 ? 'Teklifini dinlemeye hazır' : 'Şimdiki yerinden memnun' };
 }
 
-/* Transfer listesinin kulübe göre sırası: { kimlik: puan }. Önce gelmek isteyen, parası (ya da kirası) yeten ve ilk 11'i güçlendirenler, sonra bütçeyi aşanlar, en sonda gelmeyecek yıldızlar */
+/* Transfer listesinin kulübe göre sırası: { kimlik: puan }. Önce alınabilen ve ilk 11'i güçlendirenler, sonra kiralık güçlendirenler, alınabilen yedekler, kiralık yedekler, bütçeyi aşanlar, gelmeyecekler; en sonda görüşmeyi kesenler */
 const YERI = { KL: 1, STP: 2, BEK: 2, DOS: 1, OS: 2, OOS: 1, KNT: 2, SF: 1 };
 function uygunluk(K, A) {
   const b = guc11(K.P.map(x => satir(x, K.y))), c = Math.max(K.para, 0) + 1e-6, kr = kirAcik(K), ref = {}, R = new Map(); for (const m in YERI) { const L = K.P.filter(x => x.mv.includes(m)).map(x => x.ov).sort((x, y) => y - x); ref[m] = L[YERI[m] - 1] ?? b - 12; }
   for (const p of A) { if (p.ov < b - 9) { R.set(p.id, p.ov - 2000); continue; } const s = p.ov > b + 16 ? 0 : istek(K, p).s, f = istenenSimdi(K, p), al = f <= c && s >= 50, ki = !al && kr && s >= 42 && kiraBed(p) <= c && kiraOlur(K, p), kz = Math.max(...p.mv.map(m => p.ov - (ref[m] ?? b))) + (p.yas <= 22 ? 2 : 0) - Math.max(0, p.yas - 30) * 1.5;
-    const t = al || ki ? kz > -4 ? 4 : 2 : s >= 50 ? kz > -2 ? 3 : 1 : 0; R.set(p.id, t ? t * 1000 + kz * 3 + p.ov * .5 + (al ? 8 : ki && s < 50 ? -8 : 0) - (al || ki ? 0 : Math.log(f / (c + .02)) * 3) : p.ov); }
+    if ((K.dene[p.id] || {}).n >= 3) { R.set(p.id, p.ov - 1000); continue; }
+    const g = kz > -4, t = al ? g ? 5 : 3 : ki ? g ? 4 : 2 : s >= 50 ? 1 : 0; R.set(p.id, t ? t * 1000 + (t === 1 && g ? 500 : 0) + kz * 3 + p.ov * .5 + (al ? 8 : ki && s < 50 ? -8 : 0) - (al || ki ? 0 : Math.log(f / (c + .02)) * 3) : p.ov); }
   return R;
 }
 /* ---- transfer dönemi ---- */
@@ -236,7 +243,7 @@ function bonservis(K, p, oran) {
 }
 const istenenSimdi = (K, p) => K.dene[p.id] ? K.dene[p.id].i : istenen(K, p);
 /* Oyuncuyla anlaşma: maaş oranı (istediğine göre) ve süre */
-const anlasRed = (K, p, bedel, oran, yil) => { const i = istek(K, p), s = i.s + (oran - 1) * 60 + (p.yas >= 31 && yil >= 3 ? 8 : 0) - (p.yas < 24 && yil >= 5 ? 5 : 0); return s < 50 ? { red: 1, neden: i.neden } : bedel > K.para + 1e-6 ? { red: 1, neden: 'Kasada bu para yok' } : K.P.length >= 32 ? { red: 1, neden: 'Kadron dolu. En çok 32 oyuncun olabilir' } : null; };
+const anlasRed = (K, p, bedel, oran, yil) => { const i = istek(K, p), s = i.s + (oran - 1) * 60 + (p.yas >= 31 && yil >= 3 ? 8 : 0) - (p.yas < 24 && yil >= 5 ? 5 : 0); return s < 50 ? { red: 1, neden: i.s < 50 ? i.neden : oran < 1 ? 'Önerdiğin maaşı az buldu' : 'Bu kadar uzun sözleşme istemiyor' } : bedel > K.para + 1e-6 ? { red: 1, neden: 'Kasada bu para yok' } : K.P.length >= 32 ? { red: 1, neden: 'Kadron dolu. En çok 32 oyuncun olabilir' } : null; };
 /* Yabancı sınırı: kulübün en çok kaç yabancısı olabilir, [o yıldan başlayarak, sayı]; 99 sınır yok. Yalnızca yeni alımı durdurur, eldeki kadroya ve gerçekte gelenlere dokunmaz. Türkiye: TFF'nin basına verdiği tablo (2011'de transfer sınırı kalktı). İtalya: 1980'e kadar yasak, 1992'den beri sınır yalnızca maç kadrosunda. Yılları kaynaktan kesinleşmeyen ligler yazılmadı */
 const YAB = { TR: [[1977, 2], [1989, 3], [1996, 4], [1998, 5], [2001, 6], [2002, 8], [2004, 6], [2007, 8], [2010, 10], [2011, 99], [2013, 10], [2014, 8], [2015, 14], [2024, 12]], IT: [[1975, 0], [1980, 1], [1982, 2], [1988, 3], [1992, 99]] }, YERLI = { TR: ['Türkiye'], IT: ['İtalya', 'San Marino'] };
 const yabSinir = (l, y) => { const x = (YAB[l] || []).filter(x => x[0] <= y).pop(); return x && x[1] < 99 ? x[1] : null; };
@@ -262,7 +269,7 @@ const takimBul = (K, ad) => [K.c, ...(K.kup || [])].flatMap(c => c.takimlar.slic
 /* Lig nesnesindeki takımlara işle */
 function takimaKat(K, P, eski) { if (!K.c) return; const t = K.c.takimlar[0]; t.L.push(lg(satir(P, K.y))); t.d.push(S.durum()); const e = eski && takimBul(K, eski); if (e) { const i = e.L.findIndex((o, j) => o[10] === P.id && !e.d[j].st); if (i >= 0) e.d[i].st = 1; } }
 function cikar(K, id, yeni) {
-  const n = K.P.findIndex(p => p.id === id), P = K.P[n]; K.P.splice(n, 1); if (!K.c) return P; const t = K.c.takimlar[0], i = t.L.findIndex((o, j) => o[10] === id && !t.d[j].st); if (i >= 0) t.d[i].st = 1;
+  const n = K.P.findIndex(p => p.id === id), P = K.P[n]; K.P.splice(n, 1); if (!K.c) return P; const t = K.c.takimlar[0], i = t.L.findIndex((o, j) => o[10] === id && !t.d[j].st); if (i >= 0) { t.d[i].st = 1; if (Array.isArray(t.ilk)) t.ilk = t.ilk.map(x => x === i ? -1 : x); }   // giden oyuncu kayıtlı ilk 11'den de çıkar, yeri maça kadar boş kalır
   const y = yeni && takimBul(K, yeni); if (y) { const no = new Set(y.L.map(o => o[1])); let a = P.no; while (no.has(a)) a++; y.L.push(lg([P.ad, a, P.mv, yasi(P.dog, K.y), P.ov, P.oz, '', P.dog, P.id])); y.d.push(S.durum()); } cagir(K); return P;
 }
 const satabilir = (K, id) => { const k = K.P.filter(p => p.id !== id); return k.length >= 15 && k.filter(p => p.mv.includes('KL')).length >= 1; };
@@ -427,7 +434,7 @@ const gozUcret = (K, sv) => yuv(butce(72, K.l, K.y) * GOZ[sv].u);
 /* İzlenecek adaylar; kartları yüklendikten sonra gozRapor en iyi üçünü seçer */
 function gozAday(K, V) {
   const G = K.gz, b = guc11(K.P.map(x => satir(x, K.y))), var_ = new Set(G.gor), A = pazar(K, V).filter(p => (p.id > 0 && !dolgu(p.id) || p.id < -1e9) && (!G.mv || p.mv.includes(G.mv)) && !var_.has(p.id) && (G.tip === 'genc' ? p.yas <= 21 && p.ov >= b - 14 : G.tip === 'hazir' ? p.ov >= b - 3 && p.yas < 33 : p.ov >= b - 9 && p.yas < 31 && (p.kal <= 1 || p.sira > 12)));
-  return S.karistir(A.filter(p => alir(K, p) && istek(K, p).s >= 45)).slice(0, GOZ[G.sv].n);
+  const P = A.filter(p => alir(K, p)), R = P.filter(p => istek(K, p).s >= 45); G.ist = P.length && !R.length ? 1 : 0; return S.karistir(R).slice(0, GOZ[G.sv].n);   // G.ist: parası yeten var ama gelmek isteyen yok
 }
 /* Bu oyuncuya paran yetiyor mu: bonservisi ya da kirası */
 const kirAcik = K => K.P.filter(x => x.krl).length < KIRA_N, alir = (K, p) => { const c = Math.max(K.para, 0) + 1e-6; return istenenSimdi(K, p) <= c || kiraBed(p) <= c && kirAcik(K) && kiraOlur(K, p); };
@@ -604,7 +611,7 @@ function yazUygula(K, V, C, gercek, forma) {
   const git = new Set([...pl.birakan, ...(pl.kbit || [])].map(x => x.id)); for (const x of pl.giden) if (x.git) { git.add(x.id); isle(K, 'satis', x.b); } else { const p = K.P.find(q => q.id === x.id); p.ger = 0; p.mut = x.klp ? 1 : 0; if (x.klp && globalThis.DERT) globalThis.DERT.izYaz(K, p, 'e', x.klp); if (p.soz < K.y) p.soz = K.y; p.soz = Math.max(p.soz, K.y); }
   for (const x of pl.biten) if (x.kal) { const p = K.P.find(q => q.id === x.id); p.maas = x.maas; p.soz = K.y + Math.min(2, enCokYil(x.yas) - 1); p.mut = 0; } else git.add(x.id); K.P = K.P.filter(p => !git.has(p.id));
   for (const id in K.dis) { if (K.dis[id].son < K.y) delete K.dis[id]; else if (C[id] && !kurguMu(K.y)) K.dis[id].kart = C[id]; else if (K.dis[id].pot) { const d = K.dis[id], n = buyu(d.ov, d.pot, yasi(d.dog, K.y), 10), f = n - d.ov; d.ov = n; d.oz = d.oz.map(x => kis(x + f, 15, 99)); } } for (const id in K.alinmaz) if (K.alinmaz[id] < K.y) delete K.alinmaz[id];
-  const herk = kurguMu(K.y) && new Map(Object.values(V).flatMap(l => Object.values(l)).flat().map(o => [o[8], o])); const pay = yazPay(pl); if (pay.geri > 0) isle(K, 'yonetim', pay.geri); pl.gelen.forEach((x, i) => { if (!x.gel) return; K.P.push(yeniP(K, herk ? herk.get(x.id) : ev.find(o => o[8] === x.id), { bed: pay.b[i], dnm: 'yaz', ...(x.alt ? {} : { yon: 1 }) })); isle(K, 'alis', -pay.b[i]); });
+  const herk = kurguMu(K.y) && new Map(Object.values(V).flatMap(l => Object.values(l)).flat().map(o => [o[8], o])); const pay = yazPay(pl); if (pay.geri > 0) isle(K, 'yonetim', pay.geri); pl.gelen.forEach((x, i) => { if (!x.gel) return; K.P.push(yeniP(K, herk ? herk.get(x.id) : ev.find(o => o[8] === x.id), { bed: pay.b[i], dnm: 'yaz', ...(x.alt ? {} : { yon: 1 }) })); isle(K, 'alis', -pay.b[i]); const a = (K.rek ??= {}).alis; if (!x.alt && pay.b[i] > 0 && (!a || pay.b[i] * kur(K.y) > a.b * kur(a.y))) K.rek.alis = { ad: x.ad, b: pay.b[i], y: K.y }; });
   for (const x of pl.genc || []) if (x.al) K.P.push({ id: x.id, ad: x.ad, mv: x.mv, dog: x.dog, ov: x.ov, oz: x.oz, no: bosNo(K), maas: yuv(maasN(K, x.ov)), soz: K.y + 3, ger: 0, gel: K.y, pot: x.pot, th: x.th });
   if (K.ts && K.ts.yap) { K.ts[K.ts.yap]++; K.ts.yap = null; }
   tamKadro(K, Object.values(V[K.l] || Object.values(V)[0]).flat());

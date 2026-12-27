@@ -181,7 +181,7 @@ function hazir(t, c) {
 /* kal: bu on bir sahada kalır, yerleri değişebilir. Gerekmedikçe kimse yerinden oynamaz */
 function eksikDoldur(L, ilk, diz, kal) {
   const S = M.DIZ[diz], E = ilk.map((i, k) => i < 0 ? k : -1).filter(k => k >= 0), n = 1 << E.length; if (n < 2) return ilk; let D = Array(n); D[0] = [0, null];
-  L.forEach((o, j) => { if (ilk.includes(j)) return; const V = E.map(k => { const u = M.uyum(S[k].m, o); return 1e6 + (kal ? (kal.includes(j) ? 1e5 : 0) + (kal[k] === j ? 3 : 0) : 0) + (u >= .95 ? 12 : u < .9 ? -1e3 : 0) + o.ov * M.yerUy(S[k], o); }), Z = D.slice(); for (let q = 0; q < n; q++) if (D[q]) for (let b = 0; b < V.length; b++) if (!(q >> b & 1)) { const h = q | 1 << b, v = D[q][0] + V[b]; if (!Z[h] || v > Z[h][0]) Z[h] = [v, [E[b], j, D[q][1]]]; } D = Z; });
+  L.forEach((o, j) => { if (ilk.includes(j)) return; const V = E.map(k => { const u = M.uyum(S[k].m, o); return 1e6 + (kal ? (kal.includes(j) ? 1e5 : 0) + (kal[k] === j ? 3 : 0) : 0) + (u >= .95 ? 12 : u < .9 ? -1e3 : 0) + o.ov * M.yerUy(S[k], o) - (/^(KNT|SF)$/.test(S[k].m) && /^(BEK|STP)$/.test(o.mv ? o.mv[0] : o[2][0]) ? 4 : 0); }), Z = D.slice(); for (let q = 0; q < n; q++) if (D[q]) for (let b = 0; b < V.length; b++) if (!(q >> b & 1)) { const h = q | 1 << b, v = D[q][0] + V[b]; if (!Z[h] || v > Z[h][0]) Z[h] = [v, [E[b], j, D[q][1]]]; } D = Z; });
   const r = ilk.slice(); for (let z = D.filter(Boolean).sort((a, b) => b[0] - a[0])[0][1]; z; z = z[2]) r[z[0]] = z[1]; return r;
 }
 /* Maç oynatılmadan geçilirken biri yerini yadırgıyorsa aynı diziliş, seçilen oyuncularla yeniden kurulur. Yalnızca yabancı yerde oynayan azalıyorsa kabul edilir; menajerin kaydettiği düzen değişmez */

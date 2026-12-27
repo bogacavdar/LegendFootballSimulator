@@ -369,6 +369,9 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Omuz omuza mücadele, top saklama ve şut engellemede gerçek uzaklık (0.53.0)
 - [x] Astra'nın 0.52.1 raporunda doğru ya da kısmen doğru çıkan 19 madde (0.53.0)
 - [x] Astra'nın 0.53.0 raporunda doğru ya da kısmen doğru çıkan 16 madde (0.54.0)
-- [ ] Spiker maçın her olayını anlatsın, sesler Whisper ile denetlensin
+- [x] Spiker maçın her olayını anlatsın, sesler Whisper ile denetlensin
+- [x] Astra ve üç Opus'un 0.54.0 raporlarında doğru ya da kısmen doğru çıkan maddeler (0.55.0)
+- [x] Açılış, maç seçimi ve maç önü görsel olarak yenilensin (0.55.0)
+- [ ] Spikerde kanat ve taç için birkaç cümle daha, maç sonu ekranının maçla aynı görünüme geçmesi
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
 - [ ] 10: uzaktan canlı maç (bekliyor)

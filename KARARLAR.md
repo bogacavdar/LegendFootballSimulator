@@ -356,6 +356,15 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.54.0, güç sırası ligin ilk yarısında olan takımın hedefi "üst yarı"dır, tam orta dahil.
 - 0.54.0, sezon içinde en çok 3 gazete çıkar, kupa finalleri 5'e kadar bu sınıra takılmaz. Sezon başına albümde 4 gazete durur.
 - Astra 0.53.0'a 8,8 verdi (100 üzerinden 88). 19 bulgunun 8'i doğru, 9'u kısmen doğru, 2'si yanlış çıktı. Yapılmayanlar: şut yerine pas (maç başına 1,65 kez, çoğu arkadaşa ulaşıyor), sakatlık yoğunluğu (gerçeğe yakın), para yuvarlaması (yalnızca yazıda).
+- 27.12.2026, Boğaç: görsellik her yerde, en çok ilk açılışta önemlidir. Her sürümde gözle görülen en az bir iyileştirme olur. Görseller kendi motorumuzdan çıkar: gerçek fotoğraf, arma, marka ve gerçek yüz kullanılmaz.
+- 27.12.2026, Boğaç: spiker her olayı gerçek maç gibi anlatır, oyuncu ve takım adı söylemez. Üretilen her cümle Whisper'a dinletilir, yanlış duyulan yeniden üretilir, kararsız kalınan Boğaç'a dinletilir.
+- 0.55.0, sezon boyu tek plan oynamanın bedeli: yüksek pres yorgunluğu payı .24'ten .09'a, ezberin adımı onda birine indi ve kadronun plana uygunluğuna bağlandı. Hiçbir plan dengeli oyundan üstün değildir, en kötüsü ortalama 2-3 sıra geridedir.
+- 0.55.0, çok hücum rakibe eskisinden az şans verir. Yenik takım 75. dakikadan sonra çok hücum oynarsa arkası yine çok açılır, yoksa maç başına gol düşüyordu.
+- 0.55.0, transferde "çok alım yaptı" cezası yalnızca menajerin o sezon kendi aldığı oyuncuyu sayar. "Önüm dolu" diyen oyuncu dizilişteki yer sayısına ve asıl mevkiye bakar.
+- 0.55.0, acil olmayan konuşma ve hikâye ilerlemeyi geldiği hafta durdurmaz, cevap süresinin son haftasında durdurur (hikâyede 5 hafta). İş teklifi bir kez durdurur, bekleyen hikâyenin arkasına geçer.
+- 0.55.0, sahne geçişinde iki görüntü üst üste binmez: uzak atlamada 0,26 saniyelik kararma, yakında sert kesme.
+- 0.55.0, sarı kartlı oyuncu müdahaleye daha az girer. İkinci sarı azalır, toplam kırmızı gerçek orana yakın kalır.
+- Astra 0.54.0'a 8,8 verdi (88). Üç Opus: eski menajer 84, telefon oyuncusu 81, maç izleyicisi 82. Yanlış çıkanlar yapılmadı: sonuç oynaklığı, beklerin hedef gösterilmesi, bozuk düğme, sakatlık sayısı, orta sahanın gol payı, korneri kullanan oyuncu.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

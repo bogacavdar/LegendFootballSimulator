@@ -368,5 +368,7 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Astra'nın 0.52.0 raporunda doğru çıkan on iki madde: maaş, sponsor, imza özeti, yaz kısayolları, sekme, pas alma (0.52.1)
 - [x] Omuz omuza mücadele, top saklama ve şut engellemede gerçek uzaklık (0.53.0)
 - [x] Astra'nın 0.52.1 raporunda doğru ya da kısmen doğru çıkan 19 madde (0.53.0)
+- [x] Astra'nın 0.53.0 raporunda doğru ya da kısmen doğru çıkan 16 madde (0.54.0)
+- [ ] Spiker maçın her olayını anlatsın, sesler Whisper ile denetlensin
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
 - [ ] 10: uzaktan canlı maç (bekliyor)

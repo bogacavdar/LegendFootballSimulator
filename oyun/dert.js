@@ -159,10 +159,16 @@ function sozOynat(K) {
     const s = t.ilk.map((x, k) => ({ k, u: M.uyum(Y[k].m, { mv: p.mv }), ov: t.L[x] ? t.L[x][4] : 0 })).filter(x => !dolu.has(x.k) && x.u >= .8).sort((a, b) => b.u - a.u || a.ov - b.ov)[0]; if (!s) continue; t.ilk[s.k] = i; dolu.add(s.k); ad.push(p.ad); }
   return ad.length ? { ad, geri: () => { t.ilk = eski; } } : null;
 }
+/* Süren forma sözleri, süresi yakın olan önce: { p, n: kaç maç daha, h: hangi haftaya kadar }. Sezon içinde verilenler (p.sz) ve yazın verilenler (K.dlk, ilk yarıda altı maç). Oynadığı maç dilekBak gibi kupa maçlarıyla sayılır */
+function sozler(K) {
+  if (K.kov || !K.c || K.c.bitti) return []; const t = K.c.takimlar[0], L = []; for (const p of K.P) { const dl = (K.dlk || []).some(x => x.id === p.id && x.t === 'forma' && x.c === 0), d = p.sz || dl ? t.d[t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st)] : null; if (!d) continue; const o = d.o + (d.ko || 0);
+    if (p.sz) L.push({ p, n: (p.sz.n || SOZ_M) + p.sz.o - o, h: p.sz.h }); if (dl) L.push({ p, n: 6 - o, h: Math.floor(K.c.tur.length / 2) }); }
+  return L.filter(x => x.n > 0 && x.h > K.c.i).sort((a, b) => a.h - b.h || b.n - a.n);
+}
 /* Yeni sezon: sayaçlar sıfırlanır, tutulmayan zam sözü küstürür, bırakma sözü satış listesine koyar */
 function yeniSezon(K) { K.dert = null; K.dh = -9; for (const p of K.P) { p.yd = p.mo = 0; p.sz = null; p.dh = -9; if (p.bv) { p.bv = 0; if (p.id > 0) { p.lis = 1; KY.haber(K, `Söz verdiğin gibi ${p.ad} satış listesinde.`); } } if (p.mz && p.mz < K.y) { p.mz = 0; if (p.mzy) p.mzy = 0; else { izYaz(K, p, 'z'); kus(K, p, 'zam sözünü tutmadın'); } } } }
 /* Transferde verilen düzenli oynama sözü */
 const yeniSoz = K => ({ h: K.c.i + SOZ_H, o: 0 });
-const D = { SOZ_H, yeniSoz, izYaz, izKupa, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, yeniSezon, SOZ_M };
+const D = { SOZ_H, yeniSoz, izYaz, izKupa, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, sozler, yeniSezon, SOZ_M };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.DERT = D;
 })(typeof window !== 'undefined' ? window : globalThis);

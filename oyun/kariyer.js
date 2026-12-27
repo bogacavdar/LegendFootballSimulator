@@ -454,7 +454,7 @@ const yildiz = (K, ov) => K.P.filter(p => p.ov > ov).length < 3;
 const ani = (K, m) => { const L = K.ani ||= []; if (!L.some(x => x.m === m)) L.push({ h: K.c ? K.c.i : 0, m }); if (L.length > 14) L.shift(); };
 const haber = (K, m) => { K.haber.unshift({ h: K.c ? K.c.i + 1 : 0, m }); K.haber.length = Math.min(K.haber.length, 40); };
 const maasTop = K => K.P.reduce((a, p) => a + p.maas * (p.krl ? .5 : 1), 0);
-function hedefBul(sira, n, fark, d) { return sira === 1 && fark > 1.5 ? 1 : sira <= 3 ? 3 : sira <= 6 ? 6 : sira <= n / 2 - 1 ? Math.ceil(n / 2) : n - (d || dusen(n)); }
+function hedefBul(sira, n, fark, d) { return sira === 1 && fark > 1.5 ? 1 : sira <= 3 ? 3 : sira <= 6 ? 6 : sira <= Math.ceil(n / 2) ? Math.ceil(n / 2) : n - (d || dusen(n)); }
 const dusen = n => n >= 18 ? 3 : 2;
 /* d: ligden düşen kulüp sayısı. Küme düşülmeyen sezonda (0) eşik aynı kalır, ligde kalmak yerine son sıralardan uzak durmak istenir */
 const hedefAd = (h, n, d) => h === 1 ? 'Şampiyon ol' : h === Math.ceil(n / 2) && h > 6 ? 'Ligi üst yarıda bitir' : h > n / 2 && h > 6 ? d === 0 ? `Son ${n - h} sıradan uzak dur` : 'Ligde kal' : `İlk ${h} içinde bitir`;

@@ -139,8 +139,8 @@ function rakipYanit(K, i) { const R = K.rh; if (!R || !R.sz) return { t: '', e: 
 function hocaYil(K, u) { const O = {}; for (const R of [...(K.rhE || []), ...(K.rh ? [K.rh] : [])]) for (const [k, a, b] of R.kl) if (k === u) for (let y = a; y <= (b ?? K.y); y++) O[y] = R.ad; return O; }
 
 /* ---------- albüm ---------- */
-const ALBB = 8000, NE = { g: 2, v: 2, r: 2 };
-/* Aynı şey iki kez yazılmaz, bir sezona her türden en çok iki satır girer. Yer dolunca en eski yılların alt yazıları silinir, başlıkları kalır */
+const ALBB = 8000, NE = { g: 4, v: 2, r: 2 };
+/* Aynı şey iki kez yazılmaz, bir sezona en çok dört gazete, öteki türlerden iki satır girer. Yer dolunca en eski yılların alt yazıları silinir, başlıkları kalır */
 function albYaz(K, t, m, a) { if (!m) return; const A = K.alb ||= [], S_ = A.filter(x => x[0] === K.y && x[1] === t); if ((t === 'r' ? A : S_).some(x => x[1] === t && x[2] === m)) return; if (S_.length >= NE[t]) A.splice(A.indexOf(S_[t === 'g' ? 1 : 0]), 1); A.push(a ? [K.y, t, m, a] : [K.y, t, m]); let n = JSON.stringify(A).length; for (const x of A) { if (n <= ALBB) break; if (x[3]) { n -= x[3].length + 3; x.length = 3; } } while (n > ALBB) { n -= JSON.stringify(A[0]).length + 1; A.shift(); } }
 /* Manşeti saklanmamış eski sezonun başlığı bilinen sonuçtan yazılır */
 function albManset(x) {
@@ -160,7 +160,7 @@ function album(K) {
 }
 
 const D = { GENC, gencOlur, izli, gencAl, gencBirak, gencBak, gercekGuc, nerede, rakipOku, rakipYanit, hocaYil, albYaz, album, SOZ,
-  hafta(K) { gencBak(K); rakipHafta(K); const r = K.rek || {}, y = K.yeniRek; if (y) albYaz(K, 'r', y.sr ? `${y.no} maçtır yenilmedin.` : r.fark && r.fark.y === K.y ? `${r.fark.r} karşısında ${r.fark.f} farklı galibiyet.` : ''); },
+  hafta(K) { gencBak(K); rakipHafta(K); const r = K.rek || {}, y = K.yeniRek; if (y) albYaz(K, 'r', y.sr ? `Yenilmezlik serisi ${y.no} maça ulaştı.` : r.fark && r.fark.y === K.y ? `${r.fark.r} karşısında ${r.fark.f} farklı galibiyet.` : ''); },
   /* Yeni lig kurulunca. Satılan genç nerede başlıyorsa haber olur */
   yeniSezon(K, V) { gencBak(K, V); rakipSezon(K); for (const x of K.gnc || []) { const s = x.L[x.L.length - 1]; if (s && s[0] === K.y && s[2] !== K.klp) KY.haber(K, `Defterindeki ${x.ad} sezona ${s[2]} formasıyla başlıyor, gücü ${s[1]}.`); } } };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.DEFTER = D;

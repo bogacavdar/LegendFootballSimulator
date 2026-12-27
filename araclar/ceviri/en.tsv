@@ -627,7 +627,7 @@ satılık	for sale
 altyapıdan	academy
 kiralık	on loan
 mutsuz	unhappy
-sözün var: {0} maç daha	promised: {0} more matches
+sözün var: {0} maç daha	promised, matches left: {0}
 Sakat, {0} maç	Injured, {0} matches
 Cezalı, {0} maç	Suspended, {0} matches
 Sözleşmesi bitiyor	Contract ending
@@ -649,7 +649,7 @@ cezalı, {0} maç yok	suspended, out for {0} matches
 Senin altyapından. Altyapı hocana göre {0}. Düzenli oynarsa daha hızlı gelişir.	From your academy. The youth coach says {0}. Regular football helps him improve faster.
 {0} takımından kiralık. Yıllık {1} maaşının yarısını sen ödüyorsun. Sezon bitince döner.	On loan from {0}. You pay half of his {1} yearly wage. He returns when the season ends.
 Mutsuz, gitmek istiyor. Yeni sözleşme ya da düzenli forma onu geri kazandırabilir.	Unhappy and wants to leave. A new contract or regular football could win him back.
-Forma sözü verdin: {0}. haftaya kadar {1} maç daha oynamalı.	You promised playing time: he must play {1} more matches by week {0}.
+Forma sözü verdin: {0}. haftaya kadar {1} maç daha oynamalı.	You promised playing time. Matches left to play by week {0}: {1}.
 Bu sezon bitmeden yeni sözleşme bekliyor.	Expects a new contract before this season ends.
 Yazın bırakma sözü verdin.	You promised to let him go in the summer.
 İstediği maaş	Wage he wants
@@ -4884,3 +4884,84 @@ Topu sakladı, arkadaşını bekledi.	He shields the ball and waits for support.
 İlk bölümde iyi geldi, şutlar {0}-{1}. Sonra rakip dengeledi.	It worked well at first, with shots at {0}-{1}. Then the opposition evened things out.
 İlk bölümde iyi geldi, şutlar {0}-{1}. Sonra aynı oyunu sürdüremedik.	It worked well at first, with shots at {0}-{1}. After that we couldn't keep it going.
 İlk bölümde iyi geldi, şutlar {0}-{1}. Sonlara doğru yorulduk, bu oyunu maçın sonuna kadar koşamadık.	It worked well at first, with shots at {0}-{1}. We tired towards the end and couldn't keep this up for the whole match.
+{0}. dakikadaki hamle neden tuttu?	Why did the change in minute {0} work?
+{0}. dakikadaki hamle neden tutmadı?	Why did the change in minute {0} not work?
+{0}. dakikadaki hamle ne getirdi?	What did the change in minute {0} bring?
+Devre arasındaki hamle neden tuttu?	Why did the half-time change work?
+Devre arasındaki hamle neden tutmadı?	Why did the half-time change not work?
+Devre arasındaki hamle ne getirdi?	What did the half-time change bring?
+Uzatmadan önceki hamle neden tuttu?	Why did the change before extra time work?
+Uzatmadan önceki hamle neden tutmadı?	Why did the change before extra time not work?
+Uzatmadan önceki hamle ne getirdi?	What did the change before extra time bring?
+Uzatmanın arasındaki hamle neden tuttu?	Why did the change at the extra-time break work?
+Uzatmanın arasındaki hamle neden tutmadı?	Why did the change at the extra-time break not work?
+Uzatmanın arasındaki hamle ne getirdi?	What did the change at the extra-time break bring?
+o hamle iyi gelmişti.	and that change had worked well.
+Şutlarda yine öndeydik, {0}-{1}.	We still had more shots, {0}-{1}.
+Ama üstünlüğümüz öncekine göre azaldı.	But our edge was smaller than before.
+O bölümde üstünlüğümüz azaldı.	Our edge shrank in that spell.
+Böyle bir hamleyi takım yorulmadan yapalım.	Let us make a change like that before the team gets tired.
+{0} değişiklik hakkımız kaldı.	We had {0} substitutions left.
+Bir değişiklik hakkımız kaldı.	We had one substitution left.
+En yorgun oyuncumuz {0} idi, yerine taze biri girebilirdi.	{0} was our most tired player, and a fresh one could have replaced him.
+İlk değişikliği {0} yaptık, yorulanları daha erken çıkarabilirdik.	We made our first substitution in minute {0}. We could have taken the tired players off earlier.
+Bu tempoyu bütün maç sürdürmek zor, presi biraz düşürelim.	It is hard to keep up this tempo all match, so let us press a little less.
+Bu tempoyu bütün maç sürdürmek zor, hücuma biraz daha geç çıkalım.	It is hard to keep up this tempo all match, so let us go on the attack a little later.
+Bir dahaki sefere sahaya daha dinç oyuncular sürelim.	Next time let us field fresher players.
+Takım maçın sonunda bitti.	The team ran out of legs at the end.
+Çeyrek saatte şutumuz {0} idi, {1}-{2}. dakikalarda {3} oldu.	Our shots per 15 minutes went from {0} to {3} in minutes {1}-{2}.
+{0}-{1}. dakikalarda çeyrek saatte şutumuz {2}, rakibinki {3}.	Shots per 15 minutes in minutes {0}-{1}: {2} for us, {3} for them.
+işe yarıyor.	and it is working.
+O zamandan beri şutlar {0}-{1}.	Shots since then: {0}-{1}.
+o zamandan beri zorlanıyoruz.	and we have struggled since then.
+Şutlar {0}-{1}.	Shots {0}-{1}.
+Başka bir şey deneyebilirsin.	You can try something else.
+Senin savunman {0}, onların hücumu {1}: gol yiyebiliriz, bizim de atmamız lazım.	Your defence {0}, their attack {1}: we may well concede, so we need goals too.
+Senin savunman {0}, onların hücumu {1}: arkada biraz zorlanabiliriz.	Your defence {0}, their attack {1}: we could have some trouble at the back.
+Senin savunman {0}, onların hücumu {1}: arkada çok zorlanabiliriz.	Your defence {0}, their attack {1}: we could have a lot of trouble at the back.
+Senin savunman {0}, onların hücumu {1}: arkada biraz üstünüz.	Your defence {0}, their attack {1}: we have a slight edge at the back.
+Senin savunman {0}, onların hücumu {1}: arkada üstünüz, yine de gol yiyebiliriz.	Your defence {0}, their attack {1}: we have the edge at the back, but we can still concede.
+Senin hücumun {0}, onların savunması {1}: pozisyon bulabiliriz.	Your attack {0}, their defence {1}: we could create chances.
+Senin hücumun {0}, onların savunması {1}: çok pozisyon bulabiliriz, kaçırmamak lazım.	Your attack {0}, their defence {1}: we could create a lot of chances and must take them.
+Senin hücumun {0}, onların savunması {1}: pozisyon bulmakta zorlanabiliriz.	Your attack {0}, their defence {1}: we could find it hard to create chances.
+Senin hücumun {0}, onların savunması {1}: az pozisyon bulabiliriz, bulduğumuzu atmalıyız.	Your attack {0}, their defence {1}: chances could be rare, so we must take the ones we get.
+Orta sahan {0}, onlarınki {1}: top biraz daha çok onlarda kalabilir.	Your midfield {0}, theirs {1}: they could have a little more of the ball.
+Orta sahan {0}, onlarınki {1}: top çoğunlukla onlarda kalabilir.	Your midfield {0}, theirs {1}: they could have most of the ball.
+Orta sahan {0}, onlarınki {1}: top biraz daha çok bizde kalabilir.	Your midfield {0}, theirs {1}: we could have a little more of the ball.
+Orta sahan {0}, onlarınki {1}: top çoğunlukla bizde kalabilir.	Your midfield {0}, theirs {1}: we could have most of the ball.
+{0} PENALTILARLA ELENDİ	{0} BEATEN ON PENALTIES
+{0} SON DAKİKADA ELENDİ	{0} KNOCKED OUT AT THE DEATH
+BÜYÜK SÜRPRİZ, {0} ELENDİ	HUGE UPSET, {0} ARE OUT
+{0} ile maç {1} bitti, penaltılar {2}.	The match against {0} ended {1}, {2} on penalties.
+{0} ile iki maçın toplamı {1} bitti, penaltılar {2}.	The tie against {0} ended {1} on aggregate, {2} on penalties.
+Turu getiren golün dakikası {0}, maç {1} bitti.	The goal that won the tie came in minute {0}, final score {1}.
+Turu getiren golün dakikası {0}, iki maçın toplamı {1} bitti.	The goal that won the tie came in minute {0}, {1} on aggregate.
+Kâğıt üstünde çok daha güçlü olan rakiple maç {0} bitti.	On paper the opponents were much stronger, but the match ended {0}.
+Kâğıt üstünde çok daha güçlü olan rakiple iki maçın toplamı {0} bitti.	On paper the opponents were much stronger, but it ended {0} on aggregate.
+FİNAL PENALTILARDA KAYBEDİLDİ	FINAL LOST ON PENALTIES
+FİNAL UZATMADA KAYBEDİLDİ	FINAL LOST IN EXTRA TIME
+KUPAYA TEK GOL KALDI	ONE GOAL SHORT OF THE CUP
+FİNALDE GÜLEN RAKİP OLDU	THE OTHER SIDE TAKE THE CUP
+{0} finalini {1} {2} kazandı.	{1} won the {0} final {2}.
+{0} finalinde {1} ile iki maçın toplamı {2} bitti.	The {0} final against {1} ended {2} on aggregate.
+{0} finalinde {1} ile iki maçın toplamı {2} bitti, penaltılar {3}.	The {0} final against {1} ended {2} on aggregate, {3} on penalties.
+BEKLENENİN ÇOK ÜSTÜNDE	FAR ABOVE EXPECTATIONS
+KUPA FİNALDE KAÇTI	CUP LOST IN THE FINAL
+{0} finali kaybedildi.	They lost the {0} final.
+Gelecek sezon {0} maçlarına çıkacak.	They will play in the {0} next season.
+{0} finalini kaybeden {1} ligi {2}. sırada bitirdi.	{1} lost the {0} final and finished {2o} in the league.
+{0} sezonda takımlarını toplamda gerçekte bitirdikleri yerde tuttun.	Over {0} seasons your teams finished, on balance, where they did in reality.
+Takımını gerçekte bitirdiği yerde tuttun.	Your team finished where it did in reality.
+En iyi derecen {0} ile ligde {1}. sıra.	Your best finish is {1o} in the league with {0}.
+En iyi derecen {0} ile alt ligde {1}. sıra.	Your best finish is {1o} in the lower division with {0}.
+{0} kupa finali oynadın.	Cup finals played: {0}.
+Yenilmezlik serisi {0} maça ulaştı.	The unbeaten run reached {0} matches.
+Sözün: {0}, {1} maç daha, {2}. haftaya kadar	Your promise: {0}, matches left: {1}, by week {2}
+Şutlarda yine öndeydik, {0}-{1}. Ama üstünlüğümüz öncekine göre azaldı.	We still had more shots, {0}-{1}. But our edge was smaller than before.
+Oyuncu şuttan önce gövdesini kaleye çeviriyor, yakındaki savunmacı şut yoluna giriyor	Players turn their body towards goal before shooting, and the nearest defender moves into the line of the shot
+Telefon dik tutulurken tam ekranda kamera daha sakin, top ve kale daha çok görüntüde kalıyor	In portrait full screen the camera is calmer and keeps the ball and the goal in view more often
+Yardımcın hangi hamleden ve hangi dakikalardan söz ettiğini yazıyor, şutta öndeyken "tutmadı" demiyor	Your assistant names the change and the minutes he is talking about, and no longer says it failed when you had more shots
+Yardımcı kutusu tam ekranda korner, penaltı ve kaleye yakın hücumlarda kenara çekiliyor	In full screen the assistant's box gets out of the way for corners, penalties and attacks near goal
+Penaltılarla ya da son dakika golüyle geçilen tur, elenen büyük rakip ve kaybedilen final gazeteye çıkıyor	Going through on penalties or a last-minute goal, knocking out a stronger side and losing a final now make the newspaper
+Verdiğin forma sözünün kaç maçı kaldığı Masa'da ve Kadro'da yazıyor	The Desk and Squad screens show how many matches are left on a playing-time promise
+Hoca profilin en iyi lig dereceni ve oynadığın kupa finallerini gösteriyor	Your manager profile shows your best league finish and the cup finals you have reached

@@ -350,6 +350,12 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.53.0, 5 hafta ilerlerken ilk 11'deki oyuncunun derdini yardımcı kapatmaz. Ayrılma isteğinde sınır güç sırası 14'tür.
 - 0.53.0, para: 1-10 milyon arası tam sayı değilse iki ondalıkla yazılır (2,30 M). Seçim ekranındaki güç kadro gücüdür, masadaki ilk 11 gücüdür. İkisi ayrı ölçüdür.
 - Astra 0.52.1'e 8,7 verdi (100 üzerinden 87). 20 bulgudan 19'u doğru ya da kısmen doğru çıktı ve 0.53.0'da ele alındı. Eski takım arkadaşı listesi kurala uygun bulundu.
+- 27.12.2026, Boğaç: rapordaki doğru bulgu sormadan düzeltilir, kısmen doğru olan tartılıp yapılır ya da yapılmaz, yanlış olan yapılmaz ve oynayana geri bildirilir. Oyunu Astra ve üç ayrı bakışla Opus oynar. İkisi de aynı turda 100 üzerinden 90'ı geçene kadar tur sürer, sonra 92, 94, 96, 98 denenir. Asıl ölçü her sürümün öncekinden iyi olmasıdır.
+- 0.54.0, şut hazırlığı izleme süresini uzatmaz: gövde kaleye dönerken hazırlık öne çekilir, sürüş aynı kadar kısalır. Şut yoluna giren savunmacı motorun sonucunu değiştirmez.
+- 0.54.0, dik tam ekranda kameranın hız sınırı vardır, top ya da kale dışarıda kalacaksa kadraj en çok %30 açılır. Bedeli kadrajın daha sık yön değiştirmesidir.
+- 0.54.0, güç sırası ligin ilk yarısında olan takımın hedefi "üst yarı"dır, tam orta dahil.
+- 0.54.0, sezon içinde en çok 3 gazete çıkar, kupa finalleri 5'e kadar bu sınıra takılmaz. Sezon başına albümde 4 gazete durur.
+- Astra 0.53.0'a 8,8 verdi (100 üzerinden 88). 19 bulgunun 8'i doğru, 9'u kısmen doğru, 2'si yanlış çıktı. Yapılmayanlar: şut yerine pas (maç başına 1,65 kez, çoğu arkadaşa ulaşıyor), sakatlık yoğunluğu (gerçeğe yakın), para yuvarlaması (yalnızca yazıda).
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

@@ -40,6 +40,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.53.0: Omuz mücadelesi ve top saklama (`motor.js` `duz` alanı, `yonetmen.js` `omuzla`, `sakla`, `cekil`, `saha.js` `S.mcdBit`, modelde 8 yeni klip, `araclar/futbolcu3b/yap.py` `ikili`). Astra'nın 0.52.1 raporundan doğrulanan 19 madde. Bozuk adlar `araclar/elle_ad.txt` ile düzelir, `araclar/denetim.js` yenisini yakalar. Bekleyen: rol, kaptan ve penaltıcı seçimi, uzaktan canlı maç, hayal kadrosunda maç başına yaklaşık 4 gol.
 
+0.54.0: Astra'nın 0.53.0 raporundan 16 madde (`yardimci.js` neden, etki, izle; `yonetmen.js` ve `saha.js` şut hazırlığı, `S.niyet`, `S.kapat`, dik kamera; `anlar.js` gazeteTur ve manşet; `hoca.js`, `dert.js` sozler). Bekleyen: spikerin her olayı anlatması (`araclar/spiker_uret.ps1` listesi, `spiker_dinle.py` ve `spiker_sec.py` Whisper denetimi).
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

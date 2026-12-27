@@ -3,6 +3,10 @@
    Kural: topu alacak ya da vuracak oyuncu önceden koşmaya başlar, top ona yetişecek zamanda çıkar. Kimse yerinde değilken kafa ya da vole vurmaz.
    sh: SAHA, mac: MOTOR.Mac, hedef(hucum, null, x, y): dizilişteki yerler, ui: { adim, sonuc, gol } ekrandaki yazılar; cikti (top ayaktan çıktı) ve akan (hızlı geçilen bölümdeki pas) spiker içindir */
 const YONETMEN = (sh, mac, hedef, ui) => {
+  /* Kısa özette uzun boşluk: son gösterilen hücumdan 9 dakika geçtiyse (75'ten sonra ve fark en çok birse 7) sıradaki şutlu hücum da gösterilir, şut gecikirse önce herhangi bir pozisyon, sonra rakip sahaya geçen ilk hücum.
+     Dönen: bos(h) bu hücum boşluğu doldurmalı mı, gordu(h) hücum gösterildi */
+  const OZARA = { en: 540, son: 420, ek: 90, her: 240 }, ozetAra = mac => { let g = null, f = 0; const sn = h => { const z = h.adim[0].sn; if (g == null || z < g || mac.faz !== f && f) g = z; f = mac.faz; return z; };
+    return { bos: h => { const z = sn(h), a = z - g, s = z >= 4500 && Math.abs(mac.tk[0].gol - mac.tk[1].gol) < 2 ? OZARA.son : OZARA.en; return a > s && (h.adim.some(q => q.vurus) || a > s + OZARA.ek && h.onem > 0 || a > s + OZARA.her && h.adim.some(q => (q.h ? 100 - q.x : q.x) > 62)); }, gordu: h => { sn(h); g = h.adim[h.adim.length - 1].sn; } }; };
   const kis = MOTOR.kis, R_ = (a, b) => a + Math.random() * (b - a), bekle = s => sh.bekle(s * 1000);
   /* Havadan vuruşlar: topun yüksekliği, hareketin vuruştan kaç saniye önce başladığı, süresi */
   const HAVA = { kafa: [2.03, .3, .62], ucankafa: [1.09, .24, 1.35], vole: [1.02, .3, 1], rovesata: [2.15, .42, 1.5] };
@@ -365,6 +369,6 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   const taciAt = async (v, x, y, tb, o, z = 0, hv = null) => { sh.bak(v, x, y, .9); await bekle(.22); sh.poz(v, 'tac', 1.05); await bekle(.45); sh.ucur(x, y, tb * 1000, { kim: o, yay: .5 + tb * .5, z, hv }); };
   /* kip 0: kısa özet (goller ve büyük fırsatlar, yaklaşık 4 dakika), 1: geniş özet, 2: tüm maç.
      Kısa özette önemsiz hücumların yarısı oynatılmaz, saat ilerler; top oyunda kalır */
-  let say = 0, gorOnce = false, atladi = false; const oynat = (h, kip = 0) => { sh.sutK = null; h.goruldu = true; if (kip === 2) ui.hizli && ui.hizli(false); if (kip === 2) return an(h, true); if (h.onem >= (kip ? 1 : 2) || h.adim[0].tip === 'korner' && (kip || olu && gorOnce || h.adim.some(a => a.vurus)) || h.onem && olu && h.adim[0].tip === 'serbest' && h.adim.some(a => a.vurus)) { say = 0; gorOnce = true; ui.hizli && ui.hizli(false); return an(h); } atladi = true; ui.hizli && ui.hizli(true); h.goruldu = gorOnce = false; if (!kip && !olu && say++ % 2) return null; return gecis(h); };
+  const ara = ozetAra(mac); let say = 0, gorOnce = false, atladi = false; const oynat = (h, kip = 0) => { sh.sutK = null; h.goruldu = true; const bos = ara.bos(h); if (kip === 2) ui.hizli && ui.hizli(false); if (kip === 2) return ara.gordu(h), an(h, true); if (h.onem >= (kip ? 1 : 2) || !kip && bos || h.adim[0].tip === 'korner' && (kip || olu && gorOnce || h.adim.some(a => a.vurus)) || h.onem && olu && h.adim[0].tip === 'serbest' && h.adim.some(a => a.vurus)) { say = 0; gorOnce = true; ara.gordu(h); ui.hizli && ui.hizli(false); return an(h); } atladi = true; ui.hizli && ui.hizli(true); h.goruldu = gorOnce = false; if (!kip && !olu && say++ % 2) return null; return gecis(h); };
   return { an, gecis, oynat };
 };

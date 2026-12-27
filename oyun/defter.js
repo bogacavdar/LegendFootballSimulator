@@ -76,8 +76,8 @@ function karsi(K) {
 }
 function rakipMac(K) {
   const R = K.rh; let son = null; for (const x of karsi(K)) if (!R.mac.some(q => q[0] === x[0] && q[1] === x[1] && q[2] === x[2])) { R.mac.push(x); if (R.mac.length > 24) R.mac.shift(); const f = x[3] - x[4]; R[f > 0 ? 'g' : f ? 'm' : 'b_']++; son = x;
-    /* Basında verdiğin cevabın karşılığı ilk maçta gelir */
-    if (R.idd && f) { R.idd = 0; KY.tarOyna(K, f > 0 ? 3 : -3, f > 0 ? `${R.ad} için söylediklerini sahada gösterdin, tribün bunu konuşuyor.` : `${R.ad} karşısında büyük konuşup kaybettiğin için huzursuzlar.`); } } return son;
+    /* Basında verdiğin cevabın karşılığı sonraki maçta gelir, beraberlikte konu kapanır */
+    if (R.idd) { R.idd = 0; if (f) KY.tarOyna(K, f > 0 ? 3 : -3, f > 0 ? `${R.ad} için söylediklerini sahada gösterdin, tribün bunu konuşuyor.` : `${R.ad} karşısında büyük konuşup kaybettiğin için huzursuzlar.`); } } return son;
 }
 const seriS = (T, i) => { const f = T.find(x => x.i === i).f; let n = 0; const h = f[f.length - 1]; for (let k = f.length - 1; k >= 0 && f[k] === h; k--) n++; return [h, n]; };
 /* Sözler. Koşul tutan ilk türden, daha önce söylenmemiş bir cümle seçilir. x: o haftanın durumu */
@@ -118,11 +118,11 @@ const SOZ = {
   genel: [() => true, ['Ben hocaları değil, maçları ciddiye alırım.', 'İkimizi kavga ettirmek istiyorsunuz. Zahmet etmeyin, biz hallederiz.', 'Herkes bana onu soruyor. Bizim takımın da maçı vardı, fark ettiniz mi?', 'Onu tanıyorum. Oyuncu değişikliğini hangi dakikada yapacağını bile biliyorum.', x => `${x.b} güzel kulüp. Yanlış anlamayın, hocasından söz etmiyorum.`]],
 };
 const CVP = ['Cevabı sahada veririm', 'İşini iyi yapıyor, saygı duyarım', 'Ben takımıma bakarım'];
-const KARS = [['Tribünler cevabını sevdi. İlk maçta hatırlayacaklar.', 'Manşet hazır. Taraftar ilk maçı iple çekiyor.', 'Sözün gazetelerde. Artık o maçı kazanman bekleniyor.'], ['Basın kavga bekliyordu, bulamadı.', 'Sözlerin ona ulaştı. Teşekkür etmiş.', 'Gazeteciler not defterlerini erken kapattı.'], ['Konu kapandı.', 'Kimse üstelemedi.', 'Soru havada kaldı, toplantı bitti.']];
+const KARS = [['Tribünler cevabını sevdi. Sonraki maçta hatırlayacaklar.', 'Manşet hazır. Taraftar sonraki maçı iple çekiyor.', 'Sözün gazetelerde. Artık o maçı kazanman bekleniyor.'], ['Basın kavga bekliyordu, bulamadı.', 'Sözlerin ona ulaştı. Teşekkür etmiş.', 'Gazeteciler not defterlerini erken kapattı.'], ['Konu kapandı.', 'Kimse üstelemedi.', 'Soru havada kaldı, toplantı bitti.']];
 function durum(K, son) {
   const c = K.c, R = K.rh, u = nerede(R), r = tk(K, u), h = c.i, T = S.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), m = r > 0 && !c.bitti && c.tur[h].m.find(q => !q[2] && (q[0] === 0 && q[1] === r || q[1] === 0 && q[0] === r)), yakin = (t, n) => (K.islem || []).filter(q => q.y === K.y && q.t === t && q.ov >= n).sort((a, b) => b.ov - a.ov)[0], ort = KY.guc11(K.P.map(p => [0, 0, 0, 0, p.ov]));
   const tr = KY.donem(K) || h < 9 || Math.abs(h - KY.orta(K)) < 8, al = tr && yakin('al', ort + 1), st = tr && yakin('sat', ort + 1), G = (K.gecmis || [])[0];
-  return { K, R, h, b: K.klp, o_: u, sm: son, on: !!m, ev: !!m && m[0] === 0, db: KY.derbi(K.klp, u), ilk: R.mac.filter(q => q[0] === K.y && !q[1]).pop(), s: T.findIndex(q => q.i === 0) + 1, o: T.findIndex(q => q.i === r) + 1, N: c.tur.length, N_: T.length, bs: seriS(T, 0), os: r > 0 ? seriS(T, r) : ['', 0], gy: R.yl.find(q => q[0] === K.y - 1), kupa: (K.kup || []).some(q => q.bitti && q.sampiyon === 0), al: al && al.ad, sat: st && st.ad, yeniB: G && G.klp !== K.klp };
+  return { K, R, h, b: K.klp, o_: u, sm: son, on: !!m, ev: !!m && m[0] === 0, db: KY.derbi(K.klp, u) === 1, ilk: R.mac.filter(q => q[0] === K.y && !q[1]).pop(), s: T.findIndex(q => q.i === 0) + 1, o: T.findIndex(q => q.i === r) + 1, N: c.tur.length, N_: T.length, bs: seriS(T, 0), os: r > 0 ? seriS(T, r) : ['', 0], gy: R.yl.find(q => q[0] === K.y - 1), kupa: (K.kup || []).some(q => q.bitti && q.sampiyon === 0), al: al && al.ad, sat: st && st.ad, yeniB: G && G.klp !== K.klp };
 }
 /* Her hafta: maçınız olduysa kayda geçer, söyleyecek bir şeyi varsa basına konuşur. Sezonda en çok beş söz, sıradan sözler arasında en az üç hafta */
 function rakipHafta(K) {
@@ -133,7 +133,7 @@ function rakipHafta(K) {
     R.kul.push(k + i); if (R.kul.length > 40) R.kul.shift(); R.sz = { h: c.i, y: K.y, s: t }; R.son.push([K.y, c.i, t]); if (R.son.length > 6) R.son.shift(); R.hs = c.i; R.n++; KY.haber(K, `${R.ad}: ${t}`); return; }
 }
 const rakipOku = K => { const R = K.rh, s = R && R.sz; return s && !K.kov && !K.c.bitti && s.y === K.y && s.h === K.c.i ? { ad: R.ad, klp: nerede(R), s: s.s, c: CVP } : null; };
-/* Cevabın etkisi küçüktür: iddia taraftarı heyecanlandırır ve ilk maçta sınanır, övgü aranızı yumuşatır */
+/* Cevabın etkisi küçüktür: iddia taraftarı heyecanlandırır ve sonraki maçta sınanır, övgü aranızı yumuşatır */
 function rakipYanit(K, i) { const R = K.rh; if (!R || !R.sz) return { t: '', e: [] }; R.sz = null; if (i === 0) { R.t = Math.min(2, R.t + 1); R.idd = 1; KY.tarOyna(K, 1); } else if (i === 1) R.t = Math.max(-2, R.t - 1); return { t: KARS[i][Math.floor(zar(R.ad, K.y, K.c.i, i) * 3)], e: [] }; }
 /* Kulüp sayfası için: bu kariyerde o kulübün başında geçen yıllar. { yıl: ad } */
 function hocaYil(K, u) { const O = {}; for (const R of [...(K.rhE || []), ...(K.rh ? [K.rh] : [])]) for (const [k, a, b] of R.kl) if (k === u) for (let y = a; y <= (b ?? K.y); y++) O[y] = R.ad; return O; }
@@ -144,7 +144,7 @@ const ALBB = 8000, NE = { g: 4, v: 2, r: 2 };
 function albYaz(K, t, m, a) { if (!m) return; const A = K.alb ||= [], S_ = A.filter(x => x[0] === K.y && x[1] === t); if ((t === 'r' ? A : S_).some(x => x[1] === t && x[2] === m)) return; if (S_.length >= NE[t]) A.splice(A.indexOf(S_[t === 'g' ? 1 : 0]), 1); A.push(a ? [K.y, t, m, a] : [K.y, t, m]); let n = JSON.stringify(A).length; for (const x of A) { if (n <= ALBB) break; if (x[3]) { n -= x[3].length + 3; x.length = 3; } } while (n > ALBB) { n -= JSON.stringify(A[0]).length + 1; A.shift(); } }
 /* Manşeti saklanmamış eski sezonun başlığı bilinen sonuçtan yazılır */
 function albManset(x) {
-  const B = u => SEZON.birinci(x.l) === 'TR' ? u.toLocaleUpperCase('tr') : u.toUpperCase(), k = (x.kup || []).filter(q => q[1] === 'Şampiyon'); if (x.son === 'Görevden alındı') return 'YOLLAR AYRILDI'; if (x.alt) return x.son === 'Yükseldi' ? `${B(x.klp)} GERİ DÖNDÜ` : 'BİR YIL DAHA ALT LİGDE';
+  const B = u => typeof buyukAd === 'function' ? buyukAd(u) : SEZON.birinci(x.l) === 'TR' ? u.toLocaleUpperCase('tr') : u.toUpperCase(), k = (x.kup || []).filter(q => q[1] === 'Şampiyon'); if (x.son === 'Görevden alındı') return 'YOLLAR AYRILDI'; if (x.alt) return x.son === 'Yükseldi' ? `${B(x.klp)} GERİ DÖNDÜ` : 'BİR YIL DAHA ALT LİGDE';
   return x.s === 1 ? k.length ? 'ÇİFTE ZAFER' : `${B(x.klp)} ŞAMPİYON` : k.length ? `KUPA ${B(x.klp)} MÜZESİNDE` : x.son === 'Küme düştü' ? 'ACI VEDA' : x.s === 2 ? 'KUPANIN KIYISINDAN DÖNÜLDÜ' : x.ger && x.ger - x.s >= 4 ? `${B(x.klp)} HERKESİ ŞAŞIRTTI` : '';
 }
 /* Albümün sayfaları, yeniden eskiye: { y, l, klp, s, n, ger, m: manşet, a, kup, not: [[tür, yazı]], son, sur: süren sezon } */
@@ -159,7 +159,9 @@ function album(K) {
   });
 }
 
-const D = { GENC, gencOlur, izli, gencAl, gencBirak, gencBak, gercekGuc, nerede, rakipOku, rakipYanit, hocaYil, albYaz, album, SOZ,
+/* Rakip hocayla bu sezon oynanmamış maç kaldı mı (ligde, ya da süren kupada karşına çekilmişse). Ekran 'cevabı sahada' cümlesini yalnızca o zaman yazar */
+const macKaldi = K => { const R = K.rh, c = K.c; if (!R || !c || c.bitti) return false; const i = tk(K, nerede(R)), u = nerede(R); return i > 0 && c.tur.some(t => t.m.some(m => !m[2] && (m[0] === 0 && m[1] === i || m[1] === 0 && m[0] === i))) || (K.kup || []).some(q => !q.bitti && q.tur && q.tur.some(t => t.m.some(m => !m[2] && (m[0] === 0 || m[1] === 0) && (q.takimlar[m[0] || m[1]] || {}).ad === u))); };
+const D = { macKaldi, GENC, gencOlur, izli, gencAl, gencBirak, gencBak, gercekGuc, nerede, rakipOku, rakipYanit, hocaYil, albYaz, album, SOZ,
   hafta(K) { gencBak(K); rakipHafta(K); const r = K.rek || {}, y = K.yeniRek; if (y) albYaz(K, 'r', y.sr ? `Yenilmezlik serisi ${y.no} maça ulaştı.` : r.fark && r.fark.y === K.y ? `${r.fark.r} karşısında ${r.fark.f} farklı galibiyet.` : ''); },
   /* Yeni lig kurulunca. Satılan genç nerede başlıyorsa haber olur */
   yeniSezon(K, V) { gencBak(K, V); rakipSezon(K); for (const x of K.gnc || []) { const s = x.L[x.L.length - 1]; if (s && s[0] === K.y && s[2] !== K.klp) KY.haber(K, `Defterindeki ${x.ad} sezona ${s[2]} formasıyla başlıyor, gücü ${s[1]}.`); } } };

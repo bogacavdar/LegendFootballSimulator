@@ -22,12 +22,12 @@ function aclOyna(A) {
   /* Telefon döndürülünce öbür yönün görüntüsüyle baştan başlar */
   const yon = matchMedia('(max-aspect-ratio:1/1)'); yon.addEventListener('change', () => A.isConnected && $('.acl') === A && acilis(), { once: true });
   const dik = yon.matches, ad = dik ? 'tel' : 'pc', Z = $('.acz', A), C = navigator.connection || {}, bek = (f, t) => setTimeout(() => A.isConnected && f(), t);
-  const kur = k => Z.insertAdjacentHTML('beforeend', `<img class="act" src="gorsel/taktik-${ad}.webp" alt="">` + ACLO[ad].map(q => `<div class="aco ${q[0] ? '' : 'biz'} ${q[1] === 10 ? 'on' : ''}" style="--a:${q[k]};--b:${q[k + 1]};--c:${q[6]};--d:${q[7]}"><b>${q[1]}</b>${q[1] === 10 ? '<span>Maradona</span>' : ''}</div>`).join(''));
+  const kur = k => Z.insertAdjacentHTML('beforeend', `<img class="act" src="gorsel/taktik-${ad}.webp?v=2" alt="">` + ACLO[ad].map(q => `<div class="aco ${q[0] ? '' : 'biz'} ${q[1] === 10 ? 'on' : ''}" style="--a:${q[k]};--b:${q[k + 1]};--c:${q[6]};--d:${q[7]}"><b>${q[1]}</b>${q[1] === 10 ? '<span>Maradona</span>' : ''}</div>`).join(''));
   /* Zaman durur, oyuncuların üstüne numaraları oturur, aynı pozisyon yukarıdan görünür, sonra sahaya dönülür */
   const topla = son => { A.classList.add('num'); bek(() => A.classList.add('tak'), 900); bek(() => { son(); A.classList.remove('num', 'tak'); }, 8200); };
   const dur = () => { if ($('.aco', A)) return; kur(2); A.classList.add('suz'); const t = () => bek(() => topla(t), 6500); t(); };
   if (C.saveData || /2g|3g/.test(C.effectiveType || '')) return dur();
-  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.src = `gorsel/acilis-${ad}.mp4`; v.tabIndex = -1;
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.src = `gorsel/acilis-${ad}.mp4?v=2`; v.tabIndex = -1;
   const oyna = () => v.play().catch(() => { v.remove(); dur(); });
   v.onplaying = () => { A.classList.add('oyn'); if (!$('.aco', A)) kur(4); }; v.onerror = () => { v.remove(); dur(); };
   v.onended = () => bek(() => topla(() => { A.classList.remove('oyn'); bek(() => { v.currentTime = 0; oyna(); }, 2600); }), 350);

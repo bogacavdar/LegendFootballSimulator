@@ -98,7 +98,7 @@ function sirasi(s, y) {
 /* ---------- sayfa ---------- */
 const sayi = n => n.toLocaleString(DIL.en ? 'en' : 'tr'), inci = n => DIL.en ? DIL.sira(n) : `${n}.`, kont_ = (a, b) => (Math.max(isik(a), isik(b)) + .05) / (Math.min(isik(a), isik(b)) + .05);
 /* Kulübün rengi masadaki başlıkla aynı yerden gelir */
-const renkler = (ad, yl) => { if (typeof renkTakim === 'function') return renkTakim(ad, yl); const [a, b] = forma(ad, yl), y = ustyazi(a); return { kb: a, ky: y, km: y, kd: b, kc: [a, b].find(x => kont_(x, '#16203a') >= 4.5) || '#f4f4f4' }; };
+const renkler = (ad, yl) => { if (typeof renkTakim === 'function') return renkTakim(ad, yl); const [a, b] = forma(ad, yl), y = ustyazi(a); return { kb: a, ky: y, km: y, kd: b, kc: [a, b].find(x => kont_(x, '#101f19') >= 4.5) || '#f4f4f4' }; };
 /* 1905'te, 1907'de, 1910'da */
 const yilEki = y => { const n = y % 10, t = y % 100; return n ? ['', 'de', 'de', 'te', 'te', 'te', 'da', 'de', 'de', 'da'][n] : t ? { 10: 'da', 20: 'de', 30: 'da', 40: 'ta', 50: 'de', 60: 'ta', 70: 'te', 80: 'de', 90: 'da' }[t] : 'de'; };
 /* 1996-2000: ilk sezonun başından son sezonun bitişine */

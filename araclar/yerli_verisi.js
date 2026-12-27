@@ -1,0 +1,10 @@
+// Yabancı sınırı olan liglerde yerli sayılan oyuncular: node araclar/yerli_verisi.js -> oyun/yerli.js. Kimlik ya da lig verisi yenilenince yeniden çalıştır.
+// Kural oyun/kariyer.js yabanciMi ile aynıdır. Yalnızca lig kayıtlarında geçenler yazılır. '': uyruğu bilinmeyenler, her ligde yerli sayılır. Kimlikler artan sırada, bir öncekiyle farkı 36 tabanında
+'use strict';
+const fs = require('fs'), O = __dirname + '/../oyun/', D = require(O + 'kariyer.js'), KM = {}, VAR = new Set(), VIT = new Set(); global.window = global; global.KIMLIK = (k, o) => Object.assign(KM, o); global.LIGYIL = (k, d) => { for (const L of Object.values(d)) for (const o of L) if (o[8] > 0) { VAR.add(o[8]); if (+k.split('-').pop() < 1993) VIT.add(o[8]); } };   // İtalya'da sınır 1992'de kalktı, sonrası gerekmez
+const ev = f => (0, eval)(fs.readFileSync(O + f, 'utf8')); for (const f of fs.readdirSync(O + 'kimlik')) ev('kimlik/' + f); for (const f of fs.readdirSync(O + 'sezon')) if (/^\w+-\d+\.js$/.test(f)) ev('sezon/' + f);
+const kod = L => { let t = 0; return L.sort((a, b) => a - b).map(i => { const f = (i - t).toString(36); t = i; return f; }).join(' '); }, ID = [...VAR], R = { '': kod(ID.filter(i => !KM[i] || !KM[i][0])) };
+for (const l of ['TR', 'IT']) R[l] = kod((l === 'IT' ? [...VIT] : ID).filter(i => KM[i] && KM[i][0] && !D.yabanciMi(KM[i][0], l)));
+fs.writeFileSync(O + 'yerli.js', `/* araclar/yerli_verisi.js üretir, elle değiştirme */\nYERLI_ID=${JSON.stringify(R)};\n`); console.log(Object.entries(R).map(([a, s]) => `${a || 'bilinmeyen'} ${s.split(' ').length}`).join(', '), 'kimliksiz', ID.filter(i => !KM[i]).length, 'boyut', fs.statSync(O + 'yerli.js').size, 'gzip', require('zlib').gzipSync(fs.readFileSync(O + 'yerli.js')).length);
+/* denetim: kariyer.js'in okuduğu bilgi kimlikle aynı mı */
+ev('yerli.js'); let f = 0; for (const [l, y] of [['TR', 1999], ['IT', 1984]]) for (const i of l === 'IT' ? VIT : ID) if (D.yabMi({ l, y }, i) !== !!(KM[i] && D.yabanciMi(KM[i][0], l))) f++; console.log('uyuşmayan', f);

@@ -1,5 +1,5 @@
 """Takimlarin o yilki ic saha ve deplasman formalari, en.wikipedia sezon ve kulup sayfalarindan (CC BY-SA 4.0). Yalnizca renk ve desen adi saklanir -> veri/forma_ham/
-forma_cek.py liste | sezon | kulup  | milli   (kaldigi yerden surer, istekler arasinda bekler)"""
+forma_cek.py liste | sezon | kulup  | metin | milli   (kaldigi yerden surer, istekler arasinda bekler)"""
 import json,gzip,re,time,pathlib,sys,urllib.request,urllib.parse,urllib.error,unicodedata,collections
 D=pathlib.Path(__file__).resolve().parent.parent; K=D if (D/'veri/toplu').exists() else D.parent; H=K/'veri/forma_ham'; H.mkdir(parents=True,exist_ok=True)
 UA={'User-Agent':'FootballDataCheck/0.1 (generic client)','Accept-Encoding':'gzip','Content-Type':'application/x-www-form-urlencoded'}
@@ -91,6 +91,18 @@ def eslesme():
                 if t and (k,int(y)) not in R.setdefault(t,[]): R[t].append((k,int(y)))
     return R
 TUR={'Dünya Kupası':'{} FIFA World Cup','Avrupa Şampiyonası':'UEFA Euro {}','Copa América':'{} Copa América','Afrika Uluslar Kupası':'{} Africa Cup of Nations','Asya Kupası':'{} AFC Asian Cup'}
+SEKIL=r'strip(?:e|ed|es)\b|hoop|halves|half[- ]and[- ]half|quarter(?:s|ed)\b|sash|diagonal|\bbands?\b|chevron|\bV\b|che(?:ck|qu)|sleeves'
+def metin():
+    """Kulup ve milli takim sayfalarinda formanin seklini anlatan cumleler -> metin.json {baslik: [cumle]}. Desen adi takima ozel olan yillarin sekli buradan okunur"""
+    E=oku('metin.json',{}); T=[t for t in dict.fromkeys(list(oku('kulup.json'))+list(oku('ulke.json',{}))) if t not in E]; print(len(T),'sayfa kaldi',flush=True)
+    for i in range(0,len(T),50):
+        o=sayfa(T[i:i+50])
+        for t in T[i:i+50]:
+            x=re.sub(r'<!--.*?-->|<ref[^>]*/>|<ref.*?</ref>|\[\[(?:File|Image):[^\n]*','',o[t][0] if t in o else '',flags=re.S)
+            for _ in range(4): x=re.sub(r'\{\{[^{}]*\}\}|\{\|[^{}]*\|\}','',x,flags=re.S)
+            x=re.sub(r'\[\[(?:[^\]|]*\|)?([^\]|]*)\]\]',r'\1',x); x=re.sub(r"'{2,}",'',x)
+            E[t]=[c.strip()[:320] for c in re.split(r'(?<=[.!?])\s+|\n+',x) if re.search(SEKIL,c) and re.search(r'shirt|jersey|kit\b|kits\b|colou?r|uniform|strip\b|wear|wore|worn|playing in',c)][:14]
+        yaz('metin.json',E); print(i+50,sum(1 for v in E.values() if v),flush=True)
 def milli():
     """Turnuvalarin grup, eleme ve final sayfalarindaki mac formalari -> milli.json {baslik: kutular}"""
     A={}
@@ -116,4 +128,5 @@ if __name__=='__main__':
     if i=='eslesme': e=eslesme(); print(len(e),'sayfa',sum(map(len,e.values())),'kulup-sezon'); 
     if i=='sezon': cek('sezon.json',sorted(eslesme()))
     if i=='kulup': cek('kulup.json',sorted({a for Y in LG().values() for tk in Y.values() for _,a in tk if a}))
+    if i=='metin': metin()
     if i=='milli': milli()

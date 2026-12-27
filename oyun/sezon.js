@@ -193,8 +193,8 @@ function kadro(c, ti, ev, oto) {
   else { const sec = t.ilk.map(i => id.indexOf(i)); ilk = eksikDoldur(yor, sec, diz); if (oto) ilk = yerBul(yor, sec, ilk, diz); }
   return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz };
 }
-/* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil) */
-function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => i < 0 ? -1 : K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K[a]; }
+/* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil). K.oz: yardımcının yalnız bu maç için kurduğu ayarların eski hâli, takımda o kalır */
+function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => i < 0 ? -1 : K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K.oz && a in K.oz ? K.oz[a] : K[a]; }
 
 /* ---------- maç sonucu ---------- */
 /* Sakatlık kaç maç sürer: çoğu birkaç gün, birkaçı bir iki ay, pek azı sezonun yarısı */

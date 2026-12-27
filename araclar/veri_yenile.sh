@@ -6,4 +6,6 @@ node araclar/avrupa_gercek.js                      # atlanırsa Avrupa kupaları
 python -B -X utf8 araclar/oyun_verisi.py > /dev/null
 git checkout -- oyun/kadro/2002-dunya-kupasi.js    # elle verilmiş puanlar
 node araclar/yildiz_verisi.js > /dev/null          # atlanırsa hayal kadrosu eski puanda kalır
+node araclar/eski_verisi.js > /dev/null            # hayal kadrosunun kulüp geçmişi
+node araclar/yerli_verisi.js > /dev/null           # yabancı sınırı için yerli listesi
 node araclar/denetim.js

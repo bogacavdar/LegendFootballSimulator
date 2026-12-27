@@ -335,6 +335,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.50.0, sakatlık ve ceza sayısına dokunulmadı: ölçümde kadronun yüzde 8-12'si sakat, gerçekte de öyle.
 - 0.51.0, forma renkleri yıl yıl gerçektir: `araclar/forma_cek.py` (Vikipedi sezon, kulüp ve turnuva sayfaları) → `araclar/forma_verisi.py yaz` → `oyun/forma.js`. O yıl yoksa en yakın yıl. Rengi bilinmeyen takım düz beyaz giyer, renk uydurulmaz.
 - 0.51.0, maçta `giydir` ev sahibine iç saha formasını verir. Renk karışırsa konuk o yılın deplasmanını, o da karışırsa başka yılın deplasmanını giyer. Desen resimleri indirilmez, sunucusu otomatik indirmeyi istemiyor. Arma ve sponsor yoktur.
+- 0.56.0, forma deseni de gerçektir ve yıla bağlıdır. Harfleri `oyun.js` `DSN`; canlı (`sahne3b.js`), toplar (`saha.js` `desenCiz`) ve simge (`anlar.js` `formaSvg`) aynı harfi çizer, biri değişirse üçü değişir. Deseni resim adı vermiyorsa cümleden alınır: yılı söylenen cümle yalnız o yıla, "traditionally" gibi süregelen anlatım bütün yıllara. Kırılma maçlarında forma `kirilma.js` `fr` ile o günküdür, kaynağı bulunamayan yazılmaz.
 - 0.51.0, açılışta takım sorulmaz (Boğaç: oyunu globalden uzaklaştırıyor). İlk maç dört geceden seçilir (`ILKAN`), her dilde aynıdır. Takım tutmak yalnızca ana ekran rengidir (`takimRenk`).
 - 0.51.0, gerçekte aynı kulüpte aynı yıllarda oynamış iki futbolcunun bağı biraz artar (`eski.js`, bir sezon .55, daha çoğu .75, yabancılar .3). Kariyerde yalnızca biri transferle geldiyse sayılır, baştan aynı kadroda olanlara ayrıca verilmez (Boğaç). Yalnızca oyundaki o güne kadarki geçmiş sayılır, milli takım arkadaşlığı sayılmaz.
 - 0.51.1, uyruk kaynaktan tam yazılır, harf sayısıyla kesilmez (`araclar/uyruk_tamamla.py`). Kartta en çok üç ülke görünür.
@@ -365,6 +366,12 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.55.0, sahne geçişinde iki görüntü üst üste binmez: uzak atlamada 0,26 saniyelik kararma, yakında sert kesme.
 - 0.55.0, sarı kartlı oyuncu müdahaleye daha az girer. İkinci sarı azalır, toplam kırmızı gerçek orana yakın kalır.
 - Astra 0.54.0'a 8,8 verdi (88). Üç Opus: eski menajer 84, telefon oyuncusu 81, maç izleyicisi 82. Yanlış çıkanlar yapılmadı: sonuç oynaklığı, beklerin hedef gösterilmesi, bozuk düğme, sakatlık sayısı, orta sahanın gol payı, korneri kullanan oyuncu.
+- 27.12.2026, Boğaç: formalar gerçeğe uyar, yalnız renk değil desen de. Desen ve renk veriden gelir (`araclar/forma_verisi.py`), bilinmeyen forma düz kalır, arma ve sponsor çizilmez. Unutulmaz maçlarda o gün giyilen forma kullanılır.
+- 0.56.0, telefonda kamera paslarda en çok %40, ceza sahasında %25 açılır (0.54.0'daki %30 kuralının yerine). Penaltıda vuran, kaleci ve kale aynı karededir.
+- 0.56.0, yardımcının düğmeli önerisi en az 8 görünür saniye durur. Skora bağlı öneri gol olunca, her öneri devre arasında kalkar.
+- 0.56.0, ilerleme sırasında açılan konuşmaya cevap verilince kalan haftalar kendiliğinden oynanır. Kupa yarı finali ve finali her durumda durdurur.
+- 0.56.0, yönetimin hedefi başarıdan sonra kolaylaşmaz. Taraftarın havası bir maçta en çok bir basamak değişir.
+- Astra 0.55.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 86,5, telefon oyuncusu 82,5, maç izleyicisi 84,9. Yanlış çıkanlar yapılmadı: uzak şut oranı, denk takımlarda farklı skor, orta sahanın ofsaytı, atak başının atlanması, iptal edilen gol yazısı.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

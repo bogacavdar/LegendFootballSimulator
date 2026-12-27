@@ -38,7 +38,7 @@ for t in T:
 AYNI.update({t:_a[duz_(T[t]['ad'])][0] for t in T if t[0]=='V' and t not in AYNI and T[t]['tur']=='kulup' and len(_a.get(duz_(T[t]['ad']),()))==1})
 def pid(p): return int(p[1:]) if p[0]=='Q' else (2 if p[0]=='D' else 1)*10**10+int(p[1:],16)   # Vikidata numarasi olmayan oyuncu: adinin ozeti. D: tamamlama oyuncusu (2e10 ve ustu)
 ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
-import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt,ad_duzelt; from ayni_kulup import esle,asil; from mac_kadro import ek_kadro,ozellik,yasE,zar,kis; import hashlib
+import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt,ad_duzelt; from ayni_kulup import esle,asil; from temiz_ad import temiz; from mac_kadro import ek_kadro,ozellik,yasE,zar,kis; import hashlib
 LG={l:{y:[(asil(q) if q else 'N:'+a,a) for q,a in tk] for y,tk in sorted(ys.items(),key=lambda x:int(x[0]))} for l,ys in json.loads((V/'ligler.json').read_text('utf-8')).items()}
 ALT=('E2','E3','I2','S2','F2','T2')   # alt ligler: ust liglerin kadrosunu ve oyuncu puanlarini degistirmez, sonra kurulur
 LIGI={(q,int(y)):l for l,ys in LG.items() if l not in ALT for y,tk in ys.items() for q,_ in tk}
@@ -295,6 +295,6 @@ print('KART',len(KUL),'bosluk',bosluk,'MB',round(sum(f.stat().st_size for f in K
 # ---------- oyuncu karti: ulkesi, kulupleri -> oyun/kimlik/<kimlik % 1024>.js
 KD=K/'oyun/kimlik'; KD.mkdir(exist_ok=True); B=collections.defaultdict(dict)
 for f in KD.glob('*.js'): f.unlink()
-for p in KUL: B[pid(p)%1024][pid(p)]=[KIM[p][0],[[kisa(T[q]['ad']),b,s or 0,m or 0,g or 0] for q,b,s,m,g in KIM[p][1] if s is None or s>=ILK][-14:],KIM[p][2]]
+for p in KUL: B[pid(p)%1024][pid(p)]=[KIM[p][0],[x for x in ([temiz(kisa(T[q]['ad'])),b,s or 0,m or 0,g or 0] for q,b,s,m,g in KIM[p][1] if s is None or s>=ILK) if x[0]][-14:],KIM[p][2]]   # Vikipedi kalintisi yalnizca burada temizlenir, kulup kimlikleri degismez
 for k,o in ((k,dict(sorted(o.items()))) for k,o in B.items()): (KD/f'{k}.js').write_text(f'KIMLIK({k},'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+')','utf-8')
 print('KIMLIK MB',round(sum(f.stat().st_size for f in KD.glob('*.js'))/1e6,1))

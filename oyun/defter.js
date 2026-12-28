@@ -26,38 +26,12 @@ function gercekGuc(K, k, y) { if (!k || y > K.y || KY.kurguMu(y)) return null; c
 /* ---------- ezeli rakip ---------- */
 const EN = 5, ARA = 3, ulke = l => S.LIGA[l][1], sec_ = (L, ...a) => L[Math.floor(zar(...a) * L.length)];
 const nerede = R => R.kl[R.kl.length - 1][0], tk = (K, u) => K.c.takimlar.findIndex((t, i) => i && t.ad === u);
-/* Kurgusal hoca adları: hiçbir birleşimi oyundaki gerçek bir hocanın ya da oyuncunun adı değildir, soyadlar da gerçek hocalarda yoktur. [adlar, soyadlar] */
-const HAD = {
-  'Türkiye': ['Adem,Ziya,Zafer,Orhan,Onur,Volkan,Cenk,Metin,Serhat,Tolga,Ümit,Hakan', 'Gümüşdere,Uzel,Çakmak,Ocak,Bayar,Yardımcı,Aksöz,İpek,İncedemir,Güner,Kulbilge,Sinecek,Çukur,Nukan'],
-  'İngiltere': ['Terry,Dominic,Gary,Nigel,Kieran,Conor,Stuart,Ray,Mick,Lee,Jordan,Gareth', 'Jenkinson,Flanagan,Kirkland,Ruddy,Redmond,Shawcross,Knight,Godfrey,Cresswell,Nketiah,Colwill,Sterland,Hinchcliffe,Chambers'],
-  'İspanya': ['Quique,Dani,Paco,Agustín,Luis,Andrés,Ignacio,Mikel,Sergio,Manuel,Pablo,Enrique', 'Sotelo,Guayre,Oubiña,Lago,Campaña,Pozo,Téllez,Capel,Etxeita,Vales,Bernal,Etxebarria,Fresneda,Imaz'],
-  'İtalya': ['Giacomo,Ciro,Gaetano,Riccardo,Federico,Andrea,Domenico,Aldo,Tommaso,Alessandro,Luigi,Cristiano', 'Mariotti,Fanesi,Fini,Dagasso,Corti,Terlizzi,Fortini,Baselli,Lipani,Statuto,Camarda,Maini,Brescianini,Miretti'],
-  'Almanya': ['Jonathan,Mario,Holger,Jörg,Benjamin,Wolfgang,Herbert,Felix,Frank,Helmut,Jan,Jens', 'Jeltsch,Sinkiewicz,Trinks,Scherhant,Hertzsch,Reinartz,Janelt,Haber,Holtby,Pflipsen,Heldt,Träsch,Ouédraogo,Hochstätter'],
-  'Fransa': ['Georges,Laurent,Éric,Christian,Alain,François,Ludovic,Franck,Pascal,Olivier,Patrice,Steve', 'Kakou,Appriou,Dedebant,Quintin,Vincensini,Lossec,Latouchent,Citony,Sabin,Grondin,Beaumont,Carole,Longue,Poggi'],
-  'Hollanda': ['Adick,Erik,André,Luciano,Andries,Michael,Joey,Hans,Rob,Adam,Wim,Theo', 'Wentzel,Koenders,Denneboom,Hofs,Brama,Marcellis,Vormer,Velthuizen,Roefs,Zechiël,Reuser,Opdam,Hendrix,Tiendalli'],
-  'Portekiz': ['Joaquim,Ariza,Carlos,Custódio,César,Nuno,Danny,Agostinho,Cristiano,Delfim,Francisco,Hugo', 'Moinhos,Vale,Velho,Godinho,Palhares,Bandeirinha,Plácido,Mercês,Baio,Taira,Pesqueira,Espinha,Sereno,Paris'],
-  'Belçika': ['Jean,Johan,David,Maarten,Killian,Walter,Nathan,Guy,Sven,Kevin,René,Pascal', 'Schollen,Peersman,Foguenne,Hofmans,Collen,Legear,Cavens,Beheydt,Heynen,Bettagno,Blondel,Tanghe,Mulemo,Swerts'],
-  'İskoçya': ['Allan,George,Tommy,Eamonn,Charlie,Alex,Robbie,Matt,Bobby,Willie,Billy,Liam', 'McGeouch,Wilkie,Rhodes,Galloway,Kingsley,McNaughton,Bryson,Irving,Cooke,Clarkson,McCrorie,Greer,Nisbet,McNiven'],
-  'Yunanistan': ['Grigoris,Ilias,Sakis,Apostolos,Anestis,Achilleas,Theodoros,Thanasis,Markos,Stavros,Alexis,Stratos', 'Chatzizisis,Intzoglou,Kotsiras,Tsiftsis,Leontiou,Gioukoudis,Deligiannis,Zaradoukas,Mirtsekis,Ntoi,Durmishaj,Vaitsis,Kapouranis,Chiotis'],
-  'İsviçre': ['Fabio,Alexander,Alexandre,Urs,Stephan,Sascha,Christoph,Marc,Adrian,Claude,Admir,Fabian', 'Heer,Dietlin,Lubamba,Jaquet,Bernaschina,Rietmann,Wittwer,Gartenmann,Rutschmann,Stohler,Borer,Barmettler,Matthey,Halter'],
-  'Avusturya': ['Reinhold,Christopher,Gerhard,Peter,Jürgen,Johann,Paul,Josef,Florian,Erwin,Roland,Karl', 'Kobleder,Leitert,Walzer,Lukse,Salmutter,Strebinger,Mörz,Arzberger,Gretschnig,Hieblinger,Gspurning,Türmer,Schnegg,Ortlechner'],
-  'İsveç': ['Viktor,Adam,Jesper,Gustaf,Michael,Christoffer,Victor,Anton,Samuel,Magnus,Simon,Benjamin', 'Zätterström,Rönningberg,Anttonen,Lundén,Thylander,Mårtensson,Rahmberg,Dagerstål,Truedsson,Evesson,Dahlberg,Brorsson,Irandust,Efraimsson'],
-  'Norveç': ['Christer,Henrik,Henning,Roger,Daniel,Frank,Arne,Hans,Fredrik,Alexander,Jonas,Stein', 'Drage,Øren,Bjørtuft,Tunheim,Høie,Skjønsberg,Danielsen,Ulfstein,Klepp,Ludvigsen,Engerbakk,Riisnæs,Kjølø,Husby'],
-  'Danimarka': ['Klaus,Mogens,Kim,Jens,Torben,Jan,Oliver,Christian,Tommy,Ole,Adam,Flemming', 'Albek,Erfurt,Randrup,Bernburg,Høegh,Borring,Kaus,Fredgaard,Kadrii,Birkedal,Juelsgård,Røll,Kirkeskov,Sviatchenko'],
-  'Polonya': ['Przemysław,Jakub,Jerzy,Marek,Bartosz,Damian,Sławomir,Włodzimierz,Sebastian,Ryszard,Roman,Waldemar', 'Modelski,Piechniak,Magdoń,Cetnarski,Bledzewski,Lisowski,Szwed,Marczuk,Piechna,Stencel,Tuszynskı,Kaliszan,Cierzniak,Masłowski'],
-  'Çekya': ['Aleš,Alex,Pavel,Milan,Erich,Bořek,Zdeněk,Petr,Jakub,Radoslav,Edvard,Roman', 'Simerský,Sláma,Chramosta,Houska,Jedlička,Cedidla,Grigar,Hovorka,Zahustel,Chaluš,Budínský,Droppa,Kaša,Ladra'],
-  'Romanya': ['Alin,Costel,Petre,Dennis,Cristian,Ovidiu,Ianis,Vlad,Florin,Constantin,Vasile,Romulus', 'Bozeșan,Corbu,Zotincă,Nicoară,Leahu,Trofin,Sburlea,Răduț,Mutică,Cioloboc,Tameș,Goanță,Galamaz,Crețu'],
-  'Sırbistan': ['Slobodan,Alen,Ognjen,Filip,Luka,Branislav,Danijel,Aleksa,Danko,Boško,Budimir,Dimitrije', 'Vitorović,Jevremović,Milikić,Klisura,Beljić,Vukadinović,Đenić,Davidov,Nišić,Poletanović,Gordić,Sukačev,Rosić,Vulićević'],
-  'Hırvatistan': ['Saša,Anthony,Marijan,Robert,Stjepan,Miroslav,Željko,Goran,Ardian,Dominik,Darko,Bojan', 'Matas,Romić,Linić,Prskalo,Perošević,Ješe,Marčić,Sabolčki,Ježina,Pavličević,Miloš,Bulat,Hrman,Turina'],
-  'Rusya': ['Alexei,Arsen,Arseniy,Gennady,Ruslan,Andrey,Marat,Roman,Denis,Vyaçeslav,Kirill,Bahva', 'Burmistrov,Shipitsin,Balyaikin,Golyshev,Bendz,Latyshonok,Stotsky,Makarchuk,Rykov,Khozin,Olenikov,Sheshukov,Sorokin,Dyupin'],
-  'Ukrayna': ['Yevhen,Ivan,Andrei,Aleksandr,Ruslan,Oleksiy,Anton,Akhrik,Borys,Heorhiy,Vladyslav,Oleh', 'Ksyonz,Putivtsev,Bohdanov,Pylyavskyi,Musin,Kozhanov,Matyukhin,Kulakov,Polyovyi,Veleten,Volosyanko,Perkhun,Hrytsay,Lysytskyi'],
-  'Brezilya': ['Igor,Argélico,Marcelo,David,Bruno,Jorge,Fernando,Andreas,Juninho,Alessandro,Gilberto,Ricardo', 'Benedito,Zilles,Morisco,Pastor,Isidoro,Felão,Scheidt,Bidon,Scarpa,Gabiru,Germano,Manoel,Maravilha,Dracena'],
-  'Suudi Arabistan': ['Mustafa,Abdulaziz,Salih,Rashed,Abdullah,Eymen,Halid,Yahya,Abdulrahman,Suud,Hamza,Saleh', 'Rishani,Hazzazi,Awagi,Abousaban,Assiri,Derviş,Sharahili,Alolayan,Masoud,Halil,Mendash,Şerahili,Marran,Bakshween'] };
 /* Bizim güce yakın bir kulüp: başa baş oynanacak rakip */
 function kulupSec(K, R) { const c = K.c, b = c.takimlar[0].guc, e = R && nerede(R), A = c.takimlar.slice(1).filter(t => t.ad !== e).map(t => [t.ad, Math.abs(t.guc - b) - (KY.derbi(K.klp, t.ad) ? 4 : 0)]).sort((x, y) => x[1] - y[1]).slice(0, 5); return A.length ? sec_(A, K.klp, K.y, K.kg, 'rkl')[0] : null; }
 function rakipSec(K) {
-  const ul = ulke(K.l), Q = HAD[ul], klp = kulupSec(K, null); if (!Q || !klp) return; const [A, B] = Q.map(x => x.split(',')), yok = new Set([...(K.rhE || []).map(x => x.ad), ...K.P.map(p => p.ad)]); let ad = '';
-  for (let i = 0; i < 20 && (!ad || yok.has(ad)); i++) ad = `${sec_(A, K.kg, K.y, i, 'ra')} ${sec_(B, K.kg, K.y, i, 'rs')}`;
+  const ul = ulke(K.l), Q = KY.adlar(ul, K.y), klp = kulupSec(K, null); if (!Q || !klp) return; const yok = new Set([...(K.rhE || []).map(x => x.ad), ...K.P.map(p => p.ad)]); let ad = '';
+  /* Kurgusal hoca: ad ve soyad o ülkede o yıllarda görülenlerden (ad.js), birleşimi gerçek bir futbolcunun ya da hocanın adı olmaz */
+  for (let i = 0; i < 20 && (!ad || yok.has(ad)); i++) { let n = 0; ad = KY.adUydur(Q[0], Q[1], Q[2], () => zar(K.kg, K.y, i, n++ ? 'rs' : 'ra')); }
   K.rh = { ad, ul, b: K.y, kl: [[klp, K.y, null]], g: 0, b_: 0, m: 0, mac: [], yl: [], t: 0, sz: null, son: [], kul: [], hs: -9, n: 0 };
   KY.haber(K, `Basın bu sezon seni ${klp} hocası ${ad} ile karşılaştırıyor.`);
 }

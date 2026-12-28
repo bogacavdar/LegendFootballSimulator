@@ -141,6 +141,7 @@ for l in('TR','EN','ES','IT','DE','FR',''): print(l,len([1 for a in D['k'] if a[
 # ---------- lig sezonlari: o sezonun takimlari, o sezonki kadrolariyla -> oyun/sezon/<lig>-<yil>.js
 S=K/'oyun/sezon'; S.mkdir(exist_ok=True); dz={}; KUL=set(); rap=collections.Counter(); az=[]; yok=collections.Counter()
 for f in S.glob('*.js'): f.unlink()
+# mevkinin numaralari doluysa 12'den yukarisi verilir: santrfor 5 giymez (kariyer.js NOLAR ile ayni)
 NO={'KL':[1,12,23],'STP':[4,5,6,3],'BEK':[2,3,22],'DOS':[6,14,16],'OS':[8,5,20],'OOS':[10,21,20],'KNT':[7,11,17],'SF':[9,10,18,19]}
 seyrek=collections.defaultdict(list)
 def kadro(t,y,alt=0):
@@ -258,7 +259,7 @@ for l,ys in LG.items():
             if not gercek(L): az.append((l,y,ad,len(L)))
             L=L+tamamla(l,y,q,i,len(tk),L,(q,'alt') if l in ALT else q); dolu=set(); K_=[]
             for u,v,r,p,_ in sorted(L,key=lambda a:-(a[1][1]+a[4]/10)):
-                no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(2,99) if n not in dolu); dolu.add(no)
+                no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(12,99) if n not in dolu); dolu.add(no)
                 K_.append([r[0],no,r[1],y+1-r[2],v[1],v[2:],'' if u<2 else str(v[0]),r[2],pid(p),int(ILKK.get(p)==q),*(GG.get((p,q,y)) or ())]); KUL.add(p); rap['oyuncu']+=1; rap['yakin']+=u>1
             n=lig_ad(q); D[n]=K_; G[n]=[round(ort11([k[4] for k in K_])),i+1]
         rap['takim']+=len(tk); rap['var']+=len(D); dz[l][y]={'n':len(tk),'t':G}

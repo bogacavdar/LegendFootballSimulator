@@ -196,15 +196,21 @@ function eksikDoldur(L, ilk, diz, kal) {
 }
 /* Maç oynatılmadan geçilirken biri yerini yadırgıyorsa aynı diziliş, seçilen oyuncularla yeniden kurulur. Yalnızca yabancı yerde oynayan azalıyorsa kabul edilir; menajerin kaydettiği düzen değişmez */
 function yerBul(L, sec, ilk, diz) { const S = M.DIZ[diz], yb = q => q.filter((i, k) => i >= 0 && M.uyum(S[k].m, L[i]) < .9).length, n = yb(ilk); if (!n) return ilk; const r = eksikDoldur(L, ilk.map(() => -1), diz, sec); return yb(r) < n ? r : ilk; }
+/* t.gec: { yer: [asıl oyuncu, ... yerine giren] }. Asıl oyuncu oynayabilir olunca yerine döner. Yalnız yardımcının koyduğu yedek yazılır: menajer o yere kendi birini seçtiyse, dizilişi ya da kadroyu değiştirdiyse dokunulmaz */
+function gecDon(t, id) { for (const k in t.gec || {}) { const z = t.gec[k], n = z.length - 1; if (t.gecD !== t.diz || t.ilk[k] !== z[n]) { delete t.gec[k]; continue; } const j = z.findIndex((i, q) => q < n && id.includes(i) && !t.ilk.includes(i)); if (j < 0) continue; t.ilk = t.ilk.slice(); t.ilk[k] = z[j]; if (j) t.gec[k] = z.slice(0, j + 1); else delete t.gec[k]; } }
 function kadro(c, ti, ev, oto) {
-  const t = c.takimlar[ti], id = hazir(t, c), oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && (c.tip === 'lig' || c.kar && !c.tur[c.i].notr) ? 2 + (t.sey || 0) : 0), 15, 92) }; });
-  let diz = t.diz, ilk; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
+  const t = c.takimlar[ti], id = hazir(t, c); if (t.insan != null) gecDon(t, id); const oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && (c.tip === 'lig' || c.kar && !c.tur[c.i].notr) ? 2 + (t.sey || 0) : 0), 15, 92) }; });
+  let diz = t.diz, ilk, yed; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
   if (t.insan == null) { const o = M.otoDiz(yor, t.yil || c.yl /* rakip, döneminin dizilişini yeğler */, t.dz /* son dizilişi: ancak belirgin biçimde iyisi varsa değişir */); diz = t.dz = o.diz; ilk = o.ilk; }
-  else { const sec = t.ilk.map(i => id.indexOf(i)); ilk = eksikDoldur(yor, sec, diz); if (oto) ilk = yerBul(yor, sec, ilk, diz); }
-  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz };
+  else { const sec = t.ilk.map(i => id.indexOf(i)); ilk = eksikDoldur(yor, sec, diz); yed = ilk.map((i, k) => sec[k] < 0 && i >= 0 ? oy[i].asil : -1) /* yardımcının doldurduğu yerler, taktikSakla bakar */; if (oto) ilk = yerBul(yor, sec, ilk, diz); }
+  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, yed, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz };
 }
 /* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil). K.oz: yardımcının yalnız bu maç için kurduğu ayarların eski hâli, takımda o kalır */
-function taktikSakla(c, K) { const t = c.takimlar[K.ti]; t.diz = K.diz; t.ilk = K.ilk.map(i => i < 0 ? -1 : K.oyuncular[i].asil); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K.oz && a in K.oz ? K.oz[a] : K[a]; }
+function taktikSakla(c, K) {
+  const t = c.takimlar[K.ti], es = t.ilk || [], ilk = K.ilk.map(i => i < 0 ? -1 : K.oyuncular[i].asil), gec = {};
+  if (t.diz === K.diz) ilk.forEach((y, k) => { const z = t.gec && t.gec[k], q = z && z[z.length - 1] === es[k] ? z : [es[k]], a = q[q.length - 1]; if (y < 0 || !(a >= 0) || t.d[q[0]].st || ilk.includes(q[0]) || K.oyuncular.some(o => o.asil === q[0])) return; if (y === a) { if (q.length > 1) gec[k] = q; } else if (K.yed && K.yed[k] === y) gec[k] = [...q, y]; });
+  t.gec = gec; t.gecD = K.diz; t.diz = K.diz; t.ilk = ilk; for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K.oz && a in K.oz ? K.oz[a] : K[a];
+}
 
 /* ---------- maç sonucu ---------- */
 /* Sakatlık kaç maç sürer: çoğu birkaç gün, birkaçı bir iki ay, pek azı sezonun yarısı */

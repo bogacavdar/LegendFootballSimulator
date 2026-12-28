@@ -1,7 +1,7 @@
 'use strict';
 /* Açılış ekranı: 1986, 51. dakika, top Maradona'da. Yazılar ve ilk görüntü index.html'dedir (ACL), oyunun kodu beklenmeden görünür.
-   Sayfa yüklenince aynı kareden süren altı saniyelik sessiz döngü oynar: koşu çizgisi ve iki pas seçeneği çimin üstüne çizilir. Çizgiler görüntünün içindedir, oyunun kendi üç boyutlu motorunda çime serildi; ayağın ve topun arkasında kalır, telefona yük olmaz. Döngünün sonu başına eritildi.
-   Yavaş bağlantıda ve veri tasarrufunda görüntü inmez, duran kare yavaşça yaklaşır. Hareket azaltma açıksa hiçbir şey kıpırdamaz: duran karede çizgi zaten bütündür */
+   Sayfa yüklenince aynı kareden süren altı saniyelik sessiz döngü oynar: ilk rakip kayar, ikincisi sendeler, vuruş gider, kaleci uzanır. Sonuç görünmeden yeni atak başlar: gerisini oyuncu yazacaktır. Oyunun kendi üç boyutlu motorunda çekildi, telefona yük olmaz.
+   Yavaş bağlantıda ve veri tasarrufunda görüntü inmez, duran kare yavaşça yaklaşır. Hareket azaltma açıksa hiçbir şey kıpırdamaz */
 function acilis() {
   const K = oku(KAR), yeni = !tuttugun() && hicYok() && !(oku(MUZE) || []).length; document.title = 'Legend Football Simulator';
   const kim = K ? 2 : yeni ? 0 : 1; let A = $('.acl.ilk'); if (!A || !$(kim > 1 ? '#acd' : '#acb', A) || A.classList.contains('kyt') !== kim > 1) { kok.innerHTML = ACL(DIL.en, kim); A = $('.acl'); } A.classList.remove('ilk'); $('.acu').innerHTML = surumDugme(); surumBagla(acilis);
@@ -11,7 +11,7 @@ function acilis() {
 }
 /* Dar yazı tipi olmayan cihazda başlık sığana kadar küçülür */
 function aclSig(A) {
-  const h = $('h1', A), s = () => { h.style.fontSize = ''; const en = Math.max(...[...h.children].map(q => q.scrollWidth)), g = h.clientWidth; if (g && en > g) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * g / en) + 'px'; };
+  const h = $('h1', A), s = () => { h.style.fontSize = ''; const en = Math.max(h.scrollWidth, ...[...h.children].map(q => q.scrollWidth)), g = h.clientWidth; if (g && en > g) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * g / en) + 'px'; };
   s(); if (window.ResizeObserver) { let w = 0; new ResizeObserver(() => { if (A.isConnected && w !== innerWidth) { w = innerWidth; s(); } }).observe(A); }
 }
 function aclOyna(A) {
@@ -19,7 +19,7 @@ function aclOyna(A) {
   /* Telefon döndürülünce öbür yönün görüntüsüyle baştan başlar */
   const yon = matchMedia('(max-aspect-ratio:1/1)'); yon.addEventListener('change', () => A.isConnected && $('.acl') === A && acilis(), { once: true });
   const ad = yon.matches ? 'tel' : 'pc', C = navigator.connection || {}, dur = () => A.classList.add('suz'); if (C.saveData || /2g|3g/.test(C.effectiveType || '')) return dur();
-  const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.tabIndex = -1; v.src = `gorsel/acilis-${ad}.mp4?v=3`;
+  const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.tabIndex = -1; v.src = `gorsel/acilis-${ad}.mp4?v=4`;
   const birak = () => { v.remove(); dur(); }; v.onplaying = () => A.classList.add('oyn'); v.onerror = birak; $('.acz', A).append(v); v.play().catch(birak);
 }
 kodluGiris() || acilis();

@@ -10,7 +10,7 @@
 const GUNDUZ = ['azteca', 'sarria', 'manchester'];
 const KIR = [
   { id: 'istanbul', kupa: 'Şampiyonlar Ligi', ruh: 0.75, ad: 'İstanbul, 2005', alt: 'Şampiyonlar Ligi finali', dk: 45, gol: [0, 3], hak: 3, uz: 1, zor: 4,
-    oyku: 'Devre arası. Milan 3-0 önde, tribündeki Liverpool taraftarı yine de şarkı söylüyor. Soyunma odasındasın.', ger: 'Gerçekte Liverpool altı dakikada üç gol attı, kupayı penaltılarla aldı.',
+    oyku: 'Devre arası. Milan 3-0 önde, tribündeki Liverpool taraftarı yine de şarkı söylüyor.', ger: 'Gerçekte Liverpool altı dakikada üç gol attı, kupayı penaltılarla aldı.',
     t: [{ ad: 'Liverpool', k: 'EN-2004', fr: ['#c8202f', '#f4f4f4', '-', '#c8202f', '#c8202f'], diz: '4-2-3-1', on: 'Jerzy Dudek,Djimi Traoré,Sami Hyypiä,Jamie Carragher,Steve Finnan,Xabi Alonso,Steven Gerrard,John Arne Riise,Luis García,Vladimír Šmicer,Milan Baroš', yd: 'Scott Carson,Josemi,Dietmar Hamann,Antonio Núñez,Igor Bišćan,Djibril Cissé', cik: 'Harry Kewell' },
       { ad: 'Milan', k: 'IT-2004', fr: ['#f4f4f4', '#c8202f', '-', '#f4f4f4', '#f4f4f4'], diz: '4-1-2-1-2', on: 'Dida,Paolo Maldini,Jaap Stam,Alessandro Nesta,Cafu,Andrea Pirlo,Clarence Seedorf,Gennaro Gattuso,Kaká,Andriy Şevçenko,Hernán Crespo', yd: 'Christian Abbiati,Kaha Kaladze,Alessandro Costacurta,Rui Costa,Vikash Dhorasoo,Serginho,Jon Dahl Tomasson' }],
     ol: [[1, 'Paolo Maldini', 1], [1, 'Hernán Crespo', 39], [1, 'Hernán Crespo', 44]] },
@@ -67,14 +67,16 @@ const KIR = [
       { ad: 'Sevilla', k: 'ES-2007', fr: ['#f4f4f4', '#c8202f', '-', '#f4f4f4', '#1b1b1f'], diz: '4-4-2', on: 'Andrés Palop,Adriano Correia,Ivica Dragutinović,Julien Escudé,Dani Alves,Diego Capel,Seydou Keita,Christian Poulsen,Jesús Navas,Luís Fabiano,Frédéric Kanouté', ek: 'Tom De Mul:ES-2008:Sevilla', yd: 'Morgan De Sanctis,Duda,Javier Chevantón,Aquivaldo Mosquera,Renato,Enzo Maresca,Arouna Koné,Tom De Mul' }],
     ol: [[1, 'Dani Alves', 5], [1, 'Seydou Keita', 9], [0, 'Deivid', 20], [1, 'Frédéric Kanouté', 41]] },
   { id: 'alisamiyen', ruh: 0.8, ad: 'İstanbul, 2001', alt: 'Çeyrek final, Ali Sami Yen', dk: 45, gol: [0, 2], hak: 3, zor: 3, ev: 1,
-    oyku: 'Devre arası. Real Madrid iki farkla önde, Ali Sami Yen susmuş. Fatih ile Bülent\'in takım arkadaşları soyunma odasında seni dinliyor.', ger: 'Gerçekte Ümit, Hasan ve Jardel attı, Galatasaray 2-0\'dan 3-2 kazandı.',
+    oyku: 'Devre arası. Real Madrid iki farkla önde, Ali Sami Yen susmuş.', ger: 'Gerçekte Ümit, Hasan ve Jardel attı, Galatasaray 2-0\'dan 3-2 kazandı.',
     t: [{ ad: 'Galatasaray', k: 'TR-2000', fr: ['#c8202f', '#3d434b', 'k', '#c8202f', '#c8202f'], diz: '4-2-3-1', on: 'Cláudio Taffarel,Ergün Penbe,Bülent Korkmaz,Gheorghe Popescu,Fatih Akyel,Okan Buruk,Bülent Akın,Hasan Şaş,Gheorghe Hagi,Ümit Davala,Mário Jardel', cik: 'Capone,Suat Kaya' },
       { ad: 'Real Madrid', k: 'ES-2000', fr: ['#f4f4f4', '#1b2a5a', '-', '#f4f4f4', '#f4f4f4'], diz: '4-4-2', on: 'Iker Casillas,Roberto Carlos,Aitor Karanka,Fernando Hierro,Míchel Salgado,Steve McManaman,Iván Helguera,Claude Makelélé,Luís Figo,Raúl González,Fernando Morientes' }],
     ol: [[1, 'Iván Helguera', 33], [1, 'Claude Makelélé', 43]] },
   { id: 'osaka', ruh: 0.4, ad: 'Osaka, 2002', alt: 'Dünya Kupası çeyrek finali', dk: 90, gol: [0, 0], hak: 3, uz: 1, ag: 1, zor: 1,
     oyku: 'Doksan dakika bitti, gol yok. Rakip, açılışta Fransa\'yı deviren Senegal. Yarı final bir gol uzakta.', ger: 'Gerçekte İlhan Mansız 94\'te altın golü attı, Türkiye yarı finale çıktı.',
     t: [{ ad: 'Türkiye', s: '2002-dunya-kupasi', fr: ['#c8202f', '#f4f4f4', '-', '#c8202f', '#c8202f'], diz: '4-4-2', on: 'Rüştü Reçber,Ergün Penbe,Alpay Özalan,Bülent Korkmaz,Fatih Akyel,Emre Belözoğlu,Tugay Kerimoğlu,Yıldıray Baştürk,Ümit Davala,Hasan Şaş,İlhan Mansız', cik: 'Hakan Şükür' },
-      { ad: 'Senegal', s: '2002-dunya-kupasi', fr: ['#f4f4f4', '#0f8a4a', '-', '#f4f4f4', '#f4f4f4'], diz: '4-4-2', on: 'Tony Sylva,Omar Daf,Lamine Diatta,Pape Malick Diop,Ferdinand Coly,Khalilou Fadiga,Salif Diao,Aliou Cissé,Papa Bouba Diop,Henri Camara,El Hadji Diouf' }], ol: [] },
+      { ad: 'Senegal', s: '2002-dunya-kupasi', fr: ['#f4f4f4', '#0f8a4a', '-', '#f4f4f4', '#f4f4f4'], diz: '4-4-2', on: 'Tony Sylva,Omar Daf,Lamine Diatta,Pape Malick Diop,Ferdinand Coly,Khalilou Fadiga,Salif Diao,Aliou Cissé,Papa Bouba Diop,Henri Camara,El Hadji Diouf' }], ol: [],
+    /* Altın gol uzatmayı üçüncü dakikada bitirebiliyor: ilk maç 75'ten başlayınca en az bir çeyrek saat oynanır */
+    erken: { dk: 75, ruh: 0.4, zor: 1, gol: [0, 0], ol: [], oyku: 'Gol yok. İlhan Mansız, Hakan Şükür\'ün yerine oyunda. Rakip, açılışta Fransa\'yı deviren Senegal.', t: [{}, {}] } },
   { id: 'anfield', ruh: 1.0, ad: 'Liverpool, 2019', alt: 'Şampiyonlar Ligi yarı finali, rövanş', dk: 45, gol: [1, 0], hak: 3, uz: 1, zor: 3, ev: 1, ilk: [0, 3],
     oyku: 'Barselona\'da 3-0 yenildin, Salah ve Firmino yok. Origi erken attı, devre 1-0. İki gol daha maçı uzatır.', ger: 'Gerçekte Wijnaldum iki dakikada iki gol attı, Origi bitirdi: 4-0.',
     t: [{ ad: 'Liverpool', k: 'EN-2018', fr: ['#c8202f', '#f4f4f4', '-', '#c8202f', '#c8202f'], diz: '4-3-3', on: 'Alisson,James Milner,Virgil van Dijk,Joël Matip,Trent Alexander-Arnold,Fabinho,Jordan Henderson,Georginio Wijnaldum,Sadio Mané,Divock Origi,Xherdan Shaqiri', ek: 'Ben Woodburn:E2-2018:Sheffield United,Rhian Brewster:E2-2019:Swansea City', yd: 'Simon Mignolet,Joe Gomez,Dejan Lovren,Daniel Sturridge,Ben Woodburn,Rhian Brewster', cik: 'Andrew Robertson', yok: 'Muhammed Salah,Roberto Firmino' },
@@ -119,7 +121,7 @@ const KIR = [
     t: [{ ad: 'Real Madrid', k: 'ES-2013', fr: ['#f4f4f4', '#22309a', '-', '#f4f4f4', '#f4f4f4'], diz: '4-3-3', on: 'Iker Casillas,Marcelo,Sergio Ramos,Raphaël Varane,Dani Carvajal,Luka Modrić,Isco,Ángel Di María,Cristiano Ronaldo,Álvaro Morata,Gareth Bale', yd: 'Diego López,Pepe,Álvaro Arbeloa,Asier Illarramendi', cik: 'Fábio Coentrão,Sami Khedira,Karim Benzema', yok: 'Xabi Alonso' },
       { ad: 'Atlético Madrid', k: 'ES-2013', fr: ['#c8202f', '#f4f4f4', 'c', '#1f3f8f', '#c8202f'], diz: '4-4-2', on: 'Thibaut Courtois,Toby Alderweireld,Diego Godín,Miranda,Juanfran,Koke,Gabi,Tiago Mendes,José Sosa,David Villa,Adrián López', yd: 'Daniel Aranzubia,Mario Suárez,Cristian Rodríguez,Diego', cik: 'Filipe Luís,Raúl García,Diego Costa', yok: 'Arda Turan' }],
     ol: [[1, 'Diego Godín', 36]],
-    erken: { dk: 45, ruh: 0.2, zor: 1, oyku: 'Devre arası. Godín\'in kafasıyla Atlético Madrid 1-0 önde. Real Madrid on iki yıldır onuncu kupasını bekliyor, soyunma odası seni dinliyor.',
+    erken: { dk: 45, ruh: 0.2, zor: 1, oyku: 'Devre arası. Godín\'in kafasıyla Atlético Madrid 1-0 önde. Real Madrid on iki yıldır onuncu kupasını bekliyor.',
       t: [{ on: 'Iker Casillas,Fábio Coentrão,Sergio Ramos,Raphaël Varane,Dani Carvajal,Luka Modrić,Sami Khedira,Ángel Di María,Cristiano Ronaldo,Karim Benzema,Gareth Bale', cik: '' },
         { on: 'Thibaut Courtois,Filipe Luís,Diego Godín,Miranda,Juanfran,Koke,Gabi,Tiago Mendes,Raúl García,David Villa,Adrián López', cik: 'Diego Costa' }] } },
   { id: 'bernabeu', ruh: 2.1, ad: 'Madrid, 2022', alt: 'Şampiyonlar Ligi yarı finali, rövanş', dk: 88, gol: [0, 1], hak: 5, uz: 1, zor: 4, ev: 1, ilk: [3, 4], dg: 0,
@@ -169,8 +171,8 @@ function kirilma() {
 }
 /* Anın sahnesi: gorsel/an-<kimlik>.webp, oyunun kendi motorundan, o maçın formalarıyla. Görseli olmayan anda gece ya da gündüz çekilmiş ortak sahne görünür */
 /* Dik kartta kesimin yatay yeri (figür ortada kalsın) ve sahnenin ışığı: gündüz sıcak, gece maçı serin */
-const KIRKARE = { azteca: [42, 'saturate(1.12)'], lizbon: [66, 'brightness(1.24) contrast(1.05)'], osaka: [44, 'brightness(1.3) saturate(1.2)'], sarria: [68, 'brightness(1.08) sepia(.22) saturate(1.3)'], campnou: [18], cenevre: [84], viyana: [24], stamford: [66], alisamiyen: [62], amsterdam: [70], kopenhag: [36], rotterdam: [68], trabzon: [66] };
-const kirImg = (m, ek = '') => `<img src="gorsel/an-${m.id}.webp?v=2" alt="" style="--x:${(KIRKARE[m.id] || [50])[0]}%;--i:${(KIRKARE[m.id] || [])[1] || 'none'}" ${ek} onerror="this.onerror=null;this.src='gorsel/an-${GUNDUZ.includes(m.id) ? 'gun' : 'gece'}.webp?v=2'">`;
+const KIRKARE = { azteca: [45], lizbon: [55], osaka: [42], sarria: [44], istanbul: [50], campnou: [48], cenevre: [28], viyana: [40], stamford: [66], alisamiyen: [44], amsterdam: [60], anfield: [62], barselona: [22], belohorizonte: [46], bernabeu: [52], doha: [42], kopenhag: [48], manchester: [66], rotterdam: [40], sevilla: [56], sevilla82: [36], trabzon: [12] };
+const kirImg = (m, ek = '') => `<img src="gorsel/an-${m.id}.webp?v=3" alt="" style="--x:${(KIRKARE[m.id] || [50])[0]}%;--i:${(KIRKARE[m.id] || [])[1] || 'none'}" ${ek} onerror="this.onerror=null;this.src='gorsel/an-${GUNDUZ.includes(m.id) ? 'gun' : 'gece'}.webp?v=2'">`;
 /* Kalan süre ekrandaki dakikayla tutar: 51. dakikada 39. Sona iki dakika kala gerçek süre yazılır */
 const kirSure = m => { if (m.dk >= 90 && m.ag) return 'İlk golü atan kazanır.'; const r = (m.dk < 90 ? 90 : 120) - m.dk, n = m.dk === 45 ? 45 : r < 3 ? Math.round(r) : Math.ceil(r) - 1; return n > 1 ? `${n} dakikan var.` : 'Son dakikan.'; };
 /* Gerideyken güç karşılaştırmasının altında ne kadar gol gerektiği ve hücumun bunu nasıl bulacağı yazılır: on bir güçlü diye "üstünüz" demek 3-0 geride yanıltır. f: hücumumuz eksi savunmaları */

@@ -50,7 +50,7 @@ import re
 KUCUK_=re.compile(r"^(de|da|do|dos|das|del|di|du|la|le|van|von|der|den|ter|ten|bin|ibn|al|el|y|e|i|zu|af|of|[a-zçğıöşü]{1,3}[-'’].*|van-der-.*)$")
 def ad_duzelt(p,c,kisa=1):
     """Kaynakta bozuk yazilmis adlar: once elle_ad.txt, sonra genel temizlik (parantezli yil, esittir isareti, gorunmez karakter, kucuk harfle baslayan soyad)"""
-    a=AD_.get(p) or re.sub(r'\s*\(\d{4}\)$','',re.sub('[\u0307\ufe20\ufe21\xad]','',re.sub('[\xa0\u202f]',' ',c['ad']))).replace('=','').strip()
+    a=AD_.get(p) or ' '.join(re.sub(r'\s*\(\d{4}\)$','',re.sub('[\u0307\ufe20\ufe21\xad]','',re.sub('[\xa0\u202f]',' ',c['ad']))).replace('=','').split())
     k=a.split(' ')
     if p not in AD_ and any(w[:1].islower() and not KUCUK_.match(w) for w in k): a=' '.join(w if i and KUCUK_.match(w) else ('-'.join(q[:1].upper()+q[1:] for q in w.split('-')) if w[:1].islower() else w) for i,w in enumerate(k))
     c['ad0']=a; c['ad']=kisa and p not in AD_ and KISA_.get(p) or a   # ad0: elle_puan.txt ve DUZ uzun adla da bulunur
@@ -69,11 +69,15 @@ def sezon_temiz(c):
                 g.append(x)
             L.append(x)
         # Yil etiketi iki satirda ayni yazilmis: ikisi bir sezona sigmaz ve komsu sezon bossa ilk satir onceki, yoksa ikinci satir sonraki yila gecer
-        yl={x[0] for x in L}
+        # 5 macin altindaki satirlar sayilmaz: ikinci takim kaydi ya da bir iki maclik kiralik olabilir
+        yl={x[0] for x in L}; dolu={x[0] for x in L if x[3] is None or x[3]>=5}
         for (y,k),g in list(G.items()):
-            if len(g)==2 and sum(a[3] for a in g)>42:
-                if y-1 not in yl: g[0][0]=y-1; g.pop(0)
-                elif y+1 not in yl: g[1][0]=y+1; g.pop()
+            iki=[a for a in g if a[3]>=5]
+            if len(iki)==2 and sum(a[3] for a in iki)>42:
+                if y-1 not in yl: q=iki[0]; q[0]=y-1
+                elif y+1 not in dolu: q=iki[1]; q[0]=y+1
+                else: continue
+                g[:]=[a for a in g if a is not q]
         for g in G.values():
             if len(g)>1 and sum(a[3] for a in g)>60: m=max(g,key=lambda a:a[3]); L=[x for x in L if x is m or not any(x is a for a in g)]
         c['sezon']=L
@@ -100,7 +104,26 @@ def kulup_temiz(d,dog):
 def yukselt(c,lig):
     if c['yil']: uzat(c)
     if elle_(c): return 0
-    n=yukselt_(c,lig); return seviye(c,lig) or n
+    n=yukselt_(c,lig); n=seviye(c,lig) or n; tavan_(c); return n
+TAVAN=68; _MIL=set()
+def ilk_sezon(c):
+    """Ilk resmi macini oynadigi sezon. Yalnizca kaydi tam olanlarda: tablodaki maclar o kulupteki toplami tutar, oncesinde baska kulupte mac ve A milli takim yok. Emin degilse None"""
+    O=[x for x in c.get('sezon',()) if isinstance(x[0],int) and x[2] and max(x[3] or 0,x[5] or 0)]
+    if not O: return None
+    F=min(x[0] for x in O); q={x[2] for x in O if x[0]==F}; K=[k for k in c['kulup'] if k[1]]
+    d=max((k for k in K if k[0] in q and k[1]<=F<=(k[2] or SONYIL+1) and k[3]),key=lambda k:k[1],default=None)
+    if not d or abs(sum(x[3] or 0 for x in O if x[2]==d[0] and x[0]<=(d[2] or SONYIL+1))-d[3])>2 or any(k is not d and k[1]<F and k[3]!=0 and k[0]!=d[0] for k in K): return None
+    if not _MIL:
+        import json; _MIL.update(t for t,x in json.loads((pathlib.Path(__file__).resolve().parent.parent/'veri/takimlar.json').read_text('utf-8')).items() if x['tur']=='milli')
+    return None if any(k[0] in _MIL and k[3] and k[1] and k[1]<=F for k in c['milli']) else F
+def tavan_(c):
+    """Henuz hic resmi maca cikmamis 21 yas ve alti oyuncu TAVAN'i asmaz (Sagna 2002'de Auxerre'in yedek takimindaydi). Ilk macini oynadigi sezondan sonrasina dokunmaz. 68: alti buyuk ligde o sezon 1-10 mac oynayan genclerin ust ceyregi 64-66"""
+    if c.get('guven')==4 or c.get('kadin'): return
+    L=[y for y,v in c['yil'].items() if v[0]>TAVAN and int(y)-c['dog']<=21]
+    if not L: return
+    F=ilk_sezon(c)
+    for y in L:
+        if F and int(y)<=F: v=c['yil'][y]; d=v[0]-TAVAN; c['yil'][y]=[TAVAN]+[max(12,x-d) for x in v[1:]]
 def yukselt_(c,lig):
     """lig: (kulup,yil)->lig kodu. Hucumcunun puani attigi gole gore cok dusukse o yil ve komsu yillar yukselir. Elle puanlananlara (guven 4) dokunmaz"""
     if c.get('guven')==4 or not c['yil'] or not set(c['mevki'])&{'SF','OOS','KNT'}: return 0

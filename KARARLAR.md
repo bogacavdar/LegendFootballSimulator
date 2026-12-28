@@ -397,6 +397,17 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.59.0, 1999-2003 Şampiyonlar Ligi'nin ikinci grup aşaması bilerek yok: altı maç ve altı durak daha getirir.
 - 0.59.0, stadyumun o yıllardaki adı bilinmiyorsa hiç yazılmaz.
 - Astra 0.58.0'a 8,9 verdi (90,4), ilk kez 90 üstü. Üç Opus: eski menajer 80,4, telefon oyuncusu 78,3, maç izleyicisi 82,5. Astra açıklamaları derinlik, telefon oyuncusu kalabalık saydı; 0.59.0 bu yüzden sadeleştirdi.
+- 0.60.0, dik tam ekranda sahaya boyuna bakan kamera yapıldı ama KAPALI (`saha.js` `BOYUNA = false`). Kör hakem ancak 'küçük' farkla seçti. Hücumda kale daha çok görünüyor; savunmada kendi kalemiz, pasta alıcı kayboluyor. Açılırsa önce bu ikisi çözülür. Yandan kamera sürüyor.
+- 0.60.0, 0.59.0'daki 'açılışta koşu çizgisi çizilir' kararı kalktı: alçak kamerada yalnız titreyen bir parça görünüyordu. Açılış üç boyutta kalır.
+- 0.60.0, menajerin hamlesi bastığı anda ekranda görünen dakika, şut ve golle kaydedilir. Maç sonundaki her cümle bu tek kayıttan okur. Dört dakika içinde geri alınan ayar hamle sayılmaz.
+- 0.60.0, yardımcı maç başına en çok iki kez iki seçenekli karar sorar; soru var olan bir sözün yerine geçer, dokunulmazsa ayar değişmez. Seçeneklerden biri her zaman üstünse o soru sorulmaz (gerideyken bu yüzden yok).
+- 0.60.0, köşe vuruşçusu seçiminde kanat ve ofansif orta sahaya +2, santrfora -3. Gol ve asist dengesi değişmedi. Penaltıcıya dokunulmadı.
+- 0.60.0, yardımcının sakat yerine koyduğu oyuncu asıl oyuncu dönünce çıkar. O yere menajer birini seçtiyse seçim kalır.
+- 0.60.0, bekleyen soruyla derbi ya da kilit maç çakışırsa cevaptan sonra o maçta durulur.
+- 0.60.0, altı büyük lig dışında zirve yapmış oyuncu, dünya kupası kadrosuna girmiş ve en az 20 kez milli olmuşsa en çok +6 alır. Ad ya da ülke yazılmaz. Herkesi yeniden sıralayan geniş kurallar denendi, büyük ligleri düşürdüğü için bırakıldı.
+- 0.60.0, hiç resmi maça çıkmamış 21 yaş ve altı oyuncu 68'i geçmez.
+- 0.60.0, uydurma hoca ve genç adları ülkenin ve yılın ad listesinden gelir, gerçek bir futbolcunun ya da hocanın adına denk gelirse sıradakine kayar.
+- Astra 0.59.0'a 8,9 verdi (89,6). Üç Opus: eski menajer 86,1, telefon oyuncusu 83,8, maç izleyicisi 83,1; ortalama 84,3.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

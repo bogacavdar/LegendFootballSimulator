@@ -134,7 +134,7 @@ def savunma(p,l,mt):
     if p not in SMV: return l,mt
     m=SMV[p]
     if m[0][0]=='+': return l+[x.lstrip('+') for x in m],mt
-    i=min((l.index(x) for x in('STP','BEK') if x in l),default=0); k=[x for x in l if x not in('STP','BEK')]; return k[:i]+m+k[i:],0
+    i=min((l.index(x) for x in('STP','BEK') if x in l),default=0); k=[x for x in l if x not in('STP','BEK')]; return list(dict.fromkeys(k[:i]+m+k[i:])),0
 def mevki(p,go,bo,d,son):
     l,mt=mevki_(p,go,bo,boysinir(d,son)); return savunma(p,l,mt)
 def mevki_(p,go,bo,sinir):
@@ -227,7 +227,7 @@ for p,d in dogum.items():
     bp=sum(a for a,_ in odul.get(p,[]))
     sk=1.0*math.log1p(un.get(p,0))+.45*math.log1p(caps)+(.25 if A else 0)+.22*math.log1p(ust)+.05*math.log1p(top)+.45*kg+.35*math.log1p(bp)+.12*math.log1p(len(ty))
     mv,mt=mevki(p,go,boy.get(p),d,son)
-    O[p]=dict(d=d,ku=ku,mi=mi,ilk=ilk,son=son,sk=sk,kg=kg,go=go,mv=mv,mt=mt,oy=[y for _,y in odul.get(p,[]) if y],ty=ty,k=p in kadin,s=sezonlar(SEZ.get(p),d),
+    O[p]=dict(d=d,ku=ku,mi=mi,ilk=ilk,son=son,sk=sk,kg=kg,go=go,mv=mv,mt=mt,oy=[y for _,y in odul.get(p,[]) if y],ty=ty,tl=oyt.get(p,[]),k=p in kadin,s=sezonlar(SEZ.get(p),d),
               gv=0 if not ku else 1 if not yb else 2 if not M else 3)
 print('oyuncu',len(O),flush=True)
 # ---- zirve: kendi kusagi (+-6 yil) icindeki sira
@@ -263,7 +263,15 @@ def yillar(o,z):
         if y in o['ty']: v+=1
         P[y]=max(38,min(z+1.5,v))
     return P
-for o in O.values(): o['z']=zirve(o)-min(12,.15*max(0,1925-o['d']))-(min(18,.5*max(0,1957-o['d'])) if o['k'] else 0); o['p']=yillar(o,o['z'])
+# Alti buyuk lig disinda oynayanlarin zirvesi: sk'deki ust yalniz alti ligin macini sayar. Dunya Kupasi kadrosunda yer almis, 20+ milli macli oyuncunun obur kuluplerdeki maclari da
+# kulubun taninirligi oraninda (en cok .7) sayilir. Siralama tablosu ayni kalir: kimsenin puani dusmez, 75'in altindaki degismez, 75-80 arasi kademeli artar, artis en cok 6
+_l=json.loads((CIK/'ligler.json').read_text('utf-8')); _A=('E2','E3','I2','S2','F2','T2','D2','D3'); _k=lambda f:{q for l,y in _l.items() if f(l) for t in y.values() for q,_ in t}
+ALTK=_k(lambda l:l in _A)-_k(lambda l:l not in _A)          # yalniz alt liglerde oynamis kulupler sayilmaz
+def dis_ek(o,z):
+    if o['k'] or z<=75 or max([x[3] or 0 for x in o['mi'] if TT[x[0]]=='A'] or [0])<20 or not any(t[1]=='Dünya Kupası' for t in o['tl']): return 0
+    u=sum(x[3] or 0 for x in o['ku'] if x[0] in tlig); d=sum((x[3] or 0)*max(0,min(.7,(tun[x[0]]-30)/60)) for x in o['ku'] if x[0] not in tlig and x[0] not in ALTK)
+    s=o['sk']; a=zirve(o); o['sk']=s+.22*(math.log1p(u+d)-math.log1p(u)); b=zirve(o); o['sk']=s; return min(6,b-a)*min(1,(z-75)/5)
+for o in O.values(): o['z']=zirve(o)-min(12,.15*max(0,1925-o['d']))-(min(18,.5*max(0,1957-o['d'])) if o['k'] else 0); o['z']+=dis_ek(o,o['z']); o['p']=yillar(o,o['z'])
 # ---- elle ayar
 ara=collections.defaultdict(list)
 for p,o in O.items():

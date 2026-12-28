@@ -205,6 +205,8 @@ const varMi = (kod, yil) => yil >= (VARY[kod] || 2019);
 /* Hakem. of: gol olan pozisyonun ofsayt çıkma payı (arkaya kaçış, orta, pas, dönen top), fa: hücum faulü ya da el (kafada, ayakta), bay: geçerli gole yanlış kalkan bayrak, kor: VAR yokken gözden kaçan,
    var: VAR varken sahada görülmeyip ekranda bulunan, uz: gol geçerli sayılan uzun inceleme, art: VAR'a rağmen kalan hata, pk: verilmeyen penaltı (VAR yok, var), pv: VAR'la verilen, ps: VAR'la silinen penaltı,
    itr: itiraz kartı, kvg: kavga (sarıdan, kırmızıdan sonra, derbi olmayan maçta kalan pay) */
+/* Köşeyi stoper değil, ayağı iyi orta saha ve kanat kullanır */
+const KOSEM = { DOS: -8, STP: -14, SF: -3, KNT: 2, OOS: 2 };
 const HAKEM = { of: { arka: .16, orta: .11, pas: .06, sek: .08 }, fa: [.05, .016], bay: .014, kor: .09, var: .5, uz: .055, art: .05, pk: [.22, .07], pv: .2, ps: .08, itr: 1, kvg: [.024, .08, .08], kkr: [.6, .52, .12, .03, .42] };
 class Mac {
   constructor(ev, dep, ay = {}) {
@@ -224,7 +226,7 @@ class Mac {
   /* Maçı ortasından başlatır (kırılma anları): dakika, skor, geçmiş olaylar, çıkanlar, kırmızı kart görenler, yorgunluk */
   durumKur(d) {
     this.durum = d; this.penSon = !!d.pen; const dk = d.dk, bul = (t, ad) => this.tk[t].L.find(p => p.ad === ad); this.faz = dk < 45 ? 1 : dk < 90 ? 2 : dk < 105 ? 3 : 4; this.sn = dk * 60; this.sonDk = Math.floor(dk);
-    d.ol.forEach(([t, ad, k, ek], n) => { const y = d.ol.slice(0, n + 1), sk = [0, 1].map(i => y.filter(z => z[0] === i ? !/kendi/.test(z[3] || '') : /kendi/.test(z[3] || '')).length), o = bul(t, ad) || { ad, kisa: soyad(ad), t }, kk = /kendi/.test(ek || ''); if (!kk && o.oz) { o.gol++; this.puan(o, .8); } this.olay.push({ dk: '' + k, tur: 'gol', t: kk ? 1 - t : t, o, metin: `${o.ad}${ek ? `, ${ek}` : ''}.`, asist: null, pen: ek === 'penaltı', skor: sk }); });
+    d.ol.forEach(([t, ad, k, ek], n) => { const y = d.ol.slice(0, n + 1), sk = [0, 1].map(i => y.filter(z => z[0] === i ? !/kendi/.test(z[3] || '') : /kendi/.test(z[3] || '')).length), o = bul(t, ad) || { ad, kisa: soyad(ad), t }, kk = /kendi/.test(ek || ''); if (!kk && o.oz) { o.gol++; o.mor = kis(o.mor + 13, 8, 97); /* maç içindeki golle aynı pay */ this.puan(o, .8); } this.olay.push({ dk: '' + k, tur: 'gol', t: kk ? 1 - t : t, o, metin: `${o.ad}${ek ? `, ${ek}` : ''}.`, asist: null, pen: ek === 'penaltı', skor: sk }); });
     d.ol.forEach(([t, , , ek]) => { if (/kendi/.test(ek || '')) return; const I = this.tk[t].ist; I.sut++; I.isabet++; I.xg += .3; });   // önceki goller şut sayısında da görünür
     this.tk.forEach((T, t) => { T.gol = d.gol[t]; const x = d.tk[t]; for (const [o] of this.sahadakiler(T)) { o.dk = Math.floor(dk); o.kond = kis(100 - dk * .37 + (dk === 45 ? 6 : dk > 90 ? 4 : 0) + this.n() * 3, 45, 100); }
       for (const ad of x.cik) { const o = bul(t, ad); if (o) { o.cikti = true; o.dk = Math.floor(dk * .7); T.deg++; } } for (const ad of x.yok) { const o = bul(t, ad); if (o) o.cikti = true; }
@@ -592,7 +594,7 @@ class Mac {
       adim('orta', d, ax, ay, kose ? `${d.kisa} kornere attı.` : this.sec([`${d.kisa} kafayla uzaklaştırdı.`, `${d.kisa} uzaklaştırıyor.`]), { uzak: kose ? [100.8, ay < 50 ? 30 - this.r() * 14 : 70 + this.r() * 14] : [px, py] }); if (kose) return dur('korner', t); if (h) return ikinci(px, py);
       const q = this.enIyi(D, (q, s) => (q === d ? -30 : 0) - Math.abs(s.x + 6 - (100 - px)) * .6 - Math.abs(s.y - (100 - py)) * .4 + this.r() * 10) || d; return ver(q, px, py); };
     /* Köşe ve yandan serbest vuruş: iki kenarın ayrı kullananı olur, bütün asistler tek ayakta toplanmaz. Kullananın ceza sahasında bırakacağı boşluk ayağından düşülür: en iyi kafacı ya da golcü, ancak başka yeten ayak yoksa köşeye gider */
-    const kosec = y => { const Q = say(this.sahadakiler(A)), teh = (q, s) => this.us(q, 'k', 5) * .55 + ORTAD[s.m] + Math.max(0, this.ef(q, 1) - 74) * .35, ort = Q.reduce((a, [q, k]) => a + teh(q, DIZ[A.diz][k]), 0) / (Q.length || 1), f = (q, s) => this.ef(q, 2) + this.us(q, 'f', 2) * .5 - Math.max(0, teh(q, s) - ort) * 1.1, bir = this.enIyi(A, f), iki = this.enIyi(A, (q, s) => q === bir ? -999 : f(q, s)); return (y > 50) === (A.guc * 10 % 2 < 1) ? bir : iki || bir; };
+    const kosec = y => { const Q = say(this.sahadakiler(A)), teh = (q, s) => this.us(q, 'k', 5) * .55 + ORTAD[s.m] + Math.max(0, this.ef(q, 1) - 74) * .35, ort = Q.reduce((a, [q, k]) => a + teh(q, DIZ[A.diz][k]), 0) / (Q.length || 1), f = (q, s) => this.ef(q, 2) + this.us(q, 'f', 2) * .8 + (KOSEM[s.m] || 0) - Math.max(0, teh(q, s) - ort) * .7, bir = this.enIyi(A, f), iki = this.enIyi(A, (q, s) => q === bir ? -999 : f(q, s)); return (y > 50) === (A.guc * 10 % 2 < 1) ? bir : iki || bir; };
     // ---- başlangıç
     if (b0) {
       if (b0.tur === 'santra') { x = 50; y = 50; c = this.enIyi(A, (o, s) => s.x + this.r() * 3); adim('santra', c, 50, 50, S.length || this.sn % 2700 ? '' : 'Santra yapıldı.'); }

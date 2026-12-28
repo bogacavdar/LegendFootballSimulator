@@ -49,7 +49,8 @@ KUPAYI {0} DEĞİL {1} ALDI	{1}, NOT {0}, TAKE THE TITLE
 SON NEFESTE ŞAMPİYON	CHAMPIONS AT THE LAST GASP
 RAKİPSİZ ŞAMPİYON	CHAMPIONS WITHOUT RIVALS
 {0} ŞAMPİYON	{0} ARE CHAMPIONS
-En yakın rakip {0} {1}.	Closest rivals {0} {1}.
+En yakın rakip {0} {1} puan geride kaldı.	Closest rivals {0} finished {1} points behind.
+En yakın rakip {0} averajla geçildi.	Closest rivals {0} lost out on goal difference.
 {0} puan geride kaldı	finished {0} points behind
 averajla geçildi	lost out on goal difference
 {0} {1} MÜZESİNDE	{0} WIN THE {1}
@@ -145,7 +146,7 @@ Yanlış plan yaptım, hata benim.	My plan was wrong, it's my fault.
 Oyuncuların onları koruduğunu gördü.	The players saw that you protected them.
 Futbolda böyle günler olur.	Days like this happen in football.
 Taraftar bu rahatlığı sevmedi.	The fans did not like how relaxed you were.
-Üç maçtır kaybediyorsunuz. Koltuğunuz sallanıyor mu?	You have lost three in a row. Is your job in danger?
+Üç maçtır kaybediyorsunuz. Koltuğunuz sallanıyor mu?	That's three defeats in a row. Is your job at risk?
 Toparlanacağız, bunun planı hazır.	We will recover, the plan is ready.
 Yönetim biraz daha sabredecek.	The board will be patient a little longer.
 Baskıyı ben taşırım, oyuncular rahat olsun.	I carry the pressure, the players can relax.
@@ -1036,7 +1037,7 @@ Herkesle iki kez oynarsın, yaklaşık 34-38 maç.	You play everyone twice, abou
 Yarım sezon	Half season
 Herkesle bir kez oynarsın, yaklaşık 17-19 maç.	You play everyone once, about 17-19 matches.
 Devam eden {0} var. Yenisi başlayınca silinir.	You have a {0} in progress. Starting a new one deletes it.
-gerçekte {0}.	{0o} in reality.
+gerçekte {0}.	actually finished {0o}
 gücü {0}	rating {0}
 O sezonun {0} takımından {1} tanesinin kadrosu bulunabildi. Lig bu takımlarla oynanır.	Squads were found for {1} of that season's {0} teams. The league is played with these teams.
 {0} {1} sezonunda bu ligde yok. Yeni takımını seç.	{0} were not in this league in {1}. Pick a new team.
@@ -1682,7 +1683,7 @@ hiçbiri kesilmedi	none were cut out
 Şut çekemedi	He had no shot
 Ataklarımız: soldan {0}, ortadan {1}, sağdan {2}. Rakip: soldan {3}, ortadan {4}, sağdan {5}.	Our attacks: left {0}, middle {1}, right {2}. Opponent: left {3}, middle {4}, right {5}.
 Sol taraf	The left side
-Orta	The middle
+Orta	Mid
 Sağ taraf	The right side
 {0} ortadan yalnızca {1} tanesi yerini buldu. Yerden oynamak daha iyi olur.	Only {1} of {0} crosses found anyone. Playing on the ground would be better.
 Yerden oyna	Play on the ground
@@ -1792,7 +1793,7 @@ Avrupa'ya	to Europe
 {0} beraberlik	{0} draws
 Tarih	History
 Toplam	Total
-{0} yaş	{0} years
+{0} yaş	age {0}
 Süre	Time
 Maçta	In the match
 {0} Dünya Kupası	{0} World Cup
@@ -4727,7 +4728,7 @@ Kupadaki rakiplerin sakatları da haftalar geçtikçe iyileşiyor. Güçlü tak�
 Temas	Contact
 İlk maç {0}, rakip {1}.	First match: {0}, against {1}.
 {0} tek sezonda {1} kupa kazandı: {2} ve {3}.	{0} won {1} trophies in one season: {2} and {3}.
-{0} sakatlandı, {1} maç yok. Yerini yardımcın doldurdu.	{0} is injured and out for {1} matches. Your assistant filled the gap.
+{0} sakatlandı, {1} maç yok. Yerini yardımcın doldurdu.	{0} got injured and is out for {1} matches. Your assistant filled the gap.
 Kaleciyi geçen oyuncu boş kaleye topu yuvarlıyor, üstten vurmuyor. Bitiriciliği iyi olan bunu kaçırmıyor, zayıf olan dar açıdan nadiren kaçırabiliyor	A player who rounds the keeper now rolls the ball into the empty net instead of blasting it over. Good finishers don't miss these, weaker ones occasionally can from a tight angle
 {0} (kendi kalesine)	{0} (own goal)
 {0} (kendi kalesine), {1}	{0} (own goal), {1}
@@ -4875,7 +4876,7 @@ Kupayı alan takım zaten Avrupa'ya gittiği için yeri sana geçti.	The cup win
 Onayla: {0}, {1} yazına kadar	Confirm: {0}, until the summer of {1}
 Onaylarsan:	If you confirm:
 Gidenlerden {0} gelir.	Departures bring in {0}.
-Transferlerden sonra kasada {0} kalır.	After transfers you will have {0} in the bank.
+Transferlerden sonra kasada {0} kalır.	{0} left in the budget after transfers.
 Yönetimin sezon başında ekleyeceği ve keseceği para hariç.	Not counting what the board adds or takes at the start of the season.
 Gücü değişen {0} oyuncu	Players whose rating changed: {0}
 Eski takım arkadaşları:	Former teammates:
@@ -4975,7 +4976,7 @@ Bütçene uyan oyuncular var ama şu an sana gelmek istemiyorlar.	There are play
 Bu listede sana gelmek isteyen yok, güce göre sıralı	Nobody on this list wants to join you right now, sorted by rating
 Önerdiğin maaşı az buldu	He found your wage offer too low
 Bu kadar uzun sözleşme istemiyor	He does not want such a long contract
-Sezon başında yönetim yeni bütçe ekler, kasada çok para birikmişse bir kısmını kulüp giderlerine ayırır.	At the start of the season the board adds a new budget, and if a lot of money has built up it sets some aside for club costs.
+Sezon başında yönetim yeni bütçe ekler, kasada çok para birikmişse bir kısmını kulüp giderlerine ayırır.	The board adds a new budget at the start of the season. If a lot of money has built up, part of it goes to club expenses.
 {0}, yönetim desteğiyle	{0}, with board support
 {0} yazın {1} gol demişti, sezonu {2} golle bitirdi.	{0} promised {1} goals in the summer and finished the season with {2}.
 {0} yazın {1} gol demişti, sezonu gol atamadan bitirdi.	{0} promised {1} goals in the summer but finished the season without scoring.
@@ -5358,9 +5359,7 @@ Daha çok maaş da onu ikna etmez.	Even a higher wage won't convince him.
 Taraftarın son günleri	The fans' mood lately
 Senin payın	Your contribution
 Önce bir cevap gerekiyor.	You need to give an answer first.
-Cevap verince {0} hafta kendiliğinden oynanır.	Once you answer, {0} weeks will play automatically.
-Cevap verince kalan {0} hafta kendiliğinden oynanır.	Once you answer, the remaining {0} weeks will play automatically.
-Cevap verince kalan son hafta kendiliğinden oynanır.	Once you answer, the last remaining week will play automatically.
+Cevap verince ilerleme kaldığı yerden sürer.	Once you answer, the weeks pick up where they left off.
 Kupa maçında dur	Stop at cup matches
 Sırada {0} maçı var.	The match against {0} is next.
 Sırada {0} yarı finali var, onu kendin oyna diye durduk.	The {0} semi-final is next. We stopped so you can play it yourself.
@@ -6004,7 +6003,7 @@ Taktik:	Tactics:
 {0} öğüt daha	{0} more tips
 {0} karşısında {1} zorlanabilir.	{1} could struggle against {0}.
 {0} karşısında {1} var.	{1} is up against {0}.
-Tutma, düzeni koru	Don't mark him, keep our shape
+Tutma, düzeni koru	Keep our shape
 Tutarsak ötekilere boşluk kalır, tutmazsak o adam topla döner.	If we mark him, others get space. If we don't, he can turn with the ball.
 Seni bırakmadım, takımı senin etrafında kuruyorum	I didn't let you go, I'm building the team around you
 Önce iyileş, sonra konuşalım	Get fit first, then we'll talk
@@ -6073,3 +6072,157 @@ Fikstürdeki maça dokununca goller ve kartlar açılıyor	Tap a match in the fi
 Telefonda kale önünde oyuncular daha büyük, boy ve yapıları birbirinden farklı	On phones players look bigger near goal, and differ in height and build
 Kırmızı kart sayısı liglerin gerçek ortalamasına yaklaştı	Red cards are closer to real league averages
 Hayal kadrosunda boş yerler sahada gerçekten iyi oynayan oyuncularla doluyor	Dream team gaps are filled with players who really perform in that position
+ÇAY	TEA
+BİSİKLET	BICYCLES
+GAZETE	NEWSPAPER
+KÖMÜR	COAL
+BEYAZ EŞYA	HOME APPLIANCES
+MOTOR YAĞI	MOTOR OIL
+SPOR AYAKKABI	SPORTS SHOES
+MOBİLYA	FURNITURE
+ELEKTRİKLİ ARAÇ	ELECTRIC CARS
+AKILLI SAAT	SMART WATCHES
+KULAKLIK	HEADPHONES
+TATİL	HOLIDAYS
+Hücuma çıkıyoruz, arkamız açılır.	We are going on the attack. It leaves gaps behind us.
+Kapanıyoruz. Daha az yeriz, daha az atarız.	We are dropping back. We will concede less and score less.
+Rakibin {0} şutunu {1} çekti. Ne yapalım?	{1} has taken {0} of their shots. What do we do?
+{0} {1} şut çekti. Ne yapalım?	{0} has had {1} shots. What do we do?
+Skor {0}-{1}, şutlar bizde {2}, rakipte {3}. Nasıl oynayalım?	It is {0}-{1}. Shots: us {2}, them {3}. How do we play it?
+Skor {0}-{1}. Nasıl oynayalım?	It is {0}-{1}. How do we play it?
+{0}-{1} öndeyiz, rakip {2} şut çekti. Skoru nasıl koruyalım?	We lead {0}-{1} and they have had {2} shots. How do we protect it?
+{0}-{1} öndeyiz, rakip bir şut çekti. Skoru nasıl koruyalım?	We lead {0}-{1} and they have had one shot. How do we protect it?
+{0}-{1} öndeyiz, rakip hiç şut çekmedi. Skoru nasıl koruyalım?	We lead {0}-{1} and they have had no shots. How do we protect it?
+{0}-{1} öndeyiz. Skoru nasıl koruyalım?	We lead {0}-{1}. How do we protect it?
+Önde bas	Press high
+arkamız açılır	leaves gaps behind
+daha az atarız	we score less
+çok yoruluruz	very tiring
+öbürleri rahatlar	frees up the others
+Üstünlüğü koruyamadın	You could not hold the lead
+Hamlen	Your move
+Arkasını da kapatalım.	Let us cover the space behind him too.
+gol hemen ardından geldi	the goal came straight after
+golü hemen ardından yedik	we conceded straight after
+Etkisini görecek zaman olmadı.	There was no time to see the effect.
+gol hemen ardından geldi.	the goal came straight after.
+golü hemen ardından yedik.	we conceded straight after.
+{0}'{1} {2} ve {3}, o bölümde şutlar bizde {4}, rakipte {5}.	In minute {0} {2} and {3}. Shots in that spell: us {4}, them {5}.
+{0}'{1} {2} ve {3}, o bölümde şutlar bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	In minute {0} {2} and {3}. Shots in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+{0}'{1} {2}, {3}'{4} {5}, o bölümde şutlar bizde {6}, rakipte {7}.	In minute {0} {2} and in minute {3} {5}. Shots in that spell: us {6}, them {7}.
+{0}'{1} {2}, {3}'{4} {5}, o bölümde şutlar bizde {6}, rakipte {7}, goller bizde {8}, rakipte {9}.	In minute {0} {2} and in minute {3} {5}. Shots in that spell: us {6}, them {7}. Goals: us {8}, them {9}.
+Devre arasında {0} ve {1}, o bölümde şutlar bizde {2}, rakipte {3}.	At half-time {0} and {1}. Shots in that spell: us {2}, them {3}.
+Devre arasında {0} ve {1}, o bölümde şutlar bizde {2}, rakipte {3}, goller bizde {4}, rakipte {5}.	At half-time {0} and {1}. Shots in that spell: us {2}, them {3}. Goals: us {4}, them {5}.
+Devre arasında {0}, {1}'{2} {3}, o bölümde şutlar bizde {4}, rakipte {5}.	At half-time {0} and in minute {1} {3}. Shots in that spell: us {4}, them {5}.
+Devre arasında {0}, {1}'{2} {3}, o bölümde şutlar bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	At half-time {0} and in minute {1} {3}. Shots in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+Uzatmadan önce {0} ve {1}, o bölümde şutlar bizde {2}, rakipte {3}.	Before extra time {0} and {1}. Shots in that spell: us {2}, them {3}.
+Uzatmadan önce {0} ve {1}, o bölümde şutlar bizde {2}, rakipte {3}, goller bizde {4}, rakipte {5}.	Before extra time {0} and {1}. Shots in that spell: us {2}, them {3}. Goals: us {4}, them {5}.
+Uzatmadan önce {0}, {1}'{2} {3}, o bölümde şutlar bizde {4}, rakipte {5}.	Before extra time {0} and in minute {1} {3}. Shots in that spell: us {4}, them {5}.
+Uzatmadan önce {0}, {1}'{2} {3}, o bölümde şutlar bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	Before extra time {0} and in minute {1} {3}. Shots in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+Uzatmanın arasında {0} ve {1}, o bölümde şutlar bizde {2}, rakipte {3}.	Between the halves of extra time {0} and {1}. Shots in that spell: us {2}, them {3}.
+Uzatmanın arasında {0} ve {1}, o bölümde şutlar bizde {2}, rakipte {3}, goller bizde {4}, rakipte {5}.	Between the halves of extra time {0} and {1}. Shots in that spell: us {2}, them {3}. Goals: us {4}, them {5}.
+Uzatmanın arasında {0}, {1}'{2} {3}, o bölümde şutlar bizde {4}, rakipte {5}.	Between the halves of extra time {0} and in minute {1} {3}. Shots in that spell: us {4}, them {5}.
+Uzatmanın arasında {0}, {1}'{2} {3}, o bölümde şutlar bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	Between the halves of extra time {0} and in minute {1} {3}. Shots in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+Yarım sezonun lideri	Half-season leaders
+ŞAMPİYONLUK SON GÜN KAÇTI	TITLE LOST ON THE FINAL DAY
+{0} SON GÜN KURTULDU	{0} SURVIVE ON THE FINAL DAY
+{0} LİGİ İKİNCİ BİTİRDİ	{0} FINISH SECOND
+HEDEF TUTMADI	TARGET MISSED
+{0}. SIRA HEDEFE YETTİ	{0o} PLACE MEETS THE TARGET
+Şampiyon {0} {1} puan öndeydi.	Champions {0} were {1} points ahead.
+Son haftaya düşme hattında giren {0}, {1} maçını {2}-{3} kazandı ve ligi {4}. sırada bitirdi.	{0} went into the final week in the relegation zone, won {2}-{3} against {1} and finished {4o}.
+Son haftaya düşme hattında giren {0}, {1} maçını {2}-{3} kaybetti ve ligi {4}. sırada bitirdi.	{0} went into the final week in the relegation zone, lost {2}-{3} against {1} and finished {4o}.
+Son haftaya düşme hattında giren {0}, {1} ile {2}-{3} berabere kaldı ve ligi {4}. sırada bitirdi.	{0} went into the final week in the relegation zone, drew {2}-{3} with {1} and finished {4o}.
+Son haftaya lider giren {0}, {1} maçını {2}-{3} kazandı ama ligi {4}. sırada bitirdi.	{0} went into the final week as leaders and won {2}-{3} against {1}, but finished {4o}.
+Son haftaya lider giren {0}, {1} maçını {2}-{3} kaybetti ve ligi {4}. sırada bitirdi.	{0} went into the final week as leaders, lost {2}-{3} against {1} and finished {4o}.
+Son haftaya lider giren {0}, {1} ile {2}-{3} berabere kaldı ve ligi {4}. sırada bitirdi.	{0} went into the final week as leaders, drew {2}-{3} with {1} and finished {4o}.
+Son haftaya {0}. sırada giren {1}, {2} maçını {3}-{4} kazandı ama ligi {5}. sırada bitirdi.	{1} went into the final week in {0o} place and won {3}-{4} against {2}, but finished {5o}.
+Son haftaya {0}. sırada giren {1}, {2} maçını {3}-{4} kaybetti ve ligi {5}. sırada bitirdi.	{1} went into the final week in {0o} place, lost {3}-{4} against {2} and finished {5o}.
+Son haftaya {0}. sırada giren {1}, {2} ile {3}-{4} berabere kaldı ve ligi {5}. sırada bitirdi.	{1} went into the final week in {0o} place, drew {3}-{4} with {2} and finished {5o}.
+Üç maçtır kaybediyorsunuz. Ne değişecek?	That's three defeats in a row. What will change?
+Koltuğunuz sallanıyor mu?	Is your job at risk?
+Ne değişecek?	What will change?
+Üç maçtır kaybediyorsunuz.	That's three defeats in a row.
+Hedef tuttu ama bu kadrodan daha iyisi bekleniyordu.	The target was met, but more was expected from this squad.
+Kendi yönettiğin maç: {0}.	Matches you managed yourself: {0}.
+Kaydı dosyaya alırsan tarayıcı silse de kariyerin kaybolmaz.	Save it to a file and your career is safe even if the browser clears its data.
+Önce cevap ver	Answer first
+Önce cevap ver, 5 hafta ilerle	Answer first, then advance 5 weeks
+Önce cevap ver, kalan {0} haftayı oyna	Answer first, then play the remaining {0} weeks
+Önce cevap ver, kalan son haftayı oyna	Answer first, then play the final week
+Önce cevap ver, transfer döneminin son maçına kadar ilerle	Answer first, then advance to the last match of the transfer window
+Önce cevap ver, Transfer döneminin son maçına kadar ilerle	Answer first, then advance to the last match of the transfer window
+Önce cevap ver, {0} derbisine kadar ilerle	Answer first, then advance to the {0} derby
+Önce cevap ver, {0} maçına kadar ilerle	Answer first, then advance to the {0} match
+Önce cevap ver, Kupa maçına kadar ilerle	Answer first, then advance to the cup match
+Önce cevap ver, Kupa yarı finaline kadar ilerle	Answer first, then advance to the cup semi-final
+Önce cevap ver, Kupa finaline kadar ilerle	Answer first, then advance to the cup final
+Önce cevap ver, Milli maça kadar ilerle	Answer first, then advance to the international match
+Oynayamayacaklar: {0} (sakat, {1} maç)	Unavailable: {0} (injured, {1} matches)
+Oynayamayacaklar: {0} (cezalı, {1} maç)	Unavailable: {0} (suspended, {1} matches)
+{0} (sakat, {1} maç)	{0} (injured, {1} matches)
+{0} (cezalı, {1} maç)	{0} (suspended, {1} matches)
+{0}. sıradan {1}. sıraya düştün.	You dropped from {0o} to {1o}.
+{0}. sıradan {1}. sıraya çıktın.	You climbed from {0o} to {1o}.
+Yardımcın bu kadrodan {0}. sırayı bekliyordu, sen {1}. oldun.	Your assistant expected {0o} from this squad, you finished {1o}.
+Yardımcının beklediği gibi {0}. oldun.	You finished {0o}, just as your assistant expected.
+Yardımcım bu kadrodan {0}. sırayı bekliyordu, ben {1}. oldum.	My assistant expected {0o} from this squad, I finished {1o}.
+Yardımcımın beklediği gibi {0}. oldum.	I finished {0o}, just as my assistant expected.
+"{0} şampiyonluk golünü ben attım, kupalarla toplam {1} gol. Bu yıl {2} gol atacağım, yaz bir kenara."	"{0} I scored the goal that won the title, {1} in all competitions. I'll score {2} this year, mark my words."
+"Geçen sezon kupalarla {0} gol attım. Bu yıl {1} gol atacağım, yaz bir kenara."	"I scored {0} goals in all competitions last season. I'll score {1} this year, mark my words."
+{0} sözünü tuttu: kupalarla {1} gol. "Yaz bir kenara demiştim hocam."	{0} kept his word: {1} goals in all competitions. "I told you to mark my words, boss."
+{0} yazın {1} gol demişti, sezonu kupalarla {2} golle bitirdi.	{0} promised {1} goals in the summer and finished the season with {2} in all competitions.
+{0} için {1} gol istemiştin, sezonu kupalarla {2} golle bitirdi.	You asked {0} for {1} goals, he finished the season with {2} in all competitions.
+{0} ilk yarıda kupalarla {1} gol attı, yazın {2} demişti.	{0} scored {1} in all competitions in the first half of the season, he promised {2} in the summer.
+{0} ilk yarıda kupalarla {1} gol attı, yazın {2} istemiştin.	{0} scored {1} in all competitions in the first half of the season, you asked for {2} in the summer.
+{0} ilk yarıda kupalarla {1} gol attı, yazın söylediği {2} gole doğru gidiyor.	{0} has {1} goals in all competitions at half-season, on course for the {2} he promised.
+{0} ilk yarıda kupalarla {1} gol attı, yazın istediğin {2} gole doğru gidiyor.	{0} has {1} goals in all competitions at half-season, on course for the {2} you asked for.
+{0} kupalarla {1} golde. "Önce takım demiştin hocam, ben de öyle oynuyorum."	{0} is on {1} goals in all competitions. "You said the team comes first, boss, so that's how I play."
+{0} ilk yarıda kupalarla {1} golde kaldı, yazın {2} demişti. Kendine kızıyor.	{0} only got {1} in all competitions in the first half of the season, he promised {2} in the summer. He's angry with himself.
+{0} ilk yarıda kupalarla {1} golde kaldı, yazın {2} istemiştin. Kendine kızıyor.	{0} only got {1} in all competitions in the first half of the season, you asked for {2} in the summer. He's angry with himself.
+Kadroda stoper az, oraya en yakın sıradaki oyuncu o.	We are short of centre-backs and he is the next closest fit.
+Kadroda bek az, oraya en yakın sıradaki oyuncu o.	We are short of full-backs and he is the next closest fit.
+Kadroda defansif orta saha az, oraya en yakın sıradaki oyuncu o.	We are short of defensive midfielders and he is the next closest fit.
+Kadroda orta saha az, oraya en yakın sıradaki oyuncu o.	We are short of central midfielders and he is the next closest fit.
+Kadroda ofansif orta saha az, oraya en yakın sıradaki oyuncu o.	We are short of attacking midfielders and he is the next closest fit.
+Kadroda kanat az, oraya en yakın sıradaki oyuncu o.	We are short of wingers and he is the next closest fit.
+Kadroda santrfor az, oraya en yakın sıradaki oyuncu o.	We are short of strikers and he is the next closest fit.
+Takım gücü	Team strength
+ve {0} kişi daha	and {0} more
+(kendi yerinde {0})	({0} in his own position)
+kendi yerinde {0})	{0} in his own position)
+{0} {1}. haftadan beri {2} maçta {3} gol attı.	{0} has scored {3} goals in {2} matches since week {1}.
+{0} {1}. haftadan beri {2} maçta {3} ortalamayla oynadı.	{0} has averaged {3} in {2} matches since week {1}.
+{0} ilk 11'e girdiğinden beri {1} maçta {2} gol attı.	{0} has scored {2} goals in {1} matches since joining the starting XI.
+{0} ilk 11'e girdiğinden beri {1} maçta {2} ortalamayla oynadı.	{0} has averaged {2} in {1} matches since joining the starting XI.
+kadrosu ligde {0}.,	squad ranked {0o},
+Bu mevkide kadrona uygun kimseye paran yetmiyor, en ucuzlar önde.	You can't afford anyone suitable in this position, cheapest first.
+Kadrona uygun kimseye paran yetmiyor, en ucuzlar önde.	You can't afford anyone suitable, cheapest first.
+Bütün mevkilere bak	See all positions
+Öbür gelirler	Other income
+Öbür giderler	Other expenses
+Devre arası. Milan 3-0 önde, tribündeki Liverpool taraftarı yine de şarkı söylüyor.	Half-time. Milan lead 3-0, yet the Liverpool fans are still singing.
+Devre arası. Real Madrid iki farkla önde, Ali Sami Yen susmuş.	Half-time. Real Madrid lead by two and Ali Sami Yen has gone quiet.
+Devre arası. Godín'in kafasıyla Atlético Madrid 1-0 önde. Real Madrid on iki yıldır onuncu kupasını bekliyor.	Half-time. Godín's header has Atlético Madrid 1-0 up. Real Madrid have waited twelve years for their tenth cup.
+Gol yok. İlhan Mansız, Hakan Şükür'ün yerine oyunda. Rakip, açılışta Fransa'yı deviren Senegal.	No goals yet. İlhan Mansız is on for Hakan Şükür. The opponents are Senegal, who beat France in the opening match.
+Önde basan, durmadan saldıran bir takım kuruyorsun.	You are building a high-pressing team that never stops attacking.
+Hücumu seven bir takım kuruyorsun.	You are building an attack-minded team.
+Topu kaybettiği yerde geri isteyen bir takım kuruyorsun.	You are building a team that wins the ball back quickly.
+Dengeli bir takım kuruyorsun.	You are building a balanced team.
+Kapanıp önde basan bir takım kuruyorsun.	You are building a team that sits deep but presses high.
+Önce savunan bir takım kuruyorsun.	You are building a defence-first team.
+Sende	You have
+Uyumları biraz daha iyi.	Their chemistry is a little better.
+{0} {1} şut çekti.	{0} has had {1} shots.
+Açılış filmi yeniden çekildi ve telefonda bütün ekranı kaplıyor: Maradona çalım atıyor, şut çekiyor, kaleci uçuyor	The opening film was reshot and fills the whole phone screen: Maradona dribbles, shoots and the keeper dives
+22 kırılma anının her biri kendi olayını gösteren yeni bir görsel aldı	All 22 turning points have a new picture showing their own moment
+Yardımcın maçta en çok iki kez iki seçenekli karar soruyor, sonucunu maç sonunda söylüyor	Your assistant asks for a two-way decision up to twice a match and reports the outcome at full time
+Maç sonundaki hamle ve dönem sayıları ekranda gördüğün dakika ve skorla aynı	Post-match figures for your moves now match the minute and score you saw on screen
+Telefonda maç önünde saha, düğmenin üstünde tek ekrana sığıyor	On phones the pre-match pitch fits on one screen above the button
+Gazete ve basın soruları gerçek duruma bağlandı: son gün kaçan şampiyonluk ve son gün kurtuluş manşet oluyor	Headlines and press questions follow the real situation: titles lost and survival won on the last day make the front page
+Sakatlıktan dönen oyuncun yerine geri geçiyor, senin yaptığın değişiklik korunuyor	Players returning from injury get their place back, while your own changes are kept
+İlk sezonda milli takım teklifi artık başarı ya da yüksek itibar istiyor	National team offers in your first season now need success or a strong reputation
+Serbest vuruşta barajın yanında oyuncular bekliyor, gece maçında uzun kol ve eldiven var, panolar döneme göre değişiyor	Players line up beside the wall at free kicks, long sleeves and gloves appear at night, and pitchside boards fit the era
+Güney Amerika ve Doğu Avrupa'nın eski yıldızlarının gücü, forma numaraları ve genç oyuncu güçleri düzeltildi	Ratings of older stars outside the big leagues, shirt numbers and young players' ratings were corrected
+{0} {1}. haftadan beri hiç oynayamadı.	{0} has not played since week {1}.
+{0} ilk 11'e girdiğinden beri hiç oynayamadı.	{0} has not played since joining the starting XI.

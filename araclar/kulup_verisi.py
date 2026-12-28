@@ -1350,6 +1350,38 @@ STAD_AD={'Brentford Topluluk Stadyumu':'Gtech Community Stadyumu','Seramik Stady
 def stat_ad(G,W,n,p):
     """statin yazilacak adi: Turkce etiketi, yoksa sayfa adi. n o yillardaki adi (yonlendirme), p sayfanin bugunku adi"""
     e=W.get(G['SB'][p]['q'] or '',{}).get('l',{}); a=e.get('tr') if n==p and e.get('tr') else re.sub(r'\s*\([^)]*\)$','',n); a=re.sub(r'\bStadı$','Stadyumu',a); a=re.sub(r'^New (?=.*(?:Stadium|Stad[ıy]))','Yeni ',re.sub(r'(?<=\w), \w[\w ]+$','',a)); a=re.sub(r'^Olympic Stadium$','Olimpiyat Stadyumu',a); a=re.sub(r'\bNational Stadium$','Ulusal Stadyumu',a); return STAD_AD.get(a:=re.sub(r'\s*\([^)]*\)$','',re.sub(r'\b(?:Municipal )?Stadium$','Stadyumu',a)).strip(),a)
+# Stadin o yillardaki adi: {(dosya, kulup): [(bugunku ad, son yil, donem adi)]}. Donem adi bos ise o yillarda stat hic yazilmaz: yanlis ad yerine sessizlik
+DONEM_AD={('IT', 'Torino'): [('Torino Olimpiyat Stadyumu', 1989, 'Stadio Comunale')],
+ ('IT', 'Juventus'): [('Torino Olimpiyat Stadyumu', 1989, 'Stadio Comunale')],
+ ('DE', 'Borussia Dortmund'): [('Signal Iduna Park', 2005, 'Westfalenstadion')],
+ ('DE', 'Hannover 96'): [('HDI-Arena', 2021, 'HDI-Arena', 'Heinz von Heiden Arena'), ('HDI-Arena', 2012, 'AWD-Arena'), ('AWD-Arena', 2001, 'Niedersachsenstadion')],
+ ('DE', 'VfL Osnabrück'): [('Osnatel-Arena', 2003, 'Stadion an der Bremer Brücke')],
+ ('DE', 'Energie Cottbus'): [('LEAG Energie Stadion', 2023, 'Stadion der Freundschaft')],
+ ('DE', 'Würzburger Kickers'): [('Akon Arena', 2022, 'Flyeralarm Arena'), ('Flyeralarm Arena', 2012, 'Stadion am Dallenberg')],
+ ('BE', 'Cercle Brugge'): [('Jan Breydel Stadyumu', 1997, 'Olympiastadion')],
+ ('BR', 'Chapecoense'): [('Arena Condá', 2008, 'Estádio Índio Condá')],
+ ('CZ', '1. FC Tatran Prešov'): [('Futbal Tatran Arena', 2024, 'Tatran Stadyumu')],
+ ('AT', 'Wolfsberger'): [('Lavanttal-Arena', 2011, '')],
+ ('NO', 'Mjøndalen Fotball'): [('Consto Arena', 2018, 'Isachsen Stadion'), ('Isachsen Stadion', 2014, 'Mjøndalen Stadion'), ('Mjøndalen Stadion', 2011, 'Nedre Eiker Stadion')],
+ ('NO', 'Tromsø IL'): [('Romssa Arena', 2022, 'Alfheim Stadion')],
+ ('NO', 'Hønefoss'): [('Aka Arena', 2009, '')],
+ ('NO', 'Ranheim Fotball'): [('EXTRA Arena', 2010, '')],
+ ('RU', 'Dinamo Moskova'): [('VTB Arena', 1990, 'Dinamo Stadyumu')],
+ ('RU', 'Dinamo Tiflis'): [('Boris Paiçadze Dinamo Arena', 1994, 'Dinamo Stadyumu')],
+ ('RU', 'Metalurh Zaporizhzhia'): [('Slavutych-Arena', 2005, '')],
+ ('UA', 'Metalurh Zaporizhzhia'): [('Slavutych-Arena', 2005, '')],
+ ('SE', 'Örebro'): [('Behrn Arena', 2007, 'Eyravallen')]}
+def donem_ad(d,ad,o):
+    """st satirlarini ad degisiminde boler"""
+    for bu,son,eski,*yeni in DONEM_AD.get((d,ad),[]):
+        R=[]
+        for k in o.get('st',[]):
+            if k[0]!=bu or k[1]>son: R.append(k); continue
+            if eski: R.append([eski,k[1],min(k[2] or 9999,son),*k[3:]])
+            if not k[2] or k[2]>son: R.append([*(yeni or [bu]),son+1,k[2],*k[3:]])
+        if R: o={**o,'st':R}
+        else: o={a:v for a,v in o.items() if a!='st'}
+    return o
 def satir(ad,o):
     J=lambda v: json.dumps(v,ensure_ascii=False,separators=(',',':'))
     return J(ad)+':{'+','.join(f'{k}:'+('{'+','.join(f'{a}:{J(b)}' for a,b in v.items())+'}' if isinstance(v,dict) else J(v)) for k,v in o.items())+'}'
@@ -1357,7 +1389,7 @@ def kur(V,Y):
     """-> oyun/kulup/<LIG>.js"""
     G,C=hazirla(V,Y); D=KOK/'oyun/kulup'; D.mkdir(exist_ok=True); SIRA={d:list(v) for d,v in G['F'].items()}; SIRA['ULKE']=sorted(G['U'])
     for d,L in SIRA.items():
-        t=f"KULUP('{d}',{{\n"+''.join(satir(a,C[d][a])+',\n' for a in L if C[d].get(a))+'});\n'; (D/f'{d}.js').write_text(t,'utf-8',newline='\n'); print(d,len(C[d]),round(len(t.encode())/1024),'KB')
+        t=f"KULUP('{d}',{{\n"+''.join(satir(a,donem_ad(d,a,C[d][a]))+',\n' for a in L if C[d].get(a))+'});\n'; (D/f'{d}.js').write_text(t,'utf-8',newline='\n'); print(d,len(C[d]),round(len(t.encode())/1024),'KB')
 def kulup_oku(d):
     """oyun/kulup/<d>.js -> {ad: kayit}"""
     t=(KOK/f'oyun/kulup/{d}.js').read_text('utf-8'); t=t[t.index('{'):t.rindex('}')+1]; t=re.sub(r'"(?:[^"\\]|\\.)*"|([{,])(\w+):',lambda m: m[0] if m[1] is None else m[1]+'"'+m[2]+'":',t); return json.loads(re.sub(r',\s*\}$','}',t))

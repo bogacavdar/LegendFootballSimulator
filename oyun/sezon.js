@@ -219,9 +219,9 @@ function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fiks
     if (t.btc) t.para = +(t.para + t.btc * (z > 0 ? (c.tip === 'lig' ? .015 : .03) : z ? 0 : (c.tip === 'lig' ? .005 : .01))).toFixed(1);
     t.d.forEach(d => { const q = cezaK(c, d); if (d.sk) d.sk--; if (q.cz) q.cz--; });
     const oyn = new Set(); mac.tk[n].L.forEach(o => { const d = t.d[o.asil]; if (!o.dk && !o.kirmizi) return; oyn.add(o.asil); if (kk) { d.ko = (d.ko || 0) + 1; d.kg = (d.kg || 0) + o.gol; d.ka = (d.ka || 0) + o.asist; const x = (d.kx ??= {})[c.ad] ??= { o: 0, g: 0, a: 0, n: 0 }; x.o++; x.g += o.gol; x.a += o.asist; x.n = +(x.n + o.not).toFixed(1); } else { d.o++; d.g += o.gol; d.a += o.asist; d.n = +(d.n + o.not).toFixed(2); } d.k = o.kond; d.m = o.mor;
-      if (o.kirmizi || o.sari) { const q = kk ? (d.kc ??= {})[c.ad] ??= { cz: 0, sr: 0 } : d, yr = kk ? ` Cezasını ${c.ad} maçlarında çekecek.` : '';
-        if (o.kirmizi) { q.cz = o.sari >= 2 ? 1 : 2; haber.push([K.ti, `${o.ad} kırmızı kart gördü, ${q.cz} maç cezalı.${yr}`]); }
-        else { q.sr += o.sari; if (q.sr >= sinir) { q.sr = 0; q.cz = 1; haber.push([K.ti, `${o.ad} sarı kart sınırını doldurdu, 1 maç cezalı.${yr}`]); } } }
+      if (o.kirmizi || o.sari) { const q = kk ? (d.kc ??= {})[c.ad] ??= { cz: 0, sr: 0 } : d;   // kupada cezanın nerede çekileceği tur kapanınca yazılır (kupalar.js, cezaYaz)
+        if (o.kirmizi) { q.cz = o.sari >= 2 ? 1 : 2; haber.push([K.ti, `${o.ad} kırmızı kart gördü, ${q.cz} maç cezalı.`]); }
+        else { q.sr += o.sari; if (q.sr >= sinir) { q.sr = 0; q.cz = 1; haber.push([K.ti, `${o.ad} sarı kart sınırını doldurdu, 1 maç cezalı.`]); } } }
       if (o.sakat) { d.sk = sakSure(); const kal = o.sahada && mac.sn - (o.sakSn || 0) > 240, zr = mac.tk[n].deg >= mac.hak; if (kal) d.sk += 1 + Math.floor(R() * 3); haber.push([K.ti, `${o.ad} sakatlandı, ${d.sk} maç yok.${kal ? (zr ? ' Değişiklik hakkı kalmadığı için sahada kaldı, iyileşmesi uzadı.' : ' Sakat sakat oynadığı için iyileşmesi uzadı.') : ''}`]); } });
     if (c.tip === 'lig' || kk) t.d.forEach((d, i) => { if (d.st || d.sk || R() > antSak(t.L[i])) return; d.sk = sakSure(); haber.push([K.ti, `${t.L[i][0]} antrenmanda sakatlandı, ${d.sk} maç yok.`]); });
     t.d.forEach((d, i) => { const fz = t.L[i][5][5], ys = t.L[i][3]; d.k = Math.round(kis(d.k + (100 - d.k) * kis(donme + (fz - 70) * .002 - Math.max(0, ys - 30) * .008, .45, .95), 20, 100));

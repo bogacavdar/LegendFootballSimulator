@@ -41,6 +41,8 @@ function sec(K, p, tur, TB, y = K.y) {
 const konuTur = (d, p) => d.tb || (d.tur === 'git' && p.mut ? 'mut' : d.tur), gecti = (K, d, p) => { const t = konuTur(d, p); return t === 'mut' ? !p.mut : t === 'sure' ? !p.yd : t === 'maas' ? KY.yeniMaas(K, p) <= p.maas : false; };
 /* Mevkisinde kendinden zayıf biri ilk 11'de mi: 2 açıkça hakkı, 1 başa baş, 0 değil */
 function hak(K, p) { const t = K.c.takimlar[0]; let e = 0; for (const i of t.ilk) { const o = t.L[i]; if (!o || o[10] === p.id || t.d[i].st || M.uyum(o[2][0], { mv: p.mv }) < .9) continue; const f = p.ov - o[4]; e = Math.max(e, f >= 1 ? 2 : f >= -1 ? 1 : 0); } return e; }
+/* Oyuncuya "seni oynatacağım" denebilir mi: sağlam, cezasız ve ligde sözü tutacak kadar maç kalmış. Tutmuyorsa o konuşma açılmaz, ertelenir. o: { sk, cz } */
+const oynayabilir = (K, o, n = 1) => !o.sk && !o.cz && K.c.tur.length - K.c.i >= n;
 function hafta(K) {
   const c = K.c, t = c.takimlar[0], h = c.i; if (K.kov) { K.dert = null; return; } izHafta(K); const aday = [], b = guc(K);
   for (const p of K.P) {
@@ -48,10 +50,10 @@ function hafta(K) {
     if (p.sz) { if (mo - p.sz.o >= (p.sz.n || SOZ_M)) { p.sz = null; p.kir = 0; mor(K, p, 12); izYaz(K, p, '+'); KY.haber(K, `${p.ad} sözünü tuttuğun için sana minnettar.`); KY.ani(K, `${p.ad} için verdiğin forma sözünü tuttun.`); } else if (d.sk) p.sz.h++; else if (h >= p.sz.h) { p.sz = null; mor(K, p, -20); hep(K, -3); izYaz(K, p, '-'); kus(K, p, 'forma sözünü tutmadın'); KY.ani(K, `${p.ad} için verdiğin forma sözünü tutamadın.`); } }
     if (p.mut) { mor(K, p, -1.5); if (oy && (p.iyi = (p.iyi || 0) + 1) >= 8 && !p.bv) { gonlu(K, p); mor(K, p, 13); KY.haber(K, `${p.ad} yeniden mutlu, oynadıkça yüzü güldü.`); } }
     if (p.sz || p.krl || p.id < 0 && !p.pot || h - (p.dh ?? -9) < 8) continue; const yas = KY.yasi(p.dog, K.y);
-    if (p.mut) { if (!p.lis && !p.bv && h > 3) aday.push([p, 'git', 3]); continue; }
-    if (p.yd >= 4 && yas > 19 && !p.lis) { const k = hak(K, p); if (k === 2 || k === 1 && p.yd >= 8) { aday.push([p, 'sure', 4]); continue; } }
+    if (p.mut) { if (!p.lis && !p.bv && h > 3 && oynayabilir(K, d, MRK_M)) aday.push([p, 'git', 3]); continue; }
+    if (p.yd >= 4 && yas > 19 && !p.lis && oynayabilir(K, d, SOZ_M)) { const k = hak(K, p); if (k === 2 || k === 1 && p.yd >= 8) { aday.push([p, 'sure', 4]); continue; } }
     if (h > 5 && p.ov >= b && KY.maasN(K, p.ov) > p.maas * 1.4 && p.mz !== K.y && KY.zar(p.id, K.y, 'mz') < .5) aday.push([p, 'maas', 2]);
-    else if (h > 7 && p.ov >= b + 5 && b < 82 && !p.bv && !p.lis && p.gs !== K.y && yas < 32 && KY.zar(p.id, K.y, 'gt') < .35) aday.push([p, 'git', 1]);
+    else if (h > 7 && p.ov >= b + 5 && b < 82 && !p.bv && !p.lis && p.gs !== K.y && yas < 32 && KY.zar(p.id, K.y, 'gt') < .35 && oynayabilir(K, d, MRK_M)) aday.push([p, 'git', 1]);
   }
   if (K.dert) { const p = K.P.find(x => x.id === K.dert.id); if (p && gecti(K, K.dert, p)) { K.dert = null; return; } if (p && h - K.dert.h < BEKLE) return; if (p) { mor(K, p, -8); KY.haber(K, `${p.ad} onu dinlemediğin için kırıldı.`); p.kir = (p.kir || 0) + 1; if (p.kir > 1) kus(K, p, 'derdini dinlemedin'); } K.dert = null; }
   if (c.bitti || !aday.length || h - (K.dh ?? -9) < 3) return; aday.sort((x, y) => y[2] - x[2] || y[0].ov - x[0].ov); const [p, tur] = aday[0]; const tb = TXT[tur === 'git' && p.mut ? 'mut' : tur]; K.dert = { id: p.id, tur, h, tb: tur === 'git' && p.mut ? 'mut' : tur, v: sec(K, p, tb.k, tb.t) }; K.dh = p.dh = h; if (tur === 'git') { p.gs = K.y; p.dh = h + 4; }
@@ -116,7 +118,7 @@ const TXT = {
     6: [() => 'Futbolda ömür kısa hocam. En iyi yıllarımı büyük bir takımda geçirmek istiyorum.', ['Haklısın, yazın iyi teklife izin veririm', 'En iyi yıllarında takımı sana veriyorum', 'En iyi yılların bana lazım']],
     7: [() => 'Avrupa kupalarında kalıcı olan bir takımda oynamak istiyorum.', ['Yazın öyle bir takım gelirse konuşuruz', 'Oraya seninle gideceğiz, kadroyu sana göre kuruyorum', 'Avrupa istiyorsan bizi oraya taşı']] } },
   mut: { k: 'u', n: `Bırakma sözü verirsen yazın satış listesine girer. Takımı etrafında kuracağım dersen ${MRK_H} haftada ${MRK_M} maç bekler. Hedefin gerisindeyken buna inanması zordur.`, t: {
-    e: [v => `Yazın ${v.x} beni istedi, gitmeme izin vermedin. Aklım hâlâ orada.`, ['Bu yaz iyi bir teklif gelirse bırakırım', 'Seni takımı etrafında kurmak için tuttum', 'O kapı kapandı, burada kalıyorsun']],
+    e: [v => `Yazın ${v.x} beni istedi, gitmeme izin vermedin. Aklım hâlâ orada.`, ['Bu yaz iyi bir teklif gelirse bırakırım', 'Seni bırakmadım, takımı senin etrafında kuruyorum', 'O kapı kapandı, burada kalıyorsun']],
     '-': [v => `${v.z} oynayacağıma söz verdin, tutmadın. Artık gitmek istiyorum.`, ['Haklısın, yazın iyi teklif gelirse git', 'Bir şans daha ver, takım senin etrafında', 'Kızgınsın ama kalıyorsun']],
     z: [v => 'Zam için yazı bekle demiştin, yaz geçti. Ayrılmak istiyorum.', ['Yazın iyi bir teklif gelirse bırakırım', 'Yerin sağlam, takımı etrafında kuruyorum', 'Para için kimseyi bırakmam']],
     s: [v => `${v.z} ${v.x} maçında şampiyonluk golünü attım. Şimdi burada mutsuzum, gitmek istiyorum.`, ['O golü unutmam, yazın iyi teklifle gidersin', 'O günlere dönelim, takım senin etrafında', 'Taraftar o golü unutmadı, kalıyorsun']],
@@ -189,6 +191,6 @@ function yeniSezon(K) { K.dert = null; K.dh = -9; for (const p of K.P) { p.yd = 
 const yeniSoz = K => ({ h: K.c.i + SOZ_H, o: 0 });
 /* Cevap süresinin son haftası mı: ilerleme ancak o zaman bunun için durur */
 const son = K => !!K.dert && K.c.i - K.dert.h >= BEKLE - 1;
-const D = { son, SOZ_H, yeniSoz, izYaz, izKupa, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, sozler, yeniSezon, SOZ_M };
+const D = { son, oynayabilir, SOZ_H, yeniSoz, izYaz, izKupa, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, sozler, yeniSezon, SOZ_M };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.DERT = D;
 })(typeof window !== 'undefined' ? window : globalThis);

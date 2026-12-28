@@ -38,7 +38,8 @@ const satirlar = (L, y) => { const N = nolar(L); return L.map((r, i) => [r[0], N
 /* ---------- teklif ---------- */
 /* Teklif edebilecek ülkeler, olasılık sırasıyla. Önce çalıştığın ülke */
 function adaylar(K) {
-  if (K.mt || K.itibar < 38 || KY.zar(K.klp, K.y, 'mt') > .62) return []; const T = K.y + 1, ust = 60 + K.itibar * .27, l = S.LIGA[K.l][1], es = S.ligOz(K.l).eski, ev = es && T < es[0] ? es[1] : l, A = [];
+  if (K.mt || K.itibar < 38 || KY.zar(K.klp, K.y, 'mt') > .62) return []; const G_ = (K.gecmis || [])[0]; if (G_ && G_.y === K.y - 1 && G_.son === 'Görevden alındı') return [];   // kulübünden yeni kovulan hocayı federasyon aramaz
+  const T = K.y + 1, ust = 60 + K.itibar * .27, l = S.LIGA[K.l][1], es = S.ligOz(K.l).eski, ev = es && T < es[0] ? es[1] : l, A = [];
   for (const u in konf) { if (!kod(u) || !turnuva(u, T)) continue; const gc = donemGuc(u, T); if (gc <= ust + (u === ev ? 6 : 0) && gc >= ust - 14) A.push([u, gc + (u === ev ? 12 : 0) + Math.random() * 12]); }
   return A.sort((a, b) => b[1] - a[1]).slice(0, 7).map(a => a[0]);
 }

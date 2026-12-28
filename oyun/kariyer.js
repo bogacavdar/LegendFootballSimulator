@@ -14,7 +14,7 @@ const KUR = [[1975, .02], [1980, .03], [1985, .05], [1990, .1], [1995, .2], [200
 function kur(y) { for (let i = 1; i < KUR.length; i++) if (y <= KUR[i][0]) { const [a, p] = KUR[i - 1], [b, q] = KUR[i]; return p + (q - p) * (y - a) / (b - a); } return 1.1; }
 function para(v, y) { const m = v * kur(y), a = Math.abs(m), n = (x, d, e = 0) => x.toLocaleString('tr', { minimumFractionDigits: e, maximumFractionDigits: d }), k = Math.round(m * 100) / 100; return a >= 100 ? n(Math.round(m), 0) + '\u00a0M\u00a0€' : a >= 9.995 ? n(m, 1) + '\u00a0M\u00a0€' : a >= .995 ? n(k, 2, k % 1 ? 2 : 0) + '\u00a0M\u00a0€' : a >= .1 ? n(Math.round(m * 100) * 10, 0) + '\u00a0bin\u00a0€' : a >= .001 || !m ? n(m * 1000, a < .00995 ? 1 : 0) + '\u00a0bin\u00a0€' : n(Math.round(m * 1e5) * 10, 0) + '\u00a0€'; }
 const taban = ov => 18 * Math.exp((ov - 80) * .15);
-const yasC = a => a <= 19 ? 1.9 : a <= 22 ? 1.5 : a <= 26 ? 1.2 : a <= 28 ? 1.05 : a === 29 ? .95 : a === 30 ? .88 : a === 31 ? .79 : a === 32 ? .7 : a === 33 ? .6 : a === 34 ? .42 : .25;
+const yasC = a => a <= 19 ? 1.9 : a <= 22 ? 1.5 : a <= 26 ? 1.2 : a <= 28 ? 1.05 : a === 29 ? .95 : a === 30 ? .88 : a === 31 ? .79 : a === 32 ? .7 : a === 33 ? .5 : a === 34 ? .42 : .25;
 const deger = (ov, yas) => taban(ov) * yasC(yas);
 const maasT = ov => .02 + .12 * Math.exp((ov - 66) * .155);      // yıllık
 /* Gerçek maaşa yaklaştıran katsayı, yalnızca 0.47.0'dan sonra başlayan kariyerlerde (K.mk). MAASY: İngiltere 1. liginde oyuncu başına ortalama temel maaşın (1975, 1985, 2000, 2010: oyuncular birliğinin verdiği rakamlar; 2023: kulüp kulüp maaş listesi) oyundakine oranı.
@@ -214,6 +214,8 @@ function istek(K, p) {
   if (p.klp) { const f = b - p.sv; s += kis(f * 2.2, -38, 22); if (f < -2) N.push([f * 2.2, `${p.klp} daha güçlü bir takım`]); else if (f > 2) N.push([f * 2.2, 'Daha büyük bir takıma gelmek istiyor']); if (p.sira > 13) { s += 14; N.push([14, 'Şimdiki takımında oynayamıyor']); } }
   else { s += 16; N.push([16, 'Kulübü yok']); }
   if (p.klp && derbi(K.klp, p.klp)) { s -= 24; N.push([-24, `${p.klp} formasından sonra ezeli rakibe gelmek istemiyor`]); }
+  /* Büyük kulübün gelecek vaat eden genci belirgin zayıf takıma inmek istemez */
+  if (p.klp && p.yas <= 21 && b - p.sv < -6 && p.ov >= p.sv - 4) { s -= 20; N.push([-20, 'Burada büyümek istiyor']); }
   if (onuDolu(K, p)) { s -= 14; N.push([-14, 'Sende ilk 11\'e giremeyeceğini düşünüyor']); }
   if (p.l && p.l !== K.l && b < 74) { s -= 6; }
   const ca = cokAlim(K); if (ca) { s -= ca; N.push([-ca, 'Bu yıl çok oyuncu aldın, yerinden emin değil']); }
@@ -241,8 +243,10 @@ const donem = K => { const i = K.c.i; return K.c.bitti || K.kov ? null : i < yaz
 /* İlk geri çevrilen makul teklife karşı kulüp bir fiyat söyler (n.kr). Kabul edersen iş biter, başka teklif denersen o fiyat masadan kalkar: karşılıklı pazarlık beklenen bedeli düşürmez (pazarlik.js ile sayıldı) */
 function bonservis(K, p, oran) {
   const n = K.dene[p.id] = K.dene[p.id] || { n: 0, i: istenen(K, p) }; if (n.n >= 3) return { red: 1 }; if (oran === 'kr') return n.kr ? { ok: 1, bedel: n.kr } : { red: 1 }; delete n.kr;
+  /* Aynı hafta geri çevrilen oran (ya da daha azı) yeniden denenirse cevap değişmez, zar atılmaz */
+  const ayni = oran < 1 && n.rh === K.c.i && oran <= n.ro + 1e-6; if (oran < 1) { n.ro = ayni ? n.ro : oran; n.rh = K.c.i; }
   if (oran < 1 && derbi(K.klp, p.klp)) { n.n++; return n.n >= 3 ? { red: 1 } : { ist: n.i, kal: 3 - n.n, der: 1 }; }   // ezeli rakip pazarlık etmez
-  if (oran >= 1 || Math.random() < kis((oran - .74) * 3.2, 0, .8)) return { ok: 1, bedel: yuv(n.i * oran) };
+  if (oran >= 1 || !ayni && Math.random() < kis((oran - .74) * 3.2, 0, .8)) return { ok: 1, bedel: yuv(n.i * oran) };
   n.n++; if (n.n >= 3) return { red: 1 }; const eski = n.i; if (oran < .75) n.i = yuv(n.i * 1.05); else if (n.n === 1) n.kr = yuv(n.i * (oran + (1 - oran) * (.76 + zar(p.id, K.y, 'krs') * .22))); return { ist: n.i, kal: 3 - n.n, zam: n.i > eski, kr: n.kr };
 }
 const istenenSimdi = (K, p) => K.dene[p.id] ? K.dene[p.id].i : istenen(K, p);
@@ -358,7 +362,7 @@ function yonetim(K) {
   if (gec) { if (d) tav(x.o > c.tur.length * .6 ? 26 : 36); else if (a > 0) tav(yaris(K, s) ? 70 : a < 3 ? 54 : a < 6 ? 46 : 36); if (!w && !c.bitti) tav(50); else if (w === 1 && !c.bitti) tav(70); } else if (f.filter(q => q === 'M').length >= 3) tav(50);
   const L = []; if (gec || c.bitti) L.push(c.bitti ? a > 0 ? `Ligi ${s}. sırada bitirdin, hedef tutmadı.` : 'Hedefi tutturdun.' : d ? `${s}. sıradasın, düşme hattının içinde.` : a > 0 ? `${s}. sıradasın, hedefin gerisinde.` : `${s}. sıradasın, hedefin içinde.`);
   if (!c.bitti && f.length > 4 && w !== 2 && w !== 3) L.push(w > 3 ? `Son beş maçta ${w} galibiyet aldın.` : w ? 'Son beş maçta tek galibiyetin var.' : 'Son beş maçın hiçbirini kazanamadın.');
-  if (G < 22) L.push('Birkaç kötü sonuç daha seni işinden edebilir.'); else if (v < 55 && G >= 38 && !c.bitti) L.push(K.bekl >= n - 3 ? 'Sabırlılar, kadron ligin en zayıflarından.' : ilkYil(K) ? 'İlk sezonun, sana zaman tanıyorlar.' : basari(K) ? 'Tutturduğun eski hedefler sana zaman kazandırıyor.' : 'Şimdilik seninle sürdürüyorlar.');
+  if (G < 22) L.push('Birkaç kötü sonuç daha seni işinden edebilir.'); else if (v < 55 && !c.bitti) L.push(K.bekl >= n - 3 && G >= 38 ? 'Sabırlılar, kadron ligin en zayıflarından.' : ilkYil(K) ? G >= 50 ? 'İlk sezonun, sana zaman tanıyorlar.' : `İlk sezonun diye bekliyorlar ama sabır azalıyor.${a > 0 ? K.hedef > 1 ? ` En az ${K.hedef}. sıraya çık.` : ' 1. sıraya çık.' : ''}` : G < 38 ? 'Sabırları azalıyor, kazanman gerek.' : basari(K) ? 'Tutturduğun eski hedefler sana zaman kazandırıyor.' : 'Şimdilik seninle sürdürüyorlar.');
   return { v: Math.round(v), s: L.join(' ') };
 }
 /* Lig bitti, sezon daha kapanmadı: çıktık mı, düştük mü. { cik: yeni lig } | { dus: 1 } | {} */

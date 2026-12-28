@@ -37,3 +37,8 @@ Q140694420 | Vasīlijs Kļimenko
 Q140738922 | Kārlis Kauke-Dauge
 Q140797923 | Muhammed Tazı
 Q141555807 | Harijs Šmits
+Q3380872 | Philippe Violeau
+Q2624462 | Philippe Vercruysse
+Q139718706 | Ilya Polyakov
+Q107458498 | Iker Amorrortu
+Q23891825 | Zdeněk Fajfer

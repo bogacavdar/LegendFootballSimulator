@@ -115,7 +115,8 @@ const SOZ = {
   son: [x => x.h > x.N - 4, ['Sezon bitiyor. Kimin daha iyi hoca olduğunu seneye yine tartışırız.', 'Son haftalarda futbolu bacaklar değil sinirler oynar. Benimki sağlam.']],
   dost: [x => x.R.t < 0, ['Kendisiyle uğraşmayı seviyorum, çünkü işini iyi yapıyor.', 'Maçtan sonra kahvemizi içeriz. Hesabı kaybeden öder.', 'Bu ligin en çalışkan hocası. Bunu benden duyduğunuzu yazmayın.', 'Bana karşı hep dürüst oldu. Keşke biraz da kötü oynatsa.']],
   kavga: [x => x.R.t > 1, ['Bana laf yetiştirmeye ayırdığı zamanı antrenmana ayırsın.', 'Konuşmayı seviyor. Ben kazanmayı seviyorum.', 'Söyledikleri kulağıma geldi. Orada da kaldı.']],
-  genel: [() => true, ['Ben hocaları değil, maçları ciddiye alırım.', 'İkimizi kavga ettirmek istiyorsunuz. Zahmet etmeyin, biz hallederiz.', 'Herkes bana onu soruyor. Bizim takımın da maçı vardı, fark ettiniz mi?', 'Onu tanıyorum. Oyuncu değişikliğini hangi dakikada yapacağını bile biliyorum.', x => `${x.b} güzel kulüp. Yanlış anlamayın, hocasından söz etmiyorum.`]],
+  tanir: [x => x.R.g + x.R.b_ + x.R.m > 0, ['Onu tanıyorum. Oyuncu değişikliğini hangi dakikada yapacağını bile biliyorum.']],
+  genel: [() => true, ['Ben hocaları değil, maçları ciddiye alırım.', 'İkimizi kavga ettirmek istiyorsunuz. Zahmet etmeyin, biz hallederiz.', 'Herkes bana onu soruyor. Bizim takımın da maçı vardı, fark ettiniz mi?', x => `${x.b} güzel kulüp. Yanlış anlamayın, hocasından söz etmiyorum.`]],
 };
 const CVP = ['Cevabı sahada veririm', 'İşini iyi yapıyor, saygı duyarım', 'Ben takımıma bakarım'];
 /* Cevaplar sözün türüne göre değişir, sırası ve etkisi hep aynıdır: iddia, saygı, geçiştirme */

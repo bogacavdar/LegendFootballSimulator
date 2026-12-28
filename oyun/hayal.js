@@ -8,14 +8,16 @@ const hyNorm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-
 const hyKey = o => o[0] + '|' + o[2];
 const hySoy = a => M.soy(a);
 const hyT = o => taraf(tNo(o[0], o[2])), hyG = (s, o) => Math.round(o[4] * M.yerUy(s, { mv: o[1], trf: hyT(o) }));   // tarafı ve o yerdeki gücü
+/* Sahada geçerli güç: genel puan değil, o mevkide işe yarayan özellikler. Savunması zayıf bir on numara orta sahaya puanıyla girip takımı zayıflatmaz */
+const hyOz = (s, o) => { const z = o[5], g = z && M.AGR[s.m]; return (g ? Math.min(o[4], g.reduce((a, w, i) => a + w * z[i], 0) * M.katsay(o[4], z, o[1][0])) : o[4]) * M.yerUy(s, { mv: o[1], trf: hyT(o) }); };
 /* Diziliş için güce göre ya da biraz rastlantıyla on bir ve beş yedek. Bek ve kanat kendi tarafına konur */
 const YAKIN = { STP: ['DOS', 'BEK'], BEK: ['STP', 'KNT'], DOS: ['OS', 'STP'], OS: ['DOS', 'OOS'], OOS: ['OS', 'KNT', 'SF'], KNT: ['OOS', 'SF'], SF: ['KNT', 'OOS'] };
 function hyDoldur(diz, var_, sans) {
   const O = YILDIZ.o, al = new Set(var_.filter(Boolean).map(hyKey)), R = var_.slice(), Y = [['KL'], ['STP', 'BEK'], ['OS', 'DOS', 'OOS'], ['KNT'], ['SF']];
   const sec = f => { const L = O.filter(o => !al.has(hyKey(o)) && f(o)).slice(0, sans || 1), o = L[Math.floor(Math.random() * L.length)]; if (o) al.add(hyKey(o)); return o; };
-  /* İlk 11: o yerde en güçlü oynayan. Yakın mevkiden gelen ancak oranın asıl adamından iyiyse seçilir, eşitlikte yerin adamı öndedir. Yalnız "Boşları doldur"da (sans 1): o yerdeki gücü eşit olup kendi gücü en az 3 puan yüksek olan varsa o girer, büyük yıldız yedek kalmaz */
-  const ust = (s, a) => { const g = hyG(s, a), y = O.filter(o => !al.has(hyKey(o)) && o[4] >= a[4] + 3 && (o[1].includes(s.m) || (YAKIN[s.m] || []).includes(o[1][0])) && hyG(s, o) >= g).sort((p, q) => q[4] - p[4])[0]; return y && [y]; };
-  const enIyi = s => { const L = O.filter(o => !al.has(hyKey(o)) && (o[1].includes(s.m) || (YAKIN[s.m] || []).includes(o[1][0]))).slice(0, 160).map(o => [o, o[4] * M.yerUy(s, { mv: o[1], trf: hyT(o) }) + (o[1].includes(s.m) ? 12 : 0) + (o[1][0] === s.m ? .4 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, sans || 1), n_ = Math.floor(Math.random() * L.length), x = sans === 1 && L[0] && ust(s, L[0][0]) || L[n_]; if (x) al.add(hyKey(x[0])); return x && x[0]; };
+  /* İlk 11: o yerde en güçlü oynayan. Yakın mevkiden gelen ancak oranın asıl adamından iyiyse seçilir, eşitlikte yerin adamı öndedir. Yalnız "Boşları doldur"da (sans 1): o yerde en az onun kadar güçlü olup kendi gücü en az 3 puan yüksek olan varsa o girer, büyük yıldız yedek kalmaz */
+  const ust = (s, a) => { const g = hyOz(s, a), y = O.filter(o => !al.has(hyKey(o)) && o[4] >= a[4] + 3 && (o[1].includes(s.m) || (YAKIN[s.m] || []).includes(o[1][0])) && hyOz(s, o) >= g).sort((p, q) => q[4] - p[4])[0]; return y && [y]; };
+  const enIyi = s => { const L = O.filter(o => !al.has(hyKey(o)) && (o[1].includes(s.m) || (YAKIN[s.m] || []).includes(o[1][0]))).slice(0, 160).map(o => [o, hyOz(s, o) + (o[1].includes(s.m) ? 3 : 0) + (o[1][0] === s.m ? .4 : 0)]).sort((a, b) => b[1] - a[1]).slice(0, sans || 1), n_ = Math.floor(Math.random() * L.length), x = sans === 1 && L[0] && ust(s, L[0][0]) || L[n_]; if (x) al.add(hyKey(x[0])); return x && x[0]; };
   M.DIZ[diz].forEach((s, i) => { if (!R[i]) R[i] = enIyi(s); }); Y.forEach((m, i) => { if (!R[11 + i]) R[11 + i] = sec(o => m.includes(o[1][0])); }); return R;
 }
 /* Büyük yıldızların bilinen numaraları; ilki alınmışsa kariyerinde giydiği öbür numara. Listede olmayanlarda en güçlü hücumcu boşsa 10 giyer, ötekiler mevkisinden */

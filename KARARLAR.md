@@ -385,9 +385,18 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.58.0, yönetim güven düşünce dört maçlık puan ister (tutarsa +8, tutmazsa -6). İlk makul teklif geri çevrilince kulüp karşı fiyat söyler, bekleneni bugünkünden ucuz olmaz.
 - 0.58.0, sakatlık tek başına ilerlemeyi durdurmaz. Yalnız uzun sakatlık ile açık transfer dönemi birleşince karar sorulur.
 - 0.58.0, dik tam ekranda kamera kurulumda daha geniş ve daha dik bakar, kadraj son bölgede artık açılmaz. Dar kadraj tek başına çözüm değildir: 0.57.0'da oyuncular büyüdü, takım görünmez oldu.
-- 0.58.0, hayal kadrosunda 'Boşları doldur' güç eşitse kendi gücü en az 3 puan yüksek olanı seçer. 0.51.1'deki 'yerin asıl adamı önde' kuralı rakipte ve rastgele kadroda sürer.
 - 0.58.0, hamle payı golün gerçek kaynağına bakar: duran top golü yöne ve pasa yazılmaz.
 - Astra 0.57.0'a 8,8 verdi (89,6). Üç Opus: eski menajer 82,4, telefon oyuncusu 82,9, maç izleyicisi 80,5. Ocakta gelen oyuncunun ağustosta kadroda olması doğru bir bulgu, ama yaklaşık 25 bin kaydı ve kadro kuralını birlikte değiştirdiği için ertelendi.
+- 0.59.0, sadelik ilkesi: bir cümle eklenirse bir cümle eksilir. Masada aynı anda tek iş öne çıkar, ötekiler 'N iş daha' altındadır. Özellik silinmez, ayrıntı bir dokunuş arkasındadır ve açılan bölüm açık kalır.
+- 0.59.0, yardımcı bir hamleyi ancak kendi ölçüsü doğru yöne gittiyse över. Kanıt yoksa satır hiç çıkmaz. Övgü, plan cümlesi ve 'etkisi küçük' yargısı aynı ölçümden okunur.
+- 0.59.0, açılış sahnesi toplara dönmez, üç boyutta kalır ve koşu çizgisi çizilir. Maçta varsayılan görünüm yine toplardır.
+- 0.59.0, kupa durağı kulübün Avrupa grup maçlarını da kapsar. Milli grup maçları yardımcıda kalır.
+- 0.59.0, hayal kadrosunda 'Boşları doldur' genel güce değil o mevkide işe yarayan özelliklere bakar. 0.58.0'daki 'en az 3 puan güçlü olan' kuralı kaldırıldı: kâğıtta güçlü, sahada zayıf takım kuruyordu.
+- 0.59.0, kırmızı kart oranı lig ve döneme göre tek tablodan gelir (`motor.js` `KRTYIL`). 2009 öncesi için kaynak bulunamadı, o katsayı ihtiyatlıdır.
+- 0.59.0, dik tam ekranda hem kalenin hem büyük oyuncunun görünmesi yandan kamerayla birlikte olmuyor. Kameranın kale arkasından bakması denendi, yana pasta alıcı kayboluyor; konmadı.
+- 0.59.0, 1999-2003 Şampiyonlar Ligi'nin ikinci grup aşaması bilerek yok: altı maç ve altı durak daha getirir.
+- 0.59.0, stadyumun o yıllardaki adı bilinmiyorsa hiç yazılmaz.
+- Astra 0.58.0'a 8,9 verdi (90,4), ilk kez 90 üstü. Üç Opus: eski menajer 80,4, telefon oyuncusu 78,3, maç izleyicisi 82,5. Astra açıklamaları derinlik, telefon oyuncusu kalabalık saydı; 0.59.0 bu yüzden sadeleştirdi.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

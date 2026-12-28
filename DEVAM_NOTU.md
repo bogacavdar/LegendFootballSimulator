@@ -50,6 +50,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.58.0: Astra ve üç Opus'un 0.57.0 raporları. Maçın anlamı `kupa.js` `macAnlam`, kesinlik hesabı `sezon.js` `kesin`, `anlam`, `onceOyna`. Hamlelerin karşılığı `yardimci.js` `hamleler`. Kısa kulüp adları `araclar/kulup_kisa.txt`, üretimi `araclar/kulup_kisa.js`. Anların gerçek numaraları `kirilma.js` `KIRNO`, yıldızlarınki `hayal.js` `HYN`; kariyerdeki numaralar üretilmiştir. `oran_dene.js` tek başına koşulmalı: başka işlerle birlikte koşunca maç sayısı düşüyor ve yanlış 'eskimiş' diyor.
 
+0.59.0: Astra ve üç Opus'un 0.58.0 raporları. Tek iş kutusu `kariyer_ekran.js`, açılan bölümler yerel kayıtta `lfs-acik`. Hoca sayfası `hoca.js`'ten çıktı, Kulüp içindeki Kariyerin bölümünde. Maç ayrıntısı kaydı `c.gm`, anahtarında tur da var. Boy ve yapı `sahne3b.js`. Stadyum dönem adları `araclar/kulup_verisi.py` `DONEM_AD`; Örebro, Prešov ve Cercle Brugge yılları kaynaktan doğrulanmadı. `tirman_dene.js`: hiç oyuncu değiştirmeyen deneme hocası beklenenden az puan alıyor ve dört sezonda çoğu kez kovuluyor, 0.58.0'da da öyleydi.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

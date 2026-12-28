@@ -13,7 +13,7 @@ function siradakiAn(son) {
   const o = TUT.find(x => x[0] === t), ilk = o && KIR.find(m => m.id === o[1]);
   /* İlk maç hemen bitmesin: 20 dakikadan az kalmışsa aynı an daha erken dakikadan başlar */
   if (!son && !Object.keys(K).length) { const u = [ilk, ...KIR.filter(m => m.t[0].ad === t)].find(m => m && KOLAY.includes(m.id)) || KIR.find(m => m.id === KOLAY[KOLAY.length - 1]); if (u) return ilkHal(u); }
-  return ilk && ilk.id !== son && !K[ilk.id] ? ilk : L.find(m => !K[m.id]) || L.find(m => !bit(m)) || L[0];   // oynanmamış an, kaybedilenden önce gelir
+  return ilkHal(ilk && ilk.id !== son && !K[ilk.id] ? ilk : L.find(m => !K[m.id]) || L.find(m => !bit(m)) || L[0]);   // oynanmamış an, kaybedilenden önce gelir
 }
 /* Unutulmaz maçı yazılmamış takım: ligde en iyi bitirdiği sezon, o yılın en yakın rakibine karşı */
 async function enIyiYil(t) {
@@ -32,8 +32,8 @@ const ILKSORU = { azteca: 'Maradona topu istiyor. Bu kilidi açabilir mi?', lizb
 const gorselGec = (g, f) => { if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return f(); g.style.viewTransitionName = 'an'; const v = document.startViewTransition(() => { f(); const y = $('.kmg img'); if (y) y.style.viewTransitionName = 'an'; }); for (const p of [v.ready, v.finished]) p.catch(() => {}); /* art arda dokunuşta yarım kalan geçiş hata sayılmaz */ };
 function anSec() {
   const L = ILKAN.map(id => ilkHal(KIR.find(m => m.id === id)));
-  kok.innerHTML = `<div class="yol asc"><div class="asu"><b class="aca" lang="en"><i>Legend</i> Football Simulator</b><button id="g">Ana menü</button></div><div class="asb"><h1>Hangi maçı değiştireceksin?</h1><p class="asa"><span>Gerçek maç, gerçek kadrolar. Kalan dakikalar senin.</span> <button id="hpu">${KIR.length} maçın hepsini gör</button></p></div><div class="ans">${L.map((m, i) => `<button data-n="${i}">${kirImg(m, i ? 'loading="lazy"' : '')}<span class="anu"><b>${e(m.ad)}</b><em>${kirDk(m)}</em></span><span class="ank"><b>${e(m.t[0].ad)}</b><strong>${kirSkor(m)}</strong><b>${e(m.t[1].ad)}</b></span><span class="anq">${ILKSORU[m.id]}</span></button>`).join('')}</div><button id="hps">Hepsini gör</button></div>`;
-  kok.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { b.disabled = true; const y = scrollY; gorselGec($('img', b), () => kirMac(L[+b.dataset.n], 0, null, () => { anSec(); scrollTo(0, y); })); }); $('#hps').onclick = $('#hpu').onclick = kirilma; $('#g').onclick = giris; scrollTo(0, 0);
+  kok.innerHTML = `<div class="yol asc"><div class="asu"><b class="aca" lang="en"><i>Legend</i> Football Simulator</b><button id="g">Ana menü</button></div><div class="asb"><h1>Hangi maçı değiştireceksin?</h1><p class="asa ass">Sarı yazan takımı sen yönetirsin.</p></div><div class="ans">${L.map((m, i) => `<button data-n="${i}">${kirImg(m, i ? 'loading="lazy"' : '')}<span class="anu"><b>${e(m.ad)}</b><em>${kirDk(m)}</em></span><span class="ank">${m.t.map((t, n) => `<b>${e(t.ad)}</b><strong>${m.gol[n]}</strong>`).join('')}</span><span class="anq">${ILKSORU[m.id]}</span></button>`).join('')}</div><button id="hps">${KIR.length} maçın hepsini gör</button></div>`;
+  kok.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { b.disabled = true; const y = scrollY; gorselGec($('img', b), () => kirMac(L[+b.dataset.n], 0, null, () => { anSec(); scrollTo(0, y); })); }); $('#hps').onclick = kirilma; $('#g').onclick = giris; scrollTo(0, 0);
 }
 /* İsteyenin açtığı ayar: ana ekran bir takımın renklerini giyer */
 function takimRenk() {

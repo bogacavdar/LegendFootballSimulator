@@ -5918,3 +5918,158 @@ Dik telefonda tam ekranda daha çok saha ve pas seçeneği, daha az tribün gör
 Yardımcın kornerden gelen golü taktiğe yazmıyor, kazanamadığın maçta da hamlelerinin karşılığını gösteriyor	Your assistant no longer credits tactics for goals from corners, and shows what your moves brought even when you don't win
 Hakem ceza sahasında durmuyor, VAR'dan dönen golün tekrarı oynuyor, tam ekranda penaltı sayacı görünüyor	The referee stays out of the box, goals given by VAR get their replay, and the shoot-out count shows in full screen
 Uzatma için bir gol gerekiyor.	You need one goal to force extra time.
+Uzun top, {0}	Long ball, {0}
+Oyun sağa döndü, {0}	Switched to the right, {0}
+Oyun sola döndü, {0}	Switched to the left, {0}
+Geri pas, {0}	Back pass, {0}
+{0} son bölgede	{0} in the final third
+Yakın markaj (tek oyuncu)	Close marking (one player)
+{0} markajda	marking {0}
+{0} yerine {1} tutulsun	Mark {1} instead of {0}
+Kazanmak için {0} gol lazım	We need {0} goals to win
+Kazanmak için bir gol lazım	We need one goal to win
+Kazanmak için {0} gol lazım.	We need {0} goals to win.
+Kazanmak için bir gol lazım.	We need one goal to win.
+Kazanmak için {0} gol lazım, kalabalık gidersek boş adam buluruz.	We need {0} goals to win. If we commit men forward, someone will be free.
+{0} kişiyiz ve kazanmak için {1} gol lazım.	We have {0} men and need {1} goals to win.
+Önce sponsorunu seç.	Choose your sponsor first.
+Konuş	Talk
+Bak	View
+Teklifi oku	Read the offer
+Neden?	Why?
+{0} iş daha	{0} more to do
+Duraklar	Stops
+Derbide ve kritik maçta dur	Stop for derbies and big matches
+Kupa maçlarında dur	Stop for cup matches
+Kupa maçlarında dur, gruplar dahil	Stop for cup matches, group stage included
+{0}, {1} için {2} veriyor.	{0} are offering {2} for {1}.
+Transfer dönemi sıradaki maçla kapanıyor.	The transfer window closes with the next match.
+En zayıf yerimiz {0}: {1}, {2}.	Our weakest position is {0}: {1}, {2}.
+En zayıf yerimiz {0}.	Our weakest position is {0}.
+Son beş maçın üçünü kaybettik: {0} gol attık, {1} gol yedik.	We lost three of our last five matches: {0} scored, {1} conceded.
+Yaz transferi {0} hafta daha açık.	The summer window is open for {0} more weeks.
+Ara transferi {0} hafta daha açık.	The winter window is open for {0} more weeks.
+{0} derbisine kadar ilerle	Advance to the {0} derby
+{0} maçına kadar ilerle	Advance to the {0} match
+Kupa maçına kadar ilerle	Advance to the cup match
+Kupa yarı finaline kadar ilerle	Advance to the cup semi-final
+Kupa finaline kadar ilerle	Advance to the cup final
+Milli maça kadar ilerle	Advance to the international match
+Transfer döneminin son maçına kadar ilerle	Advance to the last match of the transfer window
+{0} derbisine	the {0} derby
+{0} maçına	the {0} match
+kupa maçına	the cup match
+kupa yarı finaline	the cup semi-final
+kupa finaline	the cup final
+milli maça	the international
+transfer döneminin son maçına	the window's last match
+Derbiyi yardımcım yönetsin, {0} kadar ilerle	Let my assistant take the derby, advance to {0}
+Bu maçı yardımcım yönetsin, {0} kadar ilerle	Let my assistant take this match, advance to {0}
+Kupayı yardımcım yönetsin, {0} kadar ilerle	Let my assistant take the cup match, advance to {0}
+Milli maçı yardımcım yönetsin, {0} kadar ilerle	Let my assistant take the international, advance to {0}
+Transfer teklifi geldi, cevabını bir hafta bekler.	A transfer offer came in. It waits one week for your answer.
+Bu haftayı oynarsan geri çekilir.	It will be withdrawn if you play this week.
+tur atladık	we went through
+kırmızı kart	red card
+Nasıl hesaplanıyor?	How is this worked out?
+Stat ve personel gideri yayın gelirinden önceden düşülür.	Stadium and staff costs are taken out of TV income beforehand.
+Kulüp payı yalnızca bilet, sponsor ve ödül gibi ek gelirlerden kesilir.	The club's share is only taken from extra income such as tickets, sponsors and prizes.
+Sezon sonu tahmini bu gidişle kasada kalandır. Lig ödülü, kupa geliri ve transfer hariç.	The season-end forecast is what will be left at this rate. League prize, cup income and transfers are not included.
+İyi oyuncular ve büyük kulüpler buna bakar.	Good players and big clubs look at this.
+Ne işe yarar?	What do they do?
+Eski haberler	Older news
+Daha göster	Show more
+{0} en zayıf yerin.	{0} is your weakest position.
+Bu listede sana gelmek isteyen yok, güce göre sıralı.	Nobody on this list wants to join you, sorted by rating.
+Listede, çıkar	Listed, remove
+{0} {1} verdi, bak	{0} offered {1}, view
+{0} eksik	{0} short
+Yazın döner	Returns in summer
+kadroda {0}., gerçekte {1}.	squad ranked {0o}, really finished {1o}
+kadroda {0}., şu an {1}.	squad ranked {0o}, currently {1o}
+Kadrosu	Squad
+ligde {0}. sırada	ranked {0o} in the league
+Yönetim koltuğunu tartışıyor.	The board is discussing your job.
+Yönetim sana bir iddia öneriyor.	The board has a challenge for you.
+{0} seni istiyor.	{0} want you.
+{0} Milli Takımı seni istiyor.	The {0} national team want you.
+{0} milli takım seni istiyor.	{0} national teams want you.
+Kulübünle birlikte yürütebilirsin.	You can do it alongside your club job.
+Kadroyu sen seçersin, milli maçlar lig haftalarının arasına girer.	You pick the squad, and internationals fall between league weeks.
+Kadroyu Kupa sekmesindeki Milli takım bölümünden sen seçersin.	You pick the squad in the National team section of the Cup tab.
+Kadronu Kupa sekmesindeki Milli takım bölümünden son kez değiştirebilirsin.	You can change your squad one last time in the National team section of the Cup tab.
+Milli takımının kadrosunu ve maçlarını burada bulursun.	Your national team's squad and matches are here.
+Gazeteyi kapat	Close the newspaper
+Taktik:	Tactics:
+{0} öğüt daha	{0} more tips
+{0} karşısında {1} zorlanabilir.	{1} could struggle against {0}.
+{0} karşısında {1} var.	{1} is up against {0}.
+Tutma, düzeni koru	Don't mark him, keep our shape
+Tutarsak ötekilere boşluk kalır, tutmazsak o adam topla döner.	If we mark him, others get space. If we don't, he can turn with the ball.
+Seni bırakmadım, takımı senin etrafında kuruyorum	I didn't let you go, I'm building the team around you
+Önce iyileş, sonra konuşalım	Get fit first, then we'll talk
+{0} başını salladı. "Dönünce konuşuruz hocam."	{0} nodded. "We'll talk when I'm back, boss."
+Burada büyümek istiyor	Wants to develop here
+Sabırları azalıyor, kazanman gerek.	Their patience is running out, you need to win.
+İlk sezonun diye bekliyorlar ama sabır azalıyor.	They are waiting because it is your first season, but patience is wearing thin.
+En az {0}. sıraya çık.	Climb to at least {0o} place.
+1. sıraya çık.	Get to the top of the table.
+Birinci tur	First round
+Birinci tur, ilk maç	First round, first leg
+Birinci tur, rövanş	First round, second leg
+{0}: {1} elendi, son 16 turundayız.	{0}: {1} are out, we are in the round of 16.
+{0}: {1} elendi, çeyrek finaldeyiz.	{0}: {1} are out, we are in the quarter-finals.
+{0}: {1} elendi, yarı finaldeyiz.	{0}: {1} are out, we are in the semi-finals.
+{0}: {1} elendi, finaldeyiz.	{0}: {1} are out, we are in the final.
+{0}: {1} elendi, tur atladık.	{0}: {1} are out, we went through.
+Teknik direktör sensin. Maçı çevir, sonra kendi kariyerini kur.	You are the manager. Turn the match around, then build your own career.
+Sarı yazan takımı sen yönetirsin.	You manage the team in yellow.
+Maçları süz	Filter matches
+Hepsi	All
+Kulüpler	Clubs
+Milli takımlar	National teams
+{0} puan güçlüsün	You are {0} points stronger
+Rakip {0} puan güçlü	They are {0} points stronger
+Başlangıç dakikası	Starting minute
+Kadro, yedekler ve kalan değişiklik hakkı o günkü gibi. Takımın o gece her zamankinden inançlı, attığın her gol bu inancı büyütür.	The squad, the bench and the substitutions left are as they were that day. Your team believes more than ever tonight, and every goal you score makes that belief grow.
+Şampiyonlar Ligi, Stamford Bridge	Champions League, Stamford Bridge
+Çeyrek final, Ali Sami Yen	Quarter-final, Ali Sami Yen
+Federasyon:	Federation:
+senin oyuncun	your player
+{0}, {1} yaş, senin oyuncun	{0}, age {1}, your player
+Son {0} maçta {1} gol attık, {2} gol yedik.	We scored {1} and conceded {2} in the last {0} matches.
+{0} oyuncumuz sakat ya da cezalı.	{0} of our players are injured or suspended.
+{0} satış listesinde, teklif bekleniyor.	{0} listed for sale, awaiting offers.
+{0} ve {1} oyuncu daha satış listesinde, teklif bekleniyor.	{0} and {1} more players listed for sale, awaiting offers.
+Rakip hoca {0} seni konuştu	Rival manager {0} talked about you
+{0} seni bekliyor.	{0} is waiting for you.
+Lig bitti, sıra turnuvada.	The league is over, now for the tournament.
+Kadron kâğıt üstünde ligin {0}. gücü.	On paper your squad is ranked {0o} in the league.
+1 öğüt daha	1 more tip
+Devam eden ligin var. Yenisi başlayınca silinir.	You have a league in progress. Starting a new one deletes it.
+Devam eden kupan var. Yenisi başlayınca silinir.	You have a cup in progress. Starting a new one deletes it.
+{0} ve 1 oyuncu daha satış listesinde, teklif bekleniyor.	{0} and 1 more player listed for sale, awaiting offers.
+1 kez görevden alındın.	You have been sacked once.
+Her şey hücuma	All-out attack
+paslaşma kısa	short passing
+paslaşma karışık	mixed passing
+paslaşma uzun	long passing
+pres geride bekle	sit back
+pres normal	normal press
+pres yüksek	high press
+müdahale temiz	clean tackling
+müdahale normal	normal tackling
+müdahale sert	hard tackling
+{0}: {1} çıkıyor, {2} oyunda.	{0}: {1} off, {2} on.
+Çok savunmacı	Very defensive
+Yeşil fiyat: gelmeye açık.	Green price: open to joining.
+Açılış yenilendi: Maradona'nın önünde sahaya koşu yolu çiziliyor	New opening: a running line is drawn on the pitch in front of Maradona
+Maç seçimi telefonda tek ekrana sığıyor, yöneteceğin takım sarı yazıyor. Uzun liste kısaldı ve süzülebiliyor	Match selection fits one phone screen and your team is shown in yellow. The full list is shorter and can be filtered
+Kariyer masası sadeleşti: sıradaki tek iş en üstte, ayrıntılar bir dokunuş arkada	A simpler career desk: the next thing to do comes first, details are one tap away
+Transfer sayfası en zayıf mevkinle ve on oyuncuyla açılıyor. Kulüp üç bölüme indi, milli takım Kupa'nın içinde	Transfers open on your weakest position with ten players. Club now has three sections, and the national team sits inside Cup
+Yardımcın bir hamleyi ancak sayılar destekliyorsa övüyor	Your assistant praises a move only when the numbers back it up
+İlerletme düğmesi nerede duracağını söylüyor, Avrupa grup maçlarında da durabiliyor	The advance button says where it will stop, and can stop for European group matches too
+Fikstürdeki maça dokununca goller ve kartlar açılıyor	Tap a match in the fixtures to see its goals and cards
+Telefonda kale önünde oyuncular daha büyük, boy ve yapıları birbirinden farklı	On phones players look bigger near goal, and differ in height and build
+Kırmızı kart sayısı liglerin gerçek ortalamasına yaklaştı	Red cards are closer to real league averages
+Hayal kadrosunda boş yerler sahada gerçekten iyi oynayan oyuncularla doluyor	Dream team gaps are filled with players who really perform in that position

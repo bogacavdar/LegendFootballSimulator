@@ -4,3 +4,4 @@ Q923781|STP/BEK|Filippo Galli|en.wikipedia.org: usually centre-back, any defensi
 Q719125|STP|Richard Gough|tottenhamhotspur.com: central defender
 Q263951|STP/BEK|Mark Lawrenson|en.wikipedia.org: favoured centre half, also full-back
 Q1738958|STP|Kenny Burns|en.wikipedia.org: converted back into a central defender in 1977
+Q657360|DOS/OS|Vicente del Bosque|es.wikipedia.org: centrocampista

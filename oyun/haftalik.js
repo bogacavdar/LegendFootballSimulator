@@ -11,7 +11,7 @@ async function haftaSec(n) {
   throw Error('haftanın kulübü bulunamadı');
 }
 function haftaSonuc(c) {
-  const T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), k = T.findIndex(x => x.i === 0), x = T[k], gk = SZ.istatistik(c).enGol(0); return { r: k + 1, N: T.length, o: x.o, g: x.g, b: x.b, m: x.m, p: x.p, f: x.f.join(''), gk: gk ? [gk.ad, gk.g] : null };
+  const T = SZ.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), k = T.findIndex(x => x.i === 0), x = T[k], gk = SZ.istatistik(c).enGol(0); return { r: k + 1, N: T.length, o: x.o, g: x.g, b: x.b, m: x.m, p: x.p, f: x.f.join(''), gk: gk ? [gk.ad, gk.g] : null, ky: c.ky || 0 };
 }
 /* Tek hak: biten sezonun sonucu yazılır, sezonun kendisi silinir */
 function haftaKaydet(c) { const h = oku(HFK) || {}; if (c.bitti) { const [l, y] = [c.lg, c.yl], u = c.takimlar[0].ad; yazKayit(HFK, h.n === c.hft || !h.n ? { n: c.hft, l, y, u, s: haftaSonuc(c) } : { ...h, c: null, sE: { n: c.hft, l, y, u, s: haftaSonuc(c) } }); } else yazKayit(HFK, { ...h, c }); }
@@ -33,7 +33,7 @@ async function haftaBagla() {
 /* Sonucun tek cümlesi: gerçekteki sırayla aradaki fark. ben: paylaşılan metin */
 const haftaFark = (r, g, ben) => { const b = ben ? `Gerçekte ${g}. olmuştu, benimle ${r}.` : `Gerçekte ${g}., seninle ${r}.`; return r === g ? b : `${b}: ${Math.abs(r - g)} sıra ${r < g ? 'yukarı' : 'aşağı'}`; };
 function haftaYazi(h) {
-  const s = h.s, ger = LIGLER[h.l][h.y].t[h.u][1], f = [...s.f].map(x => DIL.en ? { G: 'W', B: 'D', M: 'L' }[x] : x).join('').replace(/(.{5})(?=.)/g, '$1 '); return [`Haftanın kulübü ${h.n}: ${h.u}, ${szn(h.y, h.l)}`, haftaFark(s.r, ger, 1), `${s.o} maçta ${s.p} puan topladım.`, s.gk ? `En golcüm ${s.gk[0]}, ${s.gk[1]} gol.` : ''].filter(Boolean).map(DIL.cev).concat(f, DIL.cev('Sıra sende.') + ' ' + SITE).join('\n');
+  const s = h.s, ger = LIGLER[h.l][h.y].t[h.u][1], f = [...s.f].map(x => DIL.en ? { G: 'W', B: 'D', M: 'L' }[x] : x).join('').replace(/(.{5})(?=.)/g, '$1 '); return [`Haftanın kulübü ${h.n}: ${h.u}, ${szn(h.y, h.l)}`, haftaFark(s.r, ger, 1), `${s.o} maçta ${s.p} puan topladım.`, s.gk ? `En golcüm ${s.gk[0]}, ${s.gk[1]} gol.` : '', s.ky == null ? '' : `Kendi yönettiğim maç: ${s.ky}/${s.o}`].filter(Boolean).map(DIL.cev).concat(f, DIL.cev('Sıra sende.') + ' ' + SITE).join('\n');
 }
 function haftaPaylas(h) {
   const m = haftaYazi(h); kutu(`<h2>Sonucunu paylaş</h2><div class="hfm_">${m.split('\n').map(x => `<p>${e(x)}</p>`).join('')}</div><div class="kum"><button class="ana" id="hsP">Paylaş</button><button id="hsK">Metni kopyala</button><button id="hsW">WhatsApp'a yaz</button>${kapatD}</div>`, (d, kapat) => { $('.kpt', d).onclick = kapat; $('#hsK', d).onclick = v => kopyala(m, v.target); $('#hsW', d).onclick = () => open('https://wa.me/?text=' + encodeURIComponent(m), '_blank', 'noopener'); if (navigator.share) $('#hsP', d).onclick = () => navigator.share({ text: m }).catch(() => {}); else { $('#hsP', d).hidden = true; $('#hsK', d).className = 'ana'; } });

@@ -245,7 +245,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
   const dagil = q => sh.hedefle(hedef(1 - q.h, null, q.h ? 30 : 70, 50));   // gol yok: sevinen de yerine döner
   async function golDegil(S, i) {
     const r = S[i], o = r.o; await bekle(.35); tekB = null; sh.sutK = null; sh.presYok = true; dagil(r);
-    if (r.byr) { sh.hakemPoz('duduk', 1.6, r.h ? 60 : 40, 50); ui.duduk(); await bekle(.35); sh.poz(o, 'uzul', 1.6); await bekle(.6); sh.odak(r.h, 1.2); return bekle(1.15); }
+    if (r.byr) { sh.hakemPoz('duduk', 1.6, r.h ? 60 : 40, 50); ui.duduk(); await bekle(.35); sh.poz(o, 'uzul', 1.6); await bekle(.6); tekB = sh.kesit(sonSut - 2.6, sonSut + 1.9); /* VAR golü verirse bu kesit oynar */ sh.odak(r.h, 1.2); return bekle(1.15); }
     ui.sevin(r); await bekle(r.gec ? 1.7 : 2); tekB = sh.kesit(sonSut - 2.6, sonSut + 1.9); if (r.gec) { sh.bayrak(r.h, 3.4); sh.hakemPoz('duduk', 1.6, r.h ? 60 : 40, 50); ui.duduk(); sh.odak(r.h, 1.4); await bekle(.5); dagil(r); sh.poz(o, 'uzul', 1.6); await bekle(.85); }
   }
   /* Golden önce topsuz faul: iten rakibine yanaşır, iter */

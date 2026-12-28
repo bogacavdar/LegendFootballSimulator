@@ -72,7 +72,7 @@ function kur(K, V, AV, forma) {
   let k = 4; while (k * 2 <= n) k *= 2; const s = siraBul(K, K.l), sr = T.map((t, i) => [i, s.indexOf(t.ad) < 0 ? 99 : s.indexOf(t.ad)]).sort((a, b) => a[1] - b[1]).map(x => x[0]), es = S.ligOz(K.l).eski, c = bos('yk', es && K.y < es[0] ? `${es[1]} Kupası` : YK[K.l], T.map((_, i) => i), { kura: 1 });
   const ust = S.ligOz(K.l).ust && W[S.birinci(K.l)];   // alt lig kupasında birinci lig takımları da var
   if (ust) { const D = Object.keys(ust).filter(u => u !== K.klp).slice(0, 18), b = Math.min(n - 1, 31 - D.length), T2 = [0, ...kar(T.map((_, i) => i).slice(1)).slice(0, b)], ben = new Set(K.P.map(p => p.id)); for (const u of D) T2.push(S.takim({ ad: u, yl: K.y, alt: S.birinci(K.l) === 'DE' ? 'Bundesliga' : S.ligAd(S.birinci(K.l), K.y), renk: forma(u, K.y), L: kirp(ust[u].filter(o => !ben.has(o[8]))).map(KY.lg) })); k = T2.length >= 32 ? 32 : 16; c.tk = T2.slice(0, k); S.elemeEkle(c, kar(c.tk.map((_, i) => i))); }
-  else if (n > k) { const e = n - k, m = kar(sr.slice(-2 * e)), M_ = []; for (let i = 0; i < m.length; i += 2) M_.push([m[i], m[i + 1], null]); c.tur.push({ ad: 'Ön eleme', tad: 'Ön eleme', eleme: n, m: M_, bay: sr.slice(0, n - 2 * e) }); } else S.elemeEkle(c, kar(sr));
+  else if (n > k) { const e = n - k, m = kar(sr.slice(-2 * e)), M_ = []; for (let i = 0; i < m.length; i += 2) M_.push([m[i], m[i + 1], null]); c.tur.push({ ad: '1. tur', tad: '1. tur', eleme: n, m: M_, bay: sr.slice(0, n - 2 * e) }); } else S.elemeEkle(c, kar(sr));
   const gun = Math.log2(k) + (n > k && !ust ? 1 : 0); c.h = yay([.14, .34, .55, .74, .92].slice(5 - gun), N, dolu); K.kup.push(c); const sk = superKupa(K); if (sk) K.kup.push(sk); return bagla(K);
 }
 function avrupa(K, W, V, AV, forma, N, dolu) {
@@ -165,7 +165,7 @@ function arada(c) {
 function kapat(K, c) {
   if (c.kod === 'mt') return g.MILLI.kapat(K, c); const T = c.tur[c.i], m = benim(c, T), sk = c.kod === 'sk', yrl = c.kod === 'yk' || c.kod === 'po' || sk, key = yrl ? 'kupa' : 'avrupa'; if (!c.gir) { c.gir = 1; const o = odul(K, c.kod, 'gir'); if (o) KY.isle(K, key, o); }
   S.turBitir(c); arada(c); const Y = c.tur[c.i], ic = m && benim(c, Y) && !c.bitti;
-  if (m) { K.bq = null; K.bson = null; K.dlkS = null;   // basın sorusu o haftaya aittir, kupa maçından sonra kapanır
+  if (m) { const tb0 = KY.tarHava(K).b; if (m[2][0] !== m[2][1] && (m[2][0] > m[2][1]) === (m[0] === 0) && K.tep && K.tep.v < 0) K.tep = null; /* galibiyet eski öfkeyi siler */ K.bq = null; K.bson = null; K.dlkS = null;   // basın sorusu o haftaya aittir, kupa maçından sonra kapanır
     const ev = m[0] === 0, r = c.takimlar[ev ? m[1] : m[0]], f = (m[2][0] - m[2][1]) * (ev ? 1 : -1), o = odul(K, c.kod, f > 0 ? 'gal' : f ? '' : 'ber'), b = K.c.takimlar[0]; KY.rekor(K, r.ad, f, c.ad); if (o) KY.isle(K, key, o);
     if (ev && !T.notr) { K.dolu = kis(KY.doluluk(K, r.guc - b.guc) + (c.kod === 'cl' ? 12 : 0), 15, 100); KY.isle(K, 'bilet', K.gelir * .36 / (K.c.tur.length / 2) * K.dolu / 72 * KY.BILET[K.bilet].c * (c.kod === 'cl' ? 1.4 : c.kod === 'uefa' ? 1.1 : .7) * KY.statC(K)); }
     KY.tarOyna(K, f > 0 ? 1.5 : f ? -1 : 0);
@@ -174,6 +174,7 @@ function kapat(K, c) {
       else if (!gec) { K.guven = kis(KY.yuv(K.guven - (bek ? 1 : 4)), 0, 100); KY.tarOyna(K, bek ? -2 : -5); KY.tepki(K, bek ? -1 : -2, `${c.ad} vedasına ${bek ? 'üzülüyorlar' : 'kızgınlar'}.`); KY.haber(K, `${c.ad}: ${r.ad} karşısında elendik (${T.tad.toLocaleLowerCase('tr')}).`); }
       else if (T.eleme === 2) { KY.isle(K, key, odul(K, c.kod, 'sam')); const p = { cl: [18, 9, 20], uefa: [12, 6, 15], yk: [7, 3, 8], sk: [3, 1, 4], po: [10, 4, 14] }[c.kod]; K.guven = kis(K.guven + p[0], 0, 100); KY.itb(K, p[1]); KY.tarOyna(K, p[2]); KY.tepki(K, 3, `${c.ad} zaferini sokaklarda kutluyorlar.`, 3); KY.haber(K, c.kod === 'po' ? `Play-off'u kazandık! Finalde ${r.ad} yenildi, ${S.ligAd(S.ligOz(K.l).ust, K.y + 1)}'ne çıkıyoruz.` : `${c.ad} bizim! Finalde ${r.ad} yenildi.`); if (c.kod === 'cl') K.boy = Math.min(91, K.boy + .5); }
       else { K.guven = kis(K.guven + (yrl ? 2 : 4), 0, 100); if (!yrl) { KY.itb(K, 1); K.boy = Math.min(91, K.boy + (c.kod === 'cl' ? .2 : .12)); } KY.tarOyna(K, 4); KY.tepki(K, bek ? 2 : 1, `${r.ad} elendi, bayram ediyorlar.`); } }
+    K.tarB = tb0;   // hava bir maçta en çok bir basamak değişir
   }
   if (Y && Y.eleme && Y.ayak !== 2 && !c.bitti && [...Y.m.flat(), ...(Y.bay || [])].includes(0)) { const o = odul(K, c.kod, Y.eleme); if (o && c.tur.length > 1) KY.isle(K, key, o); if (T.grup) { K.guven = kis(K.guven + 5, 0, 100); KY.itb(K, 1); K.boy = Math.min(91, K.boy + (c.kod === 'cl' ? .25 : .12)); KY.haber(K, `${c.ad} grubundan çıktık. Rakip ${rakip(c, Y)}.`); } }
   else if (T.grup && !c.bitti && c.tur[c.i].eleme && !ic) { const uc = K.y >= 1999 && c.kod === 'cl' && !K.kov && c.gruplar.some(x => x.includes(0) && S.tablo(x, S.grupMac(c))[2]?.i === 0); if (uc) K.uc3 = 1; KY.haber(K, uc ? `${c.ad} grubunu üçüncü bitirdik, yolumuza ${avrAd('uefa', K.y)} ile devam ediyoruz.` : `${c.ad} grubundan çıkamadık.`); KY.tarOyna(K, uc ? -1 : -4, uc ? `Şimdi gözler ${avrAd('uefa', K.y)} kupasında.` : `${c.ad} vedasına üzülüyorlar.`); }

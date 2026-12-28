@@ -379,6 +379,15 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.57.0, yardımcı en az 5 puan güçlü olup son üç maça ilk 11'de başlamayan yedeği sorar. Kadro kendiliğinden değişmez, 'kalsın' denen ikili o sezon yeniden sorulmaz.
 - 0.57.0, oyuncu bilinen adıyla görünür (`araclar/ad_kisa.txt`). Kısa ad başka biriyle çakışıyorsa uzun ad kalır. Kimlik numarası ve kulüp anahtarı değişmez.
 - Astra 0.56.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 83, telefon oyuncusu 86,3, maç izleyicisi 79,5. Yanlış çıkanlar yapılmadı: beraberlik oranı, kiralık bedeli, soluk düğmenin iki dokunuş istemesi, açılışın toplarla başlaması. 1986 Arjantin'in gücüne ada özel düzeltme yapılmaz.
+- 0.58.0, maçın önemini tek işlev söyler: `macAnlam` (`kupa.js`). Durma sebebi, masa, maç önü ve düdük aynı kaynaktan okur. Yalnız matematiksel olarak kesin olan yazılır, puan eşitliğinde averajdan söz verilmez.
+- 0.58.0, haftalık karar nedenini ve bedelini söyler, iki makul yol sunar. Hiçbir plan her durumda üstün olmaz (`araclar/plan_dene.js`).
+- 0.58.0, taraftarın havası iki yönde de bir maçta en çok bir basamak değişir.
+- 0.58.0, yönetim güven düşünce dört maçlık puan ister (tutarsa +8, tutmazsa -6). İlk makul teklif geri çevrilince kulüp karşı fiyat söyler, bekleneni bugünkünden ucuz olmaz.
+- 0.58.0, sakatlık tek başına ilerlemeyi durdurmaz. Yalnız uzun sakatlık ile açık transfer dönemi birleşince karar sorulur.
+- 0.58.0, dik tam ekranda kamera kurulumda daha geniş ve daha dik bakar, kadraj son bölgede artık açılmaz. Dar kadraj tek başına çözüm değildir: 0.57.0'da oyuncular büyüdü, takım görünmez oldu.
+- 0.58.0, hayal kadrosunda 'Boşları doldur' güç eşitse kendi gücü en az 3 puan yüksek olanı seçer. 0.51.1'deki 'yerin asıl adamı önde' kuralı rakipte ve rastgele kadroda sürer.
+- 0.58.0, hamle payı golün gerçek kaynağına bakar: duran top golü yöne ve pasa yazılmaz.
+- Astra 0.57.0'a 8,8 verdi (89,6). Üç Opus: eski menajer 82,4, telefon oyuncusu 82,9, maç izleyicisi 80,5. Ocakta gelen oyuncunun ağustosta kadroda olması doğru bir bulgu, ama yaklaşık 25 bin kaydı ve kadro kuralını birlikte değiştirdiği için ertelendi.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

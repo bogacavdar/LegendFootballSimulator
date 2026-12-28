@@ -306,7 +306,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
       else if (q.tip === 'kap' && Math.hypot(q.x - o.x, q.y - o.y) < 1.5) await kap(S, i); else if (q.tip === 'faul') await kap(S, i, 1);
       else if (q.tip === 'kart') await kartGoster(S, i); else if (q.tip === 'var') await varBak(S, i); else if (q.tip === 'iptal') await iptalEt(S, i); else if (q.tip === 'kavga') await kavgaCikar(S, i);
       else if (q.gol) { /* VAR'ın onayladığı gol ya da kendi kalesine */ if (q.kendi) { await tersGol(q); continue; } ui.sonuc(q); await bekle(.4); sh.sutK = null; await ui.gol(q, sonSut, null, q.onay ? tekB : undefined); }
-      else { havada = await pas(S, i); if (q.tip === 'kap' && i === S.length - 1) await celme(q); if (q.tip === 'ofsayt') { const R = hedef(1 - q.h, null, topX(), topY()); sh.hedefle(R); sh.birak(); bekle(.25).then(() => q.o && sh.poz(q.o, 'uzul', 1.4)); sh.hakemPoz('duduk', 1.6, q.h ? 70 : 30, 50); await bekle(.8); if (olc) { await sh.donuk(olc); olc = null; } } if (q.tip === 'ofsayt' || q.tip === 'tac' || q.tip === 'aut') await bekle(.6); } }
+      else { havada = await pas(S, i); if (q.tip === 'kap' && i === S.length - 1) await celme(q); if (q.tip === 'ofsayt') { const R = hedef(1 - q.h, null, topX(), topY()); sh.hedefle(R); sh.birak(); bekle(.25).then(() => q.o && sh.poz(q.o, 'uzul', 1.4)); sh.hakemPoz('duduk', 1.6, q.h ? 70 : 30, 50); await bekle(.8); /* görüntü yalnızca kaleye yakın ya da kıl payı ofsaytta donar, öbürlerinde bayrak ve düdük yeter */ if (olc) { const o = olc; olc = null; const m_ = Math.abs(o.c.m); if (m_ < .6 || m_ < 1.2 && (q.h ? topX() : 100 - topX()) < 14) await sh.donuk(o); } } if (q.tip === 'ofsayt' || q.tip === 'tac' || q.tip === 'aut') await bekle(.6); } }
     if (S[0].tip === 'korner' && !S.some(q => q.gol)) { const v = sh.tasiyan(); if (v) surus(v, v.t, 1.6, 50, 50); await bekle(1.3); }   // kornerin sonu görünsün, sahne hemen kesilmesin
     sh.presYok = false; sh.bire = -1; vuran = null; sh.hakem(); const sn = S[S.length - 1], gol = S.some(q => q.gol); olu = gol || !sn.devam && ['tac', 'aut', 'faul', 'kart', 'ofsayt', 'iptal', 'var', 'kavga'].includes(sn.tip) || !!(mac.bas && YENI[mac.bas.tur === 'aut' ? 'kale' : mac.bas.tur]); gs = { yas: 0, sur: R_(.5, 1.1), sah: 0 };
     await topDursun();   // devre düdüğü ve açılacak pencere de çizgiyi geçen topu bekler
@@ -324,7 +324,7 @@ const YONETMEN = (sh, mac, hedef, ui) => {
     const kur = () => { ui.yeni && ui.yeni(); sh.yerlestir(R); sh.koy(tx, ty); };
     /* Ceza sahasına gönderilecek toplarda oyuncular uzaktaysa yerleşmeleri beklenmez, görüntü kesilir */
     const gelen = serOrt(S) && S[1].o && R[S[1].o.t][S[1].o.i], dag = gelen ? Math.max(sh.uzaklik(S[1].o, gelen.x, gelen.y) - 5, [0, 1].reduce((n, t) => n + mac.sahadakiler(mac.tk[t]).reduce((n, [q]) => n + sh.uzaklik(q, R[t][q.i].x, R[t][q.i].y), 0), 0) / 22) : 0;
-    if (m > 17 || dag > 9 || sh.topUzak(tx, ty) > 26 || a.tip === 'kale' && m > 5) await kesDk(kur, a);
+    if (m > 17 || dag > 9 || sh.topUzak(tx, ty) > 26 || a.tip === 'kale' && (m > 5 || topX() < 0 || topX() > 100 || topY() < 0 || topY() > 100) /* dışarıdaki top altı pasta birden belirmez */) await kesDk(kur, a);
     else {
       const cik = sn => icKal(a).map(q => [q, R[q.t][q.i].x, R[q.t][q.i].y, sn]); sh.hedefle(R, [[o, ox, oy, m / 8 + .3], ...(a.tip === 'penalti' ? cik(2.2) : [])]); const tm = sh.topUzak(tx, ty); await sh.bekleK(() => sh.uzaklik(o, ox, oy) < 11, 1500);
       if (tm > .3) { sh.yeniTop(tx, ty); await bekle(.3); } else sh.koy(tx, ty);

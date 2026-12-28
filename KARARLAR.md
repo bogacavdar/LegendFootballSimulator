@@ -372,6 +372,13 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.56.0, ilerleme sırasında açılan konuşmaya cevap verilince kalan haftalar kendiliğinden oynanır. Kupa yarı finali ve finali her durumda durdurur.
 - 0.56.0, yönetimin hedefi başarıdan sonra kolaylaşmaz. Taraftarın havası bir maçta en çok bir basamak değişir.
 - Astra 0.55.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 86,5, telefon oyuncusu 82,5, maç izleyicisi 84,9. Yanlış çıkanlar yapılmadı: uzak şut oranı, denk takımlarda farklı skor, orta sahanın ofsaytı, atak başının atlanması, iptal edilen gol yazısı.
+- 0.57.0, dik tam ekranda kamera alçalır ve kadraj daralır (oyuncu boyu yaklaşık 40 piksel). Kamera hız sınırı orada .95, öbür görünümlerde .85. Oyuncu ve top büyütülmez.
+- 0.57.0, ofsaytta görüntü yalnız kıl payı ya da kaleye yakın pozisyonda donar. Süre kısalmaz.
+- 0.57.0, 'İstediği maaş' her zaman kabul edilir. Mutsuz ya da takımın çok üstündeki oyuncu baştan daha yüksek ister.
+- 0.57.0, ilerleme son altı haftada şampiyonluk ve kümede kalma maçında durur (derbi kutusuna bağlı).
+- 0.57.0, yardımcı en az 5 puan güçlü olup son üç maça ilk 11'de başlamayan yedeği sorar. Kadro kendiliğinden değişmez, 'kalsın' denen ikili o sezon yeniden sorulmaz.
+- 0.57.0, oyuncu bilinen adıyla görünür (`araclar/ad_kisa.txt`). Kısa ad başka biriyle çakışıyorsa uzun ad kalır. Kimlik numarası ve kulüp anahtarı değişmez.
+- Astra 0.56.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 83, telefon oyuncusu 86,3, maç izleyicisi 79,5. Yanlış çıkanlar yapılmadı: beraberlik oranı, kiralık bedeli, soluk düğmenin iki dokunuş istemesi, açılışın toplarla başlaması. 1986 Arjantin'in gücüne ada özel düzeltme yapılmaz.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

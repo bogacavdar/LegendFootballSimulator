@@ -307,7 +307,7 @@ function teklifUret(K, V, tek, suz) {
 const disari = (K, P, klp) => ({ klp, son: K.y + (P.pot ? 12 : 3), ad: P.ad, mv: P.mv, dog: P.dog, ov: P.ov, oz: P.oz, ...(P.pot ? { pot: P.pot, th: P.th } : {}) });
 function teklifYanit(K, t, ne) {   // ne: 'kabul' | 'artir' | 'red'
   const p = K.P.find(x => x.id === t.id), sil = () => K.teklif.splice(K.teklif.indexOf(t), 1);
-  if (ne === 'artir') { if (t.art) return { red: 1 }; t.art = 1; if (Math.random() < .5) { t.b = yuv(t.b * 1.2); return { ist: t.b }; } sil(); return { cekildi: 1 }; }
+  if (ne === 'artir') { if (t.art) return { red: 1 }; t.art = 1; const z = Math.random(); if (z < .45) { t.b = yuv(t.b * 1.2); return { ist: t.b }; } if (z < .75) return { son: 1 }; sil(); return { cekildi: 1 }; }
   if (ne === 'red') { sil(); if (t.sv > guc11(K.P.map(x => satir(x, K.y))) + 3 && !p.lis) { p.mut = 1; moralOyna(K, p.id, -14); return { mutsuz: 1 }; } return {}; }
   if (!satabilir(K, t.id)) return { olmaz: 1 }; const net = satPay(K, p, t.b); sil(); K.teklif = K.teklif.filter(x => x.id !== t.id); isle(K, 'satis', net); K.gir = yuv(K.gir + net); if (derbi(K.klp, t.klp)) tarOyna(K, -14, `${p.ad} ezeli rakibe satıldı, bunu affetmiyorlar.`); else if (yildiz(K, p.ov)) tarOyna(K, -8, `${p.ad} satıldığı için sana kızgınlar.`); const P = cikar(K, t.id, t.klp);
   K.dis[P.id] = disari(K, P, t.klp); haber(K, `${P.ad}, ${t.klp} takımına satıldı, ${para(t.b, K.y)}.${net < t.b ? ` ${para(t.b - net, K.y)} yönetime döndü.` : ''}`); K.islem.push({ y: K.y, t: 'sat', ad: P.ad, klp: t.klp, b: t.b, ov: P.ov }); return { ok: 1, net };
@@ -321,9 +321,10 @@ const hepMoral = (K, n) => { K.c.takimlar[0].d.forEach(d => { if (!d.st) d.m = k
 function birak(K, id) { const p = K.P.find(x => x.id === id), b = tazminat(K, p); if (!satabilir(K, id)) return { olmaz: 1 }; isle(K, 'tazminat', -b); cikar(K, id); K.alinmaz[id] = K.y; haber(K, `${p.ad} ile yollar ayrıldı${b ? `, tazminat ${para(b, K.y)}` : ''}.`); return { ok: 1 }; }
 /* Gönderilen oyuncunun kalan yıllarının yarısı. Gerçeğe yakın maaşlı kariyerde bu sezonun kalan maaşı da ödenir, yoksa kadroyu boşaltmak kasayı doldururdu */
 const tazminat = (K, p) => yuv(p.maas * (Math.max(0, p.soz - K.y) * .5 + (K.mk && K.c ? Math.max(0, 1 - K.c.i / K.c.tur.length) : 0)));
-/* Sözleşme yenileme */
-const yeniMaas = (K, p) => yuv(Math.max(p.maas * .9, maasN(K, p.ov) * (p.mut ? 1.35 : 1.08)));
-function yenile(K, p, oran, yil) { const f = p.ov - guc11(K.P.map(x => satir(x, K.y))), s = 70 - Math.max(0, f - 6) * 5 - (p.mut ? 25 : 0) + (oran - 1) * 80 + (K.itibar - 50) * .2; if (s < 50) { p.yred = (p.yred || 0) + 1; return { red: 1 }; } p.maas = yuv(yeniMaas(K, p) * oran); p.soz = K.y + yil; p.mz = 0; p.kir = 0; if (p.mut) { p.mut = 0; if (K.c) moralOyna(K, p.id, 13); } p.yred = 0; if (p.ger) p.ger = 1; return { ok: 1 }; }
+/* Sözleşme yenileme. yeniMaas: oyuncunun istediği maaş, verilince her zaman imzalar. Gitmek isteyen ve takımın çok üstündeki oyuncu daha çok ister. Azı risktir */
+const yenIst = (K, p) => 70 - Math.max(0, p.ov - guc11(K.P.map(x => satir(x, K.y))) - 6) * 5 - (p.mut ? 25 : 0) + (K.itibar - 50) * .2;
+const yeniMaas = (K, p) => yuv(Math.max(p.maas * .9, maasN(K, p.ov) * (p.mut ? 1.35 : 1.08)) * Math.max(1, 1 + (50 - yenIst(K, p)) / 80));
+function yenile(K, p, oran, yil) { if (oran < 1 && yenIst(K, p) + (oran - 1) * 80 < 50) { p.yred = (p.yred || 0) + 1; return { red: 1 }; } p.maas = yuv(yeniMaas(K, p) * oran); p.soz = K.y + yil; p.mz = 0; p.kir = 0; if (p.mut) { p.mut = 0; if (K.c) moralOyna(K, p.id, 13); } p.yred = 0; if (p.ger) p.ger = 1; return { ok: 1 }; }
 
 /* ---- kiralık ---- */
 /* Kiraladığın oyuncu K.P içindedir (krl: asıl kulübü), sezon sonunda döner, maaşının yarısını ödersin. Kiraya verdiğin K.kira içinde bekler, yazın gelişmiş döner */

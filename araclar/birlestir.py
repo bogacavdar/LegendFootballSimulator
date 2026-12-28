@@ -50,7 +50,7 @@ MV=[('KL',r'goal|keeper|kaleci|torwart|torh|portier|portero|guardameta|gardien|g
  ('OS',r'central mid|box.to.box|merkez orta|zentrales mittelfeld|centrale midden|mediocentro|milieu central|центральн\w+ полузащ'),
  ('SF',r'striker|cent(re|er).?forward|santrfor|santrafor|forvet|mittelst|centravanti|prima punta|delantero centro|centroavante|avant-centre|spits|napastnik|центральн\w+ нападающ|centerforward|hrotov|\bpunta\b|středopř|avant centre|^spiss$|^center$'),
  ('d',r'defen|defan|savunma|back|abwehr|verteidig|difens|zaguero|défens|verdedig|obrońc|защитник|захисник|مدافع|försvar|obránc|forsvar|hátvéd|védő|защитниц|захисниц|دفاع|defas|defesa|arrière|obranc'),
- ('o',r'midf|orta saha|mittelfeld|centrocamp|mediocamp|centrocampista|medio|meio|meia|médio|milieu|middenveld|pomocnik|полузащит|півзахис|وسط|mittfält|zálož|midtbane|középpály|ortasaha|pomocnicz|хавбек|fedezet|^interno$|středopol|záloha'),
+ ('o',r'mid[iv]?f|orta saha|mittelfeld|centrocamp|mediocamp|centrocampista|medio|meio|meia|médio|milieu|middenveld|pomocnik|полузащит|півзахис|وسط|mittfält|zálož|midtbane|középpály|ortasaha|pomocnicz|хавбек|fedezet|^interno$|středopol|záloha'),
  ('f',r'forward|attack|hücum|sturm|stürmer|angreif|attacc|delanter|attaquant|avançado|atacante|aanvall|нападающ|нападник|مهاجم|anfall|forvard|útočn|angri|csatár|támadó|napastnicz|нападниц|هجوم|angre[pb]|aanval')]
 MV=[(k,re.compile(r,re.I)) for k,r in MV]
 def mev(l):

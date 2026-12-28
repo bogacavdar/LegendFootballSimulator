@@ -17,7 +17,8 @@ console.log(`sol ${V.L.length}, sağ ${V.R.length}, iki taraf ${V.LR.length}, ${
 /* ---- ad ve doğum yılından taraf ---- */
 const adN = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), bk = mv => mv.some(m => m === 'BEK' || m === 'KNT'), KOD = { L: -1, R: -2, LR: -3 };
 const B = new Map(), Y = new Map(), HEPSI = new Map(), ekle = (m, k, v) => { const e = m.get(k); e ? e.push(v) : m.set(k, [v]); };
-for (const f of fs.readdirSync('veri/oyuncular')) { const d = JSON.parse(zlib.gunzipSync(fs.readFileSync('veri/oyuncular/' + f))); for (const id in d) { const o = d[id]; if (!o.mevki || !o.dog) continue; const a = adN(o.ad), t = bk(o.mevki) ? T.get(+id.slice(1)) || '' : null; for (const u of o.uyruk || []) ekle(Y, u + '|' + o.dog, [a.split(' '), t]); if (t !== null) ekle(B, a + '|' + o.dog, t); } }
+const KS = new Map(fs.readFileSync('araclar/ad_kisa.txt', 'utf8').split('\n').filter(l => l[0] === 'Q').map(l => l.split('|')));   // oyunda bilinen kısa adıyla geçenler
+for (const f of fs.readdirSync('veri/oyuncular')) { const d = JSON.parse(zlib.gunzipSync(fs.readFileSync('veri/oyuncular/' + f))); for (const id in d) { const o = d[id]; if (!o.mevki || !o.dog) continue; const a = adN(o.ad), t = bk(o.mevki) ? T.get(+id.slice(1)) || '' : null; for (const u of o.uyruk || []) ekle(Y, u + '|' + o.dog, [a.split(' '), t]); if (t !== null) { ekle(B, a + '|' + o.dog, t); const k = KS.get(id) && adN(KS.get(id)); if (k && k !== a) ekle(B, k + '|' + o.dog, t); } } }
 /* Aynı ad ve yılda birden çok bek ya da kanat varsa yalnızca hepsinin tarafı aynıysa yazılır */
 for (const [k, L] of B) HEPSI.set(k, new Set(L).size === 1 ? L[0] : '');
 /* Turnuva listelerinde kısa yazılan adlar ("Simão"): aynı ülkeden, aynı yıl doğmuş ve adı bu sözcükleri içeren tek futbolcu varsa odur */

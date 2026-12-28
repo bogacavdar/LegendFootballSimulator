@@ -20,7 +20,7 @@ function hyDoldur(diz, var_, sans) {
 async function hayal() {
   kok.innerHTML = '<div class="sar gir"><h1>Hayal kadrosu</h1><p class="soluk">Futbolcular yükleniyor.</p></div>';
   try { await Promise.all([hyYukle(), tarafYukle()]); } catch { kok.innerHTML = '<div class="sar gir"><h1>Yüklenemedi</h1><p>Bağlantını kontrol edip yeniden dene.</p><div class="kum"><button id="g">Ana ekran</button></div></div>'; return $('#g').onclick = giris; }
-  const O = YILDIZ.o, bul = k => O.find(o => hyKey(o) === k) || hyAlt.find(o => hyKey(o) === k), es = oku(HYL); if (es && es.k.some(k => k && !bul(k))) await hyAltYukle().catch(() => {}); let diz = es && M.DIZ[es.d] ? es.d : '4-3-3', K = es ? es.k.map(k => k && bul(k) || null) : Array(16).fill(null), sec = -1, ara = '', rk = 'denk';
+  const O = YILDIZ.o, bul1 = k => O.find(o => hyKey(o) === k) || hyAlt.find(o => hyKey(o) === k), bul = k => bul1(k) || (window.YILDIZ2 && YILDIZ2.e && YILDIZ2.e[k] ? bul1(YILDIZ2.e[k] + k.slice(k.lastIndexOf('|'))) : null) /* 0.57.0 öncesinin uzun adları */, es = oku(HYL); if (es && es.k.some(k => k && !bul(k))) await hyAltYukle().catch(() => {}); let diz = es && M.DIZ[es.d] ? es.d : '4-2-3-1', K = es ? es.k.map(k => k && bul(k) || null) : Array(16).fill(null), sec = -1, ara = '', rk = 'denk';
   while (K.length < 16) K.push(null); const yer = i => i < 11 ? [M.DIZ[diz][i].m] : YEDEK[i - 11][1], kayit = () => yazKayit(HYL, { d: diz, k: K.map(o => o && hyKey(o)) }), dolu = () => K.slice(0, 11).filter(Boolean).length;
   const ciz = () => {
     const S_ = M.DIZ[diz], hz = dolu() === 11, L11 = hz ? K.slice(0, 11).map(o => M.oyuncu([o[0], 1, o[1], o[3] - o[2], o[4], o[5], '', 0, o[3], undefined, tNo(o[0], o[2])])) : null;

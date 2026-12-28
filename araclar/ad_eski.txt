@@ -1,0 +1,296 @@
+# 0.57.0 da kısalan adlar: eski ad|doğum yılı|yeni ad. Eski hayal kadrosu kayıtları açılsın diye (yildiz_verisi.js)
+Raúl González Blanco|1977|Raúl González
+Baltazar Maria de Morais Júnior|1959|Baltazar
+Alexsandro de Souza|1977|Alex
+Leovegildo Lins da Gama Júnior|1954|Léo Júnior
+Aílton Gonçalves da Silva|1973|Aílton
+Marcos Aoás Corrêa|1994|Marquinhos
+Thiago Emiliano da Silva|1984|Thiago Silva
+Jonas Gonçalves Oliveira|1984|Jonas
+Júlio César Soares Espíndola|1979|Júlio César
+Emerson Ferreira da Rosa|1976|Emerson
+Manuel Sanchís Hontiyuelo|1965|Manolo Sanchís
+Marcelo Vieira|1988|Marcelo
+Pedro Rodríguez Ledesma|1987|Pedro
+Andoni Goikoetxea Olaskoaga|1956|Andoni Goikoetxea
+Isco Suarez|1992|Isco
+Juan Silveira dos Santos|1979|Juan
+Koke Resurrección|1992|Koke
+Maicon Douglas Sisenando|1981|Maicon
+Willian Borges da Silva|1988|Willian
+Brahim Abdelkader Díaz|1999|Brahim Díaz
+Élber Giovane|1972|Giovane Élber
+Francisco José Carrasco|1959|Lobo Carrasco
+Gabriel Barbosa Almeida|1996|Gabriel Barbosa
+Julio Alberto Moreno|1958|Julio Alberto
+Luiz Antônio Correia da Costa|1966|Müller
+Maxwell Cabelino Andrade|1981|Maxwell
+Miguel Ángel González Suárez|1947|Miguel Ángel
+Miguel Pérez Cuesta|1986|Michu
+Raí Souza Vieira de Oliveira|1965|Raí
+Roberto Fernández Bonillo|1962|Robert Fernández
+Roberto Rivelino|1946|Rivellino
+Valdo Filho|1964|Valdo
+Dante Bonfim Costa Santos|1983|Dante
+Diego Ribas da Cunha|1985|Diego
+Ederson Santana de Moraes|1993|Ederson
+Edinho Nazareth Filho|1955|Edinho
+Eduardo da Silva|1983|Eduardo
+Fernando Luiz Roza|1985|Fernandinho
+José Eulogio Gárate Ormaechea|1944|José Eulogio Gárate
+José María Callejón|1987|José Callejón
+Juan Antonio Señor|1958|Juan Señor
+Miguel Ángel Alonso|1953|Periko Alonso
+Milton Queiroz da Paixão|1958|Tita
+Adriano Leite Ribeiro|1982|Adriano
+Daniel Ruiz|1951|Dani
+Danilo Luís Hélio Pereira|1991|Danilo Pereira
+Diego López Rodríguez|1981|Diego López
+Fábio Tavares|1993|Fabinho
+Filipe Luís Kasmirski|1985|Filipe Luís
+Francisco Javier Uría|1950|Francisco Uría
+Guti Hernández|1976|Guti
+Joaquín Sánchez|1981|Joaquín
+José Oscar Bernardi|1954|Oscar
+José Vicente Sánchez|1956|Tente Sánchez
+Marcos Alonso Peña|1959|Marcos Alonso
+Gilberto Alves|1950|Gil
+Alessandro Mancini|1980|Mancini
+Armando Teixeira|1976|Petit
+Denílson de Oliveira Araújo|1977|Denílson
+Éder Citadin Martins|1986|Éder
+Edmílson Gomes|1976|Edmílson
+Endrick Felipe|2006|Endrick
+Eusebio Sacristán|1964|Eusebio
+Gabriel dos Santos Magalhães|1997|Gabriel Magalhães
+Giovanni Silva de Oliveira|1972|Giovanni
+Jesé Rodríguez|1993|Jesé
+João Batista da Silva|1955|Batista
+Joaquín Alonso|1956|Joaquín
+José Francisco Rojo|1947|Txetxu Rojo
+Lauren Etame Mayer|1977|Lauren
+Manuel Jiménez Jiménez|1964|Manolo Jiménez
+Paulo Henrique Sampaio Filho|2000|Paulinho
+Paulo Sérgio Silvestre do Nascimento|1969|Paulo Sérgio
+Ricardo Pereira|1976|Ricardo
+Rodrigo José Lima dos Santos|1983|Lima
+Sylvio Mendes Campos Júnior|1974|Sylvinho
+Alan Carvalho|1989|Alan
+Anderson Luís de Abreu Oliveira|1988|Anderson
+Antony Matheus dos Santos|2000|Antony
+Deivid de Souza|1979|Deivid
+Elano Blumer|1981|Elano
+Francisco López Alfaro|1962|Francisco López
+Gonzalo García Torres|2004|Gonzalo García
+Guilherme Milhomem Gusmão|1988|Guilherme
+José Fernando Viana de Santana|1987|Fernandão
+Juan Francisco Torres|1985|Juanfran
+Lucas Pérez Martínez|1988|Lucas Pérez
+Márcio Roberto dos Santos|1969|Márcio Santos
+Marcos Alonso Mendoza|1990|Marcos Alonso
+Oceano da Cruz|1962|Oceano Cruz
+Oscar dos Santos Emboaba Junior|1991|Oscar
+Raffael Caetano de Araújo|1985|Raffael
+Rodrigo Moreno Machado|1991|Rodrigo
+Ryan Mendes da Graça|1990|Ryan Mendes
+Sávio Bortolini Pimentel|1974|Sávio
+Sergio García de la Fuente|1983|Sergio García
+Sérgio Luís Donizetti|1964|João Paulo
+Wesley Lopes da Silva|1980|Wesley
+Wilson da Silva Piazza|1943|Wilson Piazza
+António Luís Alves Ribeiro Oliveira|1952|António Oliveira
+Carlos Renato Frederico|1957|Renato
+Cassio Lincoln|1979|Lincoln
+Christian Corrêa Dionisio|1975|Christian
+Donato Gama da Silveira|1962|Donato
+João Resende Alves|1952|João Alves
+José Alberto Costa|1953|José Costa
+José Luis Morales Nogales|1987|José Luis Morales
+Leonardo da Silva Souza|1992|Leonardo
+Marco André Matias|1989|Marco Matias
+Mariano Díaz Mejía|1993|Mariano Díaz
+Mario González Gutiérrez|1996|Mario González
+Nicolás González Iglesias|2002|Nico González
+Saúl Ñíguez|1994|Saúl
+Sérgio Cláudio dos Santos|1971|Serginho
+Ademir Vieira|1951|Ademir
+Amancio Amaro|1939|Amancio
+Clesly Evandro Guimarães|1975|Kelly
+Cristiano Marques Gomes|1977|Cris
+Dimas Teixeira|1969|Dimas
+Francisco Javier Aguilar|1949|Francisco Aguilar
+Francisco Javier González|1969|Fran
+Francisco José Camarasa|1967|Paco Camarasa
+Garry Mendes Rodrigues|1990|Garry Rodrigues
+Gilberto da Silva Melo|1976|Gilberto
+Gleison Bremer Silva Nascimento|1997|Gleison Bremer
+Guilherme de Cássio Alves|1974|Guilherme Alves
+João Paulo Dias Fernandes|1992|Paulinho
+João Vieira Pinto|1971|João Pinto
+José Antonio Grande|1947|Toni Grande
+José Emilio Amavisca|1971|José Amavisca
+José Luis Gayà|1995|José Gayà
+José María Cabrera Menéndez|1963|José María Menéndez
+Juan Gutiérrez Moreno|1976|Juanito
+Lucca Borges de Brito|1990|Lucca
+Luiz Bombonato Goulart|1975|Luizão
+Mário Sérgio Santos Costa|1990|Marinho
+Munir Mohand Mohamedi|1989|Munir Mohamedi
+Paulo Sérgio Betanin|1986|Paulinho
+Rafael Pereira da Silva|1990|Rafael
+Ricardo Luís Pozzi Rodrigues|1976|Ricardinho
+Roberto Juan Martínez|1946|Roberto Martínez
+Rubén Óscar Valdez|1946|Óscar Valdez
+Adrián López Álvarez|1988|Adrián López
+Allan Marques Loureiro|1991|Allan
+Ángel Luis Rodríguez Díaz|1987|Ángel Rodríguez
+António Alberto Bastos Pimparel|1982|Beto
+Antonio Benítez Fernández|1951|Antonio Benítez
+Antônio Dias dos Santos|1948|Toninho
+Carlos Antonio Muñoz Cobo|1961|Carlos Muñoz
+Carlos López Huesca|1990|Carlitos
+Charles Dias de Oliveira|1984|Charles
+Cícero Santos|1984|Cícero
+David López Silva|1989|David López
+Doniéber Alexander Marangon|1979|Doni
+Éder Aleixo de Assis|1957|Éder Aleixo
+Eduardo César Gaspar|1978|Edu
+Enrique Ramos González|1956|Quique Ramos
+Everton Ramos da Silva|1983|Everton
+Felipe Augusto de Almeida Monteiro|1989|Felipe
+Fernando Francisco Reges|1987|Fernando
+Fernando Gómez Colomer|1965|Fernando Gómez
+Hugo Duro Perales|1999|Hugo Duro
+Jenílson Ângelo de Souza|1973|Júnior
+Jorge Molina Vidal|1982|Jorge Molina
+José Antonio Ramos Huete|1951|Pepito Ramos
+José Enrique Sánchez|1986|José Enrique
+José Henrique da Silva Dourado|1989|Henrique Dourado
+José Kléberson|1979|Kléberson
+José Reinaldo de Lima|1957|Reinaldo
+Josué Anunciado de Oliveira|1979|Josué
+Juan Carlos Pérez López|1945|Juan Carlos
+Juan Manuel López|1969|Juanma López
+Luis Alberto Romero|1992|Luis Alberto
+Luis García Fernández|1981|Luis García
+Nelson Luís Kerchner|1962|Nelsinho
+Norberto Bercique Gomes Betuncal|1998|Beto
+Oriol Riera Magem|1986|Oriol Riera
+Paulo José de Oliveira|1986|Paulinho Guerreiro
+Pedro Luís Vicençote|1957|Pedrinho
+Ramon Menezes Hubner|1972|Ramon Menezes
+Roberto Severo|1976|Beto
+Rodrigo de Souza Cardoso|1982|Souza
+Ronaldo Rodrigues de Jesus|1965|Ronaldão
+Salvador García|1961|Salva
+Sandro Raniere|1989|Sandro
+Silvino João de Carvalho|1981|Jabá
+Tiago Manuel Dias Correia|1990|Bebé
+Víctor Machín Pérez|1989|Vitolo
+Agustín Gajate Vidriales|1958|Agustín Gajate
+Agustín Rodríguez Santiago|1959|Agustín
+Aloísio Pires Alves|1963|Aloísio
+Ángel Castellanos Céspedes|1952|Ángel Castellanos
+Antonio Álvarez Giráldez|1955|Antonio Álvarez
+Antonio Guzmán Núñez|1953|Antonio Guzmán
+Antonio López Guerrero|1981|Antonio López
+Carlos Ruiz Herrero|1948|Carlos
+Diego Alves Carreira|1985|Diego Alves
+Diego Rodríguez Fernández|1960|Diego Rodríguez
+Eliseu Pereira dos Santos|1983|Eliseu
+Élton Rodrigues Brandão|1985|Élton
+Enrique García Martínez|1989|Kike García
+Fabrício dos Santos Messias|1990|Fabrício
+Fernando Muñoz|1967|Nando
+Gabriel Fernández Arenas|1983|Gabi
+Geovani Faria da Silva|1964|Geovani Silva
+Hélder Cristóvão|1971|Hélder
+Henrique Almeida Caixeta Nascentes|1991|Henrique Almeida
+Jefferson de Oliveira Galvão|1983|Jefferson
+José Rodrigues Neto|1949|Rodrigues Neto
+Joubert Araújo Martins|1975|Beto
+Juan Francisco García|1976|Juanfran
+Manuel Jiménez Abalo|1956|Manuel Jiménez
+Marcos Roberto Silveira Reis|1973|Marcos
+Mario Suárez Mata|1987|Mario Suárez
+Narcís Martí Filosia|1945|Martí Filosia
+Paulo Sérgio Rosa|1969|Viola
+Renato Dirnei Florêncio|1979|Renato
+Ricardo Penella Arias|1957|Ricardo Arias
+Romário Ricardo da Silva|1990|Romarinho
+Vinícius Goes Barbosa de Souza|1991|Vina
+Adaílton Martins Bolzan|1977|Adaílton
+Aílton José Almeida|1984|Aílton
+Aleix García Serrano|1997|Aleix García
+Álvaro Domínguez Soto|1989|Álvaro Domínguez
+André Felipe Ribeiro de Souza|1990|André Felipe
+Antonio Muñoz Gómez|1968|Toni Muñoz
+Arnaldo Edi Lopes da Silva|1982|Edinho
+Bartolomeu Jacinto Quissanga|1991|Bastos
+Bernard Anício Caldeira Duarte|1992|Bernard
+Bernardo Fernandes da Silva|1965|Bernardo
+Bismarck Barreto Faria|1969|Bismarck
+Carlos Alberto Carvalho da Silva Júnior|1995|Carlos
+Carlos Alberto Pintinho|1954|Pintinho
+Danny Miguel|1983|Danny
+David López Fernández|1956|David López
+Denílson Pereira Neves|1988|Denílson
+Dyego Wilverson Ferreira Sousa|1989|Dyego Sousa
+Edvaldo Oliveira Chaves|1958|Pita
+Evaeverson Lemos da Silva|1980|Brandão
+Iván López Álvarez|1994|Ivi
+Jakson Avelino Coelho|1986|Jajá Coelho
+Javier García Portillo|1982|Javier Portillo
+José Carrete de Julián|1951|José Carrete
+José Ferrer Selma|1950|José Ferrer
+José Leandro Ferreira|1959|Leandro
+José Luis López Peinado|1943|José Luis
+Josiel da Rocha|1980|Josiel
+Juan José Jiménez Collar|1957|Juan José
+Norberto Murara Neto|1989|Neto
+Óscar Rodríguez Arnaiz|1998|Óscar Rodríguez
+Pablo Hernández Domínguez|1985|Pablo Hernández
+Paulo César Fonseca do Nascimento|1978|Tinga
+Ricardo López Felipe|1971|Ricardo
+Telmário de Araújo Sacramento|1983|Dinei
+Víctor Muñoz Villanueva|2003|Víctor Muñoz
+Acácio Cordeiro Barreto|1959|Acácio
+Alfredo Kulembe Ribeiro|1990|Fredy
+André Luiz Moreira|1974|André Luiz
+André Trindade|2001|André
+Antoni Lima Solá|1970|Antoni Lima
+Axel Rodrigues de Arruda|1970|Axel
+Carlos Fernández Luna|1996|Carlos Fernández
+Cristiano dos Santos Rodrigues|1981|Cristiano
+Daniel García Lara|1974|Dani García
+Edivaldo Martins Fonseca|1962|Edivaldo
+Edmar Bernardes|1960|Edmar
+Eduardo Antunes Coimbra|1947|Edu Coimbra
+Elias Mendes Trindade|1985|Elias
+Enrique Martín Monreal|1956|Enrique Martín
+Ewerton Paixao da Silva|1996|Ewerton
+Fábio César Montezine|1979|Fábio César
+Fábio Júnior Pereira|1977|Fábio Júnior
+Francisco Bonet Serrano|1959|Paco Bonet
+Francisco Javier López García|1950|Francisco López
+Gabri García|1979|Gabri
+Héctor Hernández Marrero|1995|Héctor Hernández
+Jesús Ángel Solana|1964|Jesús Solana
+João Victor Santos Sá|1994|Victor Sá
+Jonathan Castro Otto|1994|Jonny Otto
+José Ángel Valdés|1989|Cote
+José María García Lavilla|1942|José María
+Juan Carlos Rodríguez|1965|Juan Carlos
+Juan Francisco Rodríguez Herrera|1965|Juanito
+Juan López Hita|1944|Juan Hita
+Luís Henrique Pereira dos Santos|1968|Luís Henrique
+Luiz Ricardo Alves|1994|Sassá
+Marcelo Gonçalves Costa Lopes|1966|Marcelo Gonçalves
+Matias Fernandez Pardo|2005|Matias Fernandez-Pardo
+Osmar Donizete Cândido|1968|Donizete Pantera
+Pablo Alfaro Armengot|1969|Pablo Alfaro
+Paulo Henrique Carneiro Filho|1989|Paulo Henrique
+Raúl Vicente Amarilla|1960|Raúl Amarilla
+Thiago Neves Augusto|1985|Thiago Neves
+Wánderson do Carmo|1986|Wánderson
+Wladimir Rodrigues dos Santos|1954|Wladimir

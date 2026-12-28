@@ -15,7 +15,7 @@ const DIL = (() => {
   const harf = s => s.replace(/[^\p{L}]/gu, '').length;
   const ters = q => { const b = q[0].toLocaleUpperCase('tr'); return (b === q[0] ? q[0].toLocaleLowerCase('tr') : b) + q.slice(1); };
   /* Kalıbın boşluğu iki cümleyi birden yutmasın: "GOOOL! Tekke affetmedi! 2 farktan döndüler" tek parça sayılmaz */
-  const yut = m => m.some((v, i) => i && v && /(?:[!?]|\p{Ll}{3}\.) [\p{Lu}\d%]/u.test(v) && !/["“]/.test(v));
+  const yut = m => m.some((v, i) => i && v && (/(?:[!?]|\p{Ll}{3}\.) [\p{Lu}\d%]/u.test(v) && !/["“]/.test(v) || /^(?:, )?\p{L}[^\s:]*(?: (?:v[ao]n|der?|d[aoi]s?|el|al|bin|ten?))*(?: \p{Lu}[^\s:]*){1,3}: ./u.test(v) /* "Hoca Adı: 2-1 kazandık" sözünde ad boşluğa girmez */));
   /* Yan yana iki boşlukta ("{0} {1} geldi") sınır yazıdan anlaşılmaz: bilinen futbolcu, kulüp ve kupa adları ile sayılar bütün olarak denenir. Hiçbiri tanınmazsa ilk sözcükten bölünür. Yüklenen kadrolar değişince ad listesi yenilenir */
   /* OY: yüklü kadrolardaki tam adlar, SY: soyadlar. "Sarı", "Karadağ" gibi arayüzde ya da ülkelerde de geçen soyadlar yalnızca kalıbın boşluğunda, ad öğelerinde (translate="no") ve sahaya yazılan adlarda korunur; tek başına duran arayüz sözü çevrilir */
   let OY = new Set(), SY = new Set(); const adEkle = a => { if (typeof a !== 'string' || !a) return; BN.add(a); OY.add(a); SY.add(typeof M !== 'undefined' && M.soy ? M.soy(a) : a.split(' ').pop()); };
@@ -34,7 +34,7 @@ const DIL = (() => {
       if (en) B.forEach((b, n) => b.forEach((k, z) => { m[k] = z === b.length - 1 ? en[n] : ''; })); } return m; };
   const bul = q => { for (const x of KAL) if (q.includes(x.a)) { let m = q.match(x.r); if (m && !yut(m) && (!x.y || (m = bol(x, m)))) return [x, m]; } return null; };
   /* Aynı kalıbın küçük harfle başlayan, noktalı ya da virgüllü yazılışı da denenir. Dönen: [kalıp, eşleşme, düzeltme] */
-  const guclu = q => { const h = harf(q), n = q[0] === q[0].toLocaleUpperCase('tr'); for (const [v, f] of [[q, x => x], [ters(q), x => (n ? x[0].toUpperCase() : x[0].toLowerCase()) + x.slice(1)], [q + '.', x => x.replace(/\.$/, '')], [q.includes(', ') ? q : ', ' + q, x => x.replace(/^, /, '')]]) { const c = bul(v); if (c && (c[0].u >= h * .5 || c[0].u > 12)) return [...c, f]; } return null; };
+  const guclu = q => { const h = harf(q), n = q[0] === q[0].toLocaleUpperCase('tr'); for (const [v, f] of [[q, x => x], [ters(q), x => (n ? x[0].toUpperCase() : x[0].toLowerCase()) + x.slice(1)], [q + '.', x => x.replace(/\.$/, '')], [q.includes(', ') ? q : ', ' + q, x => x.replace(/^, /, '')]]) { const c = bul(v), k = c ? c[1].reduce((t, x, i) => t + (i && x && x.length > 5 && kimse(eksiz(x)) ? harf(x) : 0), 0) : 0; /* boşluktaki bilinen ad ölçüye katılmaz */ if (c && (c[0].u >= (h - k) * .5 || c[0].u > 12)) return [...c, f]; } return null; };
   /* Parça tek başına güvenle çevrilebiliyor mu */
   const iyi = q => { if (!/\p{L}{2}/u.test(q) || TAM.has(q) || TAM.has(ters(q)) || TAM.has(', ' + q)) return true; return !!guclu(q); };
   /* Cümlelere bölünen yazıda birlikte çevrilen komşular ("GOOOL! Tekke affetmedi!") ayrılmaz */

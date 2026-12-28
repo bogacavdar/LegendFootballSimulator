@@ -38,7 +38,7 @@ for t in T:
 AYNI.update({t:_a[duz_(T[t]['ad'])][0] for t in T if t[0]=='V' and t not in AYNI and T[t]['tur']=='kulup' and len(_a.get(duz_(T[t]['ad']),()))==1})
 def pid(p): return int(p[1:]) if p[0]=='Q' else (2 if p[0]=='D' else 1)*10**10+int(p[1:],16)   # Vikidata numarasi olmayan oyuncu: adinin ozeti. D: tamamlama oyuncusu (2e10 ve ustu)
 ARA=collections.defaultdict(dict)   # kulup -> oyuncu -> [[bas,son,mac],...]
-import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt,ad_duzelt; from ayni_kulup import esle,asil; from temiz_ad import temiz; from mac_kadro import ek_kadro,ozellik,yasE,zar,kis; import hashlib
+import sys; sys.path.insert(0,str(K/'araclar')); from performans import macli,golu,yukselt,ad_duzelt,sezon_temiz,kulup_temiz; from ayni_kulup import esle,asil; from temiz_ad import temiz; from mac_kadro import ek_kadro,ozellik,yasE,zar,kis; import hashlib
 LG={l:{y:[(asil(q) if q else 'N:'+a,a) for q,a in tk] for y,tk in sorted(ys.items(),key=lambda x:int(x[0]))} for l,ys in json.loads((V/'ligler.json').read_text('utf-8')).items()}
 ALT=('E2','E3','I2','S2','F2','T2')   # alt ligler: ust liglerin kadrosunu ve oyuncu puanlarini degistirmez, sonra kurulur
 LIGI={(q,int(y)):l for l,ys in LG.items() if l not in ALT for y,tk in ys.items() for q,_ in tk}
@@ -80,16 +80,17 @@ if 1:
         if c['ad'].count(' ') in(1,2) and c['dog']>1935:
             TUM.add(c['ad'])
             for u_ in (c.get('uyruk') or ())[:3]: ADH[u_].append((c['dog'],c['ad']))
-        G=collections.defaultdict(lambda:[0,set()]); ad_duzelt(p,c); yukselt(c,LIGI); mm=macli(c); acik=max((d[1] for d in c['kulup'] if d[1] and not d[2]),default=0)
+        G=collections.defaultdict(lambda:[0,set()]); ad_duzelt(p,c); sezon_temiz(c); yukselt(c,LIGI); mm=macli(c); acik=max((d[1] for d in c['kulup'] if d[1] and not d[2]),default=0)
         for y,k_ in mm.items():
             k_={AYNI.get(q,q):m for q,m in k_.items() if AYNI.get(q,q) in KU}
             if k_: YER[p,y]=max(k_,key=k_.get)
             for q in k_:
                 if (g_:=golu(c,q,y)): GG[p,q,y]=g_
-        KIM[p]=['/'.join(c.get('uyruk') or []),[[d[0],d[1],d[2],d[3],d[4]] for d in c['kulup'] if d[1] and d[0] in KU]]
-        sz=collections.defaultdict(lambda:[0,0])
+        KIM[p]=['/'.join(c.get('uyruk') or []),[x for x in (kulup_temiz(d,c['dog']) for d in c['kulup'] if d[1] and d[0] in KU) if x]]
+        sz=collections.defaultdict(lambda:[0,0]); sk=collections.defaultdict(lambda:collections.defaultdict(lambda:[0,0]))
         for q in c.get('sezon',()):
-            if isinstance(q[0],int) and q[0]>=ILK-1 and q[2] in KU and q[3] and (q[4] or 0)<=q[3]*1.4: sz[q[0]][0]+=q[3]; sz[q[0]][1]+=q[4] or 0
+            if isinstance(q[0],int) and q[0]>=ILK-1 and q[2] in KU and q[3] and (q[4] or 0)<=q[3]*1.4: k_=sk[q[0]][q[2]]; k_[0]+=q[3]; k_[1]+=q[4] or 0
+        for y,k_ in sk.items(): t=[sum(v[i] for v in k_.values()) for i in (0,1)]; sz[y]=t if t[0]<=64 else max(k_.values())   # kuluplerin toplami bir sezona sigmiyorsa yalniz en cok oynadigi
         KIM[p].append([[y,*v] for y,v in sorted(sz.items())])
         for d in c['kulup']+c['milli']:
             t,b,s,mac,_=d; t=AYNI.get(t,t)
@@ -281,7 +282,8 @@ for l in [l for l in dz if l not in BUY]:   # kariyer kesilmesin: 2026'ya kadar 
 print('ORAN',' '.join(f'{l}{y}:{a}/{b}/{c}' for (l,y),(a,b,c) in ORAN.items() if l in ALT)); print('SEYREK',dict(seyrek)); print('SEZON',dict(rap),'MB',round(sum(f.stat().st_size for f in S.glob('*.js'))/1e6,1)); print('az',len(az),az[:40]); print('havuzda yok',yok.most_common(40))
 for l in dz: print(l,' '.join(f"{y%100:02}:{len(g)}/{len(LG[l][str(y)])}" for y,g in ((y,g["t"]) for y,g in dz[l].items())))
 # ---------- kariyer modu: lig sezonlarinda gecen herkesin butun yillari -> oyun/kart/<kimlik % 1024>.js
-KD=K/'oyun/kart'; KD.mkdir(exist_ok=True); B=collections.defaultdict(dict); bosluk=0
+def eskiler(KD): return {int(i):o for f in KD.glob('*.js') for i,o in json.loads(f.read_text('utf-8').split(',',1)[1][:-1]).items()}   # artik kadroda olmayan kimlik eski kariyer kayitlarinda durabilir, karti kalir
+KD=K/'oyun/kart'; KD.mkdir(exist_ok=True); B=collections.defaultdict(dict); bosluk=0; EK_=eskiler(KD)
 for f in KD.glob('*.js'): f.unlink()
 for p in KUL:
     b,v,ys=KART[p]; n=[]
@@ -290,11 +292,13 @@ for p in KUL:
         else: bosluk+=1
         n.append(son)
     a=max(b,ILK-1); B[pid(p)%1024][pid(p)]=[a]+n[a-b:]
+for i,o in EK_.items(): B[i%1024].setdefault(i,o)
 for k,o in ((k,dict(sorted(o.items()))) for k,o in B.items()): (KD/f'{k}.js').write_text(f'KART({k},'+json.dumps(o,separators=(',',':'))+')','utf-8')
 print('KART',len(KUL),'bosluk',bosluk,'MB',round(sum(f.stat().st_size for f in KD.glob('*.js'))/1e6,1))
 # ---------- oyuncu karti: ulkesi, kulupleri -> oyun/kimlik/<kimlik % 1024>.js
-KD=K/'oyun/kimlik'; KD.mkdir(exist_ok=True); B=collections.defaultdict(dict)
+KD=K/'oyun/kimlik'; KD.mkdir(exist_ok=True); B=collections.defaultdict(dict); EK_=eskiler(KD)
 for f in KD.glob('*.js'): f.unlink()
 for p in KUL: B[pid(p)%1024][pid(p)]=[KIM[p][0],[x for x in ([temiz(kisa(T[q]['ad'])),b,s or 0,m or 0,g or 0] for q,b,s,m,g in KIM[p][1] if s is None or s>=ILK) if x[0]][-14:],KIM[p][2]]   # Vikipedi kalintisi yalnizca burada temizlenir, kulup kimlikleri degismez
+for i,o in EK_.items(): B[i%1024].setdefault(i,[*o[:2],[x for x in o[2] if (x[1] or 0)<=64]] if len(o)>2 else o)
 for k,o in ((k,dict(sorted(o.items()))) for k,o in B.items()): (KD/f'{k}.js').write_text(f'KIMLIK({k},'+json.dumps(o,ensure_ascii=False,separators=(',',':'))+')','utf-8')
 print('KIMLIK MB',round(sum(f.stat().st_size for f in KD.glob('*.js'))/1e6,1))

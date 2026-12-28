@@ -61,7 +61,7 @@ def izgara(w):
             if l[0] in '|!':
                 for c in re.split(r'\|\||!!' if l[0]=='!' else r'\|\|',l[1:]):
                     m=re.match(r'^((?:[^\[\]{}|]|\{\{[^{}]*\}\})*)\|(?!\|)(.*)$',c,re.S); oz,d=(m[1],m[2]) if m and ('=' in m[1] or not m[1].strip()) else ('',c)
-                    f=lambda a:int((re.search(a+r'\s*=\s*["\']?\s*(\d+)',oz,re.I) or [0,1])[1])
+                    f=lambda a:int((re.search(r'(?:^|(?<=[\s"\']))'+a+r'\s*=\s*["\']?\s*(\d+)',oz,re.I) or [0,1])[1])   # basinda bosluk ya da tirnak: |!colspan="2"| yazimini tarayici da saymaz
                     h.append([d.strip().lstrip('|').strip(),f('rowspan'),min(f('colspan'),40),l[0]=='!'])
             elif h: h[-1][0]+=' '+l
         if not h: continue
@@ -81,6 +81,10 @@ def izgara(w):
         if len(G)>200: break
     return G
 SEZ=re.compile(r'(1[89]\d\d|20\d\d)(?:\s*[–—\-/]\s*(\d{2,4}))?')
+def sezyil(y,h):                                            # "2023–23" gibi yazim hatasinda baglantinin gittigi sezon (2022–23) gecerlidir
+    m=SEZ.search(y)
+    if m and m[2] and h and not 0<(int(m[2])-int(m[1]))%100<50: return SEZ.search(h) or m
+    return m
 def sezon(x):
     en=[]
     for w in re.findall(r'\{\|(.*?)\n\s*\|\}',x,re.S):
@@ -99,7 +103,7 @@ def sezon(x):
         r=[]
         for s in G[n:]:
             if len(s)<=jm: continue
-            y=duz(s[js][0]); k=duz(s[jk][0]); m=SEZ.search(y)
+            y=duz(s[js][0]); k=duz(s[jk][0]); m=sezyil(y,bag(s[js][0]))
             if not m or re.search('total|career',(k+y).lower()) or not k: continue
             al=lambda j:sayi(s[j][0]) if j is not None and j<len(s) else None
             r.append([int(m[1]),int(bool(m[2])),bag(s[jk][0]),k[:80],(bag(s[jl][0]),duz(s[jl][0])[:60]) if jl is not None else None,al(jm),al(jg),al(jt),al(jt+1) if jt is not None else None,al(ja)])

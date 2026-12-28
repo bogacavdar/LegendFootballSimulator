@@ -35,7 +35,7 @@ for s_ in (pathlib.Path(__file__).resolve().parent/'elle_puan.txt').read_text('u
     if s_.strip() and s_[0]!='#': a_,d_,x_=[i.strip() for i in s_.split('|')]; ELLE[a_,int(d_)]=[tuple(map(int,i.split(':'))) for i in x_.split()]
 def elle_(c):
     """Son yillarin tanidik yildizlari: puani elle yazilanlar. Ozellikler ayni farkla kayar"""
-    L=ELLE.get((c['ad'],c['dog']))
+    L=ELLE.get((c['ad'],c['dog'])) or ELLE.get((c.get('ad0'),c['dog']))
     if not L or not c['yil']: return False
     for (y1,p1),(y2,p2) in zip(L,L[1:]):
         for y in range(y1,y2+1):
@@ -45,14 +45,58 @@ def elle_(c):
 AD_={}
 for s_ in (pathlib.Path(__file__).resolve().parent/'elle_ad.txt').read_text('utf-8').splitlines():
     if s_.strip() and s_[0]!='#': a_,d_=[i.strip() for i in s_.split('|')]; AD_[a_]=d_
+f_=pathlib.Path(__file__).resolve().parent/'ad_kisa.txt'; KISA_=dict(s_.split('|') for s_ in f_.read_text('utf-8').splitlines() if s_ and s_[0]!='#') if f_.exists() else {}   # bilinen ad (ad_kisa.py)
 import re
 KUCUK_=re.compile(r"^(de|da|do|dos|das|del|di|du|la|le|van|von|der|den|ter|ten|bin|ibn|al|el|y|e|i|zu|af|of|[a-zçğıöşü]{1,3}[-'’].*|van-der-.*)$")
-def ad_duzelt(p,c):
+def ad_duzelt(p,c,kisa=1):
     """Kaynakta bozuk yazilmis adlar: once elle_ad.txt, sonra genel temizlik (parantezli yil, esittir isareti, gorunmez karakter, kucuk harfle baslayan soyad)"""
     a=AD_.get(p) or re.sub(r'\s*\(\d{4}\)$','',re.sub('[\u0307\ufe20\ufe21\xad]','',re.sub('[\xa0\u202f]',' ',c['ad']))).replace('=','').strip()
     k=a.split(' ')
     if p not in AD_ and any(w[:1].islower() and not KUCUK_.match(w) for w in k): a=' '.join(w if i and KUCUK_.match(w) else ('-'.join(q[:1].upper()+q[1:] for q in w.split('-')) if w[:1].islower() else w) for i,w in enumerate(k))
-    c['ad']=a
+    c['ad0']=a; c['ad']=kisa and p not in AD_ and KISA_.get(p) or a   # ad0: elle_puan.txt ve DUZ uzun adla da bulunur
+def sezon_temiz(c):
+    """Kaynagin bozuk sezon satirlari. Tek kulupte bir sezonda 60 lig macini asan satir toplam satiridir, atilir; ayni satirin tekrari ve ayni kulubun 60'i asan ikinci satiri sayilmaz. Kalecinin yedigi gol attigi gol gibi yazilmissa (bir sezonda maclarin %40'indan cok) gol bos sayilir. Alex, Chilavert gibi gercekten atanlara dokunmaz"""
+    S=c.get('sezon'); kl='KL' in c['mevki'][:1]
+    if S:
+        L=[]; G=collections.defaultdict(list)
+        for x in S:
+            if not isinstance(x[0],int) or not 1860<=x[0]<=SONYIL+1 or (x[3] or 0)>60: continue
+            x=list(x)
+            if (x[5] or 0)>90 or x[5] is not None and x[3] and x[5]<x[3]: x[5]=x[6]=None
+            if x[3] and x[2]:
+                g=G[x[0],x[2]]
+                if any(a[3:5]==x[3:5] and a[1]==x[1] for a in g): continue
+                g.append(x)
+            L.append(x)
+        # Yil etiketi iki satirda ayni yazilmis: ikisi bir sezona sigmaz ve komsu sezon bossa ilk satir onceki, yoksa ikinci satir sonraki yila gecer
+        yl={x[0] for x in L}
+        for (y,k),g in list(G.items()):
+            if len(g)==2 and sum(a[3] for a in g)>42:
+                if y-1 not in yl: g[0][0]=y-1; g.pop(0)
+                elif y+1 not in yl: g[1][0]=y+1; g.pop()
+        for g in G.values():
+            if len(g)>1 and sum(a[3] for a in g)>60: m=max(g,key=lambda a:a[3]); L=[x for x in L if x is m or not any(x is a for a in g)]
+        c['sezon']=L
+    if kl:
+        yen=any((x[3] or 0)>=5 and (x[4] or 0)>x[3]*.4 for x in c.get('sezon',()))
+        for x in c.get('sezon',()):
+            if yen or (x[4] or 0)>1 and x[4]>(x[3] or 0)*.4: x[4]=x[6]=None
+        for d in c['kulup']:
+            if d[4] and (yen or d[4]>5 and d[4]>(d[3] or 0)*.4): d[4]=None
+def kulup_temiz(d,dog):
+    """Kulup gecmisindeki ters ya da imkansiz yillar: bir iki yil farkla ters yazilanlar yer degistirir, sonra tek rakamlik yazim hatasi (1989-1983 -> 1989-1993), sonra yer degismis yillar (2021-2020), yoksa bitis baslangica cekilir. Baslangici duzelmeyen satir None doner; yil yazilmis mac sayisi bosalir"""
+    t,b,s,m,g=d
+    if not dog+10<=b<=SONYIL+1:
+        b=next((x for x in (b+100,b-100,b+1000) if dog+14<=x<=(s or SONYIL)),None)
+        if b is None: return None
+    if s and SONYIL+1<s<=SONYIL+10: s=None   # sozlesmenin bitecegi yil yazilmis
+    if s and (s<b or s>SONYIL+10):
+        if 0<b-s<=2 and s>=dog+14: b,s=s,b
+        r=str(s); A=[int(r[:i]+k+r[i+1:]) for i in (2,1,0) for k in '0123456789']
+        s=s if s>=b and s<=SONYIL+1 else next((x for x in A if b<=x<=min(b+12,SONYIL+1)),None) or (None if s>SONYIL or b-s>15 or s<dog+14 else s) or b
+        if s<b: b,s=s,b
+    if m and m>60*((s or SONYIL+1)-b+1): m=g=None
+    return [t,b,s,m,g]
 def yukselt(c,lig):
     if c['yil']: uzat(c)
     if elle_(c): return 0
@@ -85,6 +129,7 @@ def takim_guc(lig):
     for f in (pathlib.Path(__file__).resolve().parent.parent/'veri/oyuncular').glob('*.gz'):
         for c in json.loads(gzip.decompress(f.read_bytes())).values():
             if c.get('kadin'): continue
+            sezon_temiz(c)
             for x in c.get('sezon',()):
                 if isinstance(x[0],int) and (x[3] or 0)>=8 and x[2]:
                     q=x[2] if (x[2],x[0]) in lig else asil(x[2]); v=c['yil'].get(str(x[0]+1))

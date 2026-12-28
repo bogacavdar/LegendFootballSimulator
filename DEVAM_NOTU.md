@@ -46,6 +46,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.56.0: Astra ve üç Opus'un 0.55.0 raporları, yeni koyu yeşil görünüm (`oyun.css`, `menu.js`, `kariyer_ekran.js`) ve gerçek forma desenleri (`araclar/forma_cek.py`, `forma_verisi.py`, `forma.js`, `saha.js` `desenCiz`, `uc/sahne3b.js`). Kayıt biçimi ile `oyun.js` `giydir` aynı uzunluğu okumalı. İlerlemede yarım kalan haftalar `kupa.js` `surP`. Yerli oyuncu listesi `oyun/yerli.js` (`araclar/yerli_verisi.js`).
 
+0.57.0: Astra ve üç Opus'un 0.56.0 raporları. Maç sonu ekranı `oyun.js` (`srY` ligdeki sıra), dönem statları `uc/sahne3b.js`, kamera `saha.js`, kilit maç durağı `kupa.js` `dDur`, yedek sorusu `kariyer_ekran.js` `gucluYedek`, anların yedekleri `kirilma.js` `yd`. Veri zincirinde `performans.py` `sezon_temiz`, `kulup_temiz`, `ad_kisa.py`; aralıkları `denetim.js` 10. denetim bekler. `VERI` 14. Zincir bütünüyle yeniden koşulmadı, bir sonraki üretimde farka bak.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

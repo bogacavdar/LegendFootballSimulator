@@ -87,7 +87,7 @@ function donemler(s) {
 /* Maçtaki ilk 11'in aynısı. Kopyayla çalışır: SZ.kadro eksik takımın sakatını iyileştirebilir */
 function onBir(s) {
   const { c, i, t } = s; if (t.oz || t.d.filter(d => !d.st).length < 11) return null; const k = { ...t, d: t.d.map(d => ({ ...d, kc: d.kc && JSON.parse(JSON.stringify(d.kc)) })) };
-  try { let K; if (c && !c.takimlar[i].oz) { const T = c.takimlar.slice(); T[i] = k; K = SZ.kadro({ ...c, takimlar: T }, i); } else K = SZ.kadro({ tip: 'lig', takimlar: [k], yl: s.y }, 0); M.Mac.prototype.hatlar.call(null, K.h = { L: K.oyuncular, ilk: K.ilk, diz: K.diz }); K.g = M.guc(K.oyuncular, K.ilk, K.diz); return K; } catch { return null; }
+  try { let K; if (c && !c.takimlar[i].oz) { const T = c.takimlar.slice(); T[i] = k; K = SZ.kadro({ ...c, takimlar: T }, i); if (t.insan == null) t.dz = k.dz; /* maç günü aynı diziliş çıkar */ } else K = SZ.kadro({ tip: 'lig', takimlar: [k], yl: s.y }, 0); M.Mac.prototype.hatlar.call(null, K.h = { L: K.oyuncular, ilk: K.ilk, diz: K.diz }); K.g = M.guc(K.oyuncular, K.ilk, K.diz); return K; } catch { return null; }
 }
 /* O sezonki sırası: { l, s }. null: üst ligde değildi, 0: kaydı yok, undefined: o yılın tablosu yok */
 function sirasi(s, y) {
@@ -199,7 +199,7 @@ const klbBul = v => v.target.closest && v.target.closest('[data-klb]');
 document.addEventListener('click', v => { const x = klbBul(v); if (x) kulupAc(x.dataset.klb, x.dataset.kli); });
 document.addEventListener('keydown', v => { const x = (v.key === 'Enter' || v.key === ' ') && klbBul(v); if (x && x === v.target && !/^(BUTTON|A|INPUT)$/.test(x.nodeName)) { v.preventDefault(); kulupAc(x.dataset.klb, x.dataset.kli); } });
 /* Ekrandaki yarışma buradan bilinir. Kariyerde biten her yarış o anda kayda geçer */
-const merkez0 = merkez; merkez = function (c) { SON = c; YR = c; merkez0(c); if (c.kar && kulupYaz(KR)) karKaydet(); };
+const merkez0 = merkez; merkez = function (c) { SON = c; YR = c; D.yar = c; /* maç sonu ekranı sıra değişimini buradan okur */ merkez0(c); if (c.kar && kulupYaz(KR)) karKaydet(); };
 
 /* ---------- kulübün o yılki adı ---------- */
 /* Ekrana çıkan her kulüp adı, ekrandaki sezonun adıyla yazılır (SEZON.donemYaz). Kayıt ve veri oyundaki adla kalır. Yıl: açık sezon kutusu, yoksa süren yarışma, yoksa açılan kariyer. Ana ekranda yıl yoktur */

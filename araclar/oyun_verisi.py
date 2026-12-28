@@ -4,10 +4,10 @@ K=pathlib.Path(__file__).resolve().parent.parent; V=K/'veri'; C=K/'oyun/kadro'; 
 O={}
 for f in (V/'oyuncular').glob('*.gz'): O.update(json.loads(gzip.decompress(f.read_bytes())))
 T=json.loads((V/'turnuvalar.json').read_text('utf-8'))
-import sys; sys.path.insert(0,str(K/'araclar')); from performans import yukselt,ad_duzelt
+import sys; sys.path.insert(0,str(K/'araclar')); from performans import yukselt,ad_duzelt,sezon_temiz
 LIGI={(q,int(y)):l for l,ys in json.loads((V/'ligler.json').read_text('utf-8')).items() if l not in ('E2','E3','I2','S2','F2','T2') for y,tk in ys.items() for q,_ in tk}
 for i in {x['id'] for u in T.values() for l in u.values() for x in l}:
-    if i in O: ad_duzelt(i,O[i]); yukselt(O[i],LIGI)   # kulup kadrolariyla ayni puan
+    if i in O: ad_duzelt(i,O[i]); sezon_temiz(O[i]); yukselt(O[i],LIGI)   # kulup kadrolariyla ayni puan
 TIP={'KL':[0,-1,-14,2,-2,0],'STP':[-9,-36,-14,-17,3,3],'BEK':[3,-24,-4,-3,0,-3],'OS':[-4,-7,3,1,-9,-3],'SF':[0,3,-13,-2,-46,0]}
 PM={'GK':'KL','DF':'STP','MF':'OS','FW':'SF'}
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',''.join(c for c in unicodedata.normalize('NFKD',s.lower().replace('ı','i')) if not unicodedata.combining(c))).strip('-')
@@ -22,7 +22,9 @@ for t,u in sorted(T.items(),reverse=True):
     for ul,l in u.items():
         kart=[]
         for x in l:
-            c=O.get(x['id']); 
+            c=O.get(x['id']); x['ad']=x['ad'].strip()
+            if not x['ad']: continue
+            if c and not 14<=y-c['dog']<=50: c=None   # adasi ya da dogum yili kaynakta yanlis
             if c and c.get('kadin'): c=None
             if c: yy=min(c['yil'],key=lambda a:abs(int(a)-y)); kart.append((x,c,c['yil'][yy]))
             else: kart.append((x,None,None))

@@ -143,11 +143,14 @@ def mevki_(p,go,bo,sinir):
         l=[y for x in w for y in ([x] if x.isupper() or not any(i.isupper() and GRUP[i]==GRUP[x] for i in l) else [i for i in l if i.isupper() and GRUP[i]==GRUP[x]])]
     if not l: return [('STP','OS','SF','BEK')[int(zar(p,'m')*4)]],2          # kaynakta mevki yok
     a=[x for x in dict.fromkeys(l) if x.isupper()]
+    orta=lambda:'OOS' if (go or 0)>.17 else 'DOS' if go is not None and go<.05 else 'OS'
+    if a and l[0]=='o' and set(a)<={'STP','BEK','SF'}:      # kaynak once "orta saha", sonra "libero" diyor: asil yeri orta sahadir (Matthaus, Stielike), kesin mevki ikinci kalir
+        b=orta(); return ['OS' if b=='OOS' and a[0]!='SF' else b]+a,0
     if a: return a,0
     c=[]
     for x in dict.fromkeys(l):
         if x=='d': c.append(('STP' if bo>=sinir else 'BEK') if bo else ('STP' if zar(p,'d')<.55 else 'BEK'))
-        elif x=='o': c.append('OOS' if (go or 0)>.17 else 'DOS' if go is not None and go<.05 else 'OS')
+        elif x=='o': c.append(orta())
         else: c.append('KNT' if go is not None and go<.2 and (bo or 180)<182 else 'SF')
     return c,1
 # ---- turnuva kadrolari
@@ -171,7 +174,7 @@ for t,w in json.loads((T/'turnuva.json').read_text('utf-8')).items():
         if not m or not ulk: continue
         s=m[1]; n=re.search(r'\bname\s*=\s*(.*?)(?=\|\s*(?:age|caps|goals|club|clubnat|dob|other|sortname|date)\s*=|$)',s)
         if not n: continue
-        n=n[1]; lk=re.search(r'\[\[([^|\]]+)(?:\|([^\]]*))?\]\]',n); sn=re.search(r'\{\{\s*sortname\s*\|([^|}]*)\|([^|}]*)(?:\|([^|}=]*))?',n,re.I)
+        n=re.sub(r'\{\{\s*(?:ill|interlanguage link)\s*\|\s*([^|{}]*)([^{}]*)\}\}',lambda i:(re.search(r'\|\s*lt\s*=\s*([^|]*)',i[2]) or [0,i[1]])[1],n[1],flags=re.I); lk=re.search(r'\[\[([^|\]]+)(?:\|([^\]]*))?\]\]',n); sn=re.search(r'\{\{\s*sortname\s*\|([^|}]*)\|([^|}]*)(?:\|([^|}=]*))?',n,re.I)
         if lk: hd=lk[1].strip(); gor=(lk[2] or lk[1]).strip()
         elif sn: gor=f'{sn[1].strip()} {sn[2].strip()}'; hd=(sn[3] or '').strip() or gor
         else: gor=re.sub(r"\{\{.*?\}\}|<.*?>|\(.*?\)|'''?",'',n).strip(' |}'); hd=gor

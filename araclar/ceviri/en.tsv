@@ -1228,6 +1228,7 @@ DİREK! {0} penaltısı direkten döndü!	POST! {0}'s penalty comes back off the
 {0} yerde, faul.	{0} is down, foul.
 Hakem {0} müdahalesini faul sayıyor.	The referee calls a foul on {0}.
 {0} sarı kart gördü.	{0} is booked.
+Sarı kart:	Yellow card:
 Sarı kart: {0}.	Yellow card: {0}.
 {0} ikinci sarıdan oyun dışı!	{0} is off for a second yellow!
 KIRMIZI KART! {0} oyundan atıldı!	RED CARD! {0} is sent off!
@@ -1246,6 +1247,7 @@ Kale boş! {0} vuruyor...	Empty net! {0} shoots...
 {0} çok uzaktan vurdu!	{0} shoots from way out!
 {0} vuruyor!	{0} shoots!
 {0} şutunu çekti!	{0} lets fly!
+Şut!	Shot!
 Şut! {0}!	Shot! {0}!
 {0} topun başında. Geriliyor ve vuruyor...	{0} stands over the ball. He runs up and shoots...
 GOOOL! {0} penaltıdan affetmiyor!	GOOOAL! {0} makes no mistake from the spot!
@@ -3332,6 +3334,10 @@ bu bölümde hiç şut çekemedik.	we did not have a single shot in this spell.
 {0} o bölümde hiç şut çekmedi	{0} did not have a single shot in that spell
 {0} bu bölümde hiç şut çekmedi	{0} did not have a single shot in this spell
 golü {0} attı.	and {0} scored.
+o bölümde bir şut çektik	we had one shot in that spell
+o bölümde bir şut çektik ama gol gelmedi.	we had one shot in that spell but could not score.
+bu bölümde bir şut çektik	we had one shot in this spell
+bu bölümde bir şut çektik ama gol gelmedi.	we had one shot in this spell but could not score.
 {0} gol bulduk.	and scored {0} goals.
 {0}, golü rakip kendi kalesine attı.	{0}, and they scored an own goal.
 golü {0} buldu.	and scored in minute {0}.
@@ -5430,3 +5436,185 @@ Yardımcının düğmeli önerisi tam ekranda da yetişebileceğin kadar duruyor
 Haftalar ilerlerken konuşmaya cevap verince kalan haftalar kendiliğinden sürüyor, kupa maçında durup durmamak sana kalmış	Answer a talk and the remaining weeks carry on by themselves, and you choose whether to stop at cup matches
 Masa ve Antrenman sadeleşti, kulüp seçerken imzadan önce özet geliyor	Desk and Training are simpler, and you see a summary before signing for a club
 Transfer listesinde yabancı sınırına takılan oyuncular öne çıkmıyor, bozuk adlar ve veri kalıntıları temizlendi	Players blocked by the foreign limit no longer top the transfer list, and broken names and data leftovers are gone
+Telefonu yan çevirirsen oyuncular daha büyük görünür.	Turn your phone sideways to see the players bigger.
+Telefonu yan çevirirsen oyuncular daha büyük görünür	Turn your phone sideways to see the players bigger
+Sonuç hesaplanıyor	Working out the result
+Bu öneriye gerek kalmadı.	This advice is no longer needed.
+GAZOZ	SODA
+TAZE EKMEK	FRESH BREAD
+RADYO	RADIO
+SİNEMA	CINEMA
+TELEVİZYON	TELEVISION
+OTO LASTİK	CAR TYRES
+BİLGİSAYAR	COMPUTERS
+CEP TELEFONU	MOBILE PHONES
+TÜM MAÇLAR CANLI	EVERY MATCH LIVE
+HIZLI İNTERNET	FAST INTERNET
+İlerlerken derbi ve kilit maçta dur	Stop at derbies and decisive matches
+Sırada {0} ile şampiyonluk maçı var, onu kendin oyna diye durduk.	The title decider against {0} is next. We stopped so you can play it yourself.
+Sırada {0} ile kümede kalma maçı var, onu kendin oyna diye durduk.	The relegation battle against {0} is next. We stopped so you can play it yourself.
+Sırada {0} ile şampiyonluk maçı var.	The title decider against {0} is next.
+Sırada {0} ile kümede kalma maçı var.	The relegation battle against {0} is next.
+Aynı hafta {0} ile şampiyonluk maçı da var.	The title decider against {0} is in the same week.
+Aynı hafta {0} ile kümede kalma maçı da var.	The relegation battle against {0} is in the same week.
+{0} {1} gol attı.	{0} scored {1} goals.
+{0} kırmızı kart gördü.	{0} was sent off.
+İlk yarı {0}-{1} bitti.	It was {0}-{1} at half-time.
+attığı-yediği	for-against
+Yardımcının ilk 11 için bir sorusu var.	Your assistant has a question about the starting 11.
+{0} ({1}) yedekte bekliyor, yerinde {2} ({3}) oynuyor. Aralarında {4} puan güç farkı var.	{0} ({1}) is waiting on the bench while {2} ({3}) plays in his position. There is a {4}-point gap in rating.
+{0} ({1}) yedekte bekliyor, yerinde {2} ({3}) oynuyor.	{0} ({1}) is waiting on the bench while {2} ({3}) plays in his position.
+Son beş maçta tek galibiyetimiz var: {0} gol attık, {1} gol yedik.	We have one win in the last five matches: {0} scored, {1} conceded.
+Kadromuz dar. Yedek ya da kiralık bir oyuncu alalım.	Our squad is thin. Let's bring in a backup or a loan player.
+Kadromuz dar. Transfer dönemi açılınca yedek ya da kiralık bakalım.	Our squad is thin. Let's look for a backup or a loan when the transfer window opens.
+Savunmada en zayıf yerimiz {0}: {1}, gücü {2}.	Our weakest spot in defence is {0}: {1}, rated {2}.
+Hücumda en zayıf yerimiz {0}: {1}, gücü {2}.	Our weakest spot in attack is {0}: {1}, rated {2}.
+Kabul etmedi. İstediği maaşı verirsen imzalar.	He refused. He will sign if you pay the wage he wants.
+{0} (yalnız maaş)	{0} (wage only)
+Daha fazla istersen artırabilirler de, çekilebilirler de.	If you ask for more, they may raise the offer or walk away.
+Son teklifleri bu	This is their final offer
+{0} daha fazlasını vermiyor. {1} teklifi duruyor.	{0} will not go higher. The {1} offer still stands.
+Bedelin yarısı bütçene girer, kalanı yönetimde kalır.	Half of the fee goes into your budget, the rest stays with the board.
+bütçene {0} girer	{0} goes into your budget
+Diğer {0} oyuncu	{0} other players
+Son bileti {0}. sıradaki {1} aldı.	The last ticket went to {1}, who finished in position {0}.
+Kupa biletini finalde seni yenen {0} aldı.	The cup ticket went to {0}, who beat you in the final.
+Arama sonucu, güce göre	Search results, by strength
+{0} {1} maça çıktı. "Sen istedin, ben çalıştım hocam."	{0} played {1} matches. "You asked for it, I worked for it, boss."
+Seninle gelen taraftarlar {0} için pankart açtı.	The travelling fans unfurled a banner for {0}.
+{0} son maçında sakat, forma giyemiyor. Seninle gelen taraftarlar yine de pankart açtı.	{0} is injured for his last match and cannot play. The travelling fans unfurled a banner anyway.
+{0} son maçında cezalı, forma giyemiyor. Seninle gelen taraftarlar yine de pankart açtı.	{0} is suspended for his last match and cannot play. The travelling fans unfurled a banner anyway.
+{0} kulübeye yürürken deplasman tribünü ayaktaydı.	The away end stood as {0} walked to the bench.
+{0} sahaya girerken stat ayaktaydı.	The whole stadium stood as {0} came onto the pitch.
+{0} sahaya girerken deplasman tribünü ayaktaydı.	The away end stood as {0} came onto the pitch.
+{0} orta yuvarlakta durdu, uzun uzun el salladı.	{0} stood in the centre circle and waved for a long time.
+{0}: "Buradan da maç oynanır hocam."	{0}: "You can play a match from here too, boss."
+{0} hiçbir şey söylemeden çıktı. Takım gördü.	{0} left without a word. The team saw it.
+{0} pazubandı takarken elleri titredi.	{0}'s hands trembled as he put on the armband.
+{0}: "On dakika bana yeter hocam."	{0}: "Ten minutes is enough for me, boss."
+{0}: "Yarım saat bana yeter hocam."	{0}: "Half an hour is enough for me, boss."
+{0} son maçtan önce sahaya çıkıp alkışını aldı.	{0} walked out before his last match and took his applause.
+{0} son maçını kulübede yanında izledi.	{0} watched his last match beside you on the bench.
+{0} son maçına pazubandıyla çıktı.	{0} wore the armband in his last match.
+{0} son maçına yedek başladı.	{0} started his last match on the bench.
+{0} son maçında oynayamadı.	{0} did not get to play in his last match.
+ligde {0} maça çıktı.	played {0} league matches.
+Bir dahaki maçta da kazanırız	We will win the next one too
+İyi mücadele ettiler, tebrik ederim	They fought well, congratulations to them
+Kazandık, önümüze bakıyoruz	We won, we are looking ahead
+Bir dahaki maçta karşılığını veririz	We will answer in the next match
+Haklı, o gün bizden iyiydiler	He is right, they were better than us that day
+O maç bitti, ben takımıma bakarım	That match is over, I look after my own team
+Transferimin değerini sahada görür	He will see what my signing is worth on the pitch
+Fikrine saygı duyarım	I respect his opinion
+Kadromu ben kurarım	I build my own squad
+Derbiyi biz kazanacağız	We will win the derby
+Güçlü bir rakip, saygı duyarım	A strong opponent, I respect them
+Bizim için üç puanlık bir maç	For us it is a match worth three points
+Bu hafta sahada görüşürüz	See you on the pitch this week
+İyi bir takımları var, saygı duyarım	They have a good team, I respect them
+Biz kendi oyunumuza bakarız	We focus on our own game
+Sezon sonunda tabloya yine bakarız	Let's look at the table again at the end of the season
+İyi bir sezon geçiriyorlar, tebrik ederim	They are having a good season, congratulations
+Puan hesabı yapmıyorum	I am not counting points
+Tabelada {0}-{1} yazıyordu. Yorumu tabelaya bıraktım.	The scoreboard said {0}-{1}. I let it do the talking.
+{0}-{1} kazandık. Hatırlatmayayım, skoru o da biliyordur.	We won {0}-{1}. I won't remind him, he knows the score.
+{0}-{1} kaybettik. Bir dahaki maçta o rakamlar yer değiştirir.	We lost {0}-{1}. Next time those numbers will swap places.
+Tabelada {0}-{1} yazıyordu. Oyun o kadar farklı değildi.	The scoreboard said {0}-{1}. The game was not that one-sided.
+İlk maçta {0}-{1} kaybettik. Bu hafta hesabı kapatmak istiyoruz.	We lost the first match {0}-{1}. This week we want to settle the score.
+İlk maçın {0}-{1} bittiğini herkes hatırlatıyor. Bu haftadan sonra hatırlatmazlar.	Everyone keeps reminding me the first match ended {0}-{1}. After this week they won't.
+İlk maçı {0}-{1} kazandık. Aynı skora yine imza atarım.	We won the first match {0}-{1}. I would sign for the same score again.
+{0}-{1} kazandığımız ilk maçı oyuncularıma yeniden izlettim. Keyifleri yerinde.	I had my players watch our {0}-{1} win from the first match again. They are in good spirits.
+Şansın var	You have a chance
+Son {0} saniye	Last {0} seconds
+Son 2 dakika	Last 2 minutes
+Daha erken başla	Start earlier
+{0}. dakika, {1}	Minute {0}, {1}
+Doksan dakika bitti, gol yok. Uzatmaya gidiyorsun ve iki değişiklik hakkını kullandın. Hırvatistan topu seviyor, sen sabrını koru.	Ninety minutes gone, no goals. You are heading into extra time with two substitutions already used. Croatia love the ball, so keep your patience.
+Herkes 30'dan başlar. Daha önce aynı kulüpte oynamış iki futbolcu yan yana gelirse artar.	Everyone starts at 30. It rises when two players who were once at the same club line up side by side.
+Kazandın	You won
+Farklı kazandın	A big win
+Son anda kazandın	You won it at the death
+Geriden gelip kazandın	You came from behind to win
+Penaltılarla kazandın	You won on penalties
+Farklı kaybettin	A heavy defeat
+Son anda kaybettin	You lost it at the death
+Öne geçtiğin maçı kaybettin	You lost after leading
+Penaltılarla kaybettin	You lost on penalties
+Beraberlik	Draw
+{0} kazandı	{0} won
+Ligdeki yerin	League position
+{0}. sıradan {1}. sıraya çıktın	Up from {0o} to {1o}
+{0}. sıradan {1}. sıraya düştün	Down from {0o} to {1o}
+{0}. sıradaki yerini korudun	You stay in {0o} place
+{0}. sıradasın	You are in {0o} place
+En etkili hamlen	Your best move
+Maçın adamı	Man of the match
+Bir gol attı.	Scored a goal.
+İki gol attı.	Scored two goals.
+Üç gol attı.	Scored three goals.
+Bir gol attırdı.	Set up a goal.
+İki gol attırdı.	Set up two goals.
+Bir gol attı, bir gol attırdı.	Scored one and set up another.
+Gerçekte {0}., seninle {1}.	In reality {0}, with you {1}
+Gerçekte {0}., seninle {1}.: {2} sıra yukarı	In reality {0}, with you {1}: {2} places higher
+Gerçekte {0}., seninle {1}.: {2} sıra aşağı	In reality {0}, with you {1}: {2} places lower
+Gerçekte {0}. olmuştu, benimle {1}.	In reality they finished {0}, with me {1}
+Gerçekte {0}. olmuştu, benimle {1}.: {2} sıra yukarı	In reality they finished {0}, with me {1}: {2} places higher
+Gerçekte {0}. olmuştu, benimle {1}.: {2} sıra aşağı	In reality they finished {0}, with me {1}: {2} places lower
+{0} maçta {1} puan topladım.	I took {1} points from {0} matches.
+Pas rakibe de değdi, asist yazılmadı.	The pass also touched an opponent, so no assist was given.
+Plan tuttu. Kadroyu dinç tutarsak bu oyun bizi taşır.	The plan worked. If we keep the squad fresh, this game will carry us.
+Maç iki tarafa da açıktı. Büyük bir değişiklik gerekmiyor.	The match could have gone either way. No big change needed.
+Az farkla kaybettik ama oyun kötü değildi. Büyük bir değişiklik gerekmiyor.	We lost narrowly but did not play badly. No big change needed.
+GOOOL! {0} penaltıyı gole çevirdi!	GOOOAL! {0} converts the penalty!
+GOOOL! {0} penaltıda soğukkanlı!	GOOOAL! {0} stays cool from the spot!
+GOOOL! {0} frikikten ağları buldu!	GOOOAL! {0} finds the net from the free kick!
+GOOOL! {0} voleyi ağlara yapıştırdı!	GOOOAL! {0} smashes the volley into the net!
+GOOOL! {0} kaleciyi çalımladı, gerisi kolaydı!	GOOOAL! {0} rounds the keeper and the rest is easy!
+GOOOL! Kaleci geride kaldı! {0} topu boş kaleye yuvarladı!	GOOOAL! The keeper is beaten! {0} rolls it into the empty net!
+GOOOL! {0} topu kalecinin üzerinden süzdü!	GOOOAL! {0} floats it over the keeper!
+GOOOL! {0} kornerden gelen topa kafayı vurdu!	GOOOAL! {0} heads in the corner!
+GOOOL! {0} kafayı vurdu, top ağlarda!	GOOOAL! {0} with the header, and it is in!
+GOOOL! {0} nefis bir kafa golü!	GOOOAL! A superb header from {0}!
+GOOOL! {0} kaleciyle baş başa kaldı ve bitirdi!	GOOOAL! {0} is one on one with the keeper and finishes!
+GOOOL! {0} kalecinin karşısında soğukkanlı!	GOOOAL! {0} keeps cool in front of the keeper!
+GOOOL! Kaleci çaresiz kaldı! {0}!	GOOOAL! The keeper had no chance! {0}!
+GOOOL! {0} uzaktan vurdu, kaleci yetişemedi!	GOOOAL! {0} strikes from distance and the keeper cannot reach it!
+GOOOL! {0} çok uzaktan ağları buldu!	GOOOAL! {0} finds the net from way out!
+GOOOL! {0} çaprazdan vurdu, top uzak köşede!	GOOOAL! {0} shoots across goal into the far corner!
+GOOOL! {0} dar açıdan yakın köşeyi buldu!	GOOOAL! {0} finds the near corner from a tight angle!
+Sezonun hamlesi: {0} geldi, ligde {1} maça çıktı.	Move of the season: {0} arrived and played {1} league matches.
+Üç gol attırdı.	Set up three goals.
+Dört gol attırdı.	Set up four goals.
+Beş gol attırdı.	Set up five goals.
+Dört gol attı.	Scored four goals.
+Beş gol attı.	Scored five goals.
+{0}'de {1} girdi	{1} came on in minute {0}
+{0}'te {1} girdi	{1} came on in minute {0}
+{0}'da {1} girdi	{1} came on in minute {0}
+{0}'ta {1} girdi	{1} came on in minute {0}
+Altı gol attı.	Scored six goals.
+Yedi gol attı.	Scored seven goals.
+Altı gol attırdı.	Set up six goals.
+Yedi gol attırdı.	Set up seven goals.
+{0}'de {1} girdi.	{1} came on in minute {0}.
+{0}'de {1} yerine {2} girdi	{2} came on for {1} in minute {0}
+{0}'de {1} yerine {2} girdi.	{2} came on for {1} in minute {0}.
+{0}'te {1} girdi.	{1} came on in minute {0}.
+{0}'te {1} yerine {2} girdi	{2} came on for {1} in minute {0}
+{0}'te {1} yerine {2} girdi.	{2} came on for {1} in minute {0}.
+{0}'da {1} girdi.	{1} came on in minute {0}.
+{0}'da {1} yerine {2} girdi	{2} came on for {1} in minute {0}
+{0}'da {1} yerine {2} girdi.	{2} came on for {1} in minute {0}.
+{0}'ta {1} girdi.	{1} came on in minute {0}.
+{0}'ta {1} yerine {2} girdi	{2} came on for {1} in minute {0}
+{0}'ta {1} yerine {2} girdi.	{2} came on for {1} in minute {0}.
+Maç sonu ekranı yenilendi: formalar, golcüler, ligdeki sıran ve maça en çok etki eden hamlen tek bakışta	New full-time screen: kits, scorers, your league position and your most telling move at a glance
+Dik telefonda tam ekran izlerken oyuncular üçte bir daha büyük, kamera topu daha yakından izliyor	Players look a third bigger in full screen on an upright phone, and the camera follows the ball more closely
+Statlar döneme göre değişiyor: boyalı panolar, parlak panolar, ışıklı panolar. Tribün ev sahibinin renginde	Grounds change with the era: painted boards, glossy boards, lit boards. The stands wear the home side's colours
+İlerlerken şampiyonluk ve kümede kalma maçında oyun duruyor, yedekte unutulan güçlü oyuncuyu yardımcın soruyor	Skipping ahead now stops at title and survival matches, and your assistant asks about a strong player left on the bench
+İstediği maaşı verdiğin oyuncu imzalıyor, bonservis pazarlığında karşı taraf son teklifini söylüyor	Pay a player what he asks and he signs, and clubs now tell you when an offer is their last
+Unutulmaz maçlarda gerçek yedek kulübeleri var, maçlar kolaydan zora sıralı	Memorable matches have the real benches and run from easier to harder
+Binlerce oyuncu bilinen adıyla görünüyor, hatalı maç ve gol sayıları düzeldi	Thousands of players go by the names you know, and wrong match and goal totals are fixed
+Saat geri gitmiyor, üstten çıkan top sahaya dönmüyor, anlatımdaki ad topun gerisinde kalmıyor	The clock no longer runs back, a shot over the bar stays out, and the name on screen keeps up with the ball

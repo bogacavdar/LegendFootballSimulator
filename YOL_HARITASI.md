@@ -375,6 +375,8 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Astra ve üç Opus'un 0.55.0 raporlarında doğru ya da kısmen doğru çıkan maddeler (0.56.0)
 - [x] Bütün ekranlar maçla aynı görünüme geçsin (0.56.0)
 - [x] Formaların rengi ve deseni gerçeğe uysun (0.56.0)
+- [x] Astra ve üç Opus'un 0.56.0 raporlarında doğru ya da kısmen doğru çıkan maddeler (0.57.0)
+- [x] Maç sonu ekranı ve döneme göre statlar (0.57.0)
 - [ ] Spikerde kanat ve taç için birkaç cümle daha
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
 - [ ] 10: uzaktan canlı maç (bekliyor)

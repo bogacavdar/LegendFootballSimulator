@@ -78,7 +78,7 @@ function giris() {
   bolum(kurBagla); surumBagla(giris); $('.uzl input').onchange = v => D.uzatma = v.target.checked; scrollTo(0, 0);
 }
 /* Bölüm başlığının arkasındaki sahne */
-const SAHNE = { kar: 'istanbul', kl: 'campnou', gun: 'sarria', hf: 'viyana' };
+const SAHNE = { kar: 'istanbul', kl: 'campnou', gun: 'sarria', hf: 'gece' };
 function altMenu(a) {
   const B = { kar: ['Kariyer', karGiris, karBagla], kl: ['Kupa ve lig', sezonGiris, sezonBagla], gun: ['Günün maçı', gunGiris, gunBagla], hf: ['Haftanın kulübü', haftaGiris, haftaBagla] }[a];
   kok.innerHTML = `<div class="sar gir grs"><div class="ust bnr b-${a}">${kirImg({ id: SAHNE[a] })}<h1>${B[0]}</h1><button id="g">Geri</button></div>${bolum(B[1])}<p class="uyari" role="alert"></p></div>`; bolum(B[2]); $('#g').onclick = giris; scrollTo(0, 0);

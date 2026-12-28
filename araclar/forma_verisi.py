@@ -48,6 +48,12 @@ def kimlik():
 MDUZ={'Sampdoria':'b','Boavista':'d','Brescia':'v@1991-','Rayo Vallecano':'z','CR Vasco da Gama':'z','Peru':'z','Hırvatistan':'dB','Ajax':'sKB','Paris Saint-Germain':'sK@1973-','Arsenal':'kB','Hibernian':'kB','Middlesbrough':'b@1997,2000,2004,2008'}
 # O yilin ciziminin gozle okunan deseni [ic saha, deplasman]: surekli desenden ayrilan, adi sekil soylemeyen yillar
 GOZ={('Bursaspor',2009):'ys',('Bursaspor',2010):'ys'}
+# O yilin Vikipedi cizimine gozle bakilarak yazilan son soz [ic saha, deplasman]: tek harf yalnizca deseni, dort harf butun formayi (ana, ikinci, desen, sort) degistirir. Resim adindan sekli okunamayan ve takimin surekli deseninden ayrilan yillar (27.12.2026)
+CIZ={('Barcelona',2008):'p',('Barcelona',2010):'w',('Barcelona',2014):'w',('Barcelona',2015):'y',('Barcelona',2017):'i',('Barcelona',2018):'i',('Barcelona',2019):'d',('Athletic Club',2015):'w',('Brighton & Hove Albion',2018):'w',('Crystal Palace',2012):'w',('Crystal Palace',2013):'p SKzS',
+ **{('Bologna',y):'w' for y in(2016,2017,2018,2019)},**{('Beşiktaş',y):'BS-S' for y in(2012,2015,2017,2018)},('Beşiktaş',2014):'BSbS',('Beşiktaş',2016):'BgiS'}
+def ciz(u,y,x):
+    c=CIZ.get((u,y),''); a,b=(c.split(' ')+[''])[:2]
+    e,d=x[:4],x[4:]; return (a if len(a)==4 else e[:2]+a+e[3] if a else e)+(b if len(b)==4 else d)
 def myil(m,y):
     """Cumlenin gecerli oldugu yil mi"""
     v=m.split('@')[1] if '@' in m else ''; return not v or(y>=int(v[:-1]) if v[-1]=='-' else str(y) in v.split(','))
@@ -127,7 +133,7 @@ def kur():
             if a and a['g']:
                 ag,ad=a['g'],a['d'] or gz[1:]; ai=a['i'] or a['k']; ad=ad or('k' if a['k'] and ag!='B' and not yk(a['k'],ag) else ''); ai=ai if ai and ai!=ag else (g if g!=ag else i); z=ag+ai+(ad or '-')+(a['s'] or ag)
                 if yk(ag,g) and d not in tuple('cwypqd'): z='----'
-            O.append((y,g+i+(d or '-')+s+z))
+            O.append((y,ciz(u,y,g+i+(d or '-')+s+z)))
         if not O: O=[(2026,k[0]+k[1]+(k[2] or '-')+(k[3] or ('B' if k[0]!='B' else 'S'))+'----')]
         P=[]      # art arda ayni olan yillar tek satir
         for n,(y,x) in enumerate(O):

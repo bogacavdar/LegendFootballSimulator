@@ -6360,3 +6360,5 @@ Haftaları ilerletirken yardımcın çok yorgun oyuncuyu o maç dinlendirebiliyo
 Yaz ekranı ve kariyer masası kısaldı, pazarlıkta aynı işi yapan düğmeler kalktı	The summer screen and career desk are shorter, and duplicate negotiation buttons are gone
 Oyuncu kartında özellikler tam adıyla yazıyor, kimya çizgileri oyuncuların üstünden geçmiyor	Player cards show full attribute names, and chemistry lines no longer cross over players
 Yaşlanan oyuncuların hızı gerçekçi biçimde düşüyor	Older players now lose pace realistically
+Kariyerde 'Maça gir' ile devraldığın maçta iki takımın aynı renk formayla oynaması düzeltildi	Fixed both teams wearing the same colour when you take over a career match
+Devralınan maç doğru dakikayla açılıyor	A match you take over now opens on the right minute

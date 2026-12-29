@@ -415,6 +415,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.61.0, alt lig desteği sponsordan ayrıldı, yönetimin verdiği kaleme yazılır.
 - 0.61.0, maç kartı, maç önü ve skor kutusu o yılın televizyon tabelasını kullanır (`yayin.js`). Maç önünde gerçek sonuç yazmaz.
 - Astra 0.60.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 83,1, telefon oyuncusu 78,9, maç izleyicisi 82,8; ortalama 81,6.
+- 0.61.0'ı aynı dört oyuncu ikişer kez oynadı: Astra 90,0 ve 89,8; eski menajer 88,4 ve 84,6; telefon oyuncusu 85,1 ve 84,6; maç izleyicisi 85,1 ve 85,6. Tek oyuncunun puanı kendiliğinden 4 puana kadar oynayabiliyor, üç Opus'un ortalaması 86,2 ve 84,9. Bundan küçük farklar iyileşme ya da kötüleşme sayılmaz.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

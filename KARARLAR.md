@@ -349,7 +349,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.53.0, blok: şutu yalnızca topun yoluna gerçekten yetişen savunmacı keser (`yonetmen.js` `kesen`). Aynı şuta tek savunmacı kayar, baraj vuruşa kadar düz durur.
 - 0.53.0, küme düşme olmayan sezonda en kolay yönetim hedefi "Son N sıradan uzak dur" olur, eşik değişmez.
 - 0.53.0, 5 hafta ilerlerken ilk 11'deki oyuncunun derdini yardımcı kapatmaz. Ayrılma isteğinde sınır güç sırası 14'tür.
-- 0.53.0, para: 1-10 milyon arası tam sayı değilse iki ondalıkla yazılır (2,30 M). Seçim ekranındaki güç kadro gücüdür, masadaki ilk 11 gücüdür. İkisi ayrı ölçüdür.
+- 0.53.0, para: 1-10 milyon arası tam sayı değilse iki ondalıkla yazılır (2,30 M). Seçim ekranındaki güç kadro gücüdür, masadaki ilk 11 gücüdür. İkisi ayrı ölçüdür (sıra için 0.61.0'dan beri tek ölçü: `kadroSira`).
 - Astra 0.52.1'e 8,7 verdi (100 üzerinden 87). 20 bulgudan 19'u doğru ya da kısmen doğru çıktı ve 0.53.0'da ele alındı. Eski takım arkadaşı listesi kurala uygun bulundu.
 - 27.12.2026, Boğaç: rapordaki doğru bulgu sormadan düzeltilir, kısmen doğru olan tartılıp yapılır ya da yapılmaz, yanlış olan yapılmaz ve oynayana geri bildirilir. Oyunu Astra ve üç ayrı bakışla Opus oynar. İkisi de aynı turda 100 üzerinden 90'ı geçene kadar tur sürer, sonra 92, 94, 96, 98 denenir. Asıl ölçü her sürümün öncekinden iyi olmasıdır.
 - 0.54.0, şut hazırlığı izleme süresini uzatmaz: gövde kaleye dönerken hazırlık öne çekilir, sürüş aynı kadar kısalır. Şut yoluna giren savunmacı motorun sonucunu değiştirmez.
@@ -376,7 +376,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.57.0, ofsaytta görüntü yalnız kıl payı ya da kaleye yakın pozisyonda donar. Süre kısalmaz.
 - 0.57.0, 'İstediği maaş' her zaman kabul edilir. Mutsuz ya da takımın çok üstündeki oyuncu baştan daha yüksek ister.
 - 0.57.0, ilerleme son altı haftada şampiyonluk ve kümede kalma maçında durur (derbi kutusuna bağlı).
-- 0.57.0, yardımcı en az 5 puan güçlü olup son üç maça ilk 11'de başlamayan yedeği sorar. Kadro kendiliğinden değişmez, 'kalsın' denen ikili o sezon yeniden sorulmaz.
+- 0.57.0, yardımcı en az 5 puan güçlü olup son üç maça ilk 11'de başlamayan yedeği sorar. Kayıtlı ilk 11 kendiliğinden değişmez (0.61.0'dan beri 'ilerle'de çok yorgun oyuncu yalnız o maç dinlenebilir), 'kalsın' denen ikili o sezon yeniden sorulmaz.
 - 0.57.0, oyuncu bilinen adıyla görünür (`araclar/ad_kisa.txt`). Kısa ad başka biriyle çakışıyorsa uzun ad kalır. Kimlik numarası ve kulüp anahtarı değişmez.
 - Astra 0.56.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 83, telefon oyuncusu 86,3, maç izleyicisi 79,5. Yanlış çıkanlar yapılmadı: beraberlik oranı, kiralık bedeli, soluk düğmenin iki dokunuş istemesi, açılışın toplarla başlaması. 1986 Arjantin'in gücüne ada özel düzeltme yapılmaz.
 - 0.58.0, maçın önemini tek işlev söyler: `macAnlam` (`kupa.js`). Durma sebebi, masa, maç önü ve düdük aynı kaynaktan okur. Yalnız matematiksel olarak kesin olan yazılır, puan eşitliğinde averajdan söz verilmez.
@@ -393,11 +393,10 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.59.0, kupa durağı kulübün Avrupa grup maçlarını da kapsar. Milli grup maçları yardımcıda kalır.
 - 0.59.0, hayal kadrosunda 'Boşları doldur' genel güce değil o mevkide işe yarayan özelliklere bakar. 0.58.0'daki 'en az 3 puan güçlü olan' kuralı kaldırıldı: kâğıtta güçlü, sahada zayıf takım kuruyordu.
 - 0.59.0, kırmızı kart oranı lig ve döneme göre tek tablodan gelir (`motor.js` `KRTYIL`). 2009 öncesi için kaynak bulunamadı, o katsayı ihtiyatlıdır.
-- 0.59.0, dik tam ekranda hem kalenin hem büyük oyuncunun görünmesi yandan kamerayla birlikte olmuyor. Kameranın kale arkasından bakması denendi, yana pasta alıcı kayboluyor; konmadı.
 - 0.59.0, 1999-2003 Şampiyonlar Ligi'nin ikinci grup aşaması bilerek yok: altı maç ve altı durak daha getirir.
 - 0.59.0, stadyumun o yıllardaki adı bilinmiyorsa hiç yazılmaz.
 - Astra 0.58.0'a 8,9 verdi (90,4), ilk kez 90 üstü. Üç Opus: eski menajer 80,4, telefon oyuncusu 78,3, maç izleyicisi 82,5. Astra açıklamaları derinlik, telefon oyuncusu kalabalık saydı; 0.59.0 bu yüzden sadeleştirdi.
-- 0.60.0, dik tam ekranda sahaya boyuna bakan kamera yapıldı ama KAPALI (`saha.js` `BOYUNA = false`). Kör hakem ancak 'küçük' farkla seçti. Hücumda kale daha çok görünüyor; savunmada kendi kalemiz, pasta alıcı kayboluyor. Açılırsa önce bu ikisi çözülür. Yandan kamera sürüyor.
+- 0.61.0, dik tam ekranda kamera atağı yapan takımın arkasından bakar (`saha.js` `BOYUNA = true`). Kör hakem 'belirgin' farkla seçti. Yön yalnız kararan kesmede değişir, atak içinde dönmez. Kameraya çok yakın, topla ilgisiz oyuncu saydamlaşır. Normal pencere, yatay ekran ve 'Tüm maç' yandan bakar. Bedel: pas anında alıcı karelerin %29'unda kadraj dışında (yandan kamerada %27).
 - 0.60.0, 0.59.0'daki 'açılışta koşu çizgisi çizilir' kararı kalktı: alçak kamerada yalnız titreyen bir parça görünüyordu. Açılış üç boyutta kalır.
 - 0.60.0, menajerin hamlesi bastığı anda ekranda görünen dakika, şut ve golle kaydedilir. Maç sonundaki her cümle bu tek kayıttan okur. Dört dakika içinde geri alınan ayar hamle sayılmaz.
 - 0.60.0, yardımcı maç başına en çok iki kez iki seçenekli karar sorar; soru var olan bir sözün yerine geçer, dokunulmazsa ayar değişmez. Seçeneklerden biri her zaman üstünse o soru sorulmaz (gerideyken bu yüzden yok).
@@ -408,6 +407,14 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.60.0, hiç resmi maça çıkmamış 21 yaş ve altı oyuncu 68'i geçmez.
 - 0.60.0, uydurma hoca ve genç adları ülkenin ve yılın ad listesinden gelir, gerçek bir futbolcunun ya da hocanın adına denk gelirse sıradakine kayar.
 - Astra 0.59.0'a 8,9 verdi (89,6). Üç Opus: eski menajer 86,1, telefon oyuncusu 83,8, maç izleyicisi 83,1; ortalama 84,3.
+- 0.61.0, kadronun ligdeki sırası her yerde tek ölçüden gelir: `kadroSira`. Sırayı `araclar/kadro_sira.js` dizine yazar; güç ya da diziliş hesabı değişirse yeniden koşulur.
+- 0.61.0, 'Son bölümü sen yönet': ilerletirken önemli maç 70. dakikaya en çok bir farkla girerse sorulur, sezonda en çok üç kez. Soru açılınca maç kaydedilir, yenilemek skoru silmez.
+- 0.61.0, 'Neden buradayız' yalnız sayılmış nedeni yazar. Kanıt yoksa neden yazılmaz, düğme 'Ayrıntı' olur.
+- 0.61.0, yorgun oyuncuyu dinlendirme kuralının puan kazancı kanıtlanmadı: bir ölçüm fark buldu, bağımsız ikinci ölçüm bulmadı. Zararı görülmedi, kural kaldı. Yalnız ilerleten hocanın kaybında asıl pay diziliş ve moralde olabilir, ölçülmedi.
+- 0.61.0, hız 31 yaşından sonra 94 - 2,4 x (yaş - 30) değerini geçmez, inen pay öteki özelliklere dağılır. Oyuncunun gücü değişmez.
+- 0.61.0, alt lig desteği sponsordan ayrıldı, yönetimin verdiği kaleme yazılır.
+- 0.61.0, maç kartı, maç önü ve skor kutusu o yılın televizyon tabelasını kullanır (`yayin.js`). Maç önünde gerçek sonuç yazmaz.
+- Astra 0.60.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 83,1, telefon oyuncusu 78,9, maç izleyicisi 82,8; ortalama 81,6.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.
@@ -429,3 +436,4 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.40.0, gerçek şampiyon yalnızca `SEZON.sampiyonu(l, y)` ile alınır. Play-off'lu ve unvanı geri alınan sezonlar `SAMPX` içindedir.
 - 0.40.0, duran top antrenmanı kimin kullandığını ve vuruşun kalitesini değiştirir, takımın gol toplamına hazır artı eklemez.
 - 0.40.0, lig sezonunun takım listesi `araclar/lig_sezon.py` ile sezonun kendi sayfasındaki puan tablosundan kurulur. Kulüp adının ekranda nasıl yazılacağı `veri/lig_adlari.json` içindedir.
+- 29.12.2026, 0.61.0'dan sonra yenilik durdu. Her turda yalnız en çok puan kıran 3-5 konu seçilir ve bitirilir, etkisi önce/sonra ölçülür, iyileştirmeyen değişiklik geri alınır. Aynı sürüm iki kez oynatılıp puanın kendi oynaklığı ölçülür; küçük iniş çıkışa göre karar verilmez.

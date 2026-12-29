@@ -1,7 +1,7 @@
 'use strict';
 /* Kariyerin tamamının özeti. Yalnızca kayıttan okunur, oyunu etkilemez */
 /* Unvan: [itibar, ad, en az maç]. Büyük kulüpte başlamak itibar verir, unvanı zaman verir */
-const HUNV = [[88, 'Efsane', 180], [76, 'Büyük hoca', 110], [64, 'Usta', 70], [52, 'Saygın hoca', 34], [38, 'Yükselen isim', 10], [0, 'Yeni yüz', 0]];
+const HUNV = [[88, 'Efsane', 180], [76, 'Büyük hoca', 110], [64, 'Usta', 70], [52, 'Saygın hoca', 34], [38, 'Tanınan hoca', 10], [0, 'Yeni yüz', 0]];
 const HTARZ = { '1p': 'Önde basan, durmadan saldıran', '1': 'Hücumu seven', '0p': 'Topu kaybettiği yerde geri isteyen', '0': 'Dengeli', '-1p': 'Kapanıp önde basan', '-1': 'Önce savunan' };
 function hocaBilgi(K) {
   const G = K.gecmis, r = K.rek || {}, mac = (r.g || 0) + (r.b || 0) + (r.m || 0), kl = []; for (const x of G.slice().reverse()) { const s = kl[kl.length - 1]; if (s && s.u === x.klp) { s.s = x.y; s.n++; } else kl.push({ u: x.klp, b: x.y, s: x.y, n: 1 }); } const so = kl[kl.length - 1]; if (!(so && so.u === K.klp)) kl.push({ u: K.klp, b: K.y, s: K.y, n: 1 });

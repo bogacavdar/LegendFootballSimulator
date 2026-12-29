@@ -198,16 +198,27 @@ function eksikDoldur(L, ilk, diz, kal) {
 function yerBul(L, sec, ilk, diz) { const S = M.DIZ[diz], yb = q => q.filter((i, k) => i >= 0 && M.uyum(S[k].m, L[i]) < .9).length, n = yb(ilk); if (!n) return ilk; const r = eksikDoldur(L, ilk.map(() => -1), diz, sec); return yb(r) < n ? r : ilk; }
 /* t.gec: { yer: [asıl oyuncu, ... yerine giren] }. Asıl oyuncu oynayabilir olunca yerine döner. Yalnız yardımcının koyduğu yedek yazılır: menajer o yere kendi birini seçtiyse, dizilişi ya da kadroyu değiştirdiyse dokunulmaz */
 function gecDon(t, id) { for (const k in t.gec || {}) { const z = t.gec[k], n = z.length - 1; if (t.gecD !== t.diz || t.ilk[k] !== z[n]) { delete t.gec[k]; continue; } const j = z.findIndex((i, q) => q < n && id.includes(i) && !t.ilk.includes(i)); if (j < 0) continue; t.ilk = t.ilk.slice(); t.ilk[k] = z[j]; if (j) t.gec[k] = z.slice(0, j + 1); else delete t.gec[k]; } }
+/* Kariyerde maçı yardımcı yönetirken yorgun oyuncu o maçlık dinlenir: aynı yerde oynayabilen dinç yedek bugün en az DINF puan iyiyse ve yorgunluk farkı da en az DINF puansa girer. Rakipler de her maç yorgunluğa bakar. Kayıtlı ilk 11 değişmez; dinlenmişken de 5 puan güçlü olan yedek (gucluYedek) burada değil masada sorulur.
+   H: menajerin sözü ve seçimi (kariyer.js, hocaKor). Dönüş: { yer: [dinlenen, giren] } ya da null. L: yorgunluğu gücüne işlenmiş oyuncular, G: aynı oyuncuların tam gücü */
+const DINF = 1;
+function dinlendir(L, G, ilk, diz, H) {
+  const S = M.DIZ[diz], A = [], din = {}; let n = 0;
+  ilk.forEach((i, k) => { if (i < 0 || S[k].m === 'KL' || H.kalir(G[i].asil)) return; const u = M.yerUy(S[k], G[i]); L.forEach((o, j) => { const v = ilk.includes(j) ? 0 : M.yerUy(S[k], o), f = o.ov * v - L[i].ov * u, h = G[j].ov * v - G[i].ov * u; if (v >= .95 && f >= DINF && f - h >= DINF && h < 5 && !H.ikili(G[i].asil, G[j].asil)) A.push([f, k, j, i]); }); });
+  for (const [, k, j, i] of A.sort((a, b) => b[0] - a[0])) if (din[k] == null && !ilk.includes(j)) { din[k] = [G[i].asil, G[j].asil]; ilk[k] = j; n++; } return n ? din : null;
+}
 function kadro(c, ti, ev, oto) {
   const t = c.takimlar[ti], id = hazir(t, c); if (t.insan != null) gecDon(t, id); const oy = id.map(i => { const o = M.oyuncu(t.L[i]), d = t.d[i]; return { ...o, yil: t.L[i][8] || '', asil: i, kond0: d.k, mor0: kis(d.m + (ev && (c.tip === 'lig' || c.kar && !c.tur[c.i].notr) ? 2 + (t.sey || 0) : 0), 15, 92) }; });
-  let diz = t.diz, ilk, yed; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
+  let diz = t.diz, ilk, yed, din = null; const yor = oy.map(o => ({ ...o, ov: o.ov * (1 - (100 - o.kond0) * .0036) }));
   if (t.insan == null) { const o = M.otoDiz(yor, t.yil || c.yl /* rakip, döneminin dizilişini yeğler */, t.dz /* son dizilişi: ancak belirgin biçimde iyisi varsa değişir */); diz = t.dz = o.diz; ilk = o.ilk; }
-  else { const sec = t.ilk.map(i => id.indexOf(i)); ilk = eksikDoldur(yor, sec, diz); yed = ilk.map((i, k) => sec[k] < 0 && i >= 0 ? oy[i].asil : -1) /* yardımcının doldurduğu yerler, taktikSakla bakar */; if (oto) ilk = yerBul(yor, sec, ilk, diz); }
-  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, yed, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz };
+  else { const sec = t.ilk.map(i => id.indexOf(i)); ilk = eksikDoldur(yor, sec, diz); yed = ilk.map((i, k) => sec[k] < 0 && i >= 0 ? oy[i].asil : -1) /* yardımcının doldurduğu yerler, taktikSakla bakar */; if (oto) { ilk = yerBul(yor, sec, ilk, diz); const H = c.kar && D.hocaKor && D.hocaKor(t); if (H) { ilk = ilk.slice(); din = dinlendir(yor, oy, ilk, diz, H); } } }
+  return { ti, ad: t.ad, tur: t.insan == null ? t.alt : t.insan, yil: t.yil || '', renk: t.renk, oyuncular: oy, diz, ilk, yed, anlayis: t.anlayis, pas: t.pas, pres: t.pres, sert: t.sert, yon: t.yon || 0, terc: t.terc || 0, huy: t.huy, mark: -1, tz: t.insan == null ? null : t.tz, ...(din ? { din } : {}) };
 }
 /* İnsanın taktik ekranında kurduğu düzeni sakla (cezalı/sakat yerine giren geçici oyuncular dahil). K.oz: yardımcının yalnız bu maç için kurduğu ayarların eski hâli, takımda o kalır */
 function taktikSakla(c, K) {
-  const t = c.takimlar[K.ti], es = t.ilk || [], ilk = K.ilk.map(i => i < 0 ? -1 : K.oyuncular[i].asil), gec = {};
+  const t = c.takimlar[K.ti], es = t.ilk || [], ilk = K.ilk.map(i => i < 0 ? -1 : K.oyuncular[i].asil), gec = {}, H = c.kar && D.hocaKor && D.hocaKor(t);
+  for (const k in K.din || {}) { const [a, b] = K.din[k]; if (ilk[k] === b && !ilk.includes(a)) ilk[k] = a; }   // yardımcının dinlendirdiği yerine döner
+  /* t.el: menajerin elle ilk 11'e koyduğu oyuncu ve haftası, yardımcı onu bir süre dinlendirmez */
+  if (H) for (const i of ilk) if (i >= 0 && !es.includes(i) && !(K.yed && K.yed.includes(i))) (t.el ??= {})[t.L[i][10]] = H.h;
   if (t.diz === K.diz) ilk.forEach((y, k) => { const z = t.gec && t.gec[k], q = z && z[z.length - 1] === es[k] ? z : [es[k]], a = q[q.length - 1]; if (y < 0 || !(a >= 0) || t.d[q[0]].st || ilk.includes(q[0]) || K.oyuncular.some(o => o.asil === q[0])) return; if (y === a) { if (q.length > 1) gec[k] = q; } else if (K.yed && K.yed[k] === y) gec[k] = [...q, y]; });
   t.gec = gec; t.gecD = K.diz; t.diz = K.diz; t.ilk = ilk; for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K.oz && a in K.oz ? K.oz[a] : K[a];
 }
@@ -221,6 +232,8 @@ function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fiks
   const g = mac.tk.map(t => t.gol), haber = [], kk = c.kar && c.tip === 'kupa', donme = c.tip === 'lig' ? (m[4] ? .75 : .85) : kk ? .75 : .7, sinir = sariSinir(c);
   /* Ağır yenilginin nedeni: yardımcının cümlesi ve ilk 11'den o gün olmayanlar. Cezalar ve sakatlıklar aşağıda azalmadan önce bakılır */
   const nd = KS.map((K, n) => { const t = c.takimlar[K.ti]; if (!c.kar || t.insan == null || g[1 - n] - g[n] < 3 || !globalThis.YARDIMCI) return ''; const s = globalThis.YARDIMCI.agir(mac, n), cik = new Set(K.ilk.map(i => (K.oyuncular[i] || {}).asil)), Y = Array.isArray(t.ilk) ? t.ilk.filter(i => i >= 0 && !cik.has(i) && !t.d[i].st && (t.d[i].sk || cezaK(c, t.d[i]).cz)).map(i => t.L[i][0]) : []; return [s, Y.length > 2 ? `İlk 11'den ${Y.length} oyuncumuz yoktu.` : Y.length ? `${Y.join(' ve ')} yoktu.` : ''].filter(Boolean).join(' '); });
+  /* Kötü gidişin nedeni için maçın izi (dert.js, neden): rakip, attığımız, yediğimiz, kornerden ve penaltıdan yediğimiz, kırmızı kartımız, ilk 11'den eksik. Beklenen puanı tur kapanınca payYaz ekler */
+  if (c.kar && c.tip === 'lig') KS.forEach((K, n) => { const t = c.takimlar[K.ti]; if (t.insan == null) return; const cik = new Set(K.ilk.map(i => (K.oyuncular[i] || {}).asil)); (c.ned ||= []).push([KS[1 - n].ti, g[n], g[1 - n], mac.tk[1 - n].ist.kgol || 0, mac.olay.filter(o => o.tur === 'gol' && o.pen && o.t === 1 - n).length, mac.tk[n].L.filter(o => o.kirmizi).length, (t.ilk || []).filter(i => i >= 0 && !cik.has(i) && !t.d[i].st && (t.d[i].sk || cezaK(c, t.d[i]).cz)).length]); });
   KS.forEach((K, n) => { const t = c.takimlar[K.ti], f = g[n] - g[1 - n], z = mac.kazanan < 0 ? 0 : mac.kazanan === n ? 1 : -1;
     if (t.btc) t.para = +(t.para + t.btc * (z > 0 ? (c.tip === 'lig' ? .015 : .03) : z ? 0 : (c.tip === 'lig' ? .005 : .01))).toFixed(1);
     t.d.forEach(d => { const q = cezaK(c, d); if (d.sk) d.sk--; if (q.cz) q.cz--; });
@@ -258,6 +271,8 @@ const evSah = (c, m) => { if (c.tip !== 'kupa') return -1; const [, y, a] = /^(\
 /* Maçın kuralları. ev: ev sahibi motora kaçıncı takım olarak veriliyor. Rövanşta m[3] = ilk maçın golleri, [m[0], m[1]] sırasıyla */
 function kural(c, m, ev = 0) { const T = c.tur[c.i], es = evSah(c, m); return { ...(c.kar ? { duvar: ev || c.takimlar[m[0]].insan != null ? 0 : 1 } : {}), hak: hakY(c), gk: golK(c), lg: c.lg, yl: c.yl, ...varK(c, T), saha: es >= 0 ? (es + ev) % 2 : T.notr || c.tip === 'kupa' && !c.kar ? -1 : ev, uzatma: !!T.eleme && T.ayak !== 1, ...(T.ayak === 2 ? { ilk: ev ? [m[3][1], m[3][0]] : m[3], dis: !!c.dis, ev } : {}) }; }
 function simule(c, m) { const el = !!c.tur[c.i].eleme, mac_ = (KS, ku) => M.hizli(KS[0], KS[1], { ...ku, fark: ku.saha < 0 || evSah(c, m) >= 0 ? .5 : 1 }), KS = [kadro(c, m[0], true, true), kadro(c, m[1], false, true)], ku = kural(c, m), mac = mac_(KS, ku); isle(c, mac, KS, m, el); return mac; }
+/* Yardımcının yönettiği maç, verilen dakikada durup menajere sorulabilsin diye iki parçada oynanır. bitir: bırakılırsa aynı maç aynı rastlantıyla sürer, sonucu sorulmamış hâlinden ayrılmaz. Kadro sırası menajerin maç ekranındaki gibidir: 0 bizim takım */
+function yarila(c, m, dk) { const sira = c.takimlar[m[0]].insan != null ? [m[0], m[1]] : [m[1], m[0]], KS = sira.map((i, n) => kadro(c, i, i === m[0], !n)), ku = kural(c, m, sira[0] === m[0] ? 0 : 1), mac = new M.Mac(KS[0], KS[1], { ...ku, fark: ku.saha < 0 || evSah(c, m) >= 0 ? .5 : 1 }), sur = f => { let k = 0; while (!mac.bitti && f() && k++ < 5000) mac.ilerle(); }; sur(() => mac.sn < dk * 60); return { mac, KS, bitir() { sur(() => 1); isle(c, mac, KS, m, !!c.tur[c.i].eleme); return mac; } }; }
 const insanMac = c => c.bitti ? [] : c.tur[c.i].m.filter(m => !m[2] && [m[0], m[1]].some(i => c.takimlar[i].insan != null));
 
 /* Kar: karlı bir kış haftasında bazı maçlar oynanamaz, birkaç hafta sonra hafta arasına kalır.
@@ -331,6 +346,6 @@ function yeniSezon(c) { c.takimlar.forEach(t => t.d = t.d.map(d => ({ ...durum()
 function satilir(t, i) { const k = t.L.map((_, j) => j).filter(j => !t.d[j].st && j !== i); return !t.d[i].st && k.length >= 14 && k.some(j => t.L[j][2].includes('KL')); }
 function sat(t, i) { if (!satilir(t, i)) return false; t.d[i].st = 1; t.para = +(t.para + fiyat(t.L[i][4]) * SATIS).toFixed(1); return true; }
 
-const D = { evSah, sakSure, sampiyonu, cezaK, hakY, puanY, ikili, sonEk, sariSinir, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, playof, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, insanMac, kesin, anlam, onceOyna, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
+const D = { evSah, sakSure, sampiyonu, cezaK, hakY, puanY, ikili, sonEk, sariSinir, LIGA, BUYUK, ZINCIR, birinci, yedekMi, cikan, playof, DONEM, kulAd, kulAdlar, donemYaz, kulupYer, ligOz, ligAd, sezonAd, tekrar, fiyat, para, SATIS, satilir, sat, durum, takim, fikstur, tablo, ligKur, kupaKur, hazir, kadro, taktikSakla, kural, elemeEkle, isle, simule, yarila, insanMac, kesin, anlam, onceOyna, turBitir, karBak, turAdi, derece, elendi, istatistik, yeniSezon, grupMac, karistir };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.SEZON = D;
 })(typeof window !== 'undefined' ? window : globalThis);

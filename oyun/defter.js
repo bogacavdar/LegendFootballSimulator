@@ -39,7 +39,7 @@ function rakipGit(K, neden) { const R = K.rh; R.kl[R.kl.length - 1][2] = Math.ma
 function rakipTasin(K, soz) { const R = K.rh, e = nerede(R), u = kulupSec(K, R); if (!u) return; const s = R.kl[R.kl.length - 1]; if (s[1] >= K.y) R.kl.pop(); else s[2] = K.y - 1; R.kl.push([u, K.y, null]); R.tas = K.y; KY.haber(K, soz === 1 ? `Ezeli rakibin ${R.ad} peşinden geldi, artık ${u} takımının başında.` : `Ezeli rakibin ${R.ad} kulüp değiştirdi: ${e} takımından ${u} takımına geçti.`); }
 /* Yeni sezon: hoca kalır, kulüp değiştirir ya da hikâyesi biter */
 function rakipSezon(K) {
-  const R = K.rh; if (!R) return rakipSec(K); R.sz = null; R.n = 0; R.hs = -9; R.idd = 0; const s = K.y - R.b, e = nerede(R), z = zar(R.ad, K.y, 'rn');
+  const R = K.rh; if (!R) return rakipSec(K); R.sz = null; R.n = R.gn = 0; R.tr = []; R.hs = -9; R.idd = 0; const s = K.y - R.b, e = nerede(R), z = zar(R.ad, K.y, 'rn');
   if (ulke(K.l) !== R.ul) { if (z < .4) { R.ul = ulke(K.l); return rakipTasin(K, 1); } rakipGit(K); return rakipSec(K); }
   if (s >= 3 + Math.floor(zar(R.ad, 'omur') * 4)) { rakipGit(K, z < .5 ? `Ezeli rakibin ${R.ad} hocalığı bıraktı.` : `Ezeli rakibin ${R.ad} başka bir ülkeye gitti.`); return rakipSec(K); }
   if (e === K.klp || tk(K, e) < 0 || K.y - R.kl[R.kl.length - 1][1] >= 2 && z < .4) rakipTasin(K);
@@ -92,23 +92,24 @@ const SOZ = {
   tanir: [x => x.R.g + x.R.b_ + x.R.m > 0, ['Onu tanıyorum. Oyuncu değişikliğini hangi dakikada yapacağını bile biliyorum.']],
   genel: [() => true, ['Ben hocaları değil, maçları ciddiye alırım.', 'İkimizi kavga ettirmek istiyorsunuz. Zahmet etmeyin, biz hallederiz.', 'Herkes bana onu soruyor. Bizim takımın da maçı vardı, fark ettiniz mi?', x => `${x.b} güzel kulüp. Yanlış anlamayın, hocasından söz etmiyorum.`]],
 };
+const TRH = 3;
 const CVP = ['Cevabı sahada veririm', 'İşini iyi yapıyor, saygı duyarım', 'Ben takımıma bakarım'];
 /* Cevaplar sözün türüne göre değişir, sırası ve etkisi hep aynıdır: iddia, saygı, geçiştirme */
 const CVPT = { yen: ['Bir dahaki maçta da kazanırız', 'İyi mücadele ettiler, tebrik ederim', 'Kazandık, önümüze bakıyoruz'], kay: ['Bir dahaki maçta karşılığını veririz', 'Haklı, o gün bizden iyiydiler', 'O maç bitti, ben takımıma bakarım'], tra: ['Transferimin değerini sahada görür', 'Fikrine saygı duyarım', 'Kadromu ben kurarım'], der: ['Derbiyi biz kazanacağız', 'Güçlü bir rakip, saygı duyarım', 'Bizim için üç puanlık bir maç'], mac: ['Bu hafta sahada görüşürüz', 'İyi bir takımları var, saygı duyarım', 'Biz kendi oyunumuza bakarız'], tab: ['Sezon sonunda tabloya yine bakarız', 'İyi bir sezon geçiriyorlar, tebrik ederim', 'Puan hesabı yapmıyorum'] };
 const CVPK = { kayip3: 'yen', kayip: 'yen', yendi3: 'kay', yendi: 'kay', transfer: 'tra', satis: 'tra', derbi: 'der', bekle: 'mac', rovansK: 'mac', rovansG: 'mac', onceEv: 'mac', onceDep: 'mac', lider: 'tab', yaris: 'tab', gecenU: 'tab', altta: 'tab' };
 const KARS = [['Tribünler cevabını sevdi. Sonraki maçta hatırlayacaklar.', 'Manşet hazır. Taraftar sonraki maçı iple çekiyor.', 'Sözün gazetelerde. Artık o maçı kazanman bekleniyor.'], ['Basın kavga bekliyordu, bulamadı.', 'Sözlerin ona ulaştı. Teşekkür etmiş.', 'Gazeteciler not defterlerini erken kapattı.'], ['Konu kapandı.', 'Kimse üstelemedi.', 'Soru havada kaldı, toplantı bitti.']];
 function durum(K, son) {
-  const c = K.c, R = K.rh, u = nerede(R), r = tk(K, u), h = c.i, T = S.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), m = r > 0 && !c.bitti && c.tur[h].m.find(q => !q[2] && (q[0] === 0 && q[1] === r || q[1] === 0 && q[0] === r)), yakin = (t, n) => (K.islem || []).filter(q => q.y === K.y && q.t === t && q.ov >= n).sort((a, b) => b.ov - a.ov)[0], ort = KY.guc11(K.P.map(p => [0, 0, 0, 0, p.ov]));
-  const tr = KY.donem(K) || h < 9 || Math.abs(h - KY.orta(K)) < 8, al = tr && yakin('al', ort + 1), st = tr && yakin('sat', ort + 1), G = (K.gecmis || [])[0];
+  const c = K.c, R = K.rh, u = nerede(R), r = tk(K, u), h = c.i, T = S.tablo(c.takimlar.map((_, i) => i), c.tur.flatMap(t => t.m)), m = r > 0 && !c.bitti && c.tur[h].m.find(q => !q[2] && (q[0] === 0 && q[1] === r || q[1] === 0 && q[0] === r)), yakin = (t, n) => (K.islem || []).filter(q => q.y === K.y && q.t === t && q.ov >= n && h - (q.h ?? -9) <= TRH && !(R.tr || []).includes(q.ad)).sort((a, b) => b.ov - a.ov)[0], ort = KY.guc11(K.P.map(p => [0, 0, 0, 0, p.ov]));
+  const al = yakin('al', ort + 1), st = yakin('sat', ort + 1), G = (K.gecmis || [])[0];
   return { K, R, h, b: K.klp, o_: u, sm: son, on: !!m, ev: !!m && m[0] === 0, db: KY.derbi(K.klp, u) === 1, ilk: R.mac.filter(q => q[0] === K.y && !q[1]).pop(), s: T.findIndex(q => q.i === 0) + 1, o: T.findIndex(q => q.i === r) + 1, N: c.tur.length, N_: T.length, bs: seriS(T, 0), os: r > 0 ? seriS(T, r) : ['', 0], gy: R.yl.find(q => q[0] === K.y - 1), kupa: (K.kup || []).some(q => q.bitti && q.sampiyon === 0), al: al && al.ad, sat: st && st.ad, yeniB: G && G.klp !== K.klp };
 }
-/* Her hafta: maçınız olduysa kayda geçer, söyleyecek bir şeyi varsa basına konuşur. Sezonda en çok beş söz, sıradan sözler arasında en az üç hafta */
+/* Her hafta: maçınız olduysa kayda geçer, söyleyecek bir şeyi varsa basına konuşur. Sezonda en çok beş söz, sıradan sözler arasında en az üç hafta. Aranızda maç yokken sezonda bir kez konuşur; yeni bir transferi (TRH hafta) bunun dışında, oyuncu başına bir kez anar. R.gn: maçsız sözlerin sayısı, R.tr: andığı oyuncular */
 function rakipHafta(K) {
   const c = K.c; if (K.kov) { if (K.rh) K.rh.sz = null; return; } const ilk = !K.rh; if (ilk && !c.bitti) rakipSec(K); const R = K.rh; if (!R) return; R.sz = null; /* Sezon ortasında gelen rakibin eski maçları sayılır ama konuşulmaz */ const eskiM = rakipMac(K), son = ilk ? null : eskiM, u = nerede(R), r = tk(K, u);
   if (c.bitti) { if (r > 0 && !R.yl.some(x => x[0] === K.y)) { R.yl.push([K.y, u, S.derece(c, r), S.derece(c, 0)]); if (R.yl.length > 8) R.yl.shift(); } return; }
-  if (r < 0 || R.n >= EN || c.i < 2) return; const x = durum(K, son); if (!x.sm && !(x.on && c.i - R.hs > 1) && c.i - R.hs <= ARA) return; if (!x.sm && !x.on && zar(R.ad, K.y, c.i, 'soz') > .3) return;
-  for (const k in SOZ) { if (!SOZ[k][0](x)) continue; const L = SOZ[k][1].map((_, i) => i).filter(i => !R.kul.includes(k + i)); if (!L.length) continue; const i = sec_(L, R.ad, K.y, c.i, k), s = SOZ[k][1][i], t = typeof s === 'function' ? s(x) : s;
-    R.kul.push(k + i); if (R.kul.length > 40) R.kul.shift(); R.sz = { h: c.i, y: K.y, s: t, k: x.db && x.on && CVPK[k] === 'mac' ? 'derbi' : k }; R.son.push([K.y, c.i, t]); if (R.son.length > 6) R.son.shift(); R.hs = c.i; R.n++; KY.haber(K, `${R.ad}: ${t}`); return; }
+  if (r < 0 || R.n >= EN || c.i < 2) return; const x = durum(K, son), dis = !x.sm && !x.on; if (dis && R.gn > 0 && !x.al && !x.sat) return; if (!x.sm && !(x.on && c.i - R.hs > 1) && c.i - R.hs <= ARA) return; if (!x.sm && !x.on && zar(R.ad, K.y, c.i, 'soz') > .3) return;
+  for (const k in SOZ) { const tr = k === 'transfer' || k === 'satis'; if (dis && R.gn > 0 && !tr || !SOZ[k][0](x)) continue; const L = SOZ[k][1].map((_, i) => i).filter(i => !R.kul.includes(k + i)); if (!L.length) continue; const i = sec_(L, R.ad, K.y, c.i, k), s = SOZ[k][1][i], t = typeof s === 'function' ? s(x) : s;
+    if (tr) (R.tr ||= []).push(k === 'satis' ? x.sat : x.al); else if (dis) R.gn = (R.gn || 0) + 1; R.kul.push(k + i); if (R.kul.length > 40) R.kul.shift(); R.sz = { h: c.i, y: K.y, s: t, k: x.db && x.on && CVPK[k] === 'mac' ? 'derbi' : k }; R.son.push([K.y, c.i, t]); if (R.son.length > 6) R.son.shift(); R.hs = c.i; R.n++; KY.haber(K, `${R.ad}: ${t}`); return; }
 }
 const rakipOku = K => { const R = K.rh, s = R && R.sz; return s && !K.kov && !K.c.bitti && s.y === K.y && s.h === K.c.i ? { ad: R.ad, klp: nerede(R), s: s.s, c: CVPT[CVPK[s.k]] || CVP } : null; };
 /* Cevabın etkisi küçüktür: iddia taraftarı heyecanlandırır ve sonraki maçta sınanır, övgü aranızı yumuşatır */
@@ -125,13 +126,17 @@ function albManset(x) {
   const B = u => typeof buyukAd === 'function' ? buyukAd(u) : SEZON.birinci(x.l) === 'TR' ? u.toLocaleUpperCase('tr') : u.toUpperCase(), k = (x.kup || []).filter(q => q[1] === 'Şampiyon'); if (x.son === 'Görevden alındı') return 'YOLLAR AYRILDI'; if (x.alt) return x.son === 'Yükseldi' ? `${B(x.klp)} GERİ DÖNDÜ` : 'BİR YIL DAHA ALT LİGDE';
   return x.s === 1 ? k.length ? 'ÇİFTE ZAFER' : `${B(x.klp)} ŞAMPİYON` : k.length ? `KUPA ${B(x.klp)} MÜZESİNDE` : x.son === 'Küme düştü' ? 'ACI VEDA' : x.s === 2 ? 'KUPANIN KIYISINDAN DÖNÜLDÜ' : x.ger && x.ger - x.s >= 4 ? `${B(x.klp)} HERKESİ ŞAŞIRTTI` : '';
 }
+/* Anının önemi: emeklilikten dönüş, tutulan söz, gerisi */
+const aniSira = m => /bırakmaktan vazgeçti/.test(m) ? 0 : /söz\S* tuttu/.test(m) ? 1 : 2;
 /* Albümün sayfaları, yeniden eskiye: { y, l, klp, s, n, ger, m: manşet, a, kup, not: [[tür, yazı]], son, sur: süren sezon } */
 function album(K) {
   const G = K.gecmis || [], P = G.map((x, i) => ({ x, once: G[i + 1] })); if (!G[0] || G[0].y !== K.y) P.unshift({ x: { y: K.y, l: K.l, klp: K.klp, kup: (K.kup || []).filter(c => c.bitti && c.sampiyon === 0).map(c => [c.ad, 'Şampiyon']) }, once: G[0], sur: 1 });
   return P.map(({ x, once, sur }) => {
     const A = (K.alb || []).filter(q => q[0] === x.y), gz = A.filter(q => q[1] === 'g').pop(), I = (K.islem || []).filter(q => q.y === x.y), en = t => I.filter(q => q.t === t && q.b > 0).sort((a, b) => b.b - a.b)[0], N = [], al = en('al'), st = en('sat'), ml = (K.mil || []).filter(q => q.y === x.y + 1 && q.s);
     if (!once) N.push(['is', `İlk kulübün ${x.klp}.`]); else if (once.klp !== x.klp) N.push(['is', once.son === 'Görevden alındı' ? `${once.klp} kapısı kapandı, ${x.klp} kapısı açıldı.` : `${once.klp} takımından ayrılıp ${x.klp} takımına geldin.`]);
-    if (al) N.push(['al', `En büyük transferin: ${al.ad}, ${KY.para(al.b, x.y)}.`]); if (st) N.push(['sat', `En pahalı satışın: ${st.ad}, ${KY.para(st.b, x.y)}.`]); for (const q of A) if (q !== gz) N.push([q[1], q[2]]);
+    if (al) N.push(['al', `En büyük transferin: ${al.ad}, ${KY.para(al.b, x.y)}.`]); if (st) N.push(['sat', `En pahalı satışın: ${st.ad}, ${KY.para(st.b, x.y)}.`]); const rk = A.filter(q => q[1] === 'r'), vd = A.some(q => q[1] === 'v'); for (const q of A) if (q !== gz && (q[1] !== 'r' || q === rk[rk.length - 1])) N.push([q[1], q[2]]);
+    /* Sezonun en önemli iki anısı. Süren sezonda hepsi, biten sezonda kayıtta kalan tek anı durur */
+    for (const m of (sur ? (K.ani || []).map(q => q.m) : [x.an]).filter(m => m && !/^(İkinci takımlar|Bu sezon küme)/.test(m) && !(vd && /son maç/.test(m))).reverse().sort((a, b) => aniSira(a) - aniSira(b)).slice(0, 2)) N.push(['an', m]);
     for (const q of ml) N.push(['mil', `${q.u}, ${q.ad}: ${q.s === 'Şampiyon' ? 'şampiyon' : q.s.toLocaleLowerCase('tr')}.`]); if (x.yen && x.s && x.son !== 'Görevden alındı') N.push(['r', 'Ligi yenilmeden bitirdin.']); if (x.son === 'Görevden alındı') N.push(['kov', 'Görevden alındın.']);
     return { y: x.y, l: x.l, klp: x.klp, s: x.s, n: x.n, ger: x.ger, as: x.as, alt: x.alt, son: x.son, sur, m: gz ? gz[2] : albManset(x), a: gz ? gz[3] || '' : '', kup: [...(x.s === 1 && !x.alt && x.son !== 'Görevden alındı' ? [S.ligAd(x.l, x.y)] : []), ...(x.kup || []).filter(q => q[1] === 'Şampiyon').map(q => q[0])], not: N };
   });

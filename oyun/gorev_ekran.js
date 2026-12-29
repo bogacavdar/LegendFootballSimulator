@@ -28,7 +28,7 @@ let ustYanit = null;
 /* { kon: cevap bekleyen konuşma { t: başlık, ic: gerisi, acil: süresi doldu }, on: aynı konuşma tam kart olarak (ilerleme özetinin içinde), is / mil: iş ve milli takım teklifi, snc: az önce verilen cevabın karşılığı, ek: isteğe bağlı kartlar } */
 /* Bekleyen konuşma artık ilerlemeyi durduruyor mu: cevap süresinin ya da sezonun son haftası. Masadaki kart ile ilerletme (kupa.js) aynı kuralı kullanır */
 const konSon = K => (K.dert ? DERT.son(K) : HIKAYE.son(K)) || K.c.tur.length - K.c.i < 2;
-function gorevUst(sr) {
+function gorevUst(sr, oz) {   // oz: ilerleme özeti ekranda, yeni başarım onun satırıdır
   /* aynı anda tek konu: önce bekleyen hikâye, sonra iş teklifi, sonra milli takım, sonra dertli oyuncu, sonra rakip hoca, sonra basın */
   const K = KR, hk0 = !K.c.bitti && K.hik && K.hik.bek && !K.dert ? HIKAYE.oku(K) : null, t = K.c.bitti || hk0 ? null : K.isT[0], M_ = !t && !hk0 && !K.mt && K.c.i === 0 && K.mtT && K.mtT.length ? K.mtT : null, dr = t || M_ || K.c.bitti ? null : DERT.oku(K), hk = hk0 || (t || M_ || dr || K.c.bitti ? null : HIKAYE.oku(K)), bh = t || M_ || dr || hk ? null : BAHIS.oku(K), rk_ = t || M_ || dr || hk || bh ? '' : rakipKart(), q = t || M_ || dr || hk || bh || rk_ ? null : BASIN.oku(K);
   /* İlerlemeyi durduran kart en üstte: iş teklifi geldiği hafta bir kez durdurur, hikâye varken önce hikâye görünür */
@@ -42,7 +42,7 @@ function gorevUst(sr) {
   /* iş teklifi yalnızca dertli oyuncu da bekliyorsa ilerlemeyi durdurur */
   const kon = bk_ || (K.dert || sr ? tk_ : null) || dr_ || hk_, ac_ = (k, t, ic) => `<details class="pn bsn ayr_" data-ay="${k}" data-isa="${k}"${ayrAc[k] ? ' open' : ''}><summary>${t}</summary>${ic}</details>`;
   return { kon, on: `${bsUst ? bs_ : ''}${tam(kon)}`, is: kon === tk_ ? null : tk_, mil: mk_, snc: bsUst ? bs_ : '',
-    ek: `${basUst(K)}${(K.dlkS || []).length && !K.c.bitti ? `<div class="pn bsn"><p class="soluk">Yazın konuştuğunuz</p>${K.dlkS.map(m => `<h2>${e(m)}</h2>`).join('')}</div>` : ''}${bsUst ? '' : bs_}${rk_ && ac_('rkk', `Rakip hoca ${e(KR.rh.ad)} seni konuştu`, rk_)}${q ? ac_('bsk', 'Basın soru soruyor', `<h2>${e(q.s)}</h2><div class="cvp">${q.c.map((x, i) => `<button data-bs="${i}">${e(x)}</button>`).join('')}</div><p class="kck soluk">Cevap vermek zorunda değilsin. Sıradaki maçı oynarsan soru kapanır.</p>`) : ''}` };
+    ek: `${oz ? '' : basUst(K)}${(K.dlkS || []).length && !K.c.bitti ? `<div class="pn bsn"><p class="soluk">Yazın konuştuğunuz</p>${K.dlkS.map(m => `<h2>${e(m)}</h2>`).join('')}</div>` : ''}${bsUst ? '' : bs_}${rk_ && ac_('rkk', `Rakip hoca ${e(KR.rh.ad)} seni konuştu`, rk_)}${q ? ac_('bsk', 'Basın soru soruyor', `<h2>${e(q.s)}</h2><div class="cvp">${q.c.map((x, i) => `<button data-bs="${i}">${e(x)}</button>`).join('')}</div>`) : ''}` };
 }
 function gorevBagla() {
   /* ilerleme bu cevabı bekliyorsa kendiliğinden sürer */

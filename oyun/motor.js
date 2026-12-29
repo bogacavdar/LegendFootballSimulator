@@ -206,7 +206,7 @@ const varMi = (kod, yil) => yil >= (VARY[kod] || 2019);
    var: VAR varken sahada görülmeyip ekranda bulunan, uz: gol geçerli sayılan uzun inceleme, art: VAR'a rağmen kalan hata, pk: verilmeyen penaltı (VAR yok, var), pv: VAR'la verilen, ps: VAR'la silinen penaltı,
    itr: itiraz kartı, kvg: kavga (sarıdan, kırmızıdan sonra, derbi olmayan maçta kalan pay) */
 /* Köşeyi stoper değil, ayağı iyi orta saha ve kanat kullanır */
-const KOSEM = { DOS: -8, STP: -14, SF: -3, KNT: 2, OOS: 2 };
+const KOSEM = { DOS: -8, STP: -14, SF: -3, KNT: 6, OOS: 5 };
 const HAKEM = { of: { arka: .16, orta: .11, pas: .06, sek: .08 }, fa: [.05, .016], bay: .014, kor: .09, var: .5, uz: .055, art: .05, pk: [.22, .07], pv: .2, ps: .08, itr: 1, kvg: [.024, .08, .08], kkr: [.6, .52, .12, .03, .42] };
 class Mac {
   constructor(ev, dep, ay = {}) {
@@ -241,7 +241,7 @@ class Mac {
     const L = T.oyuncular.map((o, i) => ({ ...o, i, t: n, kond: o.kond0 ?? 100, mor: kis((o.mor0 ?? 55) + this.n() * 5, o.mor0 == null ? 40 : 15, o.mor0 == null ? 70 : 92), form: kis(this.n() * .028, -.07, .07), not: 6.4, gol: 0, asist: 0, sari: 0, kirmizi: false, sakat: false, sahada: false, cikti: false, girdi: null, dk: 0 }));
     const o = T.diz && T.ilk ? T : otoDiz(L);
     const R = { ad: T.ad, renk: T.renk, fr: T.fr, L, diz: o.diz, ilk: o.ilk.slice(), anlayis: T.anlayis ?? 0, pas: T.pas ?? 1, pres: T.pres ?? 1, sert: T.sert ?? 1, yon: T.yon ?? 0, terc: T.terc ?? 0, mark: T.mark ?? -1, ezb: 0, tz: T.tz || null, yor: 0, yz: T.yz !== false, huy: T.huy || '', yrU: T.yrU /* uzun topu yardımcı önerdi */, deg: 0, gol: 0,
-      ist: { sut: 0, ksut: 0 /* kornerle başlayan hücumdaki şutlar */, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 }, tac: { h: [0, 0, 0], s: [0, 0, 0], o: [0, 0], ob: {}, a: [0, 0], m: [0, 0, 0], mi: -1 } };
+      ist: { sut: 0, ksut: 0 /* kornerle başlayan hücumdaki şutlar */, kgol: 0 /* ve goller */, isabet: 0, xg: 0, pas: 0, pasOk: 0, korner: 0, faul: 0, sari: 0, kirmizi: 0, ofsayt: 0, top: 0, kurt: 0 }, tac: { h: [0, 0, 0], s: [0, 0, 0], o: [0, 0], ob: {}, a: [0, 0], m: [0, 0, 0], mi: -1 } };
     R.ilk.forEach(i => { if (i >= 0) L[i].sahada = true; }); this.kimyaKur(R); R.guc = guc(L, R.ilk, R.diz); this.yorul(R);
     return R;
   }
@@ -360,7 +360,7 @@ class Mac {
   konusma(n, tur) {
     const T = this.tk[n], h = this.havaOda(n), e = SOZ[h][tur], L = this.sahadakiler(T);
     for (const [o] of L) o.mor = kis(o.mor + e * 7 * (.7 + this.r() * .6) - (tur === 'azar' && o.mor < 40 ? 5 : 0), 10, 96);
-    T.soz = e; const a = e * 7; return a > 5 ? 'Soyunma odası ayağa kalktı. Oyuncular sahaya koşarak çıkıyor.' : a > 1.5 ? 'Sözlerin karşılık buldu, takım toparlandı.' : a > -1.5 ? (SOZB[h] || {})[tur] || 'Oyuncular dinledi ama pek bir şey değişmedi.' : `Konuşma ters tepti. ${(SOZN[h] || {})[tur] || 'Bazı oyuncular başını öne eğdi.'}`;
+    T.soz = e; const a = e * 7; return a > 5 ? 'Soyunma odası ayağa kalktı. Oyuncular sahaya koşarak çıkıyor.' : a > 1.5 ? { ov: 'Övgün iyi geldi, güvenleri arttı.', ates: 'Ateşli konuşman onları canlandırdı.', azar: 'Azarın işe yaradı, kendilerine geldiler.', sakin: 'Sakin sözlerin iyi geldi, toparlandılar.' }[tur] : a > -1.5 ? (SOZB[h] || {})[tur] || 'Oyuncular dinledi ama pek bir şey değişmedi.' : `Konuşma ters tepti. ${(SOZN[h] || {})[tur] || 'Bazı oyuncular başını öne eğdi.'}`;
   }
   /* Soyunma odasının havası: skor ve moral. Yardımcı bunu sözle değil, gördüğüyle anlatır */
   havaOda(n) { const T = this.tk[n], f = T.gol - this.tk[1 - n].gol, L = this.sahadakiler(T).map(q => q[0]), ort = L.reduce((s, o) => s + o.mor, 0) / (L.length || 1), kot = L.filter(o => o.not < 6.1).length; return f > 1 ? 'gevsek' : f > 0 ? 'rahat' : f === 0 ? ort > 56 ? 'hevesli' : 'suskun' : ort < 46 ? 'yikik' : kot > 3 ? 'uyusuk' : 'kizgin'; }
@@ -409,7 +409,7 @@ class Mac {
   /* Penaltı serisi. elPen açıksa atışlar ekranda tek tek yapılır (penaltiAt), değilse hepsi bir arada (penaltilar) */
   penaltiKur() {
     const S = this.tk.map(T => this.sahadakiler(T).filter(a => a[1] > 0).map(a => a[0]).sort((a, b) => this.ef(b, 1) + Math.min(8, b.oz[6] || 0) + b.mor * .1 - this.ef(a, 1) - Math.min(8, a.oz[6] || 0) - a.mor * .1));
-    this.pen = { S, L: [], g: [0, 0], a: [0, 0] }; this.sn += 120;
+    this.pen = { S, L: [], g: [0, 0], a: [0, 0], sn: this.sn }; this.sn += 120;
   }
   penaltilar() { if (!this.pen) this.penaltiKur(); while (!this.penalti) this.penaltiAt(); }
   penaltiAt() {
@@ -421,7 +421,7 @@ class Mac {
     const son = ok ? ad('gol', o, 100, 50 + yan * (1.4 + this.r() * 3.2), this.sec([`GOL! ${o.kisa} kaleciyi ters köşeye yatırdı.`, `GOL! ${o.kisa} köşeye bıraktı.`, `GOL! ${o.kisa} soğukkanlı.`]), { gol: true, z: .2 + this.r() * 1.7 })
       : s < .68 ? ad('kurtaris', K || o, 98.5, 50 + yan * (1.6 + this.r() * 2.4), this.sec([`${ks} KURTARDI!`, `${ks} köşeyi bildi, çıkardı!`]), { z: .3 + this.r() * 1.2, celdi: true })
       : s < .82 ? ad('direk', o, 100, 50 + yan * 5.45, `DİREK! ${ek(o.kisa, 'in')} penaltısı direğe çarpıp dışarı çıktı!`, { z: .4 + this.r() * 1.4, don: null }) : ad('aut', o, 100, 50 + yan * this.r() * 5, `${o.kisa} üstten dışarı vurdu!`, { z: 3 + this.r() * 1.4, ust: true });
-    return { t, o, no, ok, adim: [ad('penalti', o, 89.5, 50, `${no}. atış. ${this.tk[t].ad} adına ${o.kisa}.`), ad('sut', o, 89.5, 50, `${o.kisa} geriliyor...`, { vurus: true }), son] };
+    const son_ = { t, o, no, ok, adim: [ad('penalti', o, 89.5, 50, `${no}. atış. ${this.tk[t].ad} adına ${o.kisa}.`), ad('sut', o, 89.5, 50, `${o.kisa} geriliyor...`, { vurus: true }), son] }; if (this.penalti && P.sn != null) this.sn = P.sn; /* seri maç süresine eklenmez */ return son_;
   }
   kalGuc(K) { return uyum('KL', K) < .9 ? 28 : (this.ef(K, 0, 'KL') + this.ef(K, 3, 'KL') * 1.3 + this.ef(K, 5, 'KL') + this.ef(K, 1, 'KL') * .7) / 4; }
 
@@ -594,7 +594,7 @@ class Mac {
       adim('orta', d, ax, ay, kose ? `${d.kisa} kornere attı.` : this.sec([`${d.kisa} kafayla uzaklaştırdı.`, `${d.kisa} uzaklaştırıyor.`]), { uzak: kose ? [100.8, ay < 50 ? 30 - this.r() * 14 : 70 + this.r() * 14] : [px, py] }); if (kose) return dur('korner', t); if (h) return ikinci(px, py);
       const q = this.enIyi(D, (q, s) => (q === d ? -30 : 0) - Math.abs(s.x + 6 - (100 - px)) * .6 - Math.abs(s.y - (100 - py)) * .4 + this.r() * 10) || d; return ver(q, px, py); };
     /* Köşe ve yandan serbest vuruş: iki kenarın ayrı kullananı olur, bütün asistler tek ayakta toplanmaz. Kullananın ceza sahasında bırakacağı boşluk ayağından düşülür: en iyi kafacı ya da golcü, ancak başka yeten ayak yoksa köşeye gider */
-    const kosec = y => { const Q = say(this.sahadakiler(A)), teh = (q, s) => this.us(q, 'k', 5) * .55 + ORTAD[s.m] + Math.max(0, this.ef(q, 1) - 74) * .35, ort = Q.reduce((a, [q, k]) => a + teh(q, DIZ[A.diz][k]), 0) / (Q.length || 1), f = (q, s) => this.ef(q, 2) + this.us(q, 'f', 2) * .8 + (KOSEM[s.m] || 0) - Math.max(0, teh(q, s) - ort) * .7, bir = this.enIyi(A, f), iki = this.enIyi(A, (q, s) => q === bir ? -999 : f(q, s)); return (y > 50) === (A.guc * 10 % 2 < 1) ? bir : iki || bir; };
+    const kosec = y => { const Q = say(this.sahadakiler(A)), teh = (q, s) => this.us(q, 'k', 5) * .55 + ORTAD[s.m] + Math.max(0, this.ef(q, 1) - 74) * .35, ort = Q.reduce((a, [q, k]) => a + teh(q, DIZ[A.diz][k]), 0) / (Q.length || 1), /* frikikçiliği kayıtlı olmayanın payı pasını geçmez */ f = (q, s) => this.ef(q, 2) + (UD.f.has(q.ad) ? this.us(q, 'f', 2) : Math.min(this.us(q, 'f', 2), this.ef(q, 2))) * .8 + (KOSEM[s.m] || 0) - Math.max(0, teh(q, s) - ort) * .7, bir = this.enIyi(A, f), iki = this.enIyi(A, (q, s) => q === bir ? -999 : f(q, s)); return (y > 50) === (A.guc * 10 % 2 < 1) ? bir : iki || bir; };
     // ---- başlangıç
     if (b0) {
       if (b0.tur === 'santra') { x = 50; y = 50; c = this.enIyi(A, (o, s) => s.x + this.r() * 3); adim('santra', c, 50, 50, S.length || this.sn % 2700 ? '' : 'Santra yapıldı.'); }
@@ -732,7 +732,7 @@ class Mac {
   }
   /* Hücum bitti: yönü ve topla geçen süreyi yazar */
   hucumSon(S, A, bsn, onem, t) { this.cek = null;
-    { const L = S.filter(a => a.o && a.o.t === t && (t ? 100 - a.x : a.x) > 66 && a.tip !== 'penalti' && a.tip !== 'gol'), q = L.filter(a => !a.vurus).sort((p, r) => Math.abs(r.y - 50) - Math.abs(p.y - 50))[0] || L[0]; const st = A.ist.sut - this.sutB; /* iptal edilen gol şut sayılmaz */ if (S[0].tip === 'korner') A.ist.ksut = (A.ist.ksut || 0) + st; else if (q) { const y = t ? 100 - q.y : q.y, k = yer3(y); A.tac.h[k]++; A.yg = (A.yg || YIG.ol).map((v, i) => v + ((i === k) - v) * YIG.sig); A.tac.s[k] += st; } }
+    { const L = S.filter(a => a.o && a.o.t === t && (t ? 100 - a.x : a.x) > 66 && a.tip !== 'penalti' && a.tip !== 'gol'), q = L.filter(a => !a.vurus).sort((p, r) => Math.abs(r.y - 50) - Math.abs(p.y - 50))[0] || L[0]; const st = A.ist.sut - this.sutB; /* iptal edilen gol şut sayılmaz */ if (S[0].tip === 'korner') { A.ist.ksut = (A.ist.ksut || 0) + st; if (S.some(a => a.tip === 'gol')) A.ist.kgol = (A.ist.kgol || 0) + 1; } else if (q) { const y = t ? 100 - q.y : q.y, k = yer3(y); A.tac.h[k]++; A.yg = (A.yg || YIG.ol).map((v, i) => v + ((i === k) - v) * YIG.sig); A.tac.s[k] += st; } }
     A.ist.top += this.sn - bsn; return { adim: S, onem, t };
   }
 }

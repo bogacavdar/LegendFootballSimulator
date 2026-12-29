@@ -190,7 +190,16 @@ function yeniSezon(K) { K.dert = null; K.dh = -9; for (const p of K.P) { p.yd = 
 /* Transferde verilen düzenli oynama sözü */
 const yeniSoz = K => ({ h: K.c.i + SOZ_H, o: 0 });
 /* Cevap süresinin son haftası mı: ilerleme ancak o zaman bunun için durur */
-const son = K => !!K.dert && K.c.i - K.dert.h >= BEKLE - 1;
-const D = { son, oynayabilir, SOZ_H, yeniSoz, izYaz, izKupa, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, sozler, yeniSezon, SOZ_M };
+/* Neden buradayız: alınan puan kadronun gücüne göre beklenenden ne kadar geride (g) ve bunun en pahalı nedeni. Neden sayıyla değil puanla seçilir: korner ve penaltı golleri olmasaydı alınacak puan, kırmızı kartlı ve eksik çıkılan maçlarda beklenenle fark.
+   Olağandan çok olmayan ya da açığın üçte birini açıklamayan neden söylenmez (t boş kalır). Maçların hepsinin izi yoksa (eski kayıt) null. { g, t, n: gol ya da maç sayısı, p: puan } */
+const NEDN = { kor: .13, pen: .05 };   // yenen gollerin olağan korner ve penaltı payı
+const neden = K => {
+  const c = K.c, P = K.pay, R = c.ned || [], n = P && P.klp === K.klp ? P.s[0] + P.b[0] : 0; if (n < 8 || R.length !== n || R.some(r => r[7] == null)) return null; const w = S.puanY(c), pu = (a, y) => a > y ? w : a === y ? 1 : 0, g = P.s[2] + P.b[2] - P.s[1] - P.b[1], A = [];
+  for (const [t, k] of [['kor', 3], ['pen', 4]]) { const top = R.reduce((a, r) => a + r[k], 0); if (top > 2 && top > NEDN[t] * R.reduce((a, r) => a + r[2], 0) * 1.4) A.push({ t, n: top, p: R.reduce((a, r) => a + pu(r[1], r[2] - r[k]) - pu(r[1], r[2]), 0) }); }
+  const fark = L => L.reduce((a, r) => a + r[7] - pu(r[1], r[2]), 0); for (const [t, k, az] of [['kir', 5, 1], ['eks', 6, 3]]) { const L = R.filter(r => r[k] >= az), D = R.filter(r => r[k] < az), p = fark(L); if (L.length > 1 && D.length > L.length / 2 && p / L.length > .3 + Math.max(0, fark(D) / (D.length || 1))) A.push({ t, n: L.length, p }); }
+  const b = A.sort((x, y) => y.p - x.p)[0]; return { g, ...(b && b.p >= 2 && b.p >= g / 3 ? b : {}) };
+};
+const son = K => !!K.dert && K.c.i - K.dert.h >= BEKLE - 1, kal = K => K.dert ? Math.min(BEKLE - (K.c.i - K.dert.h), K.c.tur.length - K.c.i) : null;   // kal: cevap için kaç hafta kaldı
+const D = { son, kal, neden, oynayabilir, SOZ_H, yeniSoz, izYaz, izKupa, gecmis, sec, hafta, oku, yanit, yardimci, sozOynat, sozler, yeniSezon, SOZ_M };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.DERT = D;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -26,13 +26,12 @@ async function hemen(b) {
   if (t && !KIR.some(m => m.t[0].ad === t) && !oku('lfs-ilkmac')) { const T = TAKIM.k.find(x => x[1] === t && x[3]); try { if (T && await enIyiYil(T)) { yazKayit('lfs-ilkmac', 1); return macEkrani(); } } catch (h) { console.error(h); } }
   kirMac(siradakiAn(), 0, null, giris);
 }
-/* İlk açılış: dört unutulmaz maçtan biri, sonra doğrudan maç. Sorular yönettiğin takıma göredir */
-const ILKSORU = { azteca: 'Maradona topu istiyor. Bu kilidi açabilir mi?', lizbon: 'Kupa için 45 dakikan var. Çevirebilir misin?', osaka: 'Yarı finali getiren golü atabilir misin?', sarria: 'Zico\'lu Brezilya\'yı eve gönderebilir misin?' };
+/* İlk açılış: dört unutulmaz maçtan biri, sonra doğrudan maç */
 /* Dokunulan kartın görüntüsü maç önü ekranına büyüyerek geçer. Desteklemeyen tarayıcıda ekran doğrudan açılır */
 const gorselGec = (g, f) => { if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return f(); g.style.viewTransitionName = 'an'; const v = document.startViewTransition(() => { f(); const y = $('.kmg img'); if (y) y.style.viewTransitionName = 'an'; }); for (const p of [v.ready, v.finished]) p.catch(() => {}); /* art arda dokunuşta yarım kalan geçiş hata sayılmaz */ };
 function anSec() {
   const L = ILKAN.map(id => ilkHal(KIR.find(m => m.id === id)));
-  kok.innerHTML = `<div class="yol asc"><div class="asu"><b class="aca" lang="en"><i>Legend</i> Football Simulator</b><button id="g">Ana menü</button></div><div class="asb"><h1>Hangi maçı değiştireceksin?</h1><p class="asa ass">Sarı yazan takımı sen yönetirsin.</p></div><div class="ans">${L.map((m, i) => `<button data-n="${i}">${kirImg(m, i ? 'loading="lazy"' : '')}<span class="anu"><b>${e(m.ad)}</b><em>${kirDk(m)}</em></span><span class="ank">${m.t.map((t, n) => `<b>${e(t.ad)}</b><strong>${m.gol[n]}</strong>`).join('')}</span><span class="anq">${ILKSORU[m.id]}</span></button>`).join('')}</div><button id="hps">${KIR.length} maçın hepsini gör</button></div>`;
+  kok.innerHTML = `<div class="yol asc"><div class="asu"><b class="aca" lang="en"><i>Legend</i> Football Simulator</b><button id="g">Ana menü</button></div><div class="asb"><h1>Hangi maçı değiştireceksin?</h1><p class="asa ass">Üstteki takımı sen yönetirsin.</p></div><div class="ans mkr">${L.map((m, i) => macKart(m, `data-n="${i}"`, '', 2, i > 1 ? 'loading="lazy"' : '')).join('')}</div><button id="hps">${KIR.length} maçın hepsini gör</button></div>`;
   kok.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { b.disabled = true; const y = scrollY; gorselGec($('img', b), () => kirMac(L[+b.dataset.n], 0, null, () => { anSec(); scrollTo(0, y); })); }); $('#hps').onclick = kirilma; $('#g').onclick = giris; scrollTo(0, 0);
 }
 /* İsteyenin açtığı ayar: ana ekran bir takımın renklerini giyer */

@@ -721,6 +721,8 @@ Daha fazla göster	Show more
 Bu ölçülere uyan oyuncu yok. Süzgeçleri gevşetebilirsin.	No player matches. Try loosening the filters.
 {0} güce çıkabilir	could reach {0}
 {0}-{1} güce çıkabilir	could reach {0}-{1}
+{0}, {1} yaş, {2} güce çıkabilir	{0}, {1} years, could reach {2}
+{0}, {1} yaş, {2}-{3} güce çıkabilir	{0}, {1} years, could reach {2}-{3}
 {0} olabilir	could become {0}
 {0}-{1} olabilir	could become {0}-{1}
 Aradığın mevki	Position you need
@@ -775,8 +777,6 @@ En büyük işin: {0} sezonunda gerçekte {1}. olan {2} seninle {3}. oldu.	Your 
 üstündesin	above
 {0} şampiyonu gerçekte {1}, senin tarihinde {2}.	The {0} champions were {1} in reality, {2} in your history.
 {0} {1} {2} müzesinde, onu sen kazandın.	{0} {1} is in the {2} cabinet, and you won it.
-{0} gerçekte bu sezon {1} takımında. Sen bırakmadın{2}.	{0} is at {1} this season in reality. You did not let him go{2}.
-, bu sezon ligde {0} gol attı	, scoring {0} league goals this season
 {0} gerçekte bu sezon sende kalmıştı, sen {1} takımına sattın.	{0} stayed with you this season in reality, but you sold him to {1}.
 {0} senin yönetiminde gerçekte olduğundan {1} güç daha iyi.	Under you, {0} is {1} points better than in reality.
 Altyapından çıkan {0} ilk 11 seviyesine geldi ({1}). Gerçek tarihte böyle biri yoktu.	{0} from your academy reached first-team level ({1}). Real history has no such player.
@@ -2419,7 +2419,7 @@ Sağ bekleri zayıf	Their right-back is weak
 Sol bekleri zayıf	Their left-back is weak
 En iyi kanadın ters tarafta	Your best winger is on the wrong side
 {0} havada üstün	{0} wins in the air
-Kâğıt üstünde {0} güç üstünüz.	On paper we are {0} points stronger.
+Kâğıt üstünde {0} güç üstünüz.	On paper we are {0} rating points stronger.
 Üzerlerine gidelim, erken gol onları açılmak zorunda bırakır.	Let us go at them, an early goal forces them to open up.
 Güçlü taraf biziz	We are the stronger side
 Güçlü taraf onlar	They are the stronger side
@@ -3381,6 +3381,7 @@ Onu çok boş bırakıyoruz	We are leaving him too much room
 {0} orta açtık, hiçbiri yerini bulmadı.	We put in {0} crosses and none found a teammate.
 Yerden de deneyelim	Let's try it on the ground too
 {0} ilk yarıda {1} kurtarış yaptı, skoru o tutuyor.	{0} made {1} saves in the first half and is keeping us in it.
+{0} ilk yarıda {1} kurtarış yaptı, farkın açılmasını o önledi.	{0} made {1} saves in the first half and stopped the gap from growing.
 İlk yarıda kaleye hiç şut çekemedik	We did not have a shot in the first half
 Daha çok adamla gitmemiz gerek	We need to send more men forward
 İlk yarıda rakibe hiç şut attırmadık	We did not allow them a shot in the first half
@@ -6226,3 +6227,136 @@ Serbest vuruşta barajın yanında oyuncular bekliyor, gece maçında uzun kol v
 Güney Amerika ve Doğu Avrupa'nın eski yıldızlarının gücü, forma numaraları ve genç oyuncu güçleri düzeltildi	Ratings of older stars outside the big leagues, shirt numbers and young players' ratings were corrected
 {0} {1}. haftadan beri hiç oynayamadı.	{0} has not played since week {1}.
 {0} ilk 11'e girdiğinden beri hiç oynayamadı.	{0} has not played since joining the starting XI.
+Son bölümü sen yönet.	Take charge of the closing stages.
+{0}. dakika.	Minute {0}.
+Maça gir	Take over
+Yardımcıya bırak	Leave it to my assistant
+{0} puan tablosunda hemen üstünde.	{0} are right above you in the table.
+{0} puan tablosunda hemen altında.	{0} are right below you in the table.
+Kâğıtta üstünüz ama öndekiler savunmaya az yardım ediyor.	We are stronger on paper, but our front players give little help in defence.
+Kâğıtta {0} daha güçlü ama sahada fark çıkmadı: {1}.	{0} are stronger on paper, but it did not show on the pitch: {1}.
+Övgün iyi geldi, güvenleri arttı.	Your praise helped, they are more confident.
+Ateşli konuşman onları canlandırdı.	Your fiery talk lifted them.
+Azarın işe yaradı, kendilerine geldiler.	The telling-off worked, they pulled themselves together.
+Sakin sözlerin iyi geldi, toparlandılar.	Your calm words helped, they settled down.
+{0} kez ofsayta düştük. Koşuyu bir an geç başlatalım.	We were caught offside {0} times. Let's start the runs a moment later.
+{0} kez ofsayta düştük ama ara pasından bir gol bulduk. Koşuyu bir an geç başlatalım.	We were caught offside {0} times but scored once from a through ball. Let's start the runs a moment later.
+{0} çok yoruldu, kondisyonu {1}.	{0} is very tired, fitness {1}.
+Rakip {0} şutta {1} gol buldu.	They scored {1} goals from {0} shots.
+Rakip en çok sağ kanadımızdan geliyor, {0} şut oradan çıktı.	They attack mostly down our right, {0} shots have come from there.
+Rakip en çok sol kanadımızdan geliyor, {0} şut oradan çıktı.	They attack mostly down our left, {0} shots have come from there.
+Bu planla az yeriz ama az da atarız. Dengeli çıkarsak açık maç olur, iki kalede de gol ihtimali artar.	With this plan we concede little but also score little. If we go balanced it becomes an open game, with more chance of goals at both ends.
+{0} öndeyiz. Kapanırsak az yeriz ama az da atarız.	We lead {0}. If we sit back we concede less but also score less.
+Tur bizde. Kapanırsak az yeriz ama az da atarız.	We are going through. If we sit back we concede less but also score less.
+{0} gerideyiz. Hücuma çıkarsak daha çok pozisyon buluruz ama arkamız açılır.	We are {0} down. If we attack we create more chances but leave space behind.
+Skor {0}. Hücuma çıkarsak daha çok pozisyon buluruz ama arkamız açılır.	It is {0}. If we attack we create more chances but leave space behind.
+{0} için {1} gol lazım. Hücuma çıkarsak daha çok pozisyon buluruz ama arkamız açılır.	{0}: we need {1} goals. If we attack we create more chances but leave space behind.
+O bölümde şutlar bizde {0}, rakipte {1}.	Shots in that spell: us {0}, them {1}.
+{0} {1} girdi. Rakip sol kanadımızdan önce {2} atakta {3} şut buldu, sonra {4} atakta {5}.	{0} {1} came on. Down our left they had {3} shots from {2} attacks before, {5} from {4} after.
+{0} {1} girdi. Rakip sağ kanadımızdan önce {2} atakta {3} şut buldu, sonra {4} atakta {5}.	{0} {1} came on. Down our right they had {3} shots from {2} attacks before, {5} from {4} after.
+{0} {1} girdi. Rakip sol kanadımızdan önce {2} atakta {3} şut buldu, sonra {4} atakta şut bulamadı.	{0} {1} came on. Down our left they had {3} shots from {2} attacks before, none from {4} after.
+{0} {1} girdi. Rakip sağ kanadımızdan önce {2} atakta {3} şut buldu, sonra {4} atakta şut bulamadı.	{0} {1} came on. Down our right they had {3} shots from {2} attacks before, none from {4} after.
+{0} {1} girdi. Rakip sol kanadımızdan önce {2} atakta {3} şut buldu, sonra oradan hiç gelmedi.	{0} {1} came on. Down our left they had {3} shots from {2} attacks before, and never came that way again.
+{0} {1} girdi. Rakip sağ kanadımızdan önce {2} atakta {3} şut buldu, sonra oradan hiç gelmedi.	{0} {1} came on. Down our right they had {3} shots from {2} attacks before, and never came that way again.
+Kupa yine senin	The cup is yours again
+Tarihi ben de yazdım	I made history too
+Gerçekte Ümit, Hasan ve Jardel attı, Galatasaray 0-2'den 3-2 kazandı.	In reality Ümit, Hasan and Jardel scored and Galatasaray came from 0-2 down to win 3-2.
+İstediği maaş onu ikna etmeye yetmiyor.	The wage he is asking for isn't enough to convince him.
+Tanınan hoca	Known coach
+{0} hafta daha ilerle	Advance {0} more weeks
+1 hafta daha ilerle	Advance 1 more week
+Önce cevap ver, {0} hafta daha ilerle	Answer first, then advance {0} more weeks
+Derbiyi yardımcım yönetsin, {0} hafta daha ilerle	Let my assistant handle the derby, advance {0} more weeks
+Kupayı yardımcım yönetsin, {0} hafta daha ilerle	Let my assistant handle the cup, advance {0} more weeks
+Milli maçı yardımcım yönetsin, {0} hafta daha ilerle	Let my assistant run the national match, advance {0} more weeks
+Bu maçı yardımcım yönetsin, {0} hafta daha ilerle	Let my assistant handle this match, advance {0} more weeks
+Son haftayı oyna	Play the final week
+Önce cevap ver, son haftayı oyna	Answer first, then play the final week
+Derbiyi yardımcım yönetsin, son haftayı oyna	Let my assistant handle the derby, play the final week
+Kupayı yardımcım yönetsin, son haftayı oyna	Let my assistant handle the cup, play the final week
+Milli maçı yardımcım yönetsin, son haftayı oyna	Let my assistant run the national match, play the final week
+Bu maçı yardımcım yönetsin, son haftayı oyna	Let my assistant handle this match, play the final week
+Kadromuzun gücüne göre {0} puan gerideyiz.	We are {0} points short of what our squad should have.
+Kadromuz ligin {0}. gücü, bulunduğumuz yer bu.	Our squad ranks number {0} in the league for strength, so this is where we belong.
+Kırmızı kart gördüğümüz {0} maçta beklenenden {1} puan az aldık.	In the {0} matches where we had a man sent off we took {1} points fewer than expected.
+En az üç eksikle çıktığımız {0} maçta beklenenden {1} puan az aldık.	In the {0} matches we started with at least three men missing we took {1} points fewer than expected.
+En pahalısı kornerler: {0} gol yedik, {1} puan götürdü.	Corners cost us most: {0} goals conceded, {1} points lost.
+En pahalısı penaltılar: {0} gol yedik, {1} puan götürdü.	Penalties cost us most: {0} goals conceded, {1} points lost.
+Duran top çalış	Work on set pieces
+Yedek bak	Look for cover
+Sen bırakmadın.	You kept him.
+Bu sezon ligde {0} gol attı.	He has scored {0} league goals this season.
+"Kazandık ama içim buruk hocam." {0} maçtan sonra formasını eski takım arkadaşına verdi.	"We won but it hurts a little, boss." {0} gave his shirt to an old teammate after the match.
+{0} BİR YIL DAHA	ONE MORE YEAR FOR {0}
+Futbolu bırakmaktan vazgeçen {0} ile {1} ligi {2}. sırada bitirdi, hedefi tuttu.{3}	With {0} putting off retirement, {1} finished {2o} and met the target.{3}
+İlk sezonum sürüyor	My first season is under way
+İlk sezonum sürüyor, {0} kupa	First season under way, {0} cups
+Kariyer albümüm: ilk sezonum {0} ile sürüyor.	My career album: my first season, with {0}, is under way.
+Anı	Memory
+{0} ve başkaları	{0} and others
+, {0} hafta kaldı	, {0} weeks left
+, bu hafta son	, last week to answer
+ve {0} iş daha	and {0} more to do
+Normalde {0} oynuyorlar ama bugün geride bekleyecekler.	They normally play {0}, but today they will sit back.
+Bugün kapanacaklar.	They will sit back today.
+En zayıf yerleri göbekleri.	Their weakest area is the centre.
+En zayıf yerleri sol tarafları.	Their weakest area is the left side.
+En zayıf yerleri sağ tarafları.	Their weakest area is the right side.
+En zayıf yerleri göbekleri ama orada onları geçecek adamımız yok.	Their weakest area is the centre, but we have no one to beat them there.
+En zayıf yerleri sol tarafları ama orada onları geçecek adamımız yok.	Their weakest area is the left side, but we have no one to beat them there.
+En zayıf yerleri sağ tarafları ama orada onları geçecek adamımız yok.	Their weakest area is the right side, but we have no one to beat them there.
+Üzerlerine gidip göbekten yüklenelim.	Let's take the game to them and attack through the middle.
+Üzerlerine gidip sağdan yüklenelim.	Let's take the game to them and attack down the right.
+Üzerlerine gidip soldan yüklenelim.	Let's take the game to them and attack down the left.
+Kadrona uygun kimseye paran yetmiyor, kiralıklar önde.	You can't afford anyone who fits your squad, so loans come first.
+Bu mevkide kadrona uygun kimseye paran yetmiyor, kiralıklar önde.	You can't afford anyone who fits your squad in this position, so loans come first.
+Gerçekte {0} oyuncu geliyor, {1} oyuncu gidiyor. Dokunmazsan öyle olur.	Arrivals in reality: {0}, departures: {1}. Leave it alone and that is what happens.
+Gerçekte {0} oyuncu geliyor, giden yok. Dokunmazsan öyle olur.	Arrivals in reality: {0}, departures: none. Leave it alone and that is what happens.
+Gerçekte gelen yok, {0} oyuncu gidiyor. Dokunmazsan öyle olur.	Arrivals in reality: none, departures: {0}. Leave it alone and that is what happens.
+Gerçekte bu yaz gelen ya da giden yok.	In reality nobody arrives or leaves this summer.
+Yönetim takımın gücünü koruyacak bir liste hazırladı, istemediğinin işaretini kaldır.	The board has drawn up a list that keeps the team's strength. Untick anyone you don't want.
+İlk 11'ini {0} karar etkiliyor.	{0} decisions affect your starting eleven.
+{0} senin için bir yıl daha kalıyor.	{0} is staying one more year for you.
+Gerçekteki gibi olsun: diğer {0} oyuncu	As in reality: {0} other players
+yazın bırakacağına söz verdin	you promised to let him go this summer
+zam sözünü bekliyor	waiting for the raise you promised
+Sezon başında yeni bütçe eklenir.	A new budget is added at the start of the season.
+İşareti kaldırırsan kalır ama mutsuz olabilir.	Untick him and he stays, but he may be unhappy.
+Aynı kadroyla 400 denemenin %{0}'{1} iyisin.	You did better than {0}% of 400 simulated runs with the same squad.
+Aynı kadroyla 400 denemenin hepsinden iyisin.	You did better than all 400 simulated runs with the same squad.
+Aynı kadroyla 400 denemenin hepsi senden iyiydi.	All 400 simulated runs with the same squad did better than you.
+Teknik direktör sensin. Maçı çevir ya da kendi kariyerini kur.	You are the manager. Turn the match around or build your own career.
+Kariyere başla	Start a career
+Üstteki takımı sen yönetirsin.	You manage the team on top.
+Uçma	Diving
+Top tutma	Handling
+Ayak	Kicking
+Refleks	Reflexes
+Çıkış	Speed off line
+Yer tutma	Positioning
+Hız	Pace
+Pas	Passing
+Dripling	Dribbling
+Fizik	Physical
+Kadron kâğıt üstünde {0}. güç, bu kadroyla {1}. ile {2}. arası olağan.	On paper your squad ranks {0o}. With this squad, anywhere from {1o} to {2o} would be normal.
+Kadron kâğıt üstünde {0}. güç, bu kadroyla {1}. olmak olağan.	On paper your squad ranks {0o}. With this squad, finishing {1o} would be normal.
+İndirim yapmıyorlar, son fiyatları {0}.	They won't drop the price. Their final figure is {0}.
+İndirim yapmıyorlar, son fiyatları	They won't drop the price. Their final figure is
+İlk 11'e koy, {0} yedekte	Put him in the starting XI, {0} to the bench
+İlk 11'e girdi, {0} yedekte	He's in the starting XI, {0} is on the bench
+İlk 11'ini 1 karar etkiliyor.	1 decision affects your starting eleven.
+Gerçekteki gibi olsun: diğer 1 oyuncu	As in reality: 1 other player
+{0} gerçekte bu sezon {1} takımında.	{0} is at {1} this season in reality.
+maç başına şutlar {0}, gol beklentisi {1}	shots per match {0}, expected goals {1}
+yazın bırakacağına söz verdin, yılda {0} istiyor	you promised to let him go this summer, wants {0} a year
+zam sözünü bekliyor, yılda {0} istiyor	waiting for the raise you promised, wants {0} a year
+Telefonda dik tam ekranda kamera artık atağı takımının arkasından izliyor: kale karşında, oyuncular daha büyük	In portrait full screen the camera now follows attacks from behind the team: the goal is in front of you and players are bigger
+Maç kartları ve maç önü o yılların televizyon tabelasıyla açılıyor, 22 kırılma anının resmi yeniden çekildi	Match cards and the pre-match screen use TV scoreboards of their era, and all 22 turning point pictures were reshot
+Açılış filmi yenilendi: şut kaleciyi geçip ağlara gidiyor. Açılıştan doğrudan kariyere başlanabiliyor	The opening film is new: the shot beats the keeper and hits the net. You can start a career straight from the opening
+Kariyerde haftaları ilerletirken önemli ve başa baş maçların son 20 dakikasını sen yönetebiliyorsun	When you skip weeks in a career, you can take over the last 20 minutes of important close matches
+Masadaki 'Neden buradayız' puan kaybının nedenini maçlardan sayıp söylüyor: eksikler, kırmızı kartlar, penaltılar, kornerler	'Why are we here' on your desk counts why points were lost: absences, red cards, penalties, corners
+Yardımcın yalnız gerçekten doğru olanı söylüyor, ilk düğmeli önerisi de ilk dakikalarda geliyor	Your assistant only says what is really true, and the first suggestion with a button comes in the opening minutes
+Haftaları ilerletirken yardımcın çok yorgun oyuncuyu o maç dinlendirebiliyor, senin ilk 11'in değişmiyor	When you skip weeks your assistant may rest a very tired player for that match. Your own starting XI stays the same
+Yaz ekranı ve kariyer masası kısaldı, pazarlıkta aynı işi yapan düğmeler kalktı	The summer screen and career desk are shorter, and duplicate negotiation buttons are gone
+Oyuncu kartında özellikler tam adıyla yazıyor, kimya çizgileri oyuncuların üstünden geçmiyor	Player cards show full attribute names, and chemistry lines no longer cross over players
+Yaşlanan oyuncuların hızı gerçekçi biçimde düşüyor	Older players now lose pace realistically

@@ -103,8 +103,26 @@ def kulup_temiz(d,dog):
     return [t,b,s,m,g]
 def yukselt(c,lig):
     if c['yil']: uzat(c)
-    if elle_(c): return 0
-    n=yukselt_(c,lig); n=seviye(c,lig) or n; tavan_(c); return n
+    n=0
+    if not elle_(c): n=yukselt_(c,lig); n=seviye(c,lig) or n; tavan_(c)
+    ozellik_(c); return n
+AGR={'STP':[.1,0,.08,.04,.53,.25],'BEK':[.23,.02,.17,.14,.32,.12],'DOS':[.06,.05,.25,.12,.32,.2],'OS':[.1,.12,.35,.23,.1,.1],'OOS':[.13,.22,.27,.32,0,.06],'KNT':[.25,.2,.16,.34,0,.05],'SF':[.18,.44,.08,.18,0,.12]}   # motor.js'teki AGR ile ayni
+def ozellik_(c):
+    """Iki genel kural, guc degismez. Ikinci mevkisi bek olan kanat: savunmasi iki mevkinin ortalamasi (+20), gucunu asmaz. 31 yasindan sonra hiz en cok 94-2,4x(yas-30); inen pay, mevkinin agirligiyla oteki ozelliklere dagilir ki agirlikli toplam ayni kalsin"""
+    m=c['mevki']
+    if not m or m[0] not in AGR or c.get('kadin') or c.get('oz_'): return
+    c['oz_']=1; w=AGR[m[0]]; bek=m[0]=='KNT' and m[1:2]==['BEK']
+    for y,v in c['yil'].items():
+        if len(v)<7: continue
+        if bek: v[5]=max(v[5],min(v[5]+20,v[0]))
+        t=round(94-2.4*(int(y)-c['dog']-30))
+        if int(y)-c['dog']>30 and v[1]>t:
+            d=(v[1]-t)*w[0]; v[1]=t
+            ek=collections.Counter()
+            while d>0:   # birer puan: once en az artan, esitlikte agirligi buyuk olan
+                L=[i for i in range(1,6) if w[i] and v[i+1]<98 and w[i]<=d*2]
+                if not L: break
+                i=min(L,key=lambda i:(ek[i],-w[i])); ek[i]+=1; v[i+1]+=1; d-=w[i]
 TAVAN=68; _MIL=set()
 def ilk_sezon(c):
     """Ilk resmi macini oynadigi sezon. Yalnizca kaydi tam olanlarda: tablodaki maclar o kulupteki toplami tutar, oncesinde baska kulupte mac ve A milli takim yok. Emin degilse None"""

@@ -94,7 +94,7 @@ const TUR = {
     don: (K, p, H, o) => { H.sn = { g: o.d.g > (H.lg ?? o.d.g), o: o.d.o > (H.lo ?? 0) }; },
     an: [
       (K, p, H) => ({ u: `Sıradaki rakip ${H.x}`, s: `"${ESKI[gor_(p)][H.n > 2 ? 0 : H.n ? 1 : 2]}" ${p.ad} eski takımıyla karşılaşıyor.`, c: ['Onlara neyi bıraktıklarını göster', 'Sıradan bir maç, öyle oyna', 'İstersen bu maçta dinlen'] }),
-      (K, p, H, o) => { const x = mac(K, H.b), r = x && x.m[2], bz = r ? r[x.ev ? 0 : 1] : 0, on = r ? r[x.ev ? 1 : 0] : 0; const sn = H.sn || { g: o.g > H.g, o: o.o > H.o }; return { u: K.c.i === H.b + 1 ? `${H.x} maçının ardından` : `${p.ad} hâlâ ${H.x} maçını düşünüyor`, s: sn.g ? `${p.ad} attı ve elini kaldırıp özür diledi. ${x && x.ev ? 'Deplasman' : 'Ev sahibi'} tribünü bile alkışladı.` : !sn.o ? `${p.ad} maçı kenardan izledi, sonra eski arkadaşlarına sarıldı.` : bz > on ? `"Kazandık ama içim buruk hocam." ${p.ad} formasını eski takımına bıraktı.` : `"En çok bu maçı kazanmak istiyordum." ${p.ad} soyunma odasından en son çıktı.`, c: ['Yanına otur, bir şey söyleme', 'Artık senin evin burası', 'Geçti, gelecek haftaya bak'] }; },
+      (K, p, H, o) => { const x = mac(K, H.b), r = x && x.m[2], bz = r ? r[x.ev ? 0 : 1] : 0, on = r ? r[x.ev ? 1 : 0] : 0; const sn = H.sn || { g: o.g > H.g, o: o.o > H.o }; return { u: K.c.i === H.b + 1 ? `${H.x} maçının ardından` : `${p.ad} hâlâ ${H.x} maçını düşünüyor`, s: sn.g ? `${p.ad} attı ve elini kaldırıp özür diledi. ${x && x.ev ? 'Deplasman' : 'Ev sahibi'} tribünü bile alkışladı.` : !sn.o ? `${p.ad} maçı kenardan izledi, sonra eski arkadaşlarına sarıldı.` : bz > on ? `"Kazandık ama içim buruk hocam." ${p.ad} maçtan sonra formasını eski takım arkadaşına verdi.` : `"En çok bu maçı kazanmak istiyordum." ${p.ad} soyunma odasından en son çıktı.`, c: ['Yanına otur, bir şey söyleme', 'Artık senin evin burası', 'Geçti, gelecek haftaya bak'] }; },
     ],
     ne: (K, H) => K.c.i > H.b,
     ce: [
@@ -180,6 +180,6 @@ function dilekBak(K, son) {
     if (m) S_.push(m); else kal.push(x); }
   K.dlk = kal; if (S_.length) { K.dlkS = S_; S_.forEach(m => { KY.haber(K, m); KY.ani(K, m); }); }
 }
-const D = { dilekler, dilekYaz, dilekKur, dilekBak, hafta, oku, yanit, yeniSezon(K) { K.hik = null; K.hikH = -9; }, sonu, TUR, /* son hafta mı: süre bu maçtan sonra doluyor ya da konu sıradaki maçın kendisi */ son: K => { const H = K.hik; return !!H && (H.t === 'eski' ? !H.a : K.c.i - H.h >= BEKLE - 1); } };
+const D = { dilekler, dilekYaz, dilekKur, dilekBak, hafta, oku, yanit, yeniSezon(K) { K.hik = null; K.hikH = -9; }, sonu, TUR, /* son hafta mı: süre bu maçtan sonra doluyor ya da konu sıradaki maçın kendisi */ son: K => { const H = K.hik; return !!H && (H.t === 'eski' ? !H.a : K.c.i - H.h >= BEKLE - 1); }, /* cevap için kaç hafta kaldı, maça bağlı konuda yok */ kal: K => { const H = K.hik; return !H || H.t === 'eski' ? null : Math.min(BEKLE - (K.c.i - H.h), K.c.tur.length - K.c.i); } };
 if (typeof module !== 'undefined' && module.exports) module.exports = D; else g.HIKAYE = D;
 })(typeof window !== 'undefined' ? window : globalThis);

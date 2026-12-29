@@ -19,7 +19,7 @@ async function gencSayfa() {
 }
 
 /* ---------- ezeli rakip ---------- */
-const rakipKart = () => { const r = DEFTER.rakipOku(KR); return r ? `<div class="pn bsn rkb"><p class="soluk"><b>${e(r.ad)}</b>, <span>${e(r.klp)} hocası</span></p><h2 class="tnk">${e(r.s)}</h2><div class="cvp">${r.c.map((x, i) => `<button data-rh="${i}">${x}</button>`).join('')}</div><p class="kck soluk">Cevap vermek zorunda değilsin.</p></div>` : ''; };
+const rakipKart = () => { const r = DEFTER.rakipOku(KR); return r ? `<div class="pn bsn rkb"><p class="soluk"><b>${e(r.ad)}</b>, <span>${e(r.klp)} hocası</span></p><h2 class="tnk">${e(r.s)}</h2><div class="cvp">${r.c.map((x, i) => `<button data-rh="${i}">${x}</button>`).join('')}</div></div>` : ''; };
 function rakipSayfa() {
   const R = KR.rh, E_ = (KR.rhE || []).slice().reverse(), hes = r => `${r.g} galibiyet, ${r.b_} beraberlik, ${r.m} yenilgi`; let ic = '<div class="pn"><p>Henüz bir rakibin yok. Sezon ilerleyince basın seni başka bir hocayla karşılaştırmaya başlar.</p></div>';
   if (R) { const u = DEFTER.nerede(R), n = KR.y - R.b + 1, f = R.g - R.m; ic = `<div class="pn rkk">${formaSvg(...forma(u), '')}<div><h2>${e(R.ad)}</h2><p>${e(u)} hocası</p><p class="soluk">${n > 1 ? `${n} sezondur karşı karşıyasınız` : 'Bu sezon rakip oldunuz'}</p></div></div>
@@ -31,7 +31,7 @@ function rakipSayfa() {
 }
 
 /* ---------- kariyer albümü ---------- */
-const ALBS = { is: 'Yeni iş', al: 'Transfer', sat: 'Satış', v: 'Veda', r: 'Rekor', mil: 'Milli takım', kov: 'Ayrılık', g: 'Gazete' };
+const ALBS = { is: 'Yeni iş', al: 'Transfer', sat: 'Satış', v: 'Veda', r: 'Rekor', mil: 'Milli takım', kov: 'Ayrılık', g: 'Gazete', an: 'Anı' };
 const albDer = x => x.sur ? 'sürüyor' : x.son === 'Görevden alındı' ? 'görevden alındın' : x.alt ? `alt ligde ${x.as}. sıra` : `${x.s}. sıra`;
 const albKupa = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v2h3c0 5-2 7-5 7.5A6 6 0 0 1 13 15v3h4v3H7v-3h4v-3a6 6 0 0 1-3-2.500C5 12 3 10 3 5h3zM5 7c.2 2 .8 3 2 3.500A12 12 0 0 1 6 7zm14 0h-1a12 12 0 0 1-1 3.500c1.200-.5 1.800-1.500 2-3.500z" fill="#ffd84d"/></svg>';
 function albumSayfa() {
@@ -41,13 +41,13 @@ function albumSayfa() {
 }
 function albumPaylas() {
   const A = DEFTER.album(KR), B = A.filter(x => !x.sur), L = (B.length ? B : A).slice().reverse(), kp_ = A.reduce((t, x) => t + x.kup.length, 0), kl = [...new Set(L.map(x => x.klp))];
-  paylas({ ciz: albumCiz, L, ust: `${L[0].y} - ${KR.y + (A[0].sur ? 0 : 1)}`, baslik: 'Kariyer albümüm', sol: ['Sezon', `${B.length}`], sag: ['Kupa', `${kp_}`], renk: forma(KR.klp)[0], yazi: `Kariyer albümüm: ${B.length} sezon, ${kp_} kupa. ${kl.slice(-3).join(', ')}.` });
+  paylas({ ciz: albumCiz, L, ust: B.length ? `${L[0].y} - ${KR.y + (A[0].sur ? 0 : 1)}` : KY.sezonAd(KR.y, KR.l), alt: B.length ? '' : kp_ ? `İlk sezonum sürüyor, ${kp_} kupa` : 'İlk sezonum sürüyor', baslik: 'Kariyer albümüm', sol: ['Sezon', `${B.length}`], sag: ['Kupa', `${kp_}`], renk: forma(KR.klp)[0], yazi: B.length ? `Kariyer albümüm: ${B.length} sezon, ${kp_} kupa. ${kl.slice(-3).join(', ')}.` : `Kariyer albümüm: ilk sezonum ${kl[0]} ile sürüyor.` });
 }
 /* Bütün kariyer tek resimde: her sezon bir satır, uzun kariyerde iki sütun */
 function albumCiz(k) {
   const n = k.L.length, iki = n > 16, sat = iki ? Math.ceil(n / 2) : n, ry = iki ? 74 : Math.max(88, Math.min(150, Math.floor(860 / n))), W = 1080, H = Math.max(1350, 470 + sat * ry + 130), c = document.createElement('canvas'), g = c.getContext('2d'), F = 'Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",Arial,sans-serif'; c.width = W; c.height = H;
   const yaz = (m, x, y, b, r, kal, enc) => { let s = b; do { g.font = `${kal} ${s}px ${F}`; s -= 2; } while (g.measureText(m).width > enc && s > 16); g.fillStyle = r; g.fillText(m, x, y, enc); return Math.min(enc, g.measureText(m).width); }, uy = ustyazi(k.renk);
-  g.fillStyle = '#07110d'; g.fillRect(0, 0, W, H); g.fillStyle = k.renk; g.fillRect(0, 0, W, 400); g.textBaseline = 'alphabetic'; yaz(k.ust, 70, 110, 44, uy, 400, 940); yaz(buyukYazi(k.baslik, ...k.L.map(x => x.klp)), 70, 238, 116, uy, 700, 940); yaz(`${k.sol[1]} sezon, ${k.sag[1]} kupa`, 70, 336, 58, uy, 700, 940);
+  g.fillStyle = '#07110d'; g.fillRect(0, 0, W, H); g.fillStyle = k.renk; g.fillRect(0, 0, W, 400); g.textBaseline = 'alphabetic'; yaz(k.ust, 70, 110, 44, uy, 400, 940); yaz(buyukYazi(k.baslik, ...k.L.map(x => x.klp)), 70, 238, 116, uy, 700, 940); yaz(k.alt || `${k.sol[1]} sezon, ${k.sag[1]} kupa`, 70, 336, 58, uy, 700, 940);
   k.L.forEach((x, i) => { const st = iki && i >= sat ? 1 : 0, X = st ? 560 : 70, en = iki ? 450 : 940, y = 440 + (i - st * sat) * ry, [r1, r2] = forma(x.klp), b = iki ? 29 : Math.min(54, Math.round(ry * .4)), orta_ = y + ry / 2 - 6; g.fillStyle = r1; g.fillRect(X, y, 12, ry - 12); g.fillStyle = r2; g.fillRect(X + 12, y, 6, ry - 12);
     const d = x.kup.length ? x.kup.join(', ') : albDer(x), ym = String(x.y).slice(2) + '/' + String(x.y + 1).slice(2); yaz(ym, X + 32, orta_ + b * .36, b, '#adbcb3', 400, iki ? 110 : 150); const kx = X + (iki ? 116 : 52 + b * 2.6); yaz(x.klp, kx, orta_ - 4, b, '#f2f5f0', 700, X + en - kx); yaz(d, kx, orta_ + b * .82, b * .74, x.kup.length ? '#ffd84d' : '#adbcb3', 400, X + en - kx); });
   yaz('Legend Football Simulator', 70, H - 74, 36, '#f2f5f0', 700, 940); yaz(SITE.replace(/^https:..|.oyun.$/g, ''), 70, H - 34, 28, '#adbcb3', 400, 940); return c;

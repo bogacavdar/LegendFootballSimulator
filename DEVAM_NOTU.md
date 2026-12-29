@@ -54,6 +54,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.60.0: Astra ve üç Opus'un 0.59.0 raporları; 66 maddenin 45'i doğru, 13'ü kısmen doğruydu. Veri sürümü 16. Veri baştan üretilince depodakiyle bayt bayt aynı çıkmıyor, bu yüzden yalnız kural farkı işlendi. Klasik betikler tek alanı paylaşır: aynı adlı ikinci işlev ilkini sessizce ezer (`uydur` / `adUydur` böyle çakıştı). Kalanlar: kırılma anında hiç dokunmayan yeni oyuncuya ilk dakikalarda düğmeli öneri; `kurgu.js` adları gerçek ad denetiminden geçmiyor; `paylas.jpg` eski açılışı gösteriyor.
 
+0.61.0: Astra ve üç Opus'un 0.60.0 raporları; 61 maddenin 37'si doğru, 19'u kısmen doğruydu. Veri sürümü 17. Bundan sonra yenilik yok (KARARLAR.md, son satır). Kalanlar: yalnız ilerleten hocanın puan kaybı, dik kamerada orta sahanın küçük kalması, gol sevincinden sonra kısa boş plan, `paylas.jpg` eski açılışı gösteriyor.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

@@ -11,9 +11,9 @@ function kartCiz(k) {
   const uy = ustyazi(k.renk); g.fillStyle = '#07110d'; g.fillRect(0, 0, W, H); g.fillStyle = k.renk; g.fillRect(0, 0, W, 560);
   /* sahanın orta yuvarlağı, rengin içinde belli belirsiz */
   g.globalAlpha = .13; g.strokeStyle = uy; g.lineWidth = 8; g.beginPath(); g.arc(W - 90, 560, 330, Math.PI, Math.PI * 1.5 + .28); g.stroke(); g.beginPath(); g.moveTo(W - 90, 0); g.lineTo(W - 90, 560); g.stroke(); g.globalAlpha = 1;
-  g.textBaseline = 'alphabetic'; yaz(k.ust, 80, 130, 44, uy, 400); const B = bol(buyukYazi(k.baslik, ...(k.klp || [])), 128, 700, W - 160); B.forEach((m, i) => yaz(m, 80, 500 - (B.length - 1 - i) * 122, 128, uy));
+  g.textBaseline = 'alphabetic'; yaz(k.ust, 80, 130, 44, uy, 400); const B = bol(DIL.en ? DIL.cev(k.baslik).toUpperCase() : buyukYazi(k.baslik, ...(k.klp || [])), 128, 700, W - 160); B.forEach((m, i) => yaz(m, 80, 500 - (B.length - 1 - i) * 122, 128, uy));
   [[k.sol, 80, '#adbcb3', '#f2f5f0'], [k.sag, W / 2 + 20, '#ffd84d', '#ffd84d']].forEach(([z, x, r1, r2]) => { yaz(z[0], x, 660, 40, r1, 400, W / 2 - 110); yaz(z[1], x, 790, 128, r2, 700, W / 2 - 110); });
-  g.fillStyle = '#2b4036'; g.fillRect(80, 840, W - 160, 3); let y = 915; for (const m of k.satir) { const L = bol(m, 42, 400, W - 160, 2); if (y + (L.length - 1) * 50 > 1190) break; for (const l of L) { g.fillStyle = '#f2f5f0'; g.fillText(l, 80, y); y += 50; } y += 20; }
+  g.fillStyle = '#2b4036'; g.fillRect(80, 840, W - 160, 3); let y = 915; for (const m of k.satir) { const L = bol(DIL.cev(m) /* önce çevrilir, sonra satıra bölünür */, 42, 400, W - 160, 2); if (y + (L.length - 1) * 50 > 1190) break; for (const l of L) { g.fillStyle = '#f2f5f0'; g.fillText(l, 80, y); y += 50; } y += 20; }
   yaz('Legend Football Simulator', 80, 1262, 38, '#f2f5f0'); yaz(SITE.replace(/^https:..|.oyun.$/g, ''), 80, 1306, 30, '#adbcb3', 400); return c;
 }
 function paylas(k) {

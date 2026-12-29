@@ -6485,3 +6485,71 @@ Gol tekrarına başka sahne karışmıyor, birbirine benzeyen formalar çok azal
 Yaz ekranı yeni sezonu ne kadar parayla açacağını doğru söylüyor	The summer screen now tells you correctly how much money you will start the season with
 'Dinlensin' dediğin oyuncu yalnız o maç dinleniyor, sonra yerine dönüyor	A player you rest sits out only that match, then returns to his place
 Albüme ve sezon hikâyesine istatistik değil, gerçek anılar giriyor	The album and season story now keep real memories, not statistics
+Rakipler alıştı, etkisi küçük: tek ayarı değiştirmek yeter.	Opponents have adapted, but the effect is small: changing one setting is enough.
+{0} maçtır aynı oyunu oynuyoruz. Rakipler alıştı, etkisi küçük: tek ayarı değiştirmek yeter.	We have played the same way for {0} matches. Opponents have adapted, but the effect is small: changing one setting is enough.
+{0} ({1}) yerine {2} ({3}) girerse oyun anlayışımız aynı kalır, o yer güçlenir.	If {2} ({3}) replaces {0} ({1}), our style stays the same and that position gets stronger.
+İlk 11'den {0} eksiğimiz var. {1} yok, yerine {2} geçiyor, {3} giriyor.	We are missing {0} of the starting XI. {1} is out, {2} takes his position and {3} comes in.
+{0} ve {1} yok. İlk 11'e {2} ve {3} giriyor.	{0} and {1} are out. {2} and {3} come into the starting XI.
+{0} sakat, yerine {1} geçiyor, {2} giriyor.	{0} is injured, {1} takes his position and {2} comes in.
+{0} cezalı, yerine {1} geçiyor, {2} giriyor.	{0} is suspended, {1} takes his position and {2} comes in.
+Şimdilik inmediler, istedikleri hâlâ	They have not come down yet, they still want
+. Daha azını reddederlerse bir hakkın gider, {0} hakkın var.	. If they reject a lower offer you lose an attempt, you have {0} left.
+{0} satır daha	{0} more lines
+Altyapıdan yükselenler, {0} genç	Up from the academy, {0} youngsters
+Kadrodaki öbür değişimler	Other squad changes
+Gücü değişen {0}	Rating changed: {0}
+kiralık {0}	loans: {0}
+futbolu bırakan {0}	retired: {0}
+Gücü değişen {0}, kiralık {1}, futbolu bırakan {2}.	Rating changed: {0}, loans: {1}, retired: {2}.
+Gücü değişen {0}, kiralık {1}.	Rating changed: {0}, loans: {1}.
+Gücü değişen {0}, futbolu bırakan {1}.	Rating changed: {0}, retired: {1}.
+Gücü değişen {0}.	Rating changed: {0}.
+Cevap bekliyor	Waiting for your answer
+Kadroya alınacak: {0}.	Joining the squad: {0}.
+Yeni sezonu yaklaşık {0} borçla açarsın.	You will start the new season about {0} in debt.
+Yeni sezonu yaklaşık {0} ile açarsın.	You will start the new season with about {0}.
+yaklaşık {0} borçla	about {0} in debt
+yaklaşık {0} ile	with about {0}
+Bu yazdan sonra borcun	Your debt after this summer
+Bu yazdan sonra kasada kalan	Left in the bank after this summer
+Yönetim bundan alır	The board takes from this
+Yönetim yeni sezon için verir	The board adds for the new season
+Sezonu açacağın para	Money you start the season with
+Diğer {0} rekor	{0} more records
+Rakip {0} gol beklentisinden {1} gol çıkardı.	The opponent scored {1} from {0} expected goals.
+Karşı kulübede {0} var. Basın sizi birbirinizle karşılaştırıyor.	{0} is in the other dugout. The press compares the two of you.
+{0}. Etkisini görecek zaman olmadı.	{0}. There was no time to see the effect.
+Yakın markaja rağmen rakibin {0} şutunu {1} çekti. Biraz geri çekilip ona yer bırakmayalım.	Despite tight marking {1} took {0} of their shots. Let's drop back a little and give him no space.
+Yakın markaja rağmen rakibin {0} şutunu {1} çekti. {2} zorlanıyor, yerine {3} girsin.	Despite tight marking {1} took {0} of their shots. {2} is struggling, bring on {3}.
+Fırsatların çoğu bizdeydi ama yetmedi.	We had most of the chances, but it was not enough.
+Fırsatların çoğu bizdeydi ama yetmedi	We had most of the chances, but it was not enough
+Fırsatların çoğu bizdeydi ama rakip {0} gol beklentisinden {1} gol çıkardı.	We had most of the chances, but they scored {1} from {0} expected goals.
+Fırsatların çoğu bizdeydi.	We had most of the chances.
+Daha iyi fırsatları biz bulduk ama yetmedi.	We had the better chances, but it was not enough.
+Daha iyi fırsatları biz bulduk ama yetmedi	We had the better chances, but it was not enough
+Daha iyi fırsatları biz bulduk ama rakip {0} gol beklentisinden {1} gol çıkardı.	We had the better chances, but they scored {1} from {0} expected goals.
+Daha iyi fırsatları biz bulduk.	We had the better chances.
+Kupa dahil son beş maçın üçünü kaybettik: {0} gol attık, {1} gol yedik.	Cup included, we lost three of our last five matches: {0} goals scored, {1} conceded.
+Kupa dahil son beş maçta tek galibiyetimiz var: {0} gol attık, {1} gol yedik.	Cup included, we have one win in our last five matches: {0} goals scored, {1} conceded.
+Kupa dahil son beş maçı kazanamadık: {0} gol attık, {1} gol yedik.	Cup included, we have not won any of our last five matches: {0} goals scored, {1} conceded.
+{0} yok, yerine {1} geçiyor, {2} giriyor.	{0} is out, {1} takes his position and {2} comes in.
+{0}'de {1} sakatlanınca {2} girdi	{1} got injured and {2} came on in minute {0}
+{0}'de biz dokuz kişi kaldık	we were down to nine in minute {0}
+{0}'de rakip dokuz kişi kaldı	they were down to nine in minute {0}
+{0}'te {1} sakatlanınca {2} girdi	{1} got injured and {2} came on in minute {0}
+{0}'te biz dokuz kişi kaldık	we were down to nine in minute {0}
+{0}'te rakip dokuz kişi kaldı	they were down to nine in minute {0}
+{0}'da {1} sakatlanınca {2} girdi	{1} got injured and {2} came on in minute {0}
+{0}'da biz dokuz kişi kaldık	we were down to nine in minute {0}
+{0}'da rakip dokuz kişi kaldı	they were down to nine in minute {0}
+{0}'ta {1} sakatlanınca {2} girdi	{1} got injured and {2} came on in minute {0}
+{0}'ta biz dokuz kişi kaldık	we were down to nine in minute {0}
+{0}'ta rakip dokuz kişi kaldı	they were down to nine in minute {0}
+Telefonda tam ekranda kamera kaleye doğru dönüyor, kale ve koşan oyuncular daha çok görünüyor	In full screen on phones the camera turns towards the goal, so you see the goal and the runs more
+Kornerde top havadayken görüntü artık boş sahaya kesilmiyor	The picture no longer cuts to empty grass while a corner is in the air
+Savunma kendi kalesine gömülmüyor, bekleyen oyuncular ve hakem daha doğal duruyor	The defence no longer sinks into its own goal, and waiting players and the referee stand more naturally
+Yardımcın yok dediği oyuncuyu aynı cümlede oynatmıyor, aynı uyarıyı tekrarlamıyor	Your assistant no longer lists a player as both out and playing, or repeats the same warning
+Kazandığın maçta da en çok işe yarayan hamlen yazıyor	Your most useful move is now shown after wins too
+Hayal kadrosunda yıldız kartları yerinden kaymıyor, seçtiğin yıldız yedeğe düşmüyor	Star cards stay in place in the dream squad, so the star you pick no longer ends up on the bench
+Yaz sayfası üçte bir kısaldı, yeni sezonun parası tek cümlede yazıyor	The summer page is a third shorter, and your new season money is one sentence
+İptal ettiğin gerçek transferdeki oyuncu kulüpsüz kalmıyor, eski kulübünde devam ediyor	A player whose real transfer you cancel stays at his old club instead of being left without one

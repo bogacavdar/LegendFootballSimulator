@@ -88,7 +88,7 @@ const TUR = {
     ],
   },
   eski: {
-    bul: (K, h) => { const x = mac(K, h); if (!x || x.m[2]) return null; return K.P.filter(p => p.esk && p.esk === x.r && !p.krl && (o => o && o.o > 0 && !yokMu(o))(oyn(K, p.id))).sort((a, b) => b.ov - a.ov)[0]; },
+    bul: (K, h) => { const x = mac(K, h); if (!x || x.m[2]) return null; return K.P.filter(p => p.esk && p.esk === x.r && !p.krl && (K.c.takimlar[0].ilk || []).some(i => i >= 0 && K.c.takimlar[0].L[i][10] === p.id) && (o => o && o.o > 0 && !yokMu(o))(oyn(K, p.id))).sort((a, b) => b.ov - a.ov)[0]; },
     kur: (K, p, H) => { const o = oyn(K, p.id); H.x = p.esk; H.n = kacYil(p); H.lo = o.d.o; H.lg = o.d.g; },
     /* Maçta ne olduğu o hafta yazılır: sonraki haftaların golü bu maça sayılmaz */
     don: (K, p, H, o) => { H.sn = { g: o.d.g > (H.lg ?? o.d.g), o: o.d.o > (H.lo ?? 0) }; },

@@ -58,6 +58,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.62.0: yeni düzenin ilk turu, beş konu: maç görüntüsü, doğru teşhis, yardımcının ilk 11'i, kariyer masası, güven kıran yanlışlar. Kalanlar: hiç dokunulmayan takımın açığı, dik ekranda pas alıcısının kadraj dışında kalması (kamera denemesi seçilmedi), 'güç 1 puan yüksek' cümlesi, 360x640'ta taktik panosunun kayması, İngilizce paylaşım kartında satır bölününce Türkçe kalan cümleler (`paylas.js`, `bol`). `hesapla.py` değişikliksiz koşulunca 169 veri dosyasının 84'ünü farklı üretiyor; nedeni bulunmadan veri yeniden üretilmez.
 
+0.63.0: 0.62.0 raporlarından doğrulanıp denenmiş düzeltmeler ajansız eklendi. Eklenmeyenler: vuruş satırına hep ad yazmak (aynı ad art arda yineleniyor), normal pencerede arkadan kamera (karar değişikliği ister), açılış videosunun telefonda bulanıklığı (yeniden çekim ister). Kamera gerçek telefonda denenmedi.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

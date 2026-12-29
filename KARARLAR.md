@@ -422,6 +422,12 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.62.0, bir neden ancak olağanın iki standart sapma üstündeyse 'neden' sayılır, puana yalnız fazlası yazılır. Bir iki farklı yenilgide tek neden yazılır (`yenNeden`).
 - 0.62.0, maç içi anlayış görüntüdeki savunma derinliğini de belirler (Kapan 34 m, Dengeli 42 m, Hücum 46 m). Motorun sonucu değişmez.
 - 0.62.0, kariyer masasında ana düğmeler telefonda altta sabittir. Karar kutusunun söylediği özette yinelenmez.
+- 0.63.0, oyun ajanlara oynatılmıyor (29.12.2026): puan turları durdu. İş yalnız gelen rapordan gelir.
+- 0.63.0, dik tam ekranda kamera kaleye doğru döner (`saha.js` `BK.yk`), saniyede en çok 9 derece. Pas anında alıcının kadraj dışında kalması 30,8'den 25'e indi, karşı kanat 4,7'den 13,1'e çıktı, oyuncu boyu %4 küçüldü. Normal pencere yandan bakmaya devam eder; arkadan bakışı denendi, karşı kanadı 45'ten 17'ye düşürdüğü için eklenmedi.
+- 0.63.0, kornerden sonra yandan bakış, top havadayken ve o kaleye 34 metreden yakınken değişmez (`kam.dzx`).
+- 0.63.0, işareti kaldırılan gerçek transferdeki oyuncu o sezon eski kulübünde kalır; eski kulübü veride yoksa pazarda görünmez, ertesi yaz yeniden sorulur.
+- 0.63.0, yönetimin görünen havası son üç haftanın ortancasıdır. Ezber sorusu sezonda bir kez ve altıncı maçtan sonra gelir.
+- 0.63.0, siyah yedek forma ancak başka çare yoksa giyilir: karanlık çimde seçilmiyordu.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

@@ -382,6 +382,7 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Astra ve üç Opus'un 0.59.0 raporlarında doğru ya da kısmen doğru çıkan maddeler (0.60.0)
 - [x] Astra ve üç Opus'un 0.60.0 raporlarında doğru ya da kısmen doğru çıkan maddeler (0.61.0)
 - [x] 0.61.0 raporlarında en çok puan kıran beş konu (0.62.0)
+- [x] 0.62.0 raporlarının doğrulanmış düzeltmeleri (0.63.0)
 - [ ] Ocakta gelen oyuncunun ilk yarıda eski kulübünde olması (veri ve kadro kuralı birlikte)
 - [ ] Spikerde kanat ve taç için birkaç cümle daha
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)

@@ -450,3 +450,6 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.40.0, duran top antrenmanı kimin kullandığını ve vuruşun kalitesini değiştirir, takımın gol toplamına hazır artı eklemez.
 - 0.40.0, lig sezonunun takım listesi `araclar/lig_sezon.py` ile sezonun kendi sayfasındaki puan tablosundan kurulur. Kulüp adının ekranda nasıl yazılacağı `veri/lig_adlari.json` içindedir.
 - 29.12.2026, 0.61.0'dan sonra yenilik durdu. Her turda yalnız en çok puan kıran 3-5 konu seçilir ve bitirilir, etkisi önce/sonra ölçülür, iyileştirmeyen değişiklik geri alınır. Aynı sürüm iki kez oynatılıp puanın kendi oynaklığı ölçülür; küçük iniş çıkışa göre karar verilmez.
+- 30.12.2026, Boğaç: bundan sonra yalnızca onun geri dönüşleri uygulanır.
+- 0.64.0, açılış ekranı motor videosu değildir (Boğaç: piksel piksel, koşu ve vuruş gerçekçi değil). Üç gerçekçi plan döner: koşu, vuruş, kurtarış. Kareler kendi bilgisayarımızda yapay zekâ ile üretilir; kişiler gerçek değildir, bu yüzden figürün yanında gerçek ad yazmaz. Arma, marka ve gerçek yüz yine kullanılmaz. Dış video hizmeti (vidIQ) kullanılmaz.
+- 0.64.0, yeni kariyer dört adımdır: ülke, lig, sezon, takım (`kariyer_ekran.js` `karAdim`). Hiçbiri kendiliğinden seçilmez. Ülkenin tek ligi varsa lig adımı atlanır. Sezon kutusunda o yılın gerçek şampiyonu yazar.

@@ -1,7 +1,7 @@
 'use strict';
-/* Açılış ekranı: 1986, 51. dakika, top Maradona'da. Yazılar ve ilk görüntü index.html'dedir (ACL), oyunun kodu beklenmeden görünür.
-   Sayfa yüklenince aynı kareden süren altı saniyelik sessiz döngü oynar: ilk rakip kayar, ikincisi sendeler, vuruş kaleciyi geçip ağlara gider; Maradona baştan sona karede kalır. Skor yazılmadan yeni atak başlar: gerisini oyuncu yazacaktır. Oyunun kendi üç boyutlu motorunda çekildi, telefona yük olmaz.
-   Yavaş bağlantıda ve veri tasarrufunda görüntü inmez, duran kare yavaşça yaklaşır. Hareket azaltma açıksa hiçbir şey kıpırdamaz */
+/* Açılış ekranı: 1986, 51. dakika. Yazılar ve ilk görüntü index.html'dedir (ACL), oyunun kodu beklenmeden görünür.
+   Üç gerçekçi plan döner: 10 numara koşar, vurur, kaleci uçar (Boğaç, 30.12.2026: motordan çekilen video piksel piksel duruyordu). Planlar yapay zekâ ile kendi bilgisayarımızda üretildi; kişiler gerçek değildir, bu yüzden figürün yanında ad yazmaz.
+   Yavaş bağlantıda ve veri tasarrufunda öbür planlar inmez, ilk kare yavaşça yaklaşır. Hareket azaltma açıksa hiçbir şey kıpırdamaz */
 function acilis() {
   const K = oku(KAR), yeni = !tuttugun() && hicYok() && !(oku(MUZE) || []).length; document.title = 'Legend Football Simulator';
   const kim = K ? 2 : yeni ? 0 : 1; let A = $('.acl.ilk'); if (!A || !$(kim > 1 ? '#acd' : '#acb', A) || A.classList.contains('kyt') !== kim > 1) { kok.innerHTML = ACL(DIL.en, kim); A = $('.acl'); } A.classList.remove('ilk'); const L = $('#ack'); $('.acu').innerHTML = surumDugme(); /* Yeni gelen kariyere de tek dokunuşla girer */ if (L) { L.classList.remove('yuk'); L.onclick = () => altMenu('kar'); $('.acu').append(L); } surumBagla(acilis);
@@ -16,10 +16,9 @@ function aclSig(A) {
 }
 function aclOyna(A) {
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  /* Telefon döndürülünce öbür yönün görüntüsüyle baştan başlar */
-  const yon = matchMedia('(max-aspect-ratio:1/1)'); yon.addEventListener('change', () => A.isConnected && $('.acl') === A && acilis(), { once: true });
-  const ad = yon.matches ? 'tel' : 'pc', C = navigator.connection || {}, dur = () => A.classList.add('suz'); if (C.saveData || /2g|3g/.test(C.effectiveType || '')) return dur();
-  const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.disableRemotePlayback = true; v.tabIndex = -1; v.src = `gorsel/acilis-${ad}.mp4?v=6`;
-  const birak = () => { v.remove(); dur(); }; v.onplaying = () => A.classList.add('oyn'); v.onerror = birak; $('.acz', A).append(v); v.play().catch(birak);
+  const C = navigator.connection || {}, dur = () => A.classList.add('suz'); if (C.saveData || /2g|3g/.test(C.effectiveType || '')) return dur();
+  /* Telefon döndürülünce picture öbür yönün karesini kendi seçer. İkisi de inmeden dönmeye başlamaz */
+  const P = ['vur', 'kal'].map((k, i) => { const p = document.createElement('picture'); p.className = `pl${i + 2}`; p.innerHTML = `<source media="(max-aspect-ratio:1/1)" srcset="gorsel/acilis-${k}-tel.webp?v=6"><img src="gorsel/acilis-${k}-pc.webp?v=6" alt="">`; return p; });
+  $('.acz', A).append(...P); Promise.all(P.map(p => { const g = p.lastChild; g.className = 'gel'; return g.decode(); })).then(() => A.classList.add('don'), () => { P.forEach(p => p.remove()); dur(); });
 }
 kodluGiris() || acilis();

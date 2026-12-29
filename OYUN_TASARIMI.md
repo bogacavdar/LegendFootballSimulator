@@ -14,8 +14,12 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 
 ## Açılış ekranı
 
-Oyun Meksiko 1986'da, 51. dakikada ve 0-0 iken, top 10 numaradayken açılır: "TARİHİ DEĞİŞTİR." Kısa bir canlı görüntü döner: 10 numara topla ilerler, iki rakibi geçer, şut çeker, kaleci uçar. Telefonda sahne bütün ekranı kaplar. Sahne toplara dönmez. Kariyer kaydı varsa "Kariyerine devam et" öne geçer. Maç seçiminde ve maç önünde her maçın kendi sahnesi vardır, maç ekranı da aynı koyu yeşil dünyadadır. Kareler ve videolar `oyun/gorsel/`, kendi motorumuzdan çıkmıştır. Kod `oyun/acilis.js`, `menu.js`, `kirilma.js`.
+Oyun Meksiko 1986'da, 51. dakikada ve 0-0 iken, top 10 numaradayken açılır: "TARİHİ DEĞİŞTİR." Üç gerçekçi plan döner: 10 numara koşar, vurur, kaleci uçar; her planda kamera yavaşça yaklaşır. Telefonda sahne bütün ekranı kaplar. Kariyer kaydı varsa "Kariyerine devam et" öne geçer. Maç seçiminde ve maç önünde her maçın kendi sahnesi vardır, maç ekranı da aynı koyu yeşil dünyadadır. Görseller `oyun/gorsel/` içindedir: açılışın kareleri yapay zekâ ile kendi bilgisayarımızda üretildi, maç sahneleri kendi motorumuzdan çıktı. Kod `oyun/acilis.js`, `menu.js`, `kirilma.js`.
 
+
+## Yeni kariyer
+
+Dört adımda kurulur: ülke, o ülkenin ligi (birinci, ikinci, üçüncü kademe), sezon (gerçek şampiyonuyla), takım. Hiçbir adım önceden seçili gelmez; üstteki seçime dokununca oraya dönülür.
 
 ## Ana ekran ve ilk maç
 

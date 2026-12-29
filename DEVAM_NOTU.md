@@ -60,6 +60,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.63.0: 0.62.0 raporlarından doğrulanıp denenmiş düzeltmeler ajansız eklendi. Eklenmeyenler: vuruş satırına hep ad yazmak (aynı ad art arda yineleniyor), normal pencerede arkadan kamera (karar değişikliği ister), açılış videosunun telefonda bulanıklığı (yeniden çekim ister). Kamera gerçek telefonda denenmedi.
 
+0.64.0: Boğaç'ın iki geri dönüşü. Açılış: `gorsel/acilis-pc|tel.webp` (koşu), `acilis-vur-*`, `acilis-kal-*`; yerel ComfyUI, Z-Image Turbo, 1152x2496 ve 2304x1296 ikinci geçiş, 0,3 gürültü. Videolar kaldırıldı. Kareler duruyor, kamera yaklaşıyor: oyuncunun gerçekten koştuğu video için yerel video modeli gerekir, bilgisayarda yok. Yeni kariyer `karAdim(1..4)`.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

@@ -44,8 +44,9 @@ const DIL = (() => {
     if (q.includes(' ')) { tazele(); if (OY.has(q)) return s; if (BN.has(q)) return bas + adYaz(q) + son; }   // tam ad ve kulüp adı kalıba girmez (Yeni Malatyaspor)
     if (TAM.has(', ' + q)) return bas + TAM.get(', ' + q).slice(2) + son;
     const B = q[0].toLocaleUpperCase('tr') + q.slice(1); if (B !== q && TAM.has(B)) { const v = TAM.get(B); return bas + v[0].toLowerCase() + v.slice(1) + son; }
+    if (!q.includes(' ')) { tazele(); if (SY.has(q)) return s; }   // tek başına soyadı kalıba girmez: "Sarı", "{0} sarı" sayılmaz
     const g = k < 7 ? guclu(q) : null, c = !g && k < 7 ? bul(q) : null;
-    const yer = ([x, m]) => x.e.trim().replace(/\{(\d)(o?)\}/g, (_, i, o) => { const v = m[x.n.indexOf(i) + 1] ?? ''; if (o && /^\d+$/.test(v)) return sira(+v); const y = eksiz(v); return y && kisiMi(y, /nation|country|\bfrom\b/i.test(x.e)) ? y.replace(/ ve /g, ' and ') : ic(y, k + 1); }).replace(/ {2,}/g, ' ').trim();
+    const yer = ([x, m]) => x.e.trim().replace(/\{(\d)(o?)\}/g, (_, i, o) => { const v = m[x.n.indexOf(i) + 1] ?? ''; if (o && /^\d+$/.test(v)) return sira(+v); const y = eksiz(v); return y && kisiMi(y, x.e.includes(`{${i}} national`)) ? y.replace(/ ve /g, ' and ') : ic(y, k + 1); }).replace(/ {2,}/g, ' ').trim();
     if (g) return bas + g[2](yer(g)) + son;
     if (k < 7 && /[^.][.:!]$/.test(q) && iyi(q.slice(0, -1))) return bas + ic(q.slice(0, -1), k + 1) + q.slice(-1) + son;
     if (k < 7) { const P = q.split(/(?<=[.!?:]["”]?) (?=[\p{Lu}\d"“%])/u); if (P.length > 1) return bas + kume(P).map(x => ic(x, k + 1)).join(' ') + son; }

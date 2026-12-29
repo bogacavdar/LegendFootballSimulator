@@ -126,8 +126,6 @@ function albManset(x) {
   const B = u => typeof buyukAd === 'function' ? buyukAd(u) : SEZON.birinci(x.l) === 'TR' ? u.toLocaleUpperCase('tr') : u.toUpperCase(), k = (x.kup || []).filter(q => q[1] === 'Şampiyon'); if (x.son === 'Görevden alındı') return 'YOLLAR AYRILDI'; if (x.alt) return x.son === 'Yükseldi' ? `${B(x.klp)} GERİ DÖNDÜ` : 'BİR YIL DAHA ALT LİGDE';
   return x.s === 1 ? k.length ? 'ÇİFTE ZAFER' : `${B(x.klp)} ŞAMPİYON` : k.length ? `KUPA ${B(x.klp)} MÜZESİNDE` : x.son === 'Küme düştü' ? 'ACI VEDA' : x.s === 2 ? 'KUPANIN KIYISINDAN DÖNÜLDÜ' : x.ger && x.ger - x.s >= 4 ? `${B(x.klp)} HERKESİ ŞAŞIRTTI` : '';
 }
-/* Anının önemi: emeklilikten dönüş, tutulan söz, gerisi */
-const aniSira = m => /bırakmaktan vazgeçti/.test(m) ? 0 : /söz\S* tuttu/.test(m) ? 1 : 2;
 /* Albümün sayfaları, yeniden eskiye: { y, l, klp, s, n, ger, m: manşet, a, kup, not: [[tür, yazı]], son, sur: süren sezon } */
 function album(K) {
   const G = K.gecmis || [], P = G.map((x, i) => ({ x, once: G[i + 1] })); if (!G[0] || G[0].y !== K.y) P.unshift({ x: { y: K.y, l: K.l, klp: K.klp, kup: (K.kup || []).filter(c => c.bitti && c.sampiyon === 0).map(c => [c.ad, 'Şampiyon']) }, once: G[0], sur: 1 });
@@ -136,7 +134,7 @@ function album(K) {
     if (!once) N.push(['is', `İlk kulübün ${x.klp}.`]); else if (once.klp !== x.klp) N.push(['is', once.son === 'Görevden alındı' ? `${once.klp} kapısı kapandı, ${x.klp} kapısı açıldı.` : `${once.klp} takımından ayrılıp ${x.klp} takımına geldin.`]);
     if (al) N.push(['al', `En büyük transferin: ${al.ad}, ${KY.para(al.b, x.y)}.`]); if (st) N.push(['sat', `En pahalı satışın: ${st.ad}, ${KY.para(st.b, x.y)}.`]); const rk = A.filter(q => q[1] === 'r'), vd = A.some(q => q[1] === 'v'); for (const q of A) if (q !== gz && (q[1] !== 'r' || q === rk[rk.length - 1])) N.push([q[1], q[2]]);
     /* Sezonun en önemli iki anısı. Süren sezonda hepsi, biten sezonda kayıtta kalan tek anı durur */
-    for (const m of (sur ? (K.ani || []).map(q => q.m) : [x.an]).filter(m => m && !/^(İkinci takımlar|Bu sezon küme)/.test(m) && !(vd && /son maç/.test(m))).reverse().sort((a, b) => aniSira(a) - aniSira(b)).slice(0, 2)) N.push(['an', m]);
+    for (const m of (sur ? KY.aniSec(K) : [x.an]).filter(m => KY.aniOlur(m) && !(vd && /son maç/.test(m))).slice(0, 2)) N.push(['an', m]);
     for (const q of ml) N.push(['mil', `${q.u}, ${q.ad}: ${q.s === 'Şampiyon' ? 'şampiyon' : q.s.toLocaleLowerCase('tr')}.`]); if (x.yen && x.s && x.son !== 'Görevden alındı') N.push(['r', 'Ligi yenilmeden bitirdin.']); if (x.son === 'Görevden alındı') N.push(['kov', 'Görevden alındın.']);
     return { y: x.y, l: x.l, klp: x.klp, s: x.s, n: x.n, ger: x.ger, as: x.as, alt: x.alt, son: x.son, sur, m: gz ? gz[2] : albManset(x), a: gz ? gz[3] || '' : '', kup: [...(x.s === 1 && !x.alt && x.son !== 'Görevden alındı' ? [S.ligAd(x.l, x.y)] : []), ...(x.kup || []).filter(q => q[1] === 'Şampiyon').map(q => q[0])], not: N };
   });

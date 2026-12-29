@@ -5,7 +5,7 @@
 .yts b{display:flex;align-items:center;gap:.4em;min-width:0;padding:0 .5em;white-space:nowrap;font-weight:700}
 .yts strong{display:grid;place-items:center;min-width:1.7em;padding:0 .3em;font-size:calc(var(--ys)*1.16);font-variant-numeric:tabular-nums}
 .ytb small{grid-column:1/-1;font-size:max(14px,calc(var(--ys)*.7));line-height:1;font-weight:700;padding:.36em .6em}
-.yts i{font:700 14px/1 Bahnschrift,"Roboto Condensed",Arial,sans-serif;letter-spacing:0;text-shadow:none;-webkit-text-stroke:0;background:var(--vurgu);color:#1b1500;border-radius:4px;padding:4px 7px}
+.yts i{font:700 14px/1 Bahnschrift,"Roboto Condensed",Arial,sans-serif;letter-spacing:0;text-shadow:none;-webkit-text-stroke:0;background:var(--vurgu);color:#1b1500;border-radius:4px;padding:4px 7px}.mkr .yts i{padding:4px 5px}
 /* 1990'a kadar: kutu yok, iri yazı görüntünün üstünde */
 .ytb.yd80{--ys:25px;--yb:.56;--yp:58px;padding:0 0 4px}.yd80 .ytk{color:#fff;letter-spacing:.02em;paint-order:stroke fill;-webkit-text-stroke:4px #000;filter:drop-shadow(2px 3px 0 #000)}.yd80 .yts{min-height:calc(var(--ys)*1.16)}.yd80 .yts:first-child{color:#ffe600}.yd80 small{color:#8ff7ff;padding:.2em .6em .3em;font-size:max(16px,calc(var(--ys)*.72))}
 /* 1990-2002: mavi ve altın, eğik */
@@ -51,3 +51,5 @@
 .macg .ysk.yd10{background:#fff}.ysk.yd10 .t{color:#10151c}.ysk.yd10 .t small{color:#46505c}.ysk.yd10 .o{align-self:stretch;align-content:center;background:#141b2b}.ysk.yd10 .o b{color:#fff}.ysk.yd10 .o span{color:#8fe0c4}
 /* oyuncu seçme ve kulüp penceresinde en küçük yazı 14 px; sahada dar yazı tipi yer açar */
 .aday .oz small,.klp .tbl th,.klp .kli .tbl td small,.klp .kly_ text{font-size:14px}.secg .saha .oy{font-family:var(--dar);font-stretch:condensed;font-size:15px}.secg .saha .oy small{font-size:14px;display:block}.secg .saha .oy>span{display:block;margin:0 -8px;white-space:normal;line-height:1}
+/* Kırılma anları: başlıkta maç sayısı. Telefonda yana kaymak yerine iki sütun, ilk sekiz maç ve "Daha göster" */.raf h2 small{font-size:.7em;font-weight:400;color:var(--soluk);margin-left:4px}.raf:not([data-sz=""]) .hs_,.raf:not([data-sz=k]) .ks__,.raf:not([data-sz=m]) .ms__,.rfd{display:none}
+@media(max-width:759px){.mkr .rfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0;padding:0;overflow:visible}.mkr .rfs button{height:196px}.kap_[data-sz=""] :is(.fz_,section:not(:has(button:not(.fz_)))){display:none}.kap_[data-sz=""]+.rfd{display:flex;margin:0 0 20px}.rfd button{flex:1;min-height:48px}}

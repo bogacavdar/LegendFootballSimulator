@@ -9,7 +9,7 @@ const REHBER = [
   ['Tarihi değiştir', 'Kulüp sekmesinde gerçekle farkın birikir: gerçekte dördüncü olan takım seninle şampiyon olduysa orada yazar. Kartını arkadaşına gönderebilirsin.'],
 ];
 function rehber() {
-  kok.innerHTML = `<div class="sar gir"><div class="ust"><h1>Nasıl oynanır?</h1><button id="g">Geri</button></div><ol class="rhb">${REHBER.map(([a, m]) => `<li><b>${e(a)}</b><p>${e(m)}</p></li>`).join('')}</ol><p style="margin-top:16px">Öğrenmenin en kısa yolu bir maç: Türkiye 2002 kadrosuyla başla, yardımcının önerisini uygula.</p><div class="kum"><button class="ana" id="ilkm">Deneme maçı oyna</button></div></div>`;
+  kok.innerHTML = `<div class="sar gir"><div class="ust"><h1>Nasıl oynanır?</h1><button id="g">Geri</button></div><ol class="rhb">${REHBER.map(([a, m]) => `<li><b>${e(a)}</b><p>${e(m)}</p></li>`).join('')}</ol><p class="soluk" style="margin-top:16px">${Object.keys(MVA).map(k => `<span>${MVA[k]}</span> <span>${MAD[k].toLocaleLowerCase('tr')}</span>`).join(', ')}.</p><p style="margin-top:16px">Öğrenmenin en kısa yolu bir maç: Türkiye 2002 kadrosuyla başla, yardımcının önerisini uygula.</p><div class="kum"><button class="ana" id="ilkm">Deneme maçı oyna</button></div></div>`;
   $('#g').onclick = giris; $('#ilkm').onclick = async v => { v.target.disabled = true; D.iki = false; D.secme = false; D.sec = [['2002-dunya-kupasi', 'Türkiye'], ['2002-dunya-kupasi', 'Senegal']].map(([s, u]) => ({ s, u, ad: DIZIN.find(d => d[0] === s)[1] })); await yukle('2002-dunya-kupasi'); hazirla(); taktikEkrani(); }; scrollTo(0, 0);
 }
 /* İpucu, oyuncu "Tamam" diyene kadar o ekranda durur, sonra bir daha gelmez */

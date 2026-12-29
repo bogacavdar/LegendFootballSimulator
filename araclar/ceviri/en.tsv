@@ -1431,7 +1431,7 @@ Taktik	Tactics
 Taktik ve değişiklik	Tactics and substitutions
 Vazgeç	Cancel
 Uygula ve devam et	Apply and continue
-{0} topallıyor. Oyunda kalırsa gücü düşer ve maçtan sonra daha uzun süre oynayamaz.	{0} is limping. If he stays on he plays weaker and will be out longer after the match.
+Oyunda kalırsa gücü düşer, sakatlığı uzar.	If he stays on he plays weaker and will be out longer.
 Devre arası: {0} {1} - {2} {3}	Half-time: {0} {1} - {2} {3}
 {0} Takıma ne diyeceksin?	{0} What will you tell the team?
 Aferin, böyle devam	Well done, keep it up
@@ -5696,7 +5696,7 @@ Son dakikalarda yorgunduk, {0} değişiklik hakkımız duruyordu. Skor eşitken 
 Eksik oynadığımız bir maçtan taktik dersi çıkarmak zor.	It's hard to draw tactical lessons from a match we played a man down.
 {0} kanat ortasının {1} tanesi yerini buldu.	{1} of our {0} crosses found their target.
 {0} şutun yalnızca {1} tanesi kaleyi buldu.	Only {1} of our {0} shots were on target.
-{0} şut çektik, hiçbiri kaleyi bulmadı.	We had {0} shots and none were on target.
+{0} şut çektik, hiçbiri kaleyi bulmadı.	We had {0} shots, none on target.
 En verimli yerimiz sol taraf: {0} atakta {1} şut.	Our best area was the left: {1} shots from {0} attacks.
 En verimli yerimiz göbek: {0} atakta {1} şut.	Our best area was the middle: {1} shots from {0} attacks.
 En verimli yerimiz sağ taraf: {0} atakta {1} şut.	Our best area was the right: {1} shots from {0} attacks.
@@ -6362,3 +6362,126 @@ Oyuncu kartında özellikler tam adıyla yazıyor, kimya çizgileri oyuncuların
 Yaşlanan oyuncuların hızı gerçekçi biçimde düşüyor	Older players now lose pace realistically
 Kariyerde 'Maça gir' ile devraldığın maçta iki takımın aynı renk formayla oynaması düzeltildi	Fixed both teams wearing the same colour when you take over a career match
 Devralınan maç doğru dakikayla açılıyor	A match you take over now opens on the right minute
+Kornerden {0} gol yedik, olağanı {1}. Fazlası yaklaşık {2} puan götürdü.	We have conceded {0} goals from corners, {1} would be normal. The extra ones cost us about {2} points.
+Penaltıdan {0} gol yedik, olağanı {1}. Fazlası yaklaşık {2} puan götürdü.	We have conceded {0} goals from penalties, {1} would be normal. The extra ones cost us about {2} points.
+En az beş eksikle çıktığımız {0} maçta beklenenden {1} puan az aldık.	In the {0} matches we started with at least five players missing, we took {1} points fewer than expected.
+Puan giden maç: {0}.	The match that cost us points: {0}.
+Puan giden maçlar: {0}.	The matches that cost us points: {0}.
+Puan giden maçlar: {0} ve {1} maç daha.	The matches that cost us points: {0} and {1} more.
+{0} maçtır aynı oyunu oynuyoruz, rakipler buna alıştı.	We've played the same way for {0} matches and opponents have got used to it.
+{0} maçtır aynı oyunu oynuyoruz, rakipler buna alıştı. Kadromuzun gücüne göre {1} puan gerideyiz.	We've played the same way for {0} matches and opponents have got used to it. We are {1} points behind what our squad should have.
+Ligde son beş maçın üçünü kaybettik: {0} gol attık, {1} gol yedik.	We lost three of our last five league matches: {0} goals scored, {1} conceded.
+Ligde son beş maçta tek galibiyetimiz var: {0} gol attık, {1} gol yedik.	We have one win in our last five league matches: {0} goals scored, {1} conceded.
+Ligde son beş maçı kazanamadık: {0} gol attık, {1} gol yedik.	We have not won any of our last five league matches: {0} goals scored, {1} conceded.
+Ligde son beş maçta {0} galibiyet aldın.	You have won {0} of your last five league matches.
+Ligde son beş maçta tek galibiyetin var.	You have one win in your last five league matches.
+Ligde son beş maçın hiçbirini kazanamadın.	You have not won any of your last five league matches.
+Kaleye hiç şut çekemedik.	We did not have a single shot.
+Kaleyi bulan şutumuz olmadı.	We had no shots on target.
+Yalnızca {0} şut çekebildik, pozisyona giremedik.	We managed only {0} shots and created little.
+Rakip çok geldi, şutlar {0}-{1}.	They kept coming at us, shots {0}-{1}.
+Rakip {0} kez vurdu, biz {1} kez.	They had {0} shots, we had {1}.
+Rakip daha iyi fırsatlar buldu (gol beklentisi {0}-{1}).	They got the better chances (expected goals {0}-{1}).
+Arkada çok boşluk verdik (gol beklentisi {0}-{1}).	We left too much space at the back (expected goals {0}-{1}).
+Kaçan penaltı pahalıya patladı.	The missed penalty cost us dearly.
+Bir golü kendi kalemize attık.	One of the goals was our own.
+{0} golü kendi kalemize attık.	We scored {0} own goals.
+Penaltıdan yediğimiz gol farkı yarattı.	The penalty we conceded made the difference.
+{0} golü penaltıdan yedik.	We conceded {0} goals from penalties.
+Kornerden yediğimiz gol farkı yarattı.	The goal we conceded from a corner made the difference.
+Kornerden yediğimiz golün altından kalkamadık.	We could not recover from the goal we conceded from a corner.
+{0} golü kornerden yedik.	We conceded {0} goals from corners.
+{0} şut çektik, yalnızca {1} tanesi kaleyi buldu.	We had {0} shots, only {1} on target.
+Kalecileri {0} kurtarış yaptı.	Their keeper made {0} saves.
+Daha iyi fırsatlar bizdeydi, atamadık (gol beklentisi {0}-{1}).	We had the better chances but did not score them (expected goals {0}-{1}).
+Bulduğumuz fırsatları harcadık (gol beklentisi {0}-{1}).	We wasted our chances (expected goals {0}-{1}).
+Beraberlik giderken golü {0}. dakikada yedik.	It was level until we conceded in minute {0}.
+Rakip kâğıtta daha güçlüydü, güçler {0}-{1}.	They were stronger on paper, ratings {0}-{1}.
+{0} şut çektik, çoğu zor yerlerden.	We had {0} shots, most from difficult positions.
+Başa baş bir maçtı, bitiren onlar oldu.	It was an even match, but they took their chances.
+Oyun dengeliydi, şutlar {0}-{1}.	It was an even match, shots {0}-{1}.
+Oyunu o kuruyor, pas yollarını kapatalım.	He runs their game, let's close his passing lanes.
+oyunu o kuruyor	runs their game
+Önce {0} dakikada gol beklentisi bizde {1}, rakipte {2}.	Expected goals in the first {0} minutes: us {1}, them {2}.
+Sonra {0} dakikada bizde {1}, rakipte {2}.	In the {0} minutes after that: us {1}, them {2}.
+{0} dakikada gol beklentisi bizde {1}, rakipte {2}.	Expected goals in {0} minutes: us {1}, them {2}.
+Daha iyi yerlerden vurduk.	We shot from better positions.
+{0}, o bölümde gol beklentisi bizde {1}, rakipte {2}.	{0}. Expected goals in that spell: us {1}, them {2}.
+{0}, o bölümde gol beklentisi bizde {1}, rakipte {2}, goller bizde {3}, rakipte {4}.	{0}. Expected goals in that spell: us {1}, them {2}. Goals: us {3}, them {4}.
+Önce {0}, sonra {1} yakın tuttun.	You marked {0} closely first, then {1}.
+Önce {0}, sonra {1} ve {2} yakın tuttun.	You marked {0} closely first, then {1} and {2}.
+{0} ({1} şut)	{0} (shots: {1})
+{0} ({1} şut, {2} gol)	{0} (shots: {1}, goals: {2})
+{0} (şut yok)	{0} (no shots)
+Her şeyi hücuma verdin	You threw everything forward
+Hücumu biraz kıstın	You eased off the attack a little
+İyice geri çekildin	You dropped very deep
+Biraz öne çıktın	You pushed up a little
+{0} kez ofsayta düştük. Ara pasını biraz azaltalım.	We were offside {0} times. Let's play fewer through balls.
+Ara pasını biraz azaltalım.	Let's play fewer through balls.
+Antrenmanda şut çalışalım.	Let's work on shooting in training.
+Övgün odayı havaya soktu. Oyuncular sahaya gülerek çıkıyor.	Your praise lifted the dressing room. The players go out smiling.
+Azarın yerini buldu. Kimse itiraz etmedi, sahaya dişlerini sıkarak çıkıyorlar.	Your telling-off hit home. Nobody argued, and they go out with their teeth clenched.
+Sakin sözlerin odaya güven verdi. Sahaya başları dik çıkıyorlar.	Your calm words gave them confidence. They go out with their heads held high.
+Sakin sözlerin iyi geldi, akılları yeniden maçta.	Your calm words helped. Their minds are back on the match.
+GOOOL! {0} topu yere düşürmeden vurdu, ağlarda!	GOAL! {0} hit it before it dropped, and it's in!
+GOOOL! Tam gelişine! {0} harika bir vole!	GOAL! First time! A superb volley from {0}!
+GOOOL! {0} havadan gelen topu bekletmedi, vole ve gol!	GOAL! {0} did not let it bounce. Volley, goal!
+Öne çıkan yıldızların	Your standout stars
+{0} bir hafta dinlendi: kondisyonu {1} idi, {2} oldu.	{0} rested for a week: fitness went from {1} to {2}.
+Gelişmeler ve kulüp	News and club
+Kasa:	Funds:
+Sezonu yaklaşık {0} ile açarsın:	You will start the season with about {0}:
+kalan {0}	{0} left over
+borcun {0}	debt {0}
+yönetimin payı -{0}	board's share -{0}
+yeni bütçe +{0}	new budget +{0}
+elendik	knocked out
+Kendi yönettiğin lig maçı: {0}.	League matches you managed yourself: {0}.
+{0}. oldun, gerçekte {1}. bitirmişti.	You finished {0o}, they finished {1o} in reality.
+{0}. oldun, gerçekte de {1}. bitirmişti.	You finished {0o}, just as they did in reality.
+Yardımcın {0}. sırayı bekliyordu.	Your assistant expected {0o}.
+{0} {1}. haftada {2}. sıradaydı, ligi {3}. sırada bitirdi.	{0} were {2o} in week {1} and finished {3o}.
+Emin misin? Kirala	Are you sure? Loan
+{0}'{1} dizilişi {2} yaptın, o bölümde gol beklentisi bizde {3}, rakipte {4}.	In minute {0} you switched to {2}. Expected goals in that spell: us {3}, them {4}.
+{0}'{1} dizilişi {2} yaptın, o bölümde gol beklentisi bizde {3}, rakipte {4}, goller bizde {5}, rakipte {6}.	In minute {0} you switched to {2}. Expected goals in that spell: us {3}, them {4}. Goals: us {5}, them {6}.
+{0}'{1} {2}, o bölümde gol beklentisi bizde {3}, rakipte {4}.	In minute {0} {2}. Expected goals in that spell: us {3}, them {4}.
+{0}'{1} {2}, o bölümde gol beklentisi bizde {3}, rakipte {4}, goller bizde {5}, rakipte {6}.	In minute {0} {2}. Expected goals in that spell: us {3}, them {4}. Goals: us {5}, them {6}.
+Devre arasında dizilişi {0} yaptın, o bölümde gol beklentisi bizde {1}, rakipte {2}.	At half-time you switched to {0}. Expected goals in that spell: us {1}, them {2}.
+Devre arasında dizilişi {0} yaptın, o bölümde gol beklentisi bizde {1}, rakipte {2}, goller bizde {3}, rakipte {4}.	At half-time you switched to {0}. Expected goals in that spell: us {1}, them {2}. Goals: us {3}, them {4}.
+Devre arasında {0}, o bölümde gol beklentisi bizde {1}, rakipte {2}.	At half-time {0}. Expected goals in that spell: us {1}, them {2}.
+Devre arasında {0}, o bölümde gol beklentisi bizde {1}, rakipte {2}, goller bizde {3}, rakipte {4}.	At half-time {0}. Expected goals in that spell: us {1}, them {2}. Goals: us {3}, them {4}.
+Uzatmadan önce dizilişi {0} yaptın, o bölümde gol beklentisi bizde {1}, rakipte {2}.	Before extra time you switched to {0}. Expected goals in that spell: us {1}, them {2}.
+Uzatmadan önce dizilişi {0} yaptın, o bölümde gol beklentisi bizde {1}, rakipte {2}, goller bizde {3}, rakipte {4}.	Before extra time you switched to {0}. Expected goals in that spell: us {1}, them {2}. Goals: us {3}, them {4}.
+Uzatmadan önce {0}, o bölümde gol beklentisi bizde {1}, rakipte {2}.	Before extra time {0}. Expected goals in that spell: us {1}, them {2}.
+Uzatmadan önce {0}, o bölümde gol beklentisi bizde {1}, rakipte {2}, goller bizde {3}, rakipte {4}.	Before extra time {0}. Expected goals in that spell: us {1}, them {2}. Goals: us {3}, them {4}.
+Uzatmanın arasında dizilişi {0} yaptın, o bölümde gol beklentisi bizde {1}, rakipte {2}.	Between the halves of extra time you switched to {0}. Expected goals in that spell: us {1}, them {2}.
+Uzatmanın arasında dizilişi {0} yaptın, o bölümde gol beklentisi bizde {1}, rakipte {2}, goller bizde {3}, rakipte {4}.	Between the halves of extra time you switched to {0}. Expected goals in that spell: us {1}, them {2}. Goals: us {3}, them {4}.
+Uzatmanın arasında {0}, o bölümde gol beklentisi bizde {1}, rakipte {2}.	Between the halves of extra time {0}. Expected goals in that spell: us {1}, them {2}.
+Uzatmanın arasında {0}, o bölümde gol beklentisi bizde {1}, rakipte {2}, goller bizde {3}, rakipte {4}.	Between the halves of extra time {0}. Expected goals in that spell: us {1}, them {2}. Goals: us {3}, them {4}.
+{0}'{1} {2} ve {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}.	In minute {0} {2} and {3}. Expected goals in that spell: us {4}, them {5}.
+{0}'{1} {2} ve {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	In minute {0} {2} and {3}. Expected goals in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+{0}'{1} {2}, {3}'{4} {5}, o bölümde gol beklentisi bizde {6}, rakipte {7}.	In minute {0} {2} and in minute {3} {5}. Expected goals in that spell: us {6}, them {7}.
+{0}'{1} {2}, {3}'{4} {5}, o bölümde gol beklentisi bizde {6}, rakipte {7}, goller bizde {8}, rakipte {9}.	In minute {0} {2} and in minute {3} {5}. Expected goals in that spell: us {6}, them {7}. Goals: us {8}, them {9}.
+Devre arasında {0} ve {1}, o bölümde gol beklentisi bizde {2}, rakipte {3}.	At half-time {0} and {1}. Expected goals in that spell: us {2}, them {3}.
+Devre arasında {0} ve {1}, o bölümde gol beklentisi bizde {2}, rakipte {3}, goller bizde {4}, rakipte {5}.	At half-time {0} and {1}. Expected goals in that spell: us {2}, them {3}. Goals: us {4}, them {5}.
+Devre arasında {0}, {1}'{2} {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}.	At half-time {0} and in minute {1} {3}. Expected goals in that spell: us {4}, them {5}.
+Devre arasında {0}, {1}'{2} {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	At half-time {0} and in minute {1} {3}. Expected goals in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+Uzatmadan önce {0} ve {1}, o bölümde gol beklentisi bizde {2}, rakipte {3}.	Before extra time {0} and {1}. Expected goals in that spell: us {2}, them {3}.
+Uzatmadan önce {0} ve {1}, o bölümde gol beklentisi bizde {2}, rakipte {3}, goller bizde {4}, rakipte {5}.	Before extra time {0} and {1}. Expected goals in that spell: us {2}, them {3}. Goals: us {4}, them {5}.
+Uzatmadan önce {0}, {1}'{2} {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}.	Before extra time {0} and in minute {1} {3}. Expected goals in that spell: us {4}, them {5}.
+Uzatmadan önce {0}, {1}'{2} {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	Before extra time {0} and in minute {1} {3}. Expected goals in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+Uzatmanın arasında {0} ve {1}, o bölümde gol beklentisi bizde {2}, rakipte {3}.	Between the halves of extra time {0} and {1}. Expected goals in that spell: us {2}, them {3}.
+Uzatmanın arasında {0} ve {1}, o bölümde gol beklentisi bizde {2}, rakipte {3}, goller bizde {4}, rakipte {5}.	Between the halves of extra time {0} and {1}. Expected goals in that spell: us {2}, them {3}. Goals: us {4}, them {5}.
+Uzatmanın arasında {0}, {1}'{2} {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}.	Between the halves of extra time {0} and in minute {1} {3}. Expected goals in that spell: us {4}, them {5}.
+Uzatmanın arasında {0}, {1}'{2} {3}, o bölümde gol beklentisi bizde {4}, rakipte {5}, goller bizde {6}, rakipte {7}.	Between the halves of extra time {0} and in minute {1} {3}. Expected goals in that spell: us {4}, them {5}. Goals: us {6}, them {7}.
+Yaz transfer dönemi sıradaki maçtan sonra kapanıyor. Transfer yapacaksan şimdi yap.	The summer window closes after the next match. If you want to make transfers, do it now.
+Yardımcının kurduğu ilk 11 her maç en iyi oyuncularla doluyor, senin koyduğun oyuncu yerinde kalıyor, kestiğin oyuncu kendiliğinden geri girmiyor	Your assistant picks the best XI for every match. Players you choose stay in, and players you drop stay out
+Kariyer masası telefonda tek ekrana indi, ana düğme hep altta duruyor	The career desk is much shorter on phones, and the main button always stays at the bottom
+Kaybettiğin maçlarda gerçek neden yazıyor. Korner, penaltı ve kart ancak puanı gerçekten götürdüyse neden sayılıyor	Defeats now show the real reason. Corners, penalties and cards only count when they truly cost you points
+Kaleciden, direkten ve barajdan dönen topa savunmacılar da koşuyor	Defenders now chase the ball when it comes back off the keeper, the post or the wall
+Kapan dediğinde takım sahada gerçekten geri çekiliyor, Hücum dediğinde öne çıkıyor	When you choose to sit back the team really drops deep, and when you attack it pushes up
+Gol tekrarına başka sahne karışmıyor, birbirine benzeyen formalar çok azaldı	Goal replays no longer mix in other scenes, and similar kits meet far less often
+Yaz ekranı yeni sezonu ne kadar parayla açacağını doğru söylüyor	The summer screen now tells you correctly how much money you will start the season with
+'Dinlensin' dediğin oyuncu yalnız o maç dinleniyor, sonra yerine dönüyor	A player you rest sits out only that match, then returns to his place
+Albüme ve sezon hikâyesine istatistik değil, gerçek anılar giriyor	The album and season story now keep real memories, not statistics

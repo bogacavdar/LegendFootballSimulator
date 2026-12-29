@@ -376,7 +376,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.57.0, ofsaytta görüntü yalnız kıl payı ya da kaleye yakın pozisyonda donar. Süre kısalmaz.
 - 0.57.0, 'İstediği maaş' her zaman kabul edilir. Mutsuz ya da takımın çok üstündeki oyuncu baştan daha yüksek ister.
 - 0.57.0, ilerleme son altı haftada şampiyonluk ve kümede kalma maçında durur (derbi kutusuna bağlı).
-- 0.57.0, yardımcı en az 5 puan güçlü olup son üç maça ilk 11'de başlamayan yedeği sorar. Kayıtlı ilk 11 kendiliğinden değişmez (0.61.0'dan beri 'ilerle'de çok yorgun oyuncu yalnız o maç dinlenebilir), 'kalsın' denen ikili o sezon yeniden sorulmaz.
+- 0.57.0, yardımcı en az 5 puan güçlü olup son üç maça ilk 11'de başlamayan yedeği sorar. Yardımcının kurduğu yerler her maç en iyi on birle dolar, hocanın seçtiği yer kalır (0.62.0), 'kalsın' denen ikili o sezon yeniden sorulmaz.
 - 0.57.0, oyuncu bilinen adıyla görünür (`araclar/ad_kisa.txt`). Kısa ad başka biriyle çakışıyorsa uzun ad kalır. Kimlik numarası ve kulüp anahtarı değişmez.
 - Astra 0.56.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 83, telefon oyuncusu 86,3, maç izleyicisi 79,5. Yanlış çıkanlar yapılmadı: beraberlik oranı, kiralık bedeli, soluk düğmenin iki dokunuş istemesi, açılışın toplarla başlaması. 1986 Arjantin'in gücüne ada özel düzeltme yapılmaz.
 - 0.58.0, maçın önemini tek işlev söyler: `macAnlam` (`kupa.js`). Durma sebebi, masa, maç önü ve düdük aynı kaynaktan okur. Yalnız matematiksel olarak kesin olan yazılır, puan eşitliğinde averajdan söz verilmez.
@@ -416,6 +416,12 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.61.0, maç kartı, maç önü ve skor kutusu o yılın televizyon tabelasını kullanır (`yayin.js`). Maç önünde gerçek sonuç yazmaz.
 - Astra 0.60.0'a 8,9 verdi (89,5). Üç Opus: eski menajer 83,1, telefon oyuncusu 78,9, maç izleyicisi 82,8; ortalama 81,6.
 - 0.61.0'ı aynı dört oyuncu ikişer kez oynadı: Astra 90,0 ve 89,8; eski menajer 88,4 ve 84,6; telefon oyuncusu 85,1 ve 84,6; maç izleyicisi 85,1 ve 85,6. Tek oyuncunun puanı kendiliğinden 4 puana kadar oynayabiliyor, üç Opus'un ortalaması 86,2 ve 84,9. Bundan küçük farklar iyileşme ya da kötüleşme sayılmaz.
+- 0.62.0, ilk 11'i tek işlev kurar: `yrdKur` (`sezon.js`). Hocanın oynattığı yerinden kıpırdamaz. Kestiği, yerin asıl oyuncusu hazırken giremez; o yoksa 5 puan geriden aday olur. Eksik günde yerinde kalan 6 puan önde sayılır; bu kaldırılırsa takım geriler (ölçüldü). 'Dinlensin' tek maçlıktır.
+- 0.62.0, denenip geri alınanlar: pası alacak oyuncuyu bekleyen dik kamera (sayılar iyileşti ama oyuncular %8 küçüldü ve kör hakem az farkla eskisini seçti, `saha.js` `ALICI = false`); oynatılmayan maçta rakip hoca kuralıyla diziliş seçmek (puan kazancı kanıtlanmadı); oynatılmayan maçta kapanmayı kaldırmak (Barcelona'nın şampiyonluğunu 54 sezonda 27'den 40'a çıkardı).
+- 0.62.0, hiç dokunulmayan takımın rakip hocaya göre açığı duruyor (maç başına 0,06-0,08 puan). Kapatmanın dengeyi bozmayan yolu bulunmadı.
+- 0.62.0, bir neden ancak olağanın iki standart sapma üstündeyse 'neden' sayılır, puana yalnız fazlası yazılır. Bir iki farklı yenilgide tek neden yazılır (`yenNeden`).
+- 0.62.0, maç içi anlayış görüntüdeki savunma derinliğini de belirler (Kapan 34 m, Dengeli 42 m, Hücum 46 m). Motorun sonucu değişmez.
+- 0.62.0, kariyer masasında ana düğmeler telefonda altta sabittir. Karar kutusunun söylediği özette yinelenmez.
 - 0.48.1, kaleci geçildikten sonraki boş kale vuruşunda (`bosKac`, motor.js) top yuvarlanır, üstten gitmez. Kaçırma payını oyuncunun kendi bitiriciliği ve açı belirler, yorgunluk az etkiler: ölçümde bitiriciliği 80 ve üstü olanlar 948 vuruşta hiç kaçırmadı, 70-79 arası %0,75, 50-69 arası %5-6. Oyuncuya özel ayar yoktur.
 - 0.48.0, VAR yalnızca ekranda görülebilen bir sebeple devreye girer: vuruştan önce golcünün yakın markajcısını itmesi ya da ofsayta yakın pas. Elle oynama gösterilemediği için sebep olmaktan çıktı. Faul tekrarı temastan bir saniye önce başlar ve temas işaretlenir.
 - 0.48.0, kendi kalesine golde savunmacı topa vurmaz: top ona çarpar, seker ya da şutun yönü ondan değişir (`S.carp`, `tersGol`). Kaleci uçarken gövdesini topa çevirir.

@@ -171,13 +171,13 @@ function yardimci(K) {
 }
 /* Haftalar hızlı geçerken verilen forma sözleri tutulur: süre daraldıkça söz verilen oyuncu, mevkisindeki en zayıf ismin yerine ilk 11'e girer. geri() dizilişi eski haline getirir */
 function sozOynat(K) {
-  const t = K.c.takimlar[0], h = K.c.i, N = K.c.tur.length, eski = t.ilk.slice(), ad = [], dolu = new Set();
+  const t = K.c.takimlar[0], h = K.c.i, N = K.c.tur.length, eski = t.ilk.slice(), ad = [], dolu = new Set(), yk0 = t.yk, gs = KY.gencSoz(K);
   for (const p of K.P) {
     const i = t.L.findIndex((o, j) => o[10] === p.id && !t.d[j].st); if (i < 0) continue; const d = t.d[i], dl = (K.dlk || []).find(x => x.id === p.id && x.t === 'forma' && x.c === 0); let ger = 0, kal = 99;
-    if (p.sz) { ger = (p.sz.n || SOZ_M) - ((p.mo || 0) - p.sz.o); kal = p.sz.h - h; } if (dl) { const g_ = 6 - d.o, k = Math.floor(N / 2) - h; if (g_ > 0 && k - g_ < kal - ger || ger <= 0) { ger = g_; kal = k; } }
+    if (p.sz) { ger = (p.sz.n || SOZ_M) - ((p.mo || 0) - p.sz.o); kal = p.sz.h - h; } if (dl) { const g_ = 6 - d.o, k = Math.floor(N / 2) - h; if (g_ > 0 && k - g_ < kal - ger || ger <= 0) { ger = g_; kal = k; } } if (p.id === gs && ger <= 0) ger = kal = 1;
     if (ger <= 0 || kal > ger * 2 + 1 || d.sk || d.cz) continue; const Y = M.DIZ[t.diz]; if (t.ilk.includes(i)) { dolu.add(t.ilk.indexOf(i)); continue; }
-    const s = t.ilk.map((x, k) => ({ k, u: M.uyum(Y[k].m, { mv: p.mv }), ov: t.L[x] ? t.L[x][4] : 0 })).filter(x => !dolu.has(x.k) && x.u >= .8).sort((a, b) => b.u - a.u || a.ov - b.ov)[0]; if (!s) continue; t.ilk[s.k] = i; dolu.add(s.k); ad.push(p.ad); }
-  return ad.length ? { ad, geri: () => { t.ilk = eski; } } : null;
+    const s = t.ilk.map((x, k) => ({ k, u: M.uyum(Y[k].m, { mv: p.mv }), ov: t.L[x] ? t.L[x][4] : 0 })).filter(x => !dolu.has(x.k) && x.u >= .8).sort((a, b) => b.u - a.u || ((t.hs || {})[t.ilk[a.k]] === 1) - ((t.hs || {})[t.ilk[b.k]] === 1) || a.ov - b.ov)[0]; if (!s) continue; t.ilk[s.k] = i; dolu.add(s.k); ad.push(p.ad); }
+  return ad.length ? { ad, geri: () => { t.ilk = eski; t.yk = yk0; } } : null;
 }
 /* Süren forma sözleri, süresi yakın olan önce: { p, n: kaç maç daha, h: hangi haftaya kadar }. Sezon içinde verilenler (p.sz) ve yazın verilenler (K.dlk, ilk yarıda altı maç). Oynadığı maç dilekBak gibi kupa maçlarıyla sayılır */
 function sozler(K) {
@@ -191,12 +191,12 @@ function yeniSezon(K) { K.dert = null; K.dh = -9; for (const p of K.P) { p.yd = 
 const yeniSoz = K => ({ h: K.c.i + SOZ_H, o: 0 });
 /* Cevap süresinin son haftası mı: ilerleme ancak o zaman bunun için durur */
 /* Neden buradayız: alınan puan kadronun gücüne göre beklenenden ne kadar geride (g) ve bunun en pahalı nedeni. Neden sayıyla değil puanla seçilir: korner ve penaltı golleri olmasaydı alınacak puan, kırmızı kartlı ve eksik çıkılan maçlarda beklenenle fark.
-   Olağandan çok olmayan ya da açığın üçte birini açıklamayan neden söylenmez (t boş kalır). Maçların hepsinin izi yoksa (eski kayıt) null. { g, t, n: gol ya da maç sayısı, p: puan } */
-const NEDN = { kor: .13, pen: .05 };   // yenen gollerin olağan korner ve penaltı payı
+   Rastlantıyla da olabilecek (olağanın iki standart sapma üstüne çıkmayan) ya da açığın üçte birini açıklamayan neden söylenmez (t boş kalır). Korner ve penaltıda puana yalnız olağandan fazlası yazılır. Maçların hepsinin izi yoksa (eski kayıt) null. { g, t, n: gol ya da maç sayısı, o: olağan gol sayısı, L: puan giden maçlar (c.ned satırları), p: puan } */
+const NEDN = { kor: .13, pen: .05 }, NEDS = 1.25;   // yenen gollerin olağan korner ve penaltı payı; bir maçta alınan puanın standart sapması
 const neden = K => {
   const c = K.c, P = K.pay, R = c.ned || [], n = P && P.klp === K.klp ? P.s[0] + P.b[0] : 0; if (n < 8 || R.length !== n || R.some(r => r[7] == null)) return null; const w = S.puanY(c), pu = (a, y) => a > y ? w : a === y ? 1 : 0, g = P.s[2] + P.b[2] - P.s[1] - P.b[1], A = [];
-  for (const [t, k] of [['kor', 3], ['pen', 4]]) { const top = R.reduce((a, r) => a + r[k], 0); if (top > 2 && top > NEDN[t] * R.reduce((a, r) => a + r[2], 0) * 1.4) A.push({ t, n: top, p: R.reduce((a, r) => a + pu(r[1], r[2] - r[k]) - pu(r[1], r[2]), 0) }); }
-  const fark = L => L.reduce((a, r) => a + r[7] - pu(r[1], r[2]), 0); for (const [t, k, az] of [['kir', 5, 1], ['eks', 6, 3]]) { const L = R.filter(r => r[k] >= az), D = R.filter(r => r[k] < az), p = fark(L); if (L.length > 1 && D.length > L.length / 2 && p / L.length > .3 + Math.max(0, fark(D) / (D.length || 1))) A.push({ t, n: L.length, p }); }
+  for (const [t, k] of [['kor', 3], ['pen', 4]]) { const top = R.reduce((a, r) => a + r[k], 0); const o = NEDN[t] * R.reduce((a, r) => a + r[2], 0), kay = r => pu(r[1], r[2] - r[k]) - pu(r[1], r[2]); if (top > 2 && top >= o + 2 * Math.sqrt(o)) A.push({ t, n: top, o, L: R.filter(r => kay(r) > 0), p: R.reduce((a, r) => a + kay(r), 0) * (1 - o / top) }); }
+  const fark = L => L.reduce((a, r) => a + r[7] - pu(r[1], r[2]), 0); for (const [t, k, az] of [['kir', 5, 1], ['eks', 6, 5]]) { const L = R.filter(r => r[k] >= az), D = R.filter(r => r[k] < az), p = fark(L); if (L.length > 1 && D.length > L.length / 2 && p >= 2 * NEDS * Math.sqrt(L.length) && p / L.length > .3 + Math.max(0, fark(D) / (D.length || 1))) A.push({ t, n: L.length, L: L.filter(r => r[1] <= r[2]), p }); }
   const b = A.sort((x, y) => y.p - x.p)[0]; return { g, ...(b && b.p >= 2 && b.p >= g / 3 ? b : {}) };
 };
 const son = K => !!K.dert && K.c.i - K.dert.h >= BEKLE - 1, kal = K => K.dert ? Math.min(BEKLE - (K.c.i - K.dert.h), K.c.tur.length - K.c.i) : null;   // kal: cevap için kaç hafta kaldı

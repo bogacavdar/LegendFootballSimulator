@@ -56,6 +56,8 @@ Son güncelleme: 27.12.2026. Yeni oturum önce bu dosyayı okur, iş bitince gü
 
 0.61.0: Astra ve üç Opus'un 0.60.0 raporları; 61 maddenin 37'si doğru, 19'u kısmen doğruydu. Veri sürümü 17. Bundan sonra yenilik yok (KARARLAR.md, son satır). Kalanlar: yalnız ilerleten hocanın puan kaybı, dik kamerada orta sahanın küçük kalması, gol sevincinden sonra kısa boş plan, `paylas.jpg` eski açılışı gösteriyor.
 
+0.62.0: yeni düzenin ilk turu, beş konu: maç görüntüsü, doğru teşhis, yardımcının ilk 11'i, kariyer masası, güven kıran yanlışlar. Kalanlar: hiç dokunulmayan takımın açığı, dik ekranda pas alıcısının kadraj dışında kalması (kamera denemesi seçilmedi), 'güç 1 puan yüksek' cümlesi, 360x640'ta taktik panosunun kayması, İngilizce paylaşım kartında satır bölününce Türkçe kalan cümleler (`paylas.js`, `bol`). `hesapla.py` değişikliksiz koşulunca 169 veri dosyasının 84'ünü farklı üretiyor; nedeni bulunmadan veri yeniden üretilmez.
+
 0.48.1: Boğaç'ın bulgusu: usta forvet kaleciyi geçip boş kaleyi üstten kaçırıyordu. Boş kale vuruşu yeniden kuruldu.
 0.48.0: Boğaç'ın dört bulgusu (kaleci, VAR, kendi kalesine gol, ses) ve Astra'nın 0.47.0 raporunun doğrulanan on maddesi yapıldı. Boğaç başka birinden gelecek raporu bekliyor: önce doğrulanır, sonra yapılır.
 

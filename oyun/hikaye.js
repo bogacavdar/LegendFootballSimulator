@@ -132,7 +132,7 @@ function hafta(K) {
   for (const t of ['veda', 'eski', 'genc', 'oruc']) { if (K.hikB.some(x => x[0] === t && (x[2] === K.y || t !== 'veda' && x[2] > K.y - 2))) continue; const p = TUR[t].bul(K, h, N); if (!p || K.hikB.some(x => x[0] === t && x[1] === p.id)) continue;
     const o = oyn(K, p.id) || { o: 0, g: 0 }; K.hik = { t, id: p.id, a: 0, h, b: h, bek: 1, s: [], o: o.o, g: o.g }; if (TUR[t].kur) TUR[t].kur(K, p, K.hik); if (t === 'genc') izle(K, K.hik, oyn(K, p.id) || { o: 0, g: 0, d: { o: 0, g: 0 } }); K.hikB.push([t, p.id, K.y]); return; }
 }
-function oku(K) { const H = K.hik; if (!H || !H.bek) return null; const p = K.P.find(x => x.id === H.id), o = p && oyn(K, H.id); if (!o) { K.hik = null; return null; } return { p, ...TUR[H.t].an[H.a](K, p, H, o) }; }
+function oku(K) { const H = K.hik; if (!H || !H.bek) return null; const p = K.P.find(x => x.id === H.id), o = p && oyn(K, H.id); if (!o) { K.hik = null; return null; } if (H.t === 'oruc' && !H.a && o.g > H.g) { K.hik = null; K.hikH = K.c.i; K.hikB.pop(); return null; } /* kart beklerken kupada da olsa gol attı: konu kapandı */ return { p, ...TUR[H.t].an[H.a](K, p, H, o) }; }
 function cevap(K, p, H, i, o, oto) { const t = TUR[H.t].ce[H.a](K, p, i, o, H); H.s.push(i); H.bek = 0; H.a++; if (H.a >= TUR[H.t].an.length || H.son) { K.hik = null; K.hikH = K.c.i; } if (!oto) return { t, e: [] }; }
 const yanit = (K, i) => { const H = K.hik, p = K.P.find(x => x.id === H.id); return cevap(K, p, H, i, oyn(K, H.id)); };
 /* ---- Yaz istekleri: sezon açılmadan iki üç oyuncu ne beklediğini söyler, verdiğin cevabın karşılığı haftalar sonra gelir.

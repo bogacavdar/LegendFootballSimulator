@@ -12,7 +12,7 @@ function deg(sd, id, yas, y, ov, kl) {
 }
 const birak = (sd, id, yas, y, ov) => yas >= 41 || yas >= 33 && zar(sd, id, y, 'b') < (yas - 32) * .11 - (ov > 78 ? .12 : 0);
 const tavan = (sd, id, yas, y, ov, kl) => { let m = ov, o = ov; for (let i = 1; i <= 6; i++) { o += deg(sd, id, yas + i, y + i, o, kl); m = Math.max(m, o); } return Math.min(99, m); };
-const oyna = (oz, d) => oz.map(x => kis(x + d, 12, 99)), ort = L => KY.guc11(L), ULKE = {};
+const YL = () => (g.ANTRENMAN || require('./antrenman.js')).yasla, oyna = (oz, d) => oz.map(x => kis(x + d, 12, 99)), ort = L => KY.guc11(L), ULKE = {};
 const adlar = u => (ULKE[u] ||= ((g.ADLAR || {})[u] || (g.ADLAR || {})['İngiltere'] || Object.values(g.ADLAR || { x: ['Oyuncu', 'Genç'] })[0]).map(x => x.split(',')));
 /* Uydurma oyuncu: özellikleri aynı mevkideki gerçek bir oyuncudan ölçeklenir */
 function yeni(sd, y, n, ulke, mv, yas, ov, kal) {
@@ -36,7 +36,7 @@ function ilerlet(sd, V0, y) {
   const uret = (l, mv, yas, ov) => yeni(sd, y, ++n, S.LIGA[l][1], mv, yas, ov, kalip(mv[0], ov));
   for (const l in V0) { V[l] = {};
     for (const u in V0[l]) { const L = [], q = ort(V0[l][u]) * .2 + capa(l, u) * .8;
-      for (const o of V0[l][u]) { const yas = y + 1 - o[7], kl = o[2][0] === 'KL'; if (birak(sd, o[8], yas, y, o[4])) { if (o[4] >= 80 && o[8] > 0) H.b.push([o[0], u, yas, o[4], o[8]]); continue; } const d = deg(sd, o[8], yas, y, o[4], kl), ov = kis(o[4] + d, 40, 98); L.push([o[0], o[1], o[2], yas, ov, oyna(o[5], ov - o[4]), '', o[7], o[8], 0]); }
+      for (const o of V0[l][u]) { const yas = y + 1 - o[7], kl = o[2][0] === 'KL'; if (birak(sd, o[8], yas, y, o[4])) { if (o[4] >= 80 && o[8] > 0) H.b.push([o[0], u, yas, o[4], o[8]]); continue; } const d = deg(sd, o[8], yas, y, o[4], kl), ov = kis(o[4] + d, 40, 98); L.push([o[0], o[1], o[2], yas, ov, YL()(o[5], ov - o[4], o[2], yas), '', o[7], o[8], 0]); }
       L.sort((a, b) => b[4] - a[4]); while (L.length > 27) { const i = L.map((o, i) => [i, o[4] - (o[3] < 22 ? -8 : 0)]).sort((a, b) => a[1] - b[1])[0][0]; L.splice(i, 1); }
       // altyapı: boşalan mevkilere gençler
       const say = m => L.filter(o => o[2][0] === m).length, IS = { KL: 3, STP: 4, BEK: 4, DOS: 2, OS: 3, OOS: 1, KNT: 3, SF: 3 }; let ek = 0;
@@ -83,7 +83,7 @@ function yil(y, sd, V25, LG) {
 /* Avrupa kupalarının öteki kulüpleri: ligi olanlar o yılın kadrosuyla, olmayanlar yaşlanarak gelir */
 function avrupa(y, sd, A25) {
   const V = ON.V[y], yer = {}; for (const l in V) for (const u in V[l]) yer[u] = V[l][u]; const R = {};
-  for (const u in A25) { if (yer[u]) { R[u] = [A25[u][0], Math.round(ort(yer[u])), yer[u]]; continue; } let L = A25[u][2]; for (let k = BAS + 1; k <= y; k++) L = L.map((o, i) => { const yas = k + 1 - o[7], mv = o[2]; if (birak(sd, o[8], yas, k, o[4])) return yeni(sd, k, 9e5 + Math.floor(zar(u, i) * 99999), A25[u][0], mv, 18, o[4] - 7, [o]); const ov = kis(o[4] + deg(sd, o[8], yas, k, o[4], mv[0] === 'KL'), 40, 98); return [o[0], o[1], mv, yas, ov, oyna(o[5], ov - o[4]), '', o[7], o[8], 0]; }); R[u] = [A25[u][0], Math.round(ort(L)), nolar(L.map(o => o.slice()))]; }
+  for (const u in A25) { if (yer[u]) { R[u] = [A25[u][0], Math.round(ort(yer[u])), yer[u]]; continue; } let L = A25[u][2]; for (let k = BAS + 1; k <= y; k++) L = L.map((o, i) => { const yas = k + 1 - o[7], mv = o[2]; if (birak(sd, o[8], yas, k, o[4])) return yeni(sd, k, 9e5 + Math.floor(zar(u, i) * 99999), A25[u][0], mv, 18, o[4] - 7, [o]); const ov = kis(o[4] + deg(sd, o[8], yas, k, o[4], mv[0] === 'KL'), 40, 98); return [o[0], o[1], mv, yas, ov, YL()(o[5], ov - o[4], o[2], yas), '', o[7], o[8], 0]; }); R[u] = [A25[u][0], Math.round(ort(L)), nolar(L.map(o => o.slice()))]; }
   return R;
 }
 const haber = y => ON.H && ON.H[y];

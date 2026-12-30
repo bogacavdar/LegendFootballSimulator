@@ -158,7 +158,7 @@ Transfer döneminde yedekte kalan ya da genç oyuncular kiralanabilir: küçük 
 | Dinlensin | Çabuk toparlanır, gelişmez |
 
 - Hazır güç artısı yoktur: çalışılan özellik artar, güç mevkinin ağırlıklarıyla ondan çıkar. Maça çıkan oyuncu daha hızlı gelişir.
-- Oyuncu gerçek gücünün en çok 4, tek özellikte en çok 8 üstüne çıkar. 30 yaşından sonra özellik artmaz, kazanılan her yaz azalır; duran top ve yeni mevki öğrenilir.
+- Oyuncu gerçek gücünün en çok 4, tek özellikte en çok 8 üstüne çıkar. Her özelliğin kendi yaşı var (`antrenman.js` YS): hız 29, fizik 31, dripling 33, şut ve savunma 35 yaşına kadar artar, sonra kazanılan her yaz geriler; pas ve duran top bırakana kadar artar. Öğrenme 27'den sonra yavaşlar ama durmaz.
 - Yardımcı her oyuncuya bir program önerir ve nedenini söyler, hepsi tek düğmeyle uygulanır.
 
 ### Gözlemci ekibi

@@ -15,7 +15,7 @@ function rehber() {
 /* İpucu, oyuncu "Tamam" diyene kadar o ekranda durur, sonra bir daha gelmez */
 const IPK = 'lfs-ipucu', ipucu = (a, m) => { const G = oku(IPK) || {}; return G[a] ? '' : `<p class="ipc" role="note"><span>${e(m)}</span><button data-ipc="${a}">Tamam</button></p>`; };
 document.addEventListener('click', v => { const b = v.target.closest && v.target.closest('[data-ipc]'); if (!b) return; const G = oku(IPK) || {}; G[b.dataset.ipc] = 1; yazKayit(IPK, G); b.parentNode.remove(); });
-const KIPUC = { kkad: 'Bir oyuncuya dokununca kartı açılır: geçmişi, sözleşmesi, satışı ve kiralığı oradadır.', ktra: 'Mevki seçersen o mevkideki kendi oyuncuların da yazar. Teklif verince kulüp hemen cevap verir.', kkup: 'Avrupa ve yerel kupa maçların lig haftalarının arasına kendiliğinden girer.', kmil: 'Milli takımının kadrosunu ve maçlarını burada bulursun.', kkul: 'Gerçek tarihle farkın burada birikir. Tesislere para koyarsan gençler daha çabuk gelişir.' };
+const KIPUC = { kkad: 'Bir oyuncuya dokununca kartı açılır: geçmişi, sözleşmesi, satışı ve kiralığı oradadır. İlk on birini ve taktiğini Diziliş ve taktik düğmesinden kur.', ktra: 'Mevki seçersen o mevkideki kendi oyuncuların da yazar. Teklif verince kulüp hemen cevap verir.', kkup: 'Avrupa ve yerel kupa maçların lig haftalarının arasına kendiliğinden girer.', kmil: 'Milli takımının kadrosunu ve maçlarını burada bulursun.', kkul: 'Gerçek tarihle farkın burada birikir. Tesislere para koyarsan gençler daha çabuk gelişir.' };
 
 /* ---------- beklenmedik hata ---------- */
 /* Oyun sessizce takılmaz: oyuncu ne olduğunu ve ne yapacağını görür. Yalnızca programın kendi hataları, bir kez */

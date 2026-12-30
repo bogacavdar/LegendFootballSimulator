@@ -70,6 +70,7 @@ Yılın kadrosuyla oynanınca bilgisayar da bir yılın gerçek kadrosunu alır:
 ## Maç
 
 - Maç toplarla izlenir. Diziliş, anlayış, pas, pres ve sertlik ayarlanır, maç içinde değişiklik yapılır.
+- Kalıcı düzen kadro sekmesindedir (`kdPano`): seçilen diziliş, ilk on bir ve taktik takıma yazılır, bütün maçlar onunla açılır. Aynı pano (`taktikPano`) maç öncesinde ve maç içinde de kullanılır, sürükleme `surukle`.
 - Etkin güç = özellik × mevki uyumu × kondisyon × moral × günün formu × oyuncu uyumu.
 - Taktik riski dengeler: hücum daha çok gol attırır ama arkada boşluk bırakır, savunma iki tarafın da golünü azaltır. Geriye düşünce hücuma dönmek, öne geçince savunmaya çekilmek kazandırır.
 - Güç farkı büyüdükçe taktiğin etkisi azalır. Rakip takımların hocaları da aynı kurallarla oynar, çok güçlü rakibe karşı baştan savunmacı çıkar.

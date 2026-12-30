@@ -8,6 +8,8 @@ const LIG = Object.fromEntries(Object.entries(SEZON.LIGA).map(([l, x]) => [l, x[
 const ligSecenek = s => { const L = Object.keys(LIGLER), o = l => `<option value="${l}" ${l === s ? 'selected' : ''}>${LIG[l]} Ligi</option>`; return L.filter(l => BLIG[l]).map(o).join('') + L.filter(l => !BLIG[l]).sort((a, b) => LIG[a].localeCompare(LIG[b], 'tr')).map(o).join(''); };
 const sezonSecenek = (l, s) => Object.keys(LIGLER[l]).reverse().map(y => `<option value="${y}" ${+y === s ? 'selected' : ''}>${SEZON.sezonAd(+y, l)}</option>`).join('');
 const yakinYil = (l, y) => LIGLER[l][y] ? y : +Object.keys(LIGLER[l]).reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a);
+/* Kadro listesindeki sıra ve bölümler: kaleciden santrfora */
+const MVS = ['KL', 'STP', 'BEK', 'DOS', 'OS', 'OOS', 'KNT', 'SF'], mvSira = mv => MVS.indexOf(mv[0]), mvBol = mv => { const n = mvSira(mv); return n < 1 ? 'Kaleciler' : n < 3 ? 'Savunma oyuncuları' : n < 6 ? 'Orta saha oyuncuları' : 'Hücum oyuncuları'; };
 const MAD = { KL: 'Kaleci', STP: 'Stoper', BEK: 'Bek', DOS: 'Defansif orta saha', OS: 'Orta saha', OOS: 'Ofansif orta saha', KNT: 'Kanat', SF: 'Santrfor' };
 /* Bek ve kanadın tarafı biliniyorsa adıyla yazılır ("Sol bek"). i: oyuncunun kimliği */
 const TRFAD = { L: { BEK: 'Sol bek', KNT: 'Sol kanat' }, R: { BEK: 'Sağ bek', KNT: 'Sağ kanat' } }, mevAd = (m, i) => (typeof taraf === 'function' && TRFAD[taraf(i)] || {})[m] || MAD[m];

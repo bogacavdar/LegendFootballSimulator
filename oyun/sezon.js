@@ -10,7 +10,7 @@ const fiyat = ov => { const p = 25 * Math.exp((ov - 80) * .115); return p < 10 ?
 const para = v => v.toLocaleString('tr', { maximumFractionDigits: v < 10 ? 1 : 0 }) + ' M €';
 const durum = () => ({ k: 100, m: 55, sk: 0, cz: 0, sr: 0, o: 0, g: 0, a: 0, n: 0 });
 /* yl ya da yil: takımın yılı. Diziliş seçilirken döneminin alışkanlığına da bakılır */
-function takim(t) { const L = t.L.map(M.oyuncu), o = M.otoDiz(L, t.yl || t.yil); return { anlayis: 0, pas: 1, pres: 1, sert: 1, yon: 0, terc: 0, insan: null, ...t, diz: t.diz || o.diz, ilk: t.ilk || o.ilk, d: t.L.map(durum), guc: M.guc(L, t.ilk || o.ilk, t.diz || o.diz) }; }
+function takim(t) { const L = t.L.map(M.oyuncu), o = t.diz && !t.ilk ? { diz: t.diz, ilk: M.yerlestir(L, L.map((_, i) => i), t.diz) } : M.otoDiz(L, t.yl || t.yil); return { anlayis: 0, pas: 1, pres: 1, sert: 1, yon: 0, terc: 0, insan: null, ...t, diz: t.diz || o.diz, ilk: t.ilk || o.ilk, d: t.L.map(durum), guc: M.guc(L, t.ilk || o.ilk, t.diz || o.diz) }; }
 
 /* ---------- fikstür ---------- */
 /* Ligler. kod: [ad, ülke, yerel kupa, { ust: yükselinen lig, tak: tek takvim yılında oynanan yıllar, avr: 0 ise Avrupa kupası yok, eski: [yıl, o yıla kadarki ad] }] */
@@ -243,7 +243,7 @@ function taktikSakla(c, K) {
   /* t.el: menajerin elle ilk 11'e koyduğu oyuncu ve haftası, yardımcı onu bir süre dinlendirmez */
   if (H) for (const i of ilk) if (i >= 0 && !es.includes(i) && !(K.yed && K.yed.includes(i))) (t.el ??= {})[t.L[i][10]] = H.h;
   if (t.diz === K.diz) ilk.forEach((y, k) => { const z = t.gec && t.gec[k], q = z && z[z.length - 1] === es[k] ? z : [es[k]], a = q[q.length - 1]; if (y < 0 || !(a >= 0) || t.d[q[0]].st || ilk.includes(q[0]) || K.oyuncular.some(o => o.asil === q[0])) return; if (y === a) { if (q.length > 1) gec[k] = q; } else if (K.yed && K.yed[k] === y) gec[k] = [...q, y]; });
-  t.gec = gec; t.gecD = K.diz; t.diz = K.diz; t.ilk = ilk; if (H && K.hs) t.yk = ilk.slice(); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K.oz && a in K.oz ? K.oz[a] : K[a];
+  t.gec = gec; t.gecD = K.diz; if (t.diz !== K.diz) t.dzE = 1; /* dizilişi menajer seçti, yeni sezonda da durur */ t.diz = K.diz; t.ilk = ilk; if (H && K.hs) t.yk = ilk.slice(); for (const a of ['anlayis', 'pas', 'pres', 'sert', 'yon', 'terc']) t[a] = K.oz && a in K.oz ? K.oz[a] : K[a];
 }
 
 /* ---------- maç sonucu ---------- */

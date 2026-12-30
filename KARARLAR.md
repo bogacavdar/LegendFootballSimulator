@@ -457,3 +457,5 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 0.65.0, ilk kariyerde ilk maçtan önce üç adım vardır: sponsor, antrenman planı, maça hazırlan (`kariyer_ekran.js` `ilkCiz`). Adımlar bitmeden maç düğmesi görünmez, bir kez çıkar, istenirse geçilir.
 - 0.65.0, antrenmanda oyuncu listesi hep açıktır, önce 30 yaş altı. Planı menajer kurar, yardımcı satırın altında yalnızca önerir.
 - 0.65.0, 30 yaş sınırı kalktı: herkes her yaşta gelişebilir, her özelliğin kendi yaşı vardır. Hayali oyuncuların yaşlanması da gerçek kartlarla aynı eğridedir (`yasla`).
+- 0.66.0 (Boğaç, 30.12), kadroda oyuncular mevkilerine göre sıralı gelir, güce göre sıralama seçenektir. Kalıcı diziliş, ilk on bir ve taktik kadro sekmesinden kurulur; oyuncular hem sürükleyerek hem dokunarak yer değiştirir.
+- 0.66.0, menajerin seçtiği diziliş yeni sezona taşınır (`dzE`). Dokunmatikte sürükleme kısa basılı tutuşla başlar ki sayfa kaydırılabilsin.

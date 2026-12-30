@@ -6617,3 +6617,18 @@ Antrenmanda oyuncu listesi açık geliyor, her oyuncunun planını sen kuruyorsu
 Oyuncular her yaşta gelişebiliyor: hız ve fizik erken durup geriliyor, pas ve duran top futbolu bırakana kadar artıyor	Players can improve at any age: pace and physicality stop early and decline, passing and set pieces rise until retirement
 Öneri:	Suggestion:
 Sıradaki:	Next:
+Mevkiye göre	By position
+Sıralama	Sort order
+Kadro görünümü	Squad view
+Diziliş ve taktik	Formation and tactics
+Savunma oyuncuları	Defenders
+Orta saha oyuncuları	Midfielders
+Hücum oyuncuları	Attackers
+Buradaki düzen kalıcıdır, bütün maçlara böyle başlarsın. Değişiklikler kendiliğinden kaydedilir.	This is your default setup, every match starts with it. Changes are saved automatically.
+Yer değiştirmek için oyuncuyu basılı tutup sürükle ya da iki oyuncuya sırayla dokun.	To swap players, press and drag one onto another, or tap two players in turn.
+Oyuncuya dokun, yerine girecekler çıksın. Yer değiştirmek için iki oyuncuya sırayla dokun ya da basılı tutup sürükle.	Tap a player to see who can come on. To swap players, tap two in turn, or press and drag.
+Bir oyuncuya dokununca kartı açılır: geçmişi, sözleşmesi, satışı ve kiralığı oradadır. İlk on birini ve taktiğini Diziliş ve taktik düğmesinden kur.	Tap a player to open their card: history, contract, sale and loan are all there. Set your starting eleven and tactics under Formation and tactics.
+Kadroda oyuncular mevkilerine göre sıralı geliyor, istersen güce göre sıralıyorsun	Your squad is now listed by position, and you can switch to rating order
+Kadro sekmesinden kalıcı dizilişini, ilk on birini ve taktiğini kuruyorsun, bütün maçlara böyle başlıyorsun	Set your default formation, starting eleven and tactics in the Squad tab, and every match starts with them
+Oyuncuların yerini sürükleyerek ya da dokunarak değiştiriyorsun, maçtan önce ve maç içinde de	Swap players by dragging or tapping, before and during matches too
+Seçtiğin diziliş yeni sezonda da duruyor	The formation you choose carries over to the next season

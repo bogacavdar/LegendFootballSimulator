@@ -386,6 +386,8 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Gerçekçi açılış ekranı ve adım adım yeni kariyer (0.64.0)
 - [x] Baştan yapılan açılış sahnesi, ilk kariyerin üç adımı, oyuncu başına antrenman planı, özelliğe göre yaş (0.65.0)
 - [x] Kadroda mevki sırası, kalıcı diziliş ve taktik, sürükleyerek yer değiştirme (0.66.0)
+- [x] Altı maçlı resimli açılış, logo, ana menüde büyük ad (0.67.0)
+- [x] Ana menüde her mod kendi kutusunda, Kariyer en başta; istenen iki takımla istenen sezonda maç (0.67.0)
 - [ ] Ocakta gelen oyuncunun ilk yarıda eski kulübünde olması (veri ve kadro kuralı birlikte)
 - [ ] Spikerde kanat ve taç için birkaç cümle daha
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)

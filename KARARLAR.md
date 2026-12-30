@@ -253,7 +253,7 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - Yaz istekleri `hikaye.js` içindeki `DLK`: her yaz en çok üç oyuncu, üçer cevap. Söz sezon içinde ölçülür, sonucu merkezde ve haberlerde yazar.
 - "5 hafta ilerle" eleme maçında yine durur; oyuncu isterse aynı düğmeyle yardımcıya bırakır.
 - Duran topta anlatım, topu kullanacak oyuncu yerini alınca yazılır. Gösterilmeyen hücumun yazısı soluk renktedir.
-- 0.33.0, ana ekran (`menu.js`): tek sarı düğme "Hemen oyna". İlk açılışta tutulan takım sorulur, ilk maç kazanılabilir unutulmaz bir gecedir (0.49.0'da değişti). Seyrek açılan modlar "Diğer modlar" altındadır.
+- 0.33.0, ana ekran (`menu.js`): İlk açılışta tutulan takım sorulur, ilk maç kazanılabilir unutulmaz bir gecedir (0.49.0'da değişti). (Modların dizilişi 0.67.0'da değişti.)
 - Zayıf rakip kapanır (`DUVAR`, `motor.js`, yalnızca kariyer). Yardımcı en zayıf yeri söyler. Doğru yön ve hücum sezonda en az 6 puan getirir; ölçüldü: Galatasaray 1999 80 puandan 87,5'e.
 - Karşı karşıya pozisyon maç başına yaklaşık 3, üçte biri gol. Maç başına gol 2,5 ile 2,9 arasında kalmalı.
 - Devre arasında takımın havası yazıyla anlatılır, doğru konuşma ile yanlış konuşma arası ortalama 0,4 goldür. Doğru şık hiçbir yerde işaretlenmez.
@@ -453,9 +453,12 @@ Puan 7,3 (önceki 7,6): fikir 9,5, derinlik 6,8, menajerlik 7,6, arayüz 7,7, ma
 - 30.12.2026, Boğaç: bundan sonra yalnızca onun geri dönüşleri uygulanır.
 - 0.64.0, açılış ekranı motor videosu değildir (Boğaç: piksel piksel, koşu ve vuruş gerçekçi değil). Üç gerçekçi plan döner: koşu, vuruş, kurtarış. Kareler kendi bilgisayarımızda yapay zekâ ile üretilir; kişiler gerçek değildir, bu yüzden figürün yanında gerçek ad yazmaz. Arma, marka ve gerçek yüz yine kullanılmaz. Dış video hizmeti (vidIQ) kullanılmaz.
 - 0.64.0, yeni kariyer dört adımdır: ülke, lig, sezon, takım (`kariyer_ekran.js` `karAdim`). Hiçbiri kendiliğinden seçilmez. Ülkenin tek ligi varsa lig adımı atlanır. Sezon kutusunda o yılın gerçek şampiyonu yazar.
-- 0.65.0, açılış baştan yapıldı (Boğaç: gerçek video değil, oyundan kesit değil, fotoğraf değil; çalım atan futbolcuyu arkadan izleyip golü görelim, tribün çizgi film gibi durmasın). Sahne açılış için Blender'da kuruldu: gerçek insan oranlarında oyuncular, kayıttan koşu ve vuruş, kumaş hesabı, üç boyutlu çim, tribünde gerçek insan modelleri. 0.64.0'ın üç fotoğrafı kalktı.
 - 0.65.0, ilk kariyerde ilk maçtan önce üç adım vardır: sponsor, antrenman planı, maça hazırlan (`kariyer_ekran.js` `ilkCiz`). Adımlar bitmeden maç düğmesi görünmez, bir kez çıkar, istenirse geçilir.
 - 0.65.0, antrenmanda oyuncu listesi hep açıktır, önce 30 yaş altı. Planı menajer kurar, yardımcı satırın altında yalnızca önerir.
 - 0.65.0, 30 yaş sınırı kalktı: herkes her yaşta gelişebilir, her özelliğin kendi yaşı vardır. Hayali oyuncuların yaşlanması da gerçek kartlarla aynı eğridedir (`yasla`).
 - 0.66.0 (Boğaç, 30.12), kadroda oyuncular mevkilerine göre sıralı gelir, güce göre sıralama seçenektir. Kalıcı diziliş, ilk on bir ve taktik kadro sekmesinden kurulur; oyuncular hem sürükleyerek hem dokunarak yer değiştirir.
 - 0.66.0, menajerin seçtiği diziliş yeni sezona taşınır (`dzE`). Dokunmatikte sürükleme kısa basılı tutuşla başlar ki sayfa kaydırılabilsin.
+- 0.67.0 (Boğaç, 30.12: açılış filmi yine kötü oldu, önceki resimli hâl gibi olsun ama tek maç olmasın), açılışta film yoktur. Tarihten altı maç gerçekçi karelerle sırayla döner (`ACP`, index.html), her karenin tabelası kendi maçınındır, her girişte sıradaki maç başlar. 'Tarihi değiştir' vurgusu kalır.
+- 0.67.0 (Boğaç), oyunun adı ana menüde kaybolmaz: logo açılışta ve ana menüde büyük durur. Logo `araclar/logo.js` ile çizilir (geri dönen ok ve top), oyunun simgesi de odur.
+- 0.67.0 (Boğaç: önceliğimiz kariyer ama diğer modlar da kaybolmasın, oyuncu her modu oynayabileceğini görebilmeli), ana menüde her mod kendi resimli kutusundadır (`kartB`, menu.js), gizli mod yoktur. Kariyer ilk sırada ve iki kutu genişliğindedir, öbürleri eşittir. Yeni mod buraya bir kutu olarak eklenir.
+- 0.67.0 (Boğaç: istediğimiz iki takımı maç yaptırabilmeliyiz), İki takım seç (`ikiTakim`, secme.js): kulüp ya da milli takım, her birinin sezonu ayrı, en yeni sezon seçili gelir. Takımlar o sezonun gerçek kadrosuyla çıkar, biri oyuncunundur. Son seçim `lfs-iki` kaydında durur.

@@ -71,6 +71,33 @@ async function yilKadro(t, x) {
 /* Rakip için: verilen güce yakın rastgele bir takım ve yılı */
 function yakinRakip(tur, t, g) { for (let f = 4; f < 40; f += 4) for (let i = 0; i < 60; i++) { const r = rs(TAKIM[tur].filter(x => x[0] !== t[0] && (tur === 'm' || x[3]))), x = rs(takimYil(tur, r).concat(null)); if (x && Math.abs(x.g - g) <= f) return [r, x]; } }
 
+/* ---------- iki takım, iki sezon: istenen maç ---------- */
+/* Boğaç, 30.12.2026: 2026-2027 kadrolarıyla Galatasaray - PSG gibi istenen iki takım oynasın. Kulüp ve milli takım karışabilir, sezonlar ayrı olabilir */
+const IKI = 'lfs-iki', ikiBul = (tur, id, k) => { const t = TAKIM[tur] && TAKIM[tur].find(x => x[0] === id); if (!t) return null; const Y = takimYil(tur, t); return Y.length ? { tur, t, Y, x: Y.find(y => (y.s || y.k) === k) || Y[0] } : null; };
+/* Son seçilen iki takım; ilk kez açana ana ekran takımı ve bu sezonun büyük bir maçı */
+function ikiSon() { const K = oku(IKI) || [], ad = a => (TAKIM.k.find(x => x[1] === a && x[3]) || [])[0], t = tuttugun() || 'Galatasaray'; return [t, t === 'Paris Saint-Germain' ? 'Galatasaray' : 'Paris Saint-Germain'].map((a, i) => K[i] && ikiBul(...K[i]) || ikiBul('k', ad(a))); }
+function ikiTakim() {
+  const V = ikiSon(), yaz = () => yazKayit(IKI, V.map(v => [v.tur, v.t[0], v.x.s || v.x.k])), nr = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/[-.' ]+/g, ' ').trim();
+  document.title = 'İki takım seç'; const ana = () => {
+    const T = [{}, {}]; giydir(T, V.map(v => [v.t[1], v.x.y]));
+    kok.innerHTML = `<div class="sar gir ikt"><div class="ust"><h1>İki takım seç</h1><button id="g">Geri</button></div><p class="soluk">Hoca sen olsaydın ne yapardın? Gerçek kadroyla ilk 11'ini ve taktiğini kur, değişiklikleri sen yap. Olmadıysa düzenini değiştir, aynı maçı yeniden oyna.</p><div class="ikv">${V.map((v, n) => `<section><span class="soluk">${n ? 'Rakip' : 'Sen yönetiyorsun'}</span><button data-t="${n}" aria-label="${e(v.t[1])}, takımı değiştir">${formaSvg(T[n].fr.r, T[n].fr.s, T[n].fr.d, '')}<b>${e(v.t[1])}</b><small>Takımı değiştir</small></button><select data-y="${n}" aria-label="${v.tur === 'k' ? 'Sezon' : 'Turnuva'}">${v.Y.map((y, i) => `<option value="${i}" ${y === v.x ? 'selected' : ''}>${e(y.ad)}</option>`).join('')}</select><p>Gücü <strong>${v.x.g}</strong></p></section>`).join('<button id="tkY" aria-label="Takımların yerini değiştir" title="Takımların yerini değiştir">⇄</button>')}</div><label class="uzl"><input type="checkbox" ${D.uzatma ? 'checked' : ''}> Berabere biterse uzatma ve penaltılar</label><p class="uyari" role="alert"></p><div class="kum"><button class="ana" id="git">Maça hazırlan</button></div></div>`;
+    $('#g').onclick = giris; $('.uzl input').onchange = v => D.uzatma = v.target.checked; $('#tkY').onclick = () => { V.reverse(); yaz(); ana(); };
+    kok.querySelectorAll('[data-t]').forEach(b => b.onclick = () => sec(+b.dataset.t)); kok.querySelectorAll('[data-y]').forEach(s => s.onchange = () => { const v = V[+s.dataset.y]; v.x = v.Y[+s.value]; yaz(); const n = s.dataset.y; ana(); $(`[data-y="${n}"]`).focus(); });
+    $('#git').onclick = async b => { b = b.currentTarget; b.disabled = true; try { const H = await Promise.all(V.map(v => yilKadro(v.t, v.x))); await tarafYukle(); D.iki = false; D.secme = true; D.sz = null; Z.gun = null; Z.gunS = 0; D.kod = ''; D.don = ikiTakim; yaz();
+      D.tk = H.map((h, n) => { const L = h.L.map(M.oyuncu), o = M.otoDiz(L, h.y); return { ad: V[n].t[1], tur: n ? 'Bilgisayar' : 'Senin takımın', yil: V[n].tur === 'm' ? String(h.y) : h.ad.split(',')[0], gk: h.gk, oyuncular: L, diz: o.diz, ilk: o.ilk, anlayis: 0, pas: 1, pres: 1, sert: 1 }; }); giydir(D.tk, V.map(v => [v.t[1], v.x.y])); taktikEkrani(); } catch (h) { console.error(h); b.disabled = false; $('.uyari').textContent = 'Kadro yüklenemedi. Bağlantını kontrol edip yeniden dokun.'; } };
+    scrollTo(0, 0);
+  };
+  /* Tek listede arama: yazınca kulüpler ve milli takımlar birlikte bulunur */
+  const sec = n => {
+    let ara = '', lig = V[n].tur === 'm' ? '*' : BLIG[SEZON.birinci(V[n].t[3])] ? SEZON.birinci(V[n].t[3]) : V[n].t[2];
+    kok.innerHTML = `<div class="sar gir"><p class="soluk">${n ? 'Rakip' : 'Senin takımın'}</p><h1>Takımı seç</h1><div class="pn"><div class="arb"><input type="search" placeholder="Takım ara" aria-label="Takım ara"><select aria-label="Ülke"><option value="*">Milli takımlar</option>${Object.entries(BLIG).map(([a, b]) => `<option value="${a}">${a === 'EN' ? 'İngiltere, İskoçya, Galler' : b}</option>`).join('')}${[...new Set(TAKIM.k.filter(t => t[3] && !Object.values(ULK).includes(t[2])).map(t => t[2]))].filter(Boolean).sort((a, b) => a.localeCompare(b, 'tr')).map(u => `<option value="${e(u)}">${e(u)}</option>`).join('')}</select></div><div class="liste"></div></div><p class="uyari" role="alert"></p><div class="kum"><button id="g">Geri</button></div></div>`; $('select').value = lig;
+    const ciz = () => { const q = nr(ara), L = [...TAKIM.k.filter(t => t[3]).map(t => ['k', t]), ...TAKIM.m.map(t => ['m', t])].filter(([u, t]) => q ? nr((u === 'k' ? SEZON.kulAdlar(t[1]).join(' ') : t[1]) + ' ' + t[2]).includes(q) : lig === '*' ? u === 'm' : u === 'k' && (BLIG[lig] ? SEZON.birinci(t[3]) === lig || t[2] === ULK[lig] : t[2] === lig)).slice(0, 300); $('.liste').innerHTML = L.map(([u, t]) => `<button data-q="${u}|${t[0]}"><span>${e(t[1])}${u === 'm' ? ' <small class="soluk">Milli takım</small>' : ''}</span></button>`).join('') || '<p class="soluk" style="padding:12px">Bu adla takım yok.</p>'; };
+    $('input').oninput = v => { ara = v.target.value; ciz(); }; $('select').onchange = v => { lig = v.target.value; ara = $('input').value = ''; ciz(); }; $('#g').onclick = ana; ciz(); scrollTo(0, 0);
+    $('.liste').onclick = v => { const b = v.target.closest('button'); if (!b) return; const [u, i] = b.dataset.q.split('|'), y = V[n].x.y, k = ikiBul(u, i); if (!k) return void ($('.uyari').textContent = 'Bu takımın kadrosu hiçbir sezonda yok.'); V[n] = k; yaz(); ana(); };
+  };
+  ana();
+}
+
 /* ---------- 5 aday ---------- */
 const SZF = ov => SEZON.fiyat(ov), kadroYl = o => o.k.map(x => x.a);
 const kimlik = r => r[0] + r[2];

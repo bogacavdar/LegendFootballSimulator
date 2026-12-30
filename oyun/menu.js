@@ -31,7 +31,7 @@ async function hemen(b) {
 const gorselGec = (g, f) => { if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) return f(); g.style.viewTransitionName = 'an'; const v = document.startViewTransition(() => { f(); const y = $('.kmg img'); if (y) y.style.viewTransitionName = 'an'; }); for (const p of [v.ready, v.finished]) p.catch(() => {}); /* art arda dokunuşta yarım kalan geçiş hata sayılmaz */ };
 function anSec() {
   const L = ILKAN.map(id => ilkHal(KIR.find(m => m.id === id)));
-  kok.innerHTML = `<div class="yol asc"><div class="asu"><b class="aca" lang="en"><i>Legend</i> Football Simulator</b><button id="g">Ana menü</button></div><div class="asb"><h1>Hangi maçı değiştireceksin?</h1><p class="asa ass">Üstteki takımı sen yönetirsin.</p></div><div class="ans mkr">${L.map((m, i) => macKart(m, `data-n="${i}"`, '', 2, i > 1 ? 'loading="lazy"' : '')).join('')}</div><button id="hps">${KIR.length} maçın hepsini gör</button></div>`;
+  kok.innerHTML = `<div class="yol asc"><div class="asu">${LOGO()}<button id="g">Ana menü</button></div><div class="asb"><h1>Hangi maçı değiştireceksin?</h1><p class="asa ass">Üstteki takımı sen yönetirsin.</p></div><div class="ans mkr">${L.map((m, i) => macKart(m, `data-n="${i}"`, '', 2, i > 1 ? 'loading="lazy"' : '')).join('')}</div><button id="hps">${KIR.length} maçın hepsini gör</button></div>`;
   kok.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { b.disabled = true; const y = scrollY; gorselGec($('img', b), () => kirMac(L[+b.dataset.n], 0, null, () => { anSec(); scrollTo(0, y); })); }); $('#hps').onclick = kirilma; $('#g').onclick = giris; scrollTo(0, 0);
 }
 /* İsteyenin açtığı ayar: ana ekran bir takımın renklerini giyer */
@@ -51,29 +51,33 @@ async function tekDevam(b) {
 /* ---------- ana ekran ---------- */
 /* Skor satır sonunda tireden bölünmesin: görünmeyen birleştirici */
 const bolunmez = s => s.replace(/-/g, '\u2060-\u2060');
-const satirB = (id, ad, alt, ek = '') => `<button class="mnb" id="${id}">${ek}<span><b>${ad}</b><small>${alt}</small></span></button>`;
+/* Her mod kendi kutusunda, hepsi ilk bakışta görünür (Boğaç, 30.12.2026). Kariyer ilk sırada ve iki kutu genişliğinde, öbürleri eşit */
+const kartB = (id, ad, alt, gor, ek = '') => `<button class="mkb" id="${id}">${gor}<b>${ad}</b><small>${alt}</small>${ek}</button>`, krtR = k => `<img src="gorsel/mod-${k}.webp?v=1" alt=""${k === 'kar' ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+/* Açılışta karesi olan maç ana ekranda da o kareyle durur */
+const aclImg = m => ACP.some(x => x[0] === m.id) ? `<img src="${ACG(m.id, 0)}" alt="" class="ack" fetchpriority="high">` : kirImg(m, 'fetchpriority="high"');
 function giris() {
-  if (iptal) { iptal(); iptal = null; } D.sz = null; Z.bitir = null; Z.gun = null; Z.gunS = 0; document.title = 'Legend Football Simulator';
+  if (iptal) { iptal(); iptal = null; } D.sz = null; D.don = null; Z.bitir = null; Z.gun = null; Z.gunS = 0; document.title = 'Legend Football Simulator';
   const t = tuttugun(), R = t ? forma(t) : null, K = bolum(() => oku(KAR)) || null, y = YARIM.var_('tek'), an = siradakiAn(), g = bolum(gunluk), gk = oku(GUNK), gb = g && gk && gk.n === g.n && gk.s, Y = ['kupa', 'lig'].map(x => oku(KYT[x])).filter(c => c && !c.bitti);
-  kok.innerHTML = `<div class="sar gir mnu" ${R ? `style="--k1:${R[0]};--k2:${R[1]}"` : ''}><div class="mnt"><button class="mrkd" id="mrk" lang="en" title="Açılış ekranı"><i>Legend</i> Football Simulator</button><button id="tkD" aria-label="Takım renkleri">${R ? formaSvg(...R, '') : formaSvg('#94a59b', '#4d6157', '')}<span>${t ? e(t) : 'Takım renkleri'}</span></button></div>
+  kok.innerHTML = `<div class="sar gir mnu" ${R ? `style="--k1:${R[0]};--k2:${R[1]}"` : ''}><div class="mnt"><button class="mrkd" id="mrk" lang="en" title="Açılış ekranı">${LOGO()}</button><button id="tkD" aria-label="Takım renkleri">${R ? formaSvg(...R, '') : formaSvg('#94a59b', '#4d6157', '')}<span>${t ? e(t) : 'Takım renkleri'}</span></button></div>
   ${y ? `<div class="pn yrm"><p>Yarım kalan maçın: <b>${e(y.ad[0])} ${bolunmez(y.g.join('-'))} ${e(y.ad[1])}</b>, ${y.dk}. dakika.</p><button id="tekD">Kaldığın yerden sür</button></div>` : ''}
-  <div class="mnd"><button class="ana hmn" id="hmn">${kirImg(t || !hicYok() ? an : { id: 'lizbon' }, 'fetchpriority="high"')}<b>Hemen oyna</b><small>${t || !hicYok() ? `${e(an.ad)}. ${e(an.t[0].ad)} - ${e(an.t[1].ad)}, ${kirDk(an).toLocaleLowerCase('tr')}, ${bolunmez(kirSkor(an))}` : 'Unutulmaz bir maç seç, gerisini sen yaz'}</small></button><div class="mnl">
-  ${satirB('mKar', 'Kariyer', K ? `${e(SEZON.kulAd(K.klp, K.y))}, ${KY.sezonAd(K.y, K.l)}. Kaldığın yerden sürer.` : 'Bir kulübün başına geç, futbol tarihini değiştir.', K ? formaSvg(...forma(K.klp, K.y), '') : '')}
-  ${satirB('mKl', 'Kupa ve lig', Y.length ? `${Y.map(c => e(c.ad)).join(', ')} sürüyor.` : 'Dünya Kupası ya da gerçek bir lig sezonu oyna.')}
-  ${g ? satirB('mGun', 'Günün maçı', gb ? `Bugünkü sonucun ${bolunmez(gk.s.join('-'))}.` : `${e(g.t[1])} kadrosunu kur, ${e(g.R[0][1])} ${e(g.R[1].ad)} ile oyna.`) : ''}
-  ${satirB('mHf', 'Haftanın kulübü', haftaAlt())}
-  <details class="dgm" ${giris.acik ? 'open' : ''}><summary>Diğer modlar</summary><div>
-  ${satirB('kirB', 'Kırılma anları', `${KIR.length} gerçek maç, gerçek dakikasında. Gerisini sen yaz.`)}
-  ${satirB('m1', 'Tek maç: kadronu seç', 'Her bölge için 5 futbolcudan birini al ya da bir yılın kadrosuyla oyna.')}
-  ${satirB('m2', 'Arkadaşına karşı', 'Aynı ekranda iki kişi.')}
-  ${satirB('m0', 'Turnuva kadroları', '2002 Türkiye, 1986 Arjantin... Olduğu gibi oynar.')}
-  ${satirB('hylB', 'Hayal kadrosu', 'Maradona ile Messi aynı takımda. Kendi karmanı kur.')}
+  <div class="mnk">
+  ${kartB('mKar', 'Kariyer', K ? `${e(SEZON.kulAd(K.klp, K.y))}, ${KY.sezonAd(K.y, K.l)}. Kaldığın yerden sürer.` : 'Bir kulübün başına geç, futbol tarihini değiştir.', krtR('kar'), K ? formaSvg(...forma(K.klp, K.y), '') : '')}
+  ${kartB('hmn', 'Hemen oyna', t || !hicYok() ? `${e(an.ad)}. ${e(an.t[0].ad)} - ${e(an.t[1].ad)}` : 'Unutulmaz bir maç seç, gerisini sen yaz.', aclImg(t || !hicYok() ? an : { id: 'azteca' }))}
+  ${kartB('mIki', 'İki takım seç', 'Hoca sen ol: istediğin takımlar, istediğin sezon.', `<span class="mnf" aria-hidden="true">${ikiSon().map(x => formaSvg(...forma(x.t[1], x.x.y), '')).join('')}</span>`)}
+  ${kartB('mKl', 'Kupa ve lig', Y.length ? `${Y.map(c => e(c.ad)).join(', ')} sürüyor.` : 'Dünya Kupası ya da gerçek bir lig sezonu.', krtR('kup'))}
+  ${g ? kartB('mGun', 'Günün maçı', gb ? `Bugünkü sonucun ${bolunmez(gk.s.join('-'))}.` : `${e(g.t[1])} kadrosunu kur, ${e(g.R[0][1])} ${e(g.R[1].ad)} ile oyna.`, krtR('gun')) : ''}
+  ${kartB('mHf', 'Haftanın kulübü', haftaAlt(), krtR('hft'))}
+  ${kartB('kirB', 'Kırılma anları', `${KIR.length} gerçek maç, gerçek dakikasında.`, `<img src="${ACG('kopenhag', 0)}" alt="" class="ack" loading="lazy">`)}
+  ${kartB('m1', 'Kadronu kur', 'Her bölge için 5 futbolcudan birini al.', krtR('tek'))}
+  ${kartB('m2', 'Arkadaşına karşı', 'Aynı ekranda iki kişi.', krtR('ark'))}
+  ${kartB('m0', 'Turnuva kadroları', '2002 Türkiye, 1986 Arjantin... Olduğu gibi oynar.', krtR('trn'))}
+  ${kartB('hylB', 'Hayal kadrosu', 'Maradona ile Messi aynı takımda.', krtR('hyl'))}</div>
   <label class="uzl"><input type="checkbox" ${D.uzatma ? 'checked' : ''}> Berabere biterse uzatma ve penaltılar</label>
-  <details class="pn kod"><summary>Arkadaşının kadro kodu mu var?</summary><p>Kodu ya da bağlantıyı yapıştır, onun kurduğu kadroya karşı oyna.</p><div class="kum"><input type="text" id="kodG" aria-label="Kadro kodu" placeholder="Kadro kodu" autocomplete="off"><button id="kodB">Kadroyu getir</button></div><p class="uyari" role="alert"></p></details></div></details></div></div>
+  <details class="pn kod"><summary>Arkadaşının kadro kodu mu var?</summary><p>Kodu ya da bağlantıyı yapıştır, onun kurduğu kadroya karşı oyna.</p><div class="kum"><input type="text" id="kodG" aria-label="Kadro kodu" placeholder="Kadro kodu" autocomplete="off"><button id="kodB">Kadroyu getir</button></div><p class="uyari" role="alert"></p></details>
   <div class="kum mna">${bolum(kurGiris)}</div>${surumDugme()}</div>`;
   const tek = m => () => { D.iki = m === 2; D.secme = m > 0; if (!m) return secim(); Z.o = [{ n: 0, ad: m === 2 ? '1. oyuncu' : 'Sen' }, { n: 1, ad: m === 2 ? '2. oyuncu' : 'Bilgisayar', yz: m === 1 }]; takimSec(0); };
-  $('#mrk').onclick = acilis; $('#tkD').onclick = takimRenk; if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#hmn').onclick = v => hemen(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mKl').onclick = () => altMenu('kl'); $('#mHf').onclick = () => altMenu('hf'); if ($('#mGun')) $('#mGun').onclick = () => altMenu('gun');
-  $('.dgm').ontoggle = v => { if (v.target === $('.dgm')) giris.acik = v.target.open; }; [0, 1, 2].forEach(m => $('#m' + m).onclick = tek(m)); $('#hylB').onclick = hayal; $('#kirB').onclick = kirilma; $('#kodB').onclick = () => kodOyna($('#kodG').value, m => $('.kod .uyari').textContent = m);
+  $('#mrk').onclick = acilis; $('#tkD').onclick = takimRenk; if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#hmn').onclick = v => hemen(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mIki').onclick = ikiTakim; $('#mKl').onclick = () => altMenu('kl'); $('#mHf').onclick = () => altMenu('hf'); if ($('#mGun')) $('#mGun').onclick = () => altMenu('gun');
+  [0, 1, 2].forEach(m => $('#m' + m).onclick = tek(m)); $('#hylB').onclick = hayal; $('#kirB').onclick = kirilma; $('#kodB').onclick = () => kodOyna($('#kodG').value, m => $('.kod .uyari').textContent = m);
   bolum(kurBagla); surumBagla(giris); $('.uzl input').onchange = v => D.uzatma = v.target.checked; scrollTo(0, 0);
 }
 /* Bölüm başlığının arkasındaki sahne */

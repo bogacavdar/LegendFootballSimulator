@@ -14,7 +14,7 @@ Oyunun bugün nasıl çalıştığı. Kararların nedeni `KARARLAR.md`, sıradak
 
 ## Açılış ekranı
 
-Oyun Meksiko 1986'da, 51. dakikada ve 0-0 iken, top 10 numaradayken açılır: "TARİHİ DEĞİŞTİR." Üç gerçekçi plan döner: 10 numara koşar, vurur, kaleci uçar; her planda kamera yavaşça yaklaşır. Telefonda sahne bütün ekranı kaplar. Kariyer kaydı varsa "Kariyerine devam et" öne geçer. Maç seçiminde ve maç önünde her maçın kendi sahnesi vardır, maç ekranı da aynı koyu yeşil dünyadadır. Görseller `oyun/gorsel/` içindedir: açılışın kareleri yapay zekâ ile kendi bilgisayarımızda üretildi, maç sahneleri kendi motorumuzdan çıktı. Kod `oyun/acilis.js`, `menu.js`, `kirilma.js`.
+Açılışta tarihten altı maç gerçekçi karelerle sırayla döner: Meksiko 1986, İstanbul 2005, Osaka 2002, Barselona 1999, Kopenhag 2000, Lusail 2022. Yer, takımlar, skor ve dakika kareyle birlikte değişir; her girişte sıradaki maç başlar. Üstte logo, altta "TARİHİ DEĞİŞTİR." durur. Kare yavaşça yaklaşır. Telefonda kare ekranın üst üçte ikisindedir, yazının altında zemine karışır; yatayda bütün ekranı kaplar. Kariyer kaydı varsa "Kariyerine devam et" öne geçer. Maç seçiminde ve maç önünde her maçın kendi sahnesi vardır, maç ekranı da aynı koyu yeşil dünyadadır. Görseller `oyun/gorsel/` içindedir: açılışın kareleri yapay zekâ ile kendi bilgisayarımızda üretildi, maç sahneleri kendi motorumuzdan çıktı. Kod `oyun/acilis.js`, `menu.js`, `kirilma.js`.
 
 
 ## Yeni kariyer
@@ -23,7 +23,7 @@ Dört adımda kurulur: ülke, o ülkenin ligi (birinci, ikinci, üçüncü kadem
 
 ## Ana ekran ve ilk maç
 
-İlk açılışta takım sorulmaz (Boğaç, 26.12.2026: oyunu globalden uzaklaştırıyor). Oyuncu dört unutulmaz geceden birini seçer: Mexico City 1986, Lizbon 2014, Osaka 2002, Barselona 1982. Her dilde aynıdır, isteyen "Hepsini gör" ile öbür gecelere geçer. Takım tutmak yalnızca ana ekranın rengidir, sağ üstteki formadan seçilir. Ana ekranda tek sarı düğme vardır: "Hemen oyna". Altında kariyer, kupa ve lig, günün maçı; kalanı "Diğer modlar" içindedir. İlk maçta üç kısa ipucu çıkar.
+İlk açılışta takım sorulmaz (Boğaç, 26.12.2026: oyunu globalden uzaklaştırıyor). Oyuncu dört unutulmaz geceden birini seçer: Mexico City 1986, Lizbon 2014, Osaka 2002, Barselona 1982. Her dilde aynıdır, isteyen "Hepsini gör" ile öbür gecelere geçer. Takım tutmak yalnızca ana ekranın rengidir, sağ üstteki formadan seçilir. Ana ekranda her mod kendi kutusunda durur, Kariyer ilk sırada ve daha geniştir. "İki takım seç" maçı izleyip hocaya kızan taraftar içindir: gerçek kadroyla kendi 11'ini ve taktiğini kurar, değişikliği kendi yapar, sonucu görür, düzeni değiştirip aynı maçı yeniden oynar. İlk maçta üç kısa ipucu çıkar.
 
 Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna varan ya da son sezonunda kovulan menajer veda kartını paylaşır.
 

@@ -6678,7 +6678,7 @@ Dil	Language
 Oyun dili	Game language
 Maç seçenekleri	Match options
 İki takım seç yenilendi: önce ülke, sonra lig, sonra sezon, sonra takım	Pick two teams is new: first the country, then the league, the season and the team
-Kariyerdeki bütün ligler, alt ligler ve sezonlar burada da oynanıyor: Coventry - Brentford da olur	Every league, lower division and season from career mode is playable here too: even Coventry v Brentford
+Kariyerdeki bütün ligler, alt ligler ve sezonlar burada da oynanıyor	Every league, lower division and season from career mode is playable here too
 Hangi takımı yöneteceğini ve maçın kimin sahasında oynanacağını sen seçiyorsun, ev sahibi avantajı işliyor	You choose which team you manage and whose ground the match is played at, and home advantage counts
 İngiltere ile İskoçya artık ayrı ülkeler	England and Scotland are now separate countries
 Birleşik Krallık, lig dışı	United Kingdom, non-league
@@ -6727,3 +6727,4 @@ Skorların dökümü	Score breakdown
 Skorlarda ilk sayı {0} takımının.	The first number is {0}'s score.
 {0} kez	{0} times
 Hiç çıkmadı.	Never happened.
+İki takım seç her girişte El Clásico ile açılıyor, son seçtiğin maç üstünde kalmıyor	Pick two teams now always opens with El Clásico instead of your last match

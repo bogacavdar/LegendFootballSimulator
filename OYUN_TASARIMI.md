@@ -23,7 +23,7 @@ Dört adımda kurulur: ülke, o ülkenin ligi (birinci, ikinci, üçüncü kadem
 
 ## Ana ekran ve ilk maç
 
-İlk açılışta takım sorulmaz (Boğaç, 26.12.2026: oyunu globalden uzaklaştırıyor). Oyuncu dört unutulmaz geceden birini seçer: Mexico City 1986, Lizbon 2014, Osaka 2002, Barselona 1982. Her dilde aynıdır, isteyen "Hepsini gör" ile öbür gecelere geçer. Takım tutmak yalnızca ana ekranın rengidir, sağ üstteki formadan seçilir. Ana ekranda her mod kendi kutusunda durur, Kariyer ilk sırada ve daha geniştir. "İki takım seç" maçı izleyip hocaya kızan taraftar içindir: gerçek kadroyla kendi 11'ini ve taktiğini kurar, değişikliği kendi yapar, sonucu görür, düzeni değiştirip aynı maçı yeniden oynar. İlk maçta üç kısa ipucu çıkar.
+Açılış ekranında yalnızca Başla vardır, ana menüyü açar. Takım sorulmaz (Boğaç, 26.12.2026: oyunu globalden uzaklaştırıyor). Hemen oyna'ya ilk kez basan oyuncu dört unutulmaz geceden birini seçer: Mexico City 1986, Lizbon 2014, Osaka 2002, Barselona 1982. Her dilde aynıdır, isteyen "Hepsini gör" ile öbür gecelere geçer. Takım tutmak yalnızca ana ekranın rengidir, sağ üstteki formadan seçilir. Ana ekranda her mod kendi kutusunda durur, Kariyer ilk sırada ve daha geniştir. "İki takım seç" maçı izleyip hocaya kızan taraftar içindir: gerçek kadroyla kendi 11'ini ve taktiğini kurar, değişikliği kendi yapar, sonucu görür, düzeni değiştirip aynı maçı yeniden oynar. İlk maçta üç kısa ipucu çıkar.
 
 Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna varan ya da son sezonunda kovulan menajer veda kartını paylaşır.
 
@@ -207,6 +207,7 @@ Lig erken koparsa yönetim sezonda bir kez iddia önerir: ligi yenilgisiz ya da 
 | `oyun/kulup.js`, `oyun/kulup/<LİG>.js` | Kulüp sayfası ve verisi: hocalar, kupalar, stat, kuruluş |
 | `oyun/kariyer_ekran.js` | Kariyer ekranları |
 | `oyun/kupa.js` | Kupa ve lig ekranları, ortak merkez ekranı, kayıt |
+| `oyun/ayar.js` | Ayarlar: ses, dil, grafik, maç seçenekleri |
 | `oyun/secme.js` | Ana ekran ve kadro seçme |
 | `oyun/oyun.js` | Maç ekranı ve ortak yardımcılar |
 | `oyun/kadro/`, `havuz/`, `sezon/`, `kart/` | Hazırlanmış oyuncu verisi |

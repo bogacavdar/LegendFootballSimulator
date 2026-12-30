@@ -389,6 +389,7 @@ Claude oyunu baştan oynadı (Beşiktaş 2003-04, Basel ile iki şampiyonluk, At
 - [x] Altı maçlı resimli açılış, logo, ana menüde büyük ad (0.67.0)
 - [x] Ana menüde her mod kendi kutusunda, Kariyer en başta; istenen iki takımla istenen sezonda maç (0.67.0)
 - [ ] Ocakta gelen oyuncunun ilk yarıda eski kulübünde olması (veri ve kadro kuralı birlikte)
+- [ ] Spiker seslerini iyileştir, sonra geri aç (0.67.1'de geçici kapatıldı, `SPVAR`)
 - [ ] Spikerde kanat ve taç için birkaç cümle daha
 - [ ] 9: rol, kaptan ve penaltıcı seçimi (bekliyor)
 - [ ] 10: uzaktan canlı maç (bekliyor)

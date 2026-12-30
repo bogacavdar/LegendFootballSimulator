@@ -459,7 +459,7 @@ const SAHA = (() => {
     };
 
     /* ---- çizim: toplar ---- */
-    let gH = 0, saat2 = 0; const boyut = () => { const w = cv.clientWidth, h = gH = cv.clientHeight, r = Math.min(devicePixelRatio || 1, 2); if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); fon = null; } cx.setTransform(r, 0, 0, r, 0, 0); return [w, h, r]; };
+    let gH = 0, saat2 = 0; const boyut = () => { const w = cv.clientWidth, h = gH = cv.clientHeight, r = typeof AYAR === 'undefined' ? Math.min(devicePixelRatio || 1, 2) : AYAR.yogun(); if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); fon = null; } cx.setTransform(r, 0, 0, r, 0, 0); return [w, h, r]; };
     const CIZGI = [[0, 0, 100, 100], [0, 20.4, 15.7, 79.6], [84.3, 20.4, 100, 79.6], [0, 36.5, 5.2, 63.5], [94.8, 36.5, 100, 63.5]];
     const toplar = () => {
       /* Dik ekranda saha da dik durur: soldan sağa hücum yukarı döner. ex, ey: sahadaki yerin ekrandaki yatay ve dikey ekseni; uz: ekranın sahanın boyuna denk gelen kenarı */

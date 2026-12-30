@@ -1,6 +1,7 @@
 'use strict';
 /* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
 const SURUM = [
+  ['0.68.0', '31.12.2026', ['2026-27 kadroları bütün liglerde güncellendi: yaz transferleri ve kiralık oyuncular yeni takımlarında', '2026-27 sezonunda oyuncular gerçek forma numaralarını giyiyor']],
   ['0.67.5', '31.12.2026', ['İki takım seç her girişte El Clásico ile açılıyor, son seçtiğin maç üstünde kalmıyor']],
   ['0.67.4', '30.12.2026', ['1.000 kez oynat sonucunda Skorların dökümü var: hangi skor kaç kez çıktı, tek tek gör']],
   ['0.67.3', '30.12.2026', ['İki takım seç: maçı istediğin dakikadan ve istediğin skordan başlat, 60. dakikada 0-2 gerideyken çevirmeyi dene', 'Maç sonunda aynı andan 1.000 kez oynat: kaçında kazanılır, kaçında berabere biter, gör']],

@@ -50,6 +50,26 @@ for l,ys in LG.items():   # kimligi olmayan ya da ayni sezonda iki kez yazilmis 
             g.add(q)
             if q[:2]=='N:': T.setdefault(q,{'ad':a,'tur':'kulup'})
 EK,YENI=ek_kadro(); print('mac kayitlarindan: eklenen',len(EK),'yeni',len(YENI))
+# ---- suren sezonun gercek kadrolari (araclar/guncel_kadro.py): listesi olan kulupte yalniz listedekiler oynar
+_g=V/'guncel_kadro.json'; GUN=json.loads(_g.read_text('utf-8')) if _g.exists() else {'yil':0,'kulup':{},'yeni':{}}; GY=GUN['yil']; GK_={q:{x[0]:i for i,x in enumerate(k['L'])} for q,k in GUN['kulup'].items()}; GNO={(x[0],q):x[1] for q,k in GUN['kulup'].items() for x in k['L'] if x[1]}; GDUZ={x[0]:x[3:] for k in GUN['kulup'].values() for x in k['L'] if len(x)>3}; GYER={x[0]:(q,x[2]) for q,k in GUN['kulup'].items() for x in k['L']}
+def guncelle(p,c):   # oyuncunun bu sezonki kulubu listedeki kulup olur; kiralik degilse eski kulubundeki acik donem biter
+    if p not in GYER: return c
+    mv,*yl=GDUZ.get(p,(0,))
+    if yl: c['yil']=yl[0]
+    if mv:
+        if c['mevki'][:1]!=[mv]: c['mevki']=[mv]; c['yil']={y:[v[0]]+ozellik(p,mv,v[0]) for y,v in c['yil'].items()}
+        c['mevki_tahmin']=1
+    q,kira=GYER[p]; v=next((k for k in c['kulup'] if k[0]==q and k[1] and k[1]<=GY and (not k[2] or k[2]>=GY)),None)
+    if v:
+        v[2]=max(v[2] or 0,GY+1)
+        if v[3]==0: v[3]=None   # yeni transfer: 0 mac oynamis olmasi kadroda olmadigi anlamina gelmez
+    else: c['kulup'].append([q,GY,GY+1,None,None])
+    for k in c['kulup']:
+        if k is not v and k[0]!=q and k[1] and k[1]<=GY and (not k[2] or k[2]>GY) and not kira: k[2]=max(k[1],GY)
+    if c['yil']:
+        z=max(map(int,c['yil'])); kl=c['mevki'][:1]==['KL']; s=c['yil'][str(z)]
+        for y in range(z+1,GY+2): d=round(yasE(y-c['dog'],kl)-yasE(z-c['dog'],kl)); c['yil'][str(y)]=[kis(s[0]+d,40,95)]+[kis(a+d,12,98) for a in s[1:]]
+    return c
 ADH=collections.defaultdict(list); TUM=set()   # ulke -> [(dogum,ad)]: tamamlama oyuncularinin adlari icin
 YER={}   # (oyuncu,sezon) -> gercekte o sezon en cok oynadigi kulup
 GG={}; KIM={}   # (oyuncu,kulup,sezon) -> [mac,gol]; oyuncu karti icin ulke ve kulupler
@@ -71,9 +91,10 @@ AT={}
 for t,a in MA.items(): AT.setdefault(a,t)
 def oyuncular():
     for f in sorted((V/'oyuncular').glob('*.gz')):
-        for p,c in json.loads(gzip.decompress(f.read_bytes())).items(): yield p,EK.get(p) or esle(c)
+        for p,c in json.loads(gzip.decompress(f.read_bytes())).items(): yield p,guncelle(p,EK.get(p) or esle(c))
         print('.',end='',flush=True)
-    yield from YENI.items()
+    yield from ((p,guncelle(p,c)) for p,c in YENI.items())
+    yield from ((p,guncelle(p,c)) for p,c in GUN['yeni'].items())
 if 1:
     for p,c in oyuncular():
         if c.get('kadin') or c.get('mevki_tahmin')==2: continue
@@ -118,6 +139,7 @@ for t in ARA:
                 for y in range(b,s):
                     if (p,y) not in YER and BAS_.get((p,y),(0,0))<(b,-s): BAS_[p,y]=(b,-s,t)
 YER.update({k:v[2] for k,v in BAS_.items()}); del BAS_
+YER.update({(p,GY):q for p,(q,_) in GYER.items()})
 print(); D={'k':[],'m':[]}; bayt=0; ad_=collections.Counter()
 for f in C.glob('*.js'): f.unlink()
 for t,o in P.items():
@@ -147,6 +169,7 @@ seyrek=collections.defaultdict(list)
 def kadro(t,y,alt=0):
     """[ (oyuncu satiri, yakin yil mi) ]: once sezonun iki yilinda da orada olanlar, yetmezse yalniz birinde olanlar, sonra en yakin yillar"""
     def d(p):
+        if y==GY and (t in GK_ or p in GYER): return 0 if p in GK_.get(t,()) else 20
         e=99; yr=YER.get((p,y))
         if yr==t and t in KU: return 0
         if yr and t in KU: return 20
@@ -161,7 +184,7 @@ def kadro(t,y,alt=0):
         v=min(r[5],key=lambda v:(abs(v[0]-(y+1)),v[0]))
         if abs(v[0]-y)>8 or not 16<=y+1-r[2]<=43: continue
         g=GG.get((p,t,y)); A.append((u,v,r,p,min(60,g[0]*1.8) if g else min(30,sum(m for _,_,m in ARA[t][p]))))
-    A.sort(key=lambda a:(a[0],-(a[1][1]+a[4]/10))); L=[a for a in A if a[0]==0]; L.sort(key=lambda a:-(a[1][1]+a[4]/10)); L=L[:26]
+    A.sort(key=lambda a:(a[0],-(a[1][1]+a[4]/10))); L=[a for a in A if a[0]==0]; L.sort(key=lambda a:-(a[1][1]+a[4]/10)); L=L[:30 if y==GY and t in GK_ else 26]
     kl=lambda:sum('KL' in a[2][1] for a in L)
     for a in A:
         if a[0]==0 and a not in L and 'KL' in a[2][1] and kl()<2: L.append(a)
@@ -257,9 +280,12 @@ for l,ys in LG.items():
         if l not in BUY and (ng<8 or ng<len(tk)*.7 or l in ALT and gp<.7): seyrek[l].append(f'{y}:{ng}/{len(tk)}'); continue
         for i,q,ad,L in X:
             if not gercek(L): az.append((l,y,ad,len(L)))
-            L=L+tamamla(l,y,q,i,len(tk),L,(q,'alt') if l in ALT else q); dolu=set(); K_=[]
+            L=L+tamamla(l,y,q,i,len(tk),L,(q,'alt') if l in ALT else q); dolu=set(); K_=[]; gn={}
+            if y==GY:   # gercek forma numaralari
+                for a in L:
+                    if (n:=GNO.get((a[3],q))) and n<100 and n not in dolu: gn[a[3]]=n; dolu.add(n)
             for u,v,r,p,_ in sorted(L,key=lambda a:-(a[1][1]+a[4]/10)):
-                no=next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(12,99) if n not in dolu); dolu.add(no)
+                no=gn.get(p) or next((n for n in NO[r[1][0]] if n not in dolu),None) or next(n for n in range(12,99) if n not in dolu); dolu.add(no)
                 K_.append([r[0],no,r[1],y+1-r[2],v[1],v[2:],'' if u<2 else str(v[0]),r[2],pid(p),int(ILKK.get(p)==q),*(GG.get((p,q,y)) or ())]); KUL.add(p); rap['oyuncu']+=1; rap['yakin']+=u>1
             n=lig_ad(q); D[n]=K_; G[n]=[round(ort11([k[4] for k in K_])),i+1]
         rap['takim']+=len(tk); rap['var']+=len(D); dz[l][y]={'n':len(tk),'t':G}

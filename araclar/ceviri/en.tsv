@@ -6700,3 +6700,25 @@ Deplasmandasın: seyirci rakibin arkasında, işin biraz daha zor.	You are away:
 Tarafsız sahada oynanıyor.	Played on neutral ground.
 Deplasmandasın.	You are away.
 Kendi sahandasın.	You are at home.
+İki takım seç: maçı istediğin dakikadan ve istediğin skordan başlat, 60. dakikada 0-2 gerideyken çevirmeyi dene	Pick two teams: start the match from any minute and any score, and try to turn it round from 0-2 down on the hour
+Maç sonunda aynı andan 1.000 kez oynat: kaçında kazanılır, kaçında berabere biter, gör	At full time, play it 1,000 times from the same moment and see how many are won and how many drawn
+Maç hangi dakikada, kaç kaç başlasın?	From which minute and score should it start?
+Bir dakika geri	One minute back
+Bir dakika ileri	One minute forward
+{0} golleri	{0} goals
+Bir gol azalt	One goal fewer
+Bir gol artır	One goal more
+Baştan, 0-0 başlat	Start from kick-off, 0-0
+Maç baştan, 0-0 başlar.	The match starts from kick-off at 0-0.
+Maç ikinci yarının başında {0} başlar.	The match starts at the beginning of the second half at {0}.
+Maç {0}. dakikada {1} başlar.	The match starts in minute {0} at {1}.
+Maç {0}. dakikada {1} başlıyor.	The match starts in minute {0} at {1}.
+Maç {0}. dakikada {1} başladı.	The match started in minute {0} at {1}.
+Geriden gelip kazandın.	You came from behind to win.
+Yenilgiden döndün.	You rescued a draw.
+Bu kez çeviremedin.	You could not turn it round this time.
+Öndeki skoru korudun.	You held on to the lead.
+Öndeki skoru koruyamadın.	You could not hold on to the lead.
+Bu andan 1.000 kez oynat	Play 1,000 times from this moment
+{0} geride başladığı {1} maçın {2} tanesini çevirdi, {3} tanesinde beraberliği kurtardı.	Starting behind, {0} turned round {2} of {1} matches and rescued a draw in {3}.
+Ortalama skor {0} - {1}. En sık sonuç {2}. Her maç {3}. dakikada {4} başladı, iki takımı da yardımcı hoca yönetir.	Average score {0} - {1}. Most common result {2}. Every match started in minute {3} at {4}, with the assistant managing both teams.

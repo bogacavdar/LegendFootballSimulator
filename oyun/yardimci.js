@@ -176,7 +176,7 @@ const gecGol = g => !!g && (g.z >= 87 && g.z < 91 || g.z >= 117);
 /* Fırsatların dengesi: şut ve gol beklentisi birlikte, sayı azken de geçerli. k: 2 çoğu bizde, 1 biraz bizden yana, 0 denk, eksiler rakipten yana.
    ters: çok vuranla iyi yerden vuran ayrı takım (1 biz çok vurduk, -1 rakip). zor: çok vuranın şutları daha iyi yerden değil, yalnızca daha çok */
 function denge(mac, t = 0) {
-  const p = [0, 0]; if (mac.durum) for (const [n, , , ek] of mac.durum.ol) if (!/kendi/.test(ek || '')) p[n]++;   // önceki goller menajerin değildir
+  const p = [0, 0]; if (mac.durum) for (const [n, , , ek] of mac.durum.ol) if (!/kendi/.test(ek || '')) p[n]++; if (mac.durum && !mac.durum.ol.length) p[0] = p[1] = 0;   // önceki goller menajerin değildir; golcüsü yazılmamış başlangıç skoru şut da sayılmaz
   const [a, b] = [t, 1 - t].map(n => ({ s: Math.max(0, mac.tk[n].ist.sut - p[n]), x: Math.max(0, mac.tk[n].ist.xg - p[n] * .3) })), z = (a.s - b.s) / Math.sqrt(a.s + b.s + 1), q = (a.x - b.x) / Math.sqrt(a.x + b.x + .3), v = z * .5 + q * 1.6, m = Math.abs(v), yn = Math.sign(z);
   /* Cümle, yanında yazan gol beklentisiyle uyuşur: belirgin fark dengeli sayılmaz, yakın sayılara "çoğu" denmez. d: yazılan sayıların farkı (onda bir), o: oranı */
   const [x, y] = [a, b].map(n => Math.round(+n.x.toFixed(1) * 10)), d = x - y, o = Math.max(x, y) / Math.max(1, Math.min(x, y)), k = m < .6 ? Math.abs(d) >= 5 && o >= 1.5 ? Math.sign(d) : 0 : Math.sign(v) * (m < 1.5 || o < 1.5 ? 1 : 2), ters = Math.abs(z) >= .8 && q * yn <= -.12 ? yn : 0, [n1, n2] = yn > 0 ? [a, b] : [b, a];

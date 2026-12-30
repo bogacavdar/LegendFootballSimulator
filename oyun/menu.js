@@ -45,7 +45,7 @@ function takimRenk() {
 /* Yarım kalan tek maç */
 async function tekDevam(b) {
   if (b) b.disabled = true; const k = await YARIM.getir('tek'); if (!k) { YARIM.sil('tek'); return giris(); }
-  Z.gun = null; Z.gunS = 0; D.sz = null; D.evs = k.evs ?? -1; D.don = k.don ? ikiTakim : null; if (k.kir) { const m = kirBul(k.kir, k.mac && k.mac.durum && k.mac.durum.dk); if (m) await kirKur(m); }
+  Z.gun = null; Z.gunS = 0; D.sz = null; D.evs = k.evs ?? -1; D.bas = k.bas || null; D.don = k.don ? ikiTakim : null; if (k.kir) { const m = kirBul(k.kir, k.mac && k.mac.durum && k.mac.durum.dk); if (m) await kirKur(m); }
   D.tk = k.tk; D.iki = k.iki; D.secme = k.secme; D.uzatma = k.uzatma; D.kod = k.kod; if (k.gun != null) { Z.gun = gunluk(k.gun); Z.gunS = 1; } macEkrani(k.mac);
 }
 /* ---------- ana ekran ---------- */
@@ -56,7 +56,7 @@ const kartB = (id, ad, alt, gor, ek = '') => `<button class="mkb" id="${id}">${g
 /* Açılışta karesi olan maç ana ekranda da o kareyle durur */
 const aclImg = m => ACP.some(x => x[0] === m.id) ? `<img src="${ACG(m.id, 0)}" alt="" class="ack" fetchpriority="high">` : kirImg(m, 'fetchpriority="high"');
 function giris() {
-  if (iptal) { iptal(); iptal = null; } D.sz = null; D.don = null; D.evs = -1; Z.bitir = null; Z.gun = null; Z.gunS = 0; document.title = 'Legend Football Simulator';
+  if (iptal) { iptal(); iptal = null; } D.sz = null; D.don = null; D.evs = -1; D.bas = null; Z.bitir = null; Z.gun = null; Z.gunS = 0; document.title = 'Legend Football Simulator';
   const t = tuttugun(), R = t ? forma(t) : null, K = bolum(() => oku(KAR)) || null, y = YARIM.var_('tek'), an = siradakiAn(), g = bolum(gunluk), gk = oku(GUNK), gb = g && gk && gk.n === g.n && gk.s, Y = ['kupa', 'lig'].map(x => oku(KYT[x])).filter(c => c && !c.bitti);
   kok.innerHTML = `<div class="sar gir mnu" ${R ? `style="--k1:${R[0]};--k2:${R[1]}"` : ''}><div class="mnt"><button class="mrkd" id="mrk" lang="en" title="Açılış ekranı">${LOGO()}</button><div class="mns"><button id="tkD" aria-label="Takım renkleri">${R ? formaSvg(...R, '') : formaSvg('#94a59b', '#4d6157', '')}<span>${t ? e(t) : 'Takım renkleri'}</span></button><button id="ayR" aria-label="Ayarlar" title="Ayarlar">${CARK}<span>Ayarlar</span></button></div></div>
   ${y ? `<div class="pn yrm"><p>Yarım kalan maçın: <b>${e(y.ad[0])} ${bolunmez(y.g.join('-'))} ${e(y.ad[1])}</b>, ${y.dk}. dakika.</p><button id="tekD">Kaldığın yerden sür</button></div>` : ''}

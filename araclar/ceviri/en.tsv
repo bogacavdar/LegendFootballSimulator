@@ -6722,3 +6722,8 @@ Bu kez çeviremedin.	You could not turn it round this time.
 Bu andan 1.000 kez oynat	Play 1,000 times from this moment
 {0} geride başladığı {1} maçın {2} tanesini çevirdi, {3} tanesinde beraberliği kurtardı.	Starting behind, {0} turned round {2} of {1} matches and rescued a draw in {3}.
 Ortalama skor {0} - {1}. En sık sonuç {2}. Her maç {3}. dakikada {4} başladı, iki takımı da yardımcı hoca yönetir.	Average score {0} - {1}. Most common result {2}. Every match started in minute {3} at {4}, with the assistant managing both teams.
+1.000 kez oynat sonucunda Skorların dökümü var: hangi skor kaç kez çıktı, tek tek gör	Play it 1,000 times now has a score breakdown: see how often each score came up
+Skorların dökümü	Score breakdown
+Skorlarda ilk sayı {0} takımının.	The first number is {0}'s score.
+{0} kez	{0} times
+Hiç çıkmadı.	Never happened.

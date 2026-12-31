@@ -19,7 +19,7 @@ Açılışta tarihten altı maç gerçekçi karelerle sırayla döner: Meksiko 1
 
 ## Yeni kariyer
 
-Dört adımda kurulur: ülke, o ülkenin ligi (birinci, ikinci, üçüncü kademe), sezon (gerçek şampiyonuyla), takım. Hiçbir adım önceden seçili gelmez; üstteki seçime dokununca oraya dönülür.
+Dört adımda kurulur: ülke, o ülkenin ligi (birinci, ikinci, üçüncü kademe), sezon, takım. Hiçbir adım önceden seçili gelmez; üstteki seçime dokununca oraya dönülür.
 
 ## Ana ekran ve ilk maç
 

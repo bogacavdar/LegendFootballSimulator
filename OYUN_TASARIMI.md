@@ -23,7 +23,7 @@ Dört adımda kurulur: ülke, o ülkenin ligi (birinci, ikinci, üçüncü kadem
 
 ## Ana ekran ve ilk maç
 
-Açılış ekranında yalnızca Başla vardır, ana menüyü açar. Takım sorulmaz (Boğaç, 26.12.2026: oyunu globalden uzaklaştırıyor). Kırılma anları 22 gerçek maçın listesidir, başındaki düğme sıradaki maçı tek dokunuşla açar. Takım tutmak yalnızca ana ekranın rengidir, sağ üstteki formadan seçilir. Ana ekranda her mod kendi kutusunda durur, Kariyer ilk sırada ve daha geniştir. "İki takım seç" maçı izleyip hocaya kızan taraftar içindir: gerçek kadroyla kendi 11'ini ve taktiğini kurar, değişikliği kendi yapar, sonucu görür, düzeni değiştirip aynı maçı yeniden oynar. İlk maçta üç kısa ipucu çıkar.
+Açılış ekranında yalnızca Başla vardır, ana menüyü açar. Takım sorulmaz (Boğaç, 26.12.2026: oyunu globalden uzaklaştırıyor). Kırılma anları 22 gerçek maçın listesidir, başındaki düğme sıradaki maçı tek dokunuşla açar. Takım tutmak yalnızca ana ekranın rengidir, sağ üstteki formadan seçilir. Ana ekranda dört kutu vardır: Kariyer (en geniş), Tek maç, Kupa ve lig, Kırılma anları. Tek maçta önce rakip (bilgisayar ya da yanındaki arkadaş), sonra kadronun kaynağı seçilir: gerçek kulüp, milli takım, kendin kur, hayal kadrosu. Hazır açılır, isteyen hiçbir şey seçmeden oynar. Gerçek takımla oynamak maçı izleyip hocaya kızan taraftar içindir: kendi 11'ini ve taktiğini kurar, sonucu görür, düzeni değiştirip aynı maçı yeniden oynar. İlk maçta üç kısa ipucu çıkar.
 
 Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna varan ya da son sezonunda kovulan menajer veda kartını paylaşır.
 

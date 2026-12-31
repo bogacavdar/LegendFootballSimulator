@@ -1,6 +1,7 @@
 'use strict';
 /* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
 const SURUM = [
+  ['0.69.0', '31.12.2026', ['Ana menü dört kutuya indi: Kariyer, Tek maç, Kupa ve lig, Kırılma anları', 'Tek maç: önce rakibini seç, bilgisayar ya da yanındaki arkadaşın. Sonra kadroyu seç: gerçek kulüp, milli takım, kendin kur ya da hayal kadrosu', 'Arkadaşınla artık gerçek takımlarla ve hayal kadrosuyla da oynanıyor']],
   ['0.68.1', '31.12.2026', ['Hemen oyna ile Kırılma anları tek yerde: 22 gerçek maçın hepsi burada, sıradaki maçı tek dokunuşla oynuyorsun', 'Ana menü sadeleşti: Günün maçı ve Haftanın kulübü kaldırıldı']],
   ['0.68.0', '31.12.2026', ['2026-27 kadroları bütün liglerde güncellendi: yaz transferleri ve kiralık oyuncular yeni takımlarında', '2026-27 sezonunda oyuncular gerçek forma numaralarını giyiyor']],
   ['0.67.5', '31.12.2026', ['İki takım seç her girişte El Clásico ile açılıyor, son seçtiğin maç üstünde kalmıyor']],

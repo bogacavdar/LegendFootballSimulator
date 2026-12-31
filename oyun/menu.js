@@ -40,7 +40,7 @@ function takimRenk() {
 /* Yarım kalan tek maç */
 async function tekDevam(b) {
   if (b) b.disabled = true; const k = await YARIM.getir('tek'); if (!k) { YARIM.sil('tek'); return giris(); }
-  Z.gun = null; Z.gunS = 0; D.sz = null; D.evs = k.evs ?? -1; D.bas = k.bas || null; D.don = k.don ? ikiTakim : null; if (k.kir) { const m = kirBul(k.kir, k.mac && k.mac.durum && k.mac.durum.dk); if (m) await kirKur(m); }
+  Z.gun = null; Z.gunS = 0; D.sz = null; D.evs = k.evs ?? -1; D.bas = k.bas || null; D.don = k.don ? () => ikiTakim() : null; if (k.kir) { const m = kirBul(k.kir, k.mac && k.mac.durum && k.mac.durum.dk); if (m) await kirKur(m); }
   D.tk = k.tk; D.iki = k.iki; D.secme = k.secme; D.uzatma = k.uzatma; D.kod = k.kod; if (k.gun != null) { Z.gun = gunluk(k.gun); Z.gunS = 1; } macEkrani(k.mac);
 }
 /* ---------- ana ekran ---------- */
@@ -55,20 +55,13 @@ function giris() {
   ${y ? `<div class="pn yrm"><p>Yarım kalan maçın: <b>${e(y.ad[0])} ${bolunmez(y.g.join('-'))} ${e(y.ad[1])}</b>, ${y.dk}. dakika.</p><button id="tekD">Kaldığın yerden sür</button></div>` : ''}
   <div class="mnk">
   ${kartB('mKar', 'Kariyer', K ? `${e(SEZON.kulAd(K.klp, K.y))}, ${KY.sezonAd(K.y, K.l)}. Kaldığın yerden sürer.` : 'Bir kulübün başına geç, futbol tarihini değiştir.', krtR('kar'), K ? formaSvg(...forma(K.klp, K.y), '') : '')}
-  ${kartB('kirB', 'Kırılma anları', `${KIR.length} gerçek maç, gerçek dakikasında.`, `<img src="${ACG('kopenhag', 0)}" alt="" class="ack" fetchpriority="high">`)}
-  ${kartB('mIki', 'İki takım seç', 'Hoca sen ol: istediğin takımlar, istediğin sezon.', `<span class="mnf" aria-hidden="true">${ikiSon().map(x => formaSvg(...forma(x.t[1], x.x.y), '')).join('')}</span>`)}
+  ${kartB('mTek', 'Tek maç', 'Gerçek takım, kendi kadron ya da yıldızlar karması.', krtR('gun'))}
   ${kartB('mKl', 'Kupa ve lig', Y.length ? `${Y.map(c => e(c.ad)).join(', ')} sürüyor.` : 'Dünya Kupası ya da gerçek bir lig sezonu.', krtR('kup'))}
-  ${kartB('m1', 'Kadronu kur', 'Her bölge için 5 futbolcudan birini al.', krtR('tek'))}
-  ${kartB('m2', 'Arkadaşına karşı', 'Aynı ekranda iki kişi.', krtR('ark'))}
-  ${kartB('m0', 'Turnuva kadroları', '2002 Türkiye, 1986 Arjantin... Olduğu gibi oynar.', krtR('trn'))}
-  ${kartB('hylB', 'Hayal kadrosu', 'Maradona ile Messi aynı takımda.', krtR('hyl'))}</div>
-  <label class="uzl"><input type="checkbox" ${D.uzatma ? 'checked' : ''}> Berabere biterse uzatma ve penaltılar</label>
-  <details class="pn kod"><summary>Arkadaşının kadro kodu mu var?</summary><p>Kodu ya da bağlantıyı yapıştır, onun kurduğu kadroya karşı oyna.</p><div class="kum"><input type="text" id="kodG" aria-label="Kadro kodu" placeholder="Kadro kodu" autocomplete="off"><button id="kodB">Kadroyu getir</button></div><p class="uyari" role="alert"></p></details>
+  ${kartB('kirB', 'Kırılma anları', `${KIR.length} gerçek maç, gerçek dakikasında.`, `<img src="${ACG('kopenhag', 0)}" alt="" class="ack">`)}</div>
   <div class="kum mna">${bolum(kurGiris)}</div>${surumDugme()}</div>`;
-  const tek = m => () => { D.iki = m === 2; D.secme = m > 0; if (!m) return secim(); Z.o = [{ n: 0, ad: m === 2 ? '1. oyuncu' : 'Sen' }, { n: 1, ad: m === 2 ? '2. oyuncu' : 'Bilgisayar', yz: m === 1 }]; takimSec(0); };
-  $('#mrk').onclick = acilis; $('#tkD').onclick = takimRenk; $('#ayR').onclick = ayarlar; if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mIki').onclick = ikiTakim; $('#mKl').onclick = () => altMenu('kl');
-  [0, 1, 2].forEach(m => $('#m' + m).onclick = tek(m)); $('#hylB').onclick = hayal; $('#kirB').onclick = kirilma; $('#kodB').onclick = () => kodOyna($('#kodG').value, m => $('.kod .uyari').textContent = m);
-  bolum(kurBagla); surumBagla(giris); $('.uzl input').onchange = v => D.uzatma = v.target.checked; scrollTo(0, 0);
+  $('#mrk').onclick = acilis; $('#tkD').onclick = takimRenk; $('#ayR').onclick = ayarlar; if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mTek').onclick = () => ikiTakim(); $('#mKl').onclick = () => altMenu('kl');
+  $('#kirB').onclick = kirilma;
+  bolum(kurBagla); surumBagla(giris); scrollTo(0, 0);
 }
 /* Bölüm başlığının arkasındaki sahne */
 const SAHNE = { kar: 'istanbul', kl: 'campnou', gun: 'sarria', hf: 'gece' };

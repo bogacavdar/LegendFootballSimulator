@@ -1,0 +1,1 @@
+ISIM('wj',"Wjaczesław Mykołajowicz Jeremejew|1970|53|UA1993|1460630\nWjaczesław Jefimenko|1974|49|UA1996|9376120")

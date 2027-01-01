@@ -217,3 +217,11 @@ Kayıtlar tarayıcıda durur: `lfs-kar` kariyer, `lfs-bas` başarımlar, `lfs-li
 - `oyun/gun.js`, durum `K.gm` (`b` önceki maç, `d` sıradaki maç, `g` bugün) ve `K.tkB` (günü gelmemiş teklifler). `GUN.kur` masaya her dönüşte çağrılır, maç değişince yeni aralık kurar. Maça gitmeden hafta geçiren her düğme önce `GUN.son` çağırır.
 - Lig haftaları ağustos ile mayıs (tek takvim yılında oynanan liglerde mart ile aralık) arasına yayılır, kupa maçı lig maçından önceki çarşambadır.
 - Masa: takvim şeridi (`gunSerit`), sıradaki maç, kutular (`gunKutular`: kadro, antrenman, transfer, fikstür, puan durumu, kulüp).
+
+## Futbolcu kariyeri
+- Seçim: adıyla arama (`oyun/isim/`, `araclar/isim_uret.js` üretir) ya da ülke, lig, sezon, takım, futbolcu. Her takımda oynamış gerçek futbolcular seçilebilir.
+- Hafta: gündüzü kulüp belirler, yedi akşamı oyuncu planlar (erken yat, özel çalışma, maç analizi, fizyoterapi, aile, gece hayatı, sponsor çekimi, yurt dışında dil dersi). Her akşamın enerjiye etkisi görünür.
+- Masa: sıradaki maç ve kadrodaki yeri, haftalık plan, durum çubukları, gelişim eğrisi, haberler. Karar bekleyen olay, röportaj ya da sponsor teklifi maçtan önce cevaplanır. Cevapların sonucu o anki duruma göre değişir.
+- Sekmeler: Gelişim (özellikler, krampon, özel ekip), Hayat (yaşam düzeyi, harcamalar, hocayla konuşma), Para (yıllık hesap, sözleşme, menajer, sponsor, yatırım), Takım, Kariyer.
+- Sezon sonu: özet ve ödüller, varsa milli takımla turnuva, sonra yaz. Yazın teklif, pazarlık, kiralık ve kulüpte kalma seçenekleri vardır. Veri bitince kurgu yıllar sürer.
+- Bitiş: yaş ilerleyip güç düşünce ya da 30 yaşından sonra isteyince. Veda ekranı kariyeri gerçeğiyle karşılaştırır.

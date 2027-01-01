@@ -6807,3 +6807,547 @@ Kariyer ekranı bütün genişliği kullanıyor: menü hep elinin altında, kadr
 Bu hızla gücünün artması çok uzun sürer.	At this pace it will take very long to improve.
 Şu an açık	Open now
 Şu an kapalı	Closed now
+Erken yat	Early night
+Maça dinç çıkarsın.	You start the match fresh.
+Özel çalışma	Extra training
+Seçtiğin özelliği geliştirir, yorar.	Improves the attribute you chose, but tires you.
+Maç analizi	Match analysis
+Hocanın sistemini öğrenirsin, güveni artar.	You learn the manager's system and earn trust.
+Fizyoterapi	Physiotherapy
+Yorgunluğu atar, sakatlık riskini düşürür.	Clears fatigue and lowers injury risk.
+Aile ve arkadaşlar	Family and friends
+Moralini ayakta tutar.	Keeps your morale up.
+Gece hayatı	Night out
+Keyiflidir ve tanınırsın ama yorar, gazeteye de düşebilirsin.	Fun and gets you known, but it tires you and may end up in the papers.
+Sponsor çekimi	Sponsor shoot
+Anlaşmaların bunu ister. Yapmazsan para kesilir.	Your deals require it. Skip it and your pay is cut.
+Dil dersi	Language lesson
+Yabancı ülkede uyumu hızlandırır.	Helps you settle faster abroad.
+Pazartesi	Monday
+Salı	Tuesday
+Çarşamba	Wednesday
+Perşembe	Thursday
+Cuma	Friday
+Cumartesi	Saturday
+Pazar	Sunday
+Hafif koşu	Light run
+Takım antrenmanı	Team training
+Volta Ok	Volta Arrow
+Ferro Balyoz	Ferro Hammer
+Poyraz Usta	Poyraz Maestro
+Poyraz Fırça	Poyraz Brush
+Ferro Kalkan	Ferro Shield
+Volta Klasik	Volta Classic
+Volta Kanat	Volta Wing
+Ferro Mıknatıs	Ferro Magnet
+Poyraz Pusula	Poyraz Compass
+Poyraz Yay	Poyraz Spring
+Ferro Kule	Ferro Tower
+Babanın arkadaşı	Your father's friend
+Neredeyse bedava çalışır, seni korur. Çevresi dar, pazarlığı zayıf.	Works almost for free and looks after you. Few contacts, weak negotiator.
+Yerel menajer	Local agent
+Ülkedeki her başkanı tanır. Yurt dışından az teklif getirir.	Knows every chairman in the country. Brings few offers from abroad.
+Sert pazarlıkçı	Hard bargainer
+Maaşını yükseltir. Kulüpler ondan hoşlanmaz, hocanla aran bozulabilir.	Raises your wage. Clubs dislike them, and it may strain things with your manager.
+Uluslararası ajans	International agency
+Her ülkeden teklif ve reklam getirir. Payı büyüktür, tanınmayanla çalışmaz.	Brings offers and adverts from every country. Takes a big cut and only works with known players.
+Sade	Simple
+Paran birikir.	Your money adds up.
+Rahat	Comfortable
+İyi bir ev, ara sıra tatil.	A nice home and a holiday now and then.
+Lüks	Luxury
+Keyfin yerinde ama elinde az para kalır.	Life is good, but little money is left.
+Özel antrenör	Personal coach
+Özel çalışman daha verimli olur.	Makes your extra training more effective.
+Fizyoterapist	Physiotherapist
+Sakatlık ihtimalin düşer, çabuk dönersin.	Fewer injuries and a quicker return.
+Aşçı ve beslenme uzmanı	Chef and nutritionist
+Her hafta daha çabuk toparlanırsın.	You recover faster every week.
+Spor araba	Sports car
+Keyif verir, göze batar. Değeri çabuk düşer.	Fun and flashy. Loses value quickly.
+Ailene ev	House for your family
+Ailenin gözü arkada kalmaz, moralin yükselir.	Your family is settled and your morale rises.
+Kendi evin	Your own home
+Kira ödemezsin, yaşam giderin azalır.	No rent, lower living costs.
+Evde spor salonu	Home gym
+Özel çalışma daha az yorar.	Extra training tires you less.
+Yazlık	Summer house
+Yazın dinlenmiş dönersin.	You come back from summer rested.
+Kendi vakfın	Your own foundation
+Çocuklara futbol okulu. Geri satılmaz, taraftar unutmaz.	A football school for children. Cannot be sold, and fans never forget it.
+Banka mevduatı	Savings account
+Az kazandırır, kaybettirmez.	Earns little, never loses.
+Gayrimenkul	Property
+Yavaş ve çoğu yıl kazançlı.	Slow, and profitable in most years.
+Borsa	Stock market
+İyi yılda çok kazandırır, kötü yılda çok kaybettirir.	Big gains in a good year, big losses in a bad one.
+Restoran ortaklığı	Restaurant share
+Tutarsa büyür, tutmazsa paran gider.	Grows if it catches on. If not, the money is gone.
+Spor içeceği	Sports drink
+Saat markası	Watch brand
+Telefon operatörü	Phone network
+Bilgisayar oyunu	Video game
+Giyim markası	Clothing brand
+Bahis sitesi	Betting site
+Hocanın güveni	Manager's trust
+Sakatlandın. Yaklaşık {0} maç yoksun.	You are injured. Out for about {0} matches.
+Sakatlık	Injury
+Aldığın süre	Playing time
+Yorgunluk	Fatigue
+Takımın seviyesi	Team level
+Yaşam düzeni	Lifestyle
+Yeni ülkeye uyum	Settling in the new country
+{0} çekimlere gelmediğin için ödemeni kesiyor.	{0} is cutting your pay because you miss the shoots.
+Paran bitti. Özel ekibin ayrıldı.	You ran out of money. Your personal staff left.
+Gece kulübünden çıkarken fotoğrafın çekildi. Hoca da taraftar da hoşlanmadı.	You were photographed leaving a nightclub. Neither the manager nor the fans liked it.
+Antrenmanda sakatlandın. Yaklaşık {0} maç yoksun.	You got injured in training. Out for about {0} matches.
+Gücün {0} oldu.	Your rating is now {0}.
+Gücün {0} seviyesine indi.	Your rating dropped to {0}.
+Ortak olduğun restoran battı. Koyduğun para gitti.	The restaurant you invested in went under. Your money is gone.
+Yatırımların {0} kazandırdı.	Your investments earned {0}.
+Yatırımların {0} kaybettirdi.	Your investments lost {0}.
+Krampon sponsorun başka marka giymene izin vermiyor.	Your boot sponsor does not allow another brand.
+Buna paran yetmiyor.	You cannot afford this.
+Tanınırlık	Fame
+Takım arkadaşların	Teammates
+Enerji	Energy
+Uyum	Settling in
+Doktor tam iyileşmeden sahaya dönmemeni istiyor. Hoca ise seni bir an önce geri istiyor.	The doctor wants you fully healed before you return. The manager wants you back as soon as possible.
+Doktoru dinle	Listen to the doctor
+Acele etmedin. Hoca sabırsız ama sağlam döneceksin.	You did not rush. The manager is impatient, but you will return fit.
+Erken dönmeyi dene	Try to return early
+Zaten hazırdın.	You were ready anyway.
+Vücudun cevap verdi, {0} maç sonra dönüyorsun.	Your body responded. You are back after {0} matches.
+Ağrı geri geldi. Artık {0} maç yoksun.	The pain came back. You are now out for {0} matches.
+Yurt dışında tedavi ol	Get treated abroad
+Buna paran yetmedi, kulübün doktorunda kaldın.	You could not afford it and stayed with the club doctor.
+Tedavi {0} tuttu, toparlanman hızlandı.	The treatment cost {0} and sped up your recovery.
+Takım arkadaşların maçtan iki gün önce doğum gününe çağırıyor.	Teammates invite you to a birthday party two days before the match.
+Git, geç saate kadar kal	Go and stay late
+Güzel geceydi, sabah idmanda bacakların ağırdı.	A great night, but your legs were heavy in morning training.
+Uğra, erken kalk	Drop by, leave early
+Yüzünü gösterdin, kimse kırılmadı.	You showed your face and nobody was offended.
+Gitme	Do not go
+Dinlendin. Bazıları seni soğuk buldu.	You rested. Some found you distant.
+Altyapıdan gelen bir genç, idmandan sonra seninle çalışmak istiyor.	A youngster from the academy wants to train with you after practice.
+Her hafta vakit ayır	Make time every week
+Genç oyuncu senden çok şey öğrendi, hoca da gördü.	The youngster learned a lot from you, and the manager noticed.
+Kendi işine bak	Focus on yourself
+Kendi programını bozmadın.	You kept to your own routine.
+İdmanda bir takım arkadaşın sana sert girdi. Herkes sana bakıyor.	A teammate tackled you hard in training. Everyone is looking at you.
+Üstüne yürü	Square up
+Takım araya girdi, konu orada kapandı.	The team stepped in and it ended there.
+İş büyüdü, hoca ikinizi de soyunma odasına yolladı.	It escalated, and the manager sent you both to the dressing room.
+Elini uzat, oyuna dön	Offer your hand, play on
+Olgun davrandın.	You showed maturity.
+Hoca seni {0} olarak da denemek istiyor.	The manager also wants to try you as {0}.
+Artık iki yerde oynayabiliyorsun. Alışana kadar zorlanacaksın.	You can now play in two positions. It will be hard until you get used to it.
+Kendi yerimde oynamak istiyorum	I want to play in my own position
+Hoca sana hak verdi.	The manager agreed with you.
+Hoca bunu unutmadı.	The manager did not forget this.
+Ailen uzakta. Annen telefonda ne zaman geleceğini soruyor.	Your family is far away. Your mother asks on the phone when you are coming.
+İzin iste, üç günlüğüne git	Ask for leave, go for three days
+Hoca izin verdi, yenilenmiş döndün.	The manager agreed and you came back refreshed.
+Hoca izni zor verdi.	The manager agreed reluctantly.
+Ailemi yanıma aldırayım	Bring my family here
+Buna paran yetmedi.	You could not afford it.
+Masrafı {0} oldu, evin şenlendi.	It cost {0}, and your home feels alive.
+Sezon sonunu beklesinler	They can wait until the season ends
+İşine odaklandın ama için buruk.	You focused on your job, but it hurts.
+Bir süredir görüştüğün biri var. Artık ciddi düşünüyor.	You have been seeing someone for a while. Now they want something serious.
+Ben de ciddiyim	I am serious too
+Hayatın düzene girdi.	Your life settled down.
+Önce kariyerim	My career comes first
+Ayrıldınız. Birkaç hafta aklın orada kaldı.	You broke up. It stayed on your mind for a few weeks.
+Eşin hamile. Doğum maç gününe denk gelebilir.	Your partner is pregnant. The birth may fall on a match day.
+Doğumda yanında olacağım	I will be there for the birth
+Hayatının en güzel günüydü. Hoca anlayışla karşıladı.	It was the best day of your life. The manager understood.
+Maçı oynarım, sonra koşarım	I will play, then rush over
+Haberi soyunma odasında aldın. Evde biraz kırgınlık var.	You got the news in the dressing room. There are some hurt feelings at home.
+Sosyal medyada bir taraftar sana ağır sözler yazdı, binlerce kişi beğendi.	A fan abused you on social media, and thousands liked it.
+Cevap ver	Reply
+Cevabın esprili bulundu, herkes onu paylaştı.	People found your reply witty and shared it everywhere.
+Tartışma büyüdü, kulüp seni uyardı.	The argument grew and the club warned you.
+Görmezden gel	Ignore it
+İki gün sonra unutuldu.	It was forgotten two days later.
+Hesabını bir süre kapat	Close your account for a while
+Kafan rahatladı.	Your mind is clearer.
+Bir çocuk hastanesi seni ziyarete çağırıyor. Yarın sabah idmanın var.	A children's hospital invites you to visit. You have training tomorrow morning.
+Git, bütün gün kal	Go and stay all day
+Çocukların yüzü güldü, seninki de.	The children smiled, and so did you.
+İmzalı forma gönder	Send a signed shirt
+Hediyen yerine ulaştı.	Your gift arrived.
+Kuzenin sana kesin kazandıracak bir iş anlatıyor. Yarın cevap istiyor.	Your cousin pitches a business that cannot fail. They want an answer tomorrow.
+Parayı ver	Hand over the money
+İş tuttu. Koyduğun para iki katına çıktı, {0} kazandın.	It worked. Your money doubled and you earned {0}.
+İş yürümedi, {0} gitti.	It failed, and {0} is gone.
+Hayır de	Say no
+Kuzenin bir süre aramadı.	Your cousin did not call for a while.
+Hoca odasına çağırdı: savunmaya daha çok yardım etmeni istiyor.	The manager called you in: you must help more in defence.
+Nasıl isterseniz hocam	Whatever you say, boss
+Takım için koşuyorsun, daha çabuk yoruluyorsun.	You run for the team and tire sooner.
+Benim işim gol ve asist	My job is goals and assists
+Son maçların seni haklı çıkardı, hoca üstelemedi.	Your recent matches proved you right, and the manager let it go.
+Hoca bu cevabı beğenmedi.	The manager did not like that answer.
+Arabanla hız sınırını aştın, polis durdurdu. Bir gazeteci oradaydı.	You were stopped for speeding. A journalist was there.
+Özür dile, cezanı öde	Apologise and pay the fine
+Haber bir günde unutuldu.	The story was forgotten in a day.
+Haberi durdurmaya çalış	Try to stop the story
+Haber çıkmadı.	The story never ran.
+Haberi durdurmaya çalıştığın da yazıldı.	They also wrote that you tried to stop it.
+Hoca pazubandını sana vermek istiyor.	The manager wants to give you the armband.
+Gururla takarım	I will wear it with pride
+Artık takımın kaptanısın. Kötü günde de ilk sana bakacaklar.	You are the captain now. On bad days they will look to you first.
+Benden daha tecrübelisi var	Someone has more experience
+Takım arkadaşların bu davranışını sevdi.	Your teammates appreciated that.
+Kondisyoner yorgun göründüğünü söylüyor. Yarınki idmanı atlamanı öneriyor.	The fitness coach says you look tired and suggests skipping training tomorrow.
+Dinlen	Rest
+Vücudun teşekkür etti.	Your body thanked you.
+İdmana çık	Go to training
+Hoca hevesini gördü.	The manager saw your desire.
+Bir kanal seninle belgesel çekmek istiyor. Kameralar iki hafta peşinde olacak.	A channel wants to film a documentary about you. Cameras will follow you for two weeks.
+Belgesel çok izlendi, {0} kazandın.	The documentary was a hit and you earned {0}.
+Şimdi sırası değil	Not now
+Hoca bu kararına sevindi.	The manager was pleased with your choice.
+Okulun bitmesine bir yıl var. Ailen bırakmanı istemiyor.	You have one year of school left. Your family does not want you to quit.
+İkisini birden yürüt	Do both
+Yoruluyorsun ama ailen gururlu.	You are tired, but your family is proud.
+Yalnızca futbol	Football only
+Bütün vaktin sahaya kaldı.	All your time is for the pitch now.
+Kulüp senin mevkine yeni bir oyuncu bakıyor. Gazeteler yerinin tehlikede olduğunu yazıyor.	The club is looking for a new player in your position. The papers say your place is at risk.
+Daha çok çalışırım	I will work harder
+Hoca tavrını beğendi.	The manager liked your attitude.
+Hocayla konuş	Talk to the manager
+Hoca sana güvendiğini söyledi.	The manager said you are trusted.
+Hoca yerinin garanti olmadığını söyledi.	The manager said your place is not guaranteed.
+Menajerin gazetelere konuşsun	Let your agent talk to the papers
+Yönetim bunu baskı olarak gördü.	The board saw it as pressure.
+{0} karşısında sahanın en iyilerindendin. Bu akşamın sırrı neydi?	You were one of the best on the pitch against {0}. What was the secret tonight?
+Takım arkadaşlarım olmasa olmazdı	Not possible without my teammates
+Soyunma odası bu sözü sevdi.	The dressing room loved that.
+Çok çalışıyorum, karşılığı bu	I work hard, this is the reward
+Gazeteler seni manşete taşıdı.	The papers put you on the front page.
+Bu seviyede kalırsam beni tutamazlar	If I keep this up, nobody can stop me
+Büyük kulüpler bu sözü not etti.	Big clubs took note.
+Biraz erken konuştuğunu yazdılar.	They wrote that you spoke too soon.
+{0} maçında iyi değildin. Ne oldu?	You were not good against {0}. What happened?
+Kötüydüm, özür dilerim	I was poor, I apologise
+Taraftar dürüstlüğünü takdir etti.	The fans respected your honesty.
+Hoca beni yanlış yerde oynattı	The manager played me out of position
+Bu söz soyunma odasına senden önce ulaştı.	Those words reached the dressing room before you did.
+Herkesin kötü günü olur	Everyone has a bad day
+Soru orada kapandı.	The question ended there.
+Yine yedek kaldın. Durumundan memnun musun?	On the bench again. Are you happy with your situation?
+Hocanın kararına saygılıyım	I respect the manager's decision
+Hoca bunu duydu.	The manager heard it.
+Oynamayı hak ediyorum	I deserve to play
+Taraftar sana hak verdi, hoca da düşünmeye başladı.	The fans agreed, and the manager started to think.
+Hoca bunu sana yakıştıramadı.	The manager expected better from you.
+Gerekirse giderim	I will leave if I have to
+Menajerinin telefonu çalmaya başladı, hoca küstü.	Your agent's phone started ringing, and the manager is upset.
+{0} galibiyetini nasıl kutlayacaksın?	How will you celebrate the win over {0}?
+{0} yenilgisi taraftarı üzdü. Onlara ne dersin?	The defeat to {0} hurt the fans. What do you say to them?
+Bu forma için her şeyi veririz	We give everything for this shirt
+Taraftar bu sözü pankart yaptı.	The fans put it on a banner.
+Önümüzdeki maça bakıyoruz	We focus on the next match
+Hoca böyle konuşmanı istiyordu.	That is how the manager wants you to talk.
+Rakip bizden korkuyor	They are afraid of us
+Rakip taraftar çıldırdı, seninkiler bayıldı.	Their fans went mad, yours loved it.
+Yenilmişken bu söz komik bulundu.	After a defeat, people found it funny.
+Adın büyük kulüplerle anılıyor. Gidecek misin?	You are linked with big clubs. Will you leave?
+Burada mutluyum	I am happy here
+Taraftar rahatladı.	The fans were relieved.
+Gelecek ne getirir bilinmez	Nobody knows the future
+Her gazete bunu başka türlü yazdı.	Every paper wrote it differently.
+Hayalim daha büyük bir kulüp	I dream of a bigger club
+Menajerin memnun, taraftar değil.	Your agent is happy, the fans are not.
+Bu maçta {0} gol attın. Gol krallığı aklında mı?	You scored {0} goals in this match. Are you thinking about the golden boot?
+Aklımda yalnızca takımın sırası var	I only think about our league position
+Hoca gülümsedi.	The manager smiled.
+Evet, istiyorum	Yes, I want it
+Hedefini herkes öğrendi. Artık her maç sayılacak.	Everyone knows your target now. Every match will be counted.
+Yaşın çok genç. Seni kime benzetiyorlar, biliyor musun?	You are so young. Do you know who they compare you to?
+Ben kendim olmak istiyorum	I want to be myself
+Olgun bulundun.	People found you mature.
+Benzetilmek gurur verici	The comparison makes me proud
+Beklenti büyüdü.	Expectations grew.
+Hakem bu maçı etkiledi mi?	Did the referee affect this match?
+Hakem konuşmam	I do not talk about referees
+Doğru olanı yaptın.	You did the right thing.
+Bizi yaktı	The referee cost us
+Federasyon {0} ceza kesti.	The federation fined you {0}.
+Taraftar sana katılıyor.	The fans agree with you.
+Hocayla yeni konuştun. Birkaç hafta bekle.	You spoke to the manager recently. Wait a few weeks.
+Hoca zaten sürekli oynadığını söyledi.	The manager said you already play all the time.
+Hoca sana hak verdi: {0} senden iyi değil. Önümüzdeki maçlarda şansın artacak.	The manager agreed: {0} is not better than you. Your chances will grow in the coming matches.
+Hoca önümüzdeki maçlarda sana şans verecek.	The manager will give you a chance in the coming matches.
+Hoca açık konuştu: {0} şu an senden iyi ({1}). Yerini antrenmanda alacaksın.	The manager was open: {0} is better than you right now ({1}). You must win your place in training.
+Seni temsil etmesi için daha çok tanınman gerekiyor.	You need more fame for them to represent you.
+Eski menajerinin tazminatına paran yetmiyor.	You cannot afford your old agent's compensation.
+Bu sezon zaten görüştünüz.	You already had talks this season.
+Kulüp maaşının gücüne uygun olduğunu söyledi.	The club said your wage matches your level.
+Kulüp önce sahada kendini göstermeni istedi.	The club wants you to prove yourself on the pitch first.
+Yeni sözleşmeni imzaladın. Yıllık maaşın {0}.	You signed a new contract. Your yearly wage is {0}.
+{0} milli takımına ilk kez çağrıldın!	First call-up to the {0} national team!
+{0} milli takımı	{0} national team
+Ligin en iyi oyuncusu	League player of the season
+Dünyada yılın futbolcusu	World player of the year
+Yılın futbolcusu oylamasında ilk üç	Top three in the player of the year vote
+{0} takımına kiralık gittin.	You joined {0} on loan.
+{0} ile sözleşme imzaladın.	You signed for {0}.
+Kayıt yapılamadı. Tarayıcıda yer kalmamış olabilir.	Could not save. Your browser may be out of space.
+Futbolcunun adı	Player name
+Futbolcu kariyeri	Player career
+Futbolcu kariyeri,	Player career,
+Tek bir futbolcunun hayatı senin elinde. Kramponunu, menajerini, antrenmanını, parasını ve röportajlarını sen yönetirsin. Verdiğin kararlar onu gerçekte olduğundan daha iyi de yapar, daha kötü de.	One footballer's life is in your hands. You run the boots, the agent, the training, the money and the interviews. Your decisions can make the player better than in real life, or worse.
+Adıyla ara	Search by name
+En az üç harf yaz. Kulüplerde oynamış 100 binden fazla futbolcu burada.	Type at least three letters. More than 100,000 club footballers are here.
+Takımından bul	Find by team
+Önce ülkeyi, sonra ligi, sezonu ve takımı seç. Kadrodaki gençler başta gelir.	Choose the country, then the league, season and team. Young players come first.
+Ülke seç	Choose country
+En az üç harf yaz.	Type at least three letters.
+Yüklenemedi. Bağlantını kontrol et.	Could not load. Check your connection.
+{0} doğumlu,	born {0},
+Bu adla futbolcu yok.	No player with this name.
+Hangi sezonda başlasın? Genç başlarsan gelişimine daha çok yön verirsin.	Which season to start? Starting young gives you more say in the development.
+Futbolcu aranıyor	Finding the player
+Hangi ülkede?	Which country?
+Hangi takımda?	Which team?
+Hangi futbolcu?	Which player?
+Futbolcu hazırlanıyor	Preparing the player
+Kadro yükleniyor	Loading the squad
+Potansiyeli	Potential
+Yıllık maaşı	Yearly wage
+Potansiyel gözlemcilerin tahminidir. Oraya varıp varmayacağı senin kararlarına bağlı.	Potential is the scouts' estimate. Getting there depends on your decisions.
+Bu hayata başla	Start this life
+Süren futbolcu kariyerin silinir:	Your current player career will be deleted:
+{0} formasıyla kariyerin başladı.	Your career began in a {0} shirt.
+Sezon hazırlanıyor	Preparing the season
+Gelişim	Growth
+Hayat	Life
+Para	Money
+(kiralık)	(on loan)
+Potansiyel	Potential
+Değerin	Your value
+Paran	Your money
+Paran {0}	You have {0}
+Sezon bitti	The season is over
+Ligin son maçı oynandı.	The last league match has been played.
+Sezonun özetine geç	See the season review
+Bu hafta maçın yok	No match this week
+Sakatsın	You are injured
+Yaklaşık {0} maç daha yoksun.	Out for about {0} more matches.
+Cezalısın	You are suspended
+Bu maçı tribünden izleyeceksin.	You will watch this one from the stands.
+İlk 11'desin	You are in the starting 11
+Hoca sana güveniyor.	The manager trusts you.
+Yerini korumak için iyi oynamalısın.	Play well to keep your place.
+Yedeksin	You are on the bench
+{0} ({1}) bu yerde senden önde.	{0} ({1}) is ahead of you in this position.
+Hoca bu maça başkasıyla başlıyor.	The manager is starting someone else.
+Kadroda yoksun	You are not in the squad
+{0} ({1}) ve ötekiler senden önde.	{0} ({1}) and others are ahead of you.
+4 hafta ilerlet	Advance 4 weeks
+Maçı geç	Skip the match
+Maçı izle	Watch the match
+Sponsor teklifi	Sponsor offer
+Yılda {0},	{0} a year,
+{0} yılına kadar.	until {0}.
+{0} yılına kadar	until {0}
+Anlaşman çoğaldıkça haftada daha çok akşamını sponsor çekimine ayırman gerekir.	The more deals you have, the more evenings a week go to sponsor shoots.
+{0} krampon	{0} boots
+Yalnızca bu markanın kramponunu giyersin, çiftleri bedava gelir.	You wear only this brand's boots, and every pair is free.
+Parası yüksek ama taraftarın bir kısmı hoş karşılamaz.	Good money, but some fans will not like it.
+Röportaj	Interview
+Karar senin	Your decision
+Hızlı	Fast
+Yavaş	Slow
+Çok yavaş	Very slow
+Haftan	Your week
+Akşamlarını sen planlarsın, gününe dokun.	You plan the evenings. Tap a day.
+Gelişim hızın	Your growth speed
+Bu planın enerjine etkisi	This plan's effect on energy
+Ülkeye uyum	Settling in
+Durumun	How you are
+{0} dakika	{0} minutes
+Sakattın	You were injured
+Cezalıydın	You were suspended
+Oynamadın	You did not play
+Gelişimin	Your growth
+Geçen haftalar	Past weeks
+Son maçın	Your last match
+Ortalama not	Average rating
+{0} ligde {1}. sırada.	{0}: league position {1}.
+{0} milli takımında {1} maçın var.	{1} caps for {0}.
+Gelişim eğrisi	Growth curve
+Gerçekte bu sezon başı	In real life, start of this season
+Bu hafta gelişim hızın	Your growth speed this week
+Özelliklerin	Your attributes
+Özel çalışmada hangisine ağırlık vereceğini seç. Haftada iki ya da üç akşam çalışırsan belirgin gelişir.	Choose what extra training focuses on. Two or three evenings a week make a clear difference.
+Hepsine eşit çalış	Train all equally
+Kramponun	Your boots
+Kendi ekibin	Your own staff
+Çok iyi	Very good
+Kötü	Poor
+yerin için önemli	key for your position
+Eskidi. Ayağını vuruyor, sakatlık riskin arttı.	Worn out. They hurt your feet and raise injury risk.
+Yeni. İki maçta ayağına alışacak.	New. They will break in after two matches.
+{0} maç daha iyi durumda.	Good for {0} more matches.
+{0} sponsorun olduğu için yalnızca bu markayı giyersin, çiftler bedava.	{0} sponsors you, so you wear only this brand and every pair is free.
+Rahat, hiçbir özelliğe etkisi yok	Comfortable, no effect on attributes
+Bedava	Free
+Başka marka	Another brand
+Yılda {0}.	{0} a year.
+Yılda {0}	{0} a year
+Bırak	Let go
+Anlaş	Hire
+Başından geçenler	What happened to you
+Nasıl yaşıyorsun?	How do you live?
+Hocan	Your manager
+Az oynuyorsan kapısını çal. Haklıysan şansın artar, değilsen nedenini duyarsın.	If you play too little, knock on the door. If you are right your chances grow, if not you hear why.
+Harca	Spend
+Yıllık hesabın	Your yearly budget
+Her golün için {0} prim alırsın.	You get a {0} bonus for every goal.
+Toplam servetin {0}.	Your total wealth is {0}.
+Sözleşmen	Your contract
+{0} yazına kadar.	until summer {0}.
+Menajerin	Your agent
+Transfer tekliflerini, maaş pazarlığını ve reklamları o yürütür.	Handles transfer offers, wage talks and adverts.
+Sponsorların	Your sponsors
+Yatırımların	Your investments
+Düğmeler elindeki paranın dörtte birini oraya yatırır.	Each button invests a quarter of your money there.
+Maaşın	Your wage
+Vergi	Tax
+Menajerinin payı	Your agent's cut
+Sponsorlar, vergiden sonra	Sponsors, after tax
+Yaşam giderin	Living costs
+Ekibinin ücreti	Staff wages
+Elinde kalan	What is left
+Son yılına girdin. Yazın bedelsiz ayrılabilirsin.	You are in the final year. You can leave for free in the summer.
+Sözleşmen sürdükçe seni isteyen kulüp bonservis öder.	While your contract runs, a club that wants you must pay a fee.
+Bu sezon görüştünüz	Talks held this season
+Yeni sözleşme iste	Ask for a new contract
+Tanınırlığın {0} olunca seninle çalışır	Works with you once your fame is {0}
+Maaşının yüzde {0} kadarını alır	Takes {0} percent of your wage
+Bu anlaşmalar haftada {0} akşam çekim istiyor. Gitmediğin çekimin parası kesilir.	These deals require {0} shoot evenings a week. You lose the pay for shoots you miss.
+Bitir	End
+Henüz sponsorun yok. Tanındıkça teklifler gelir.	No sponsors yet. Offers come as you get known.
+Yatır	Invest
+Çek	Withdraw
+Yer	Pos
+Sıradaki lig maçların	Your next league matches
+Son maçların	Your last matches
+iç saha	home
+Lig bitti.	The league is over.
+Henüz maç oynamadın.	No matches played yet.
+Kupa sizin	You won the cup
+Bitti	Over
+Sürüyor	Still in
+Elendiniz	Knocked out
+Kadrodasın. Milli aralarda ikişer maç oynanıyor.	You are in the squad. Two matches are played in each international break.
+{0} maç, {1} gol	{0} matches, {1} goals
+{0} maç, {1} gol.	{0} matches, {1} goals.
+Henüz kupan ya da ödülün yok.	No trophies or awards yet.
+Kupalar ve ödüller	Trophies and awards
+Yeni bir hayat	A new life
+Başka bir futbolcuyla başlarsan bu kariyer silinir.	Starting with another player deletes this career.
+Başka futbolcu seç	Choose another player
+Milli maç	Caps
+En yüksek güç	Peak rating
+Biten sezonların burada birikir. Yanında o yıl gerçekte hangi güçte olduğu da yazar.	Finished seasons collect here, next to the real-life rating of that year.
+Transferlerin	Your transfers
+Olmadı	Not possible
+Anlaşma bitti	Deal ended
+Erken bitirdiğin için {0} ödedin.	You paid {0} for ending it early.
+Röportajın ardından	After the interview
+Kararının ardından	After your decision
+Hocanla konuştun	You talked to the manager
+Sözleşme görüşmesi	Contract talks
+Gelişim hızın neden böyle?	Why is your growth speed like this?
+Özel çalışma geliştirir ama yorar. Oynamayan, yorgun ya da mutsuz oyuncu yavaş gelişir.	Extra training improves you but tires you. A player who sits out, is tired or unhappy grows slowly.
+Sezon kapanıyor	Closing the season
+Bu kariyer silinsin mi?	Delete this career?
+Sil ve yeniden seç	Delete and choose again
+{0} akşamı	{0} evening
+enerji	energy
+Notun	Your rating
+Süren	Minutes
+Kazandınız	You won
+Kaybettiniz	You lost
+Berabere kaldınız	You drew
+Prim:	Bonus:
+Antrenmanın karşılığı	Training paid off
+Milli ara	International break
+İlerliyor	Advancing
+Sarı halkalı oyuncu sensin.	You are the player with the yellow ring.
+Sahadasın. Sarı halkalı oyuncu sensin.	You are on the pitch, with the yellow ring.
+Oyundan çıktın.	You have been taken off.
+Yedek kulübesindesin. Hoca seni oyuna alabilir.	You are on the bench. The manager may bring you on.
+Notun {0}. {1} dakika oynadın, {2} gol attın.	Your rating: {0}. You played {1} minutes and scored {2}.
+Notun {0}. {1} dakika oynadın.	Your rating: {0}. You played {1} minutes.
+Bu maçta oyuna girmedin.	You did not play in this match.
+{0} sezonu bitti	{0} season is over
+ligi {0}. bitirdi.	league position {0}.
+Sezonun	Your season
+Bir üst lige çıktınız.	You were promoted.
+Dünyada yılın futbolcusu oylamasında {0}. oldun.	Place in the world player of the year vote: {0}.
+Sezon başında {0} idin, şimdi {1}.	You were {0} at the start of the season, now {1}.
+Gücün {0} seviyesinden {1} seviyesine indi.	Your rating dropped from {0} to {1}.
+Gücün {0} olarak kaldı.	Your rating stayed at {0}.
+Elindeki	Cash
+Servetin	Wealth
+Servet	Wealth
+Başarı primi	Success bonus
+Kupayı {0} kazandı.	{0} won the trophy.
+{0} kadrosuna seçildin. Turnuva seni bekliyor.	You made the {0} squad. The tournament awaits.
+Kariyerini bitir	End your career
+Yaza geç	Go to summer
+Futbolu bırak	Retire
+Bacakların artık bu seviyeye yetmiyor.	Your legs can no longer keep up at this level.
+Turnuva oynanıyor	Playing the tournament
+Transfer dönemi açılıyor	Opening the transfer window
+Futbolu bırakıyor musun?	Are you retiring?
+Bu kararın dönüşü yok.	There is no way back from this.
+Bırakıyorum	I am retiring
+Yedek beklersin	You would be a reserve
+Forma için yarışırsın	You would compete for a place
+İlk 11 oyuncususun	You would be a starter
+takım gücü {0}	team rating {0}
+Takımdaki yerin	Your role
+Kendi kulübün yeni sözleşme öneriyor.	Your own club offers a new contract.
+Bir sezon kiralık. Maaşın değişmez, düzenli oynarsın.	One season on loan. Same wage, regular football.
+Yıllık maaş	Yearly wage
+İmza parası	Signing fee
+Kulübün alacağı bonservis	Fee your club receives
+Kiralık git	Go on loan
+Biraz artır	Ask a bit more
+Çok artır	Ask much more
+Yaz {0}	Summer {0}
+{0} ile sözleşmen {1} yazına kadar sürüyor.	Your contract with {0} runs until summer {1}.
+Sözleşmen bitti. İstediğin kulüple anlaşabilirsin.	Your contract is over. You can sign for any club.
+Kulübün {0} teklifi sana sormadan geri çevirdi.	Your club turned down {0} offers without asking you.
+Kulübün küme düştü, kadro dağılıyor.	Your club went down and the squad is breaking up.
+{0} takımına dönüyorsun.	You return to {0}.
+{0} ile devam edebilirsin.	You can stay at {0}.
+Kulübüne dön	Return to your club
+Kulübünde kal	Stay at your club
+Bu yaz başka teklif gelmedi.	No other offers this summer.
+Hiçbir kulüp teklif yapmadı.	No club made an offer.
+Yeni sezon hazırlanıyor	Preparing the new season
+Kabul ettiler	They accepted
+Masadan kalktılar	They walked away
+Kabul etmediler	They refused
+{0} maaşını {1} yaptı.	{0} raised your wage to {1}.
+{0} isteğini çok buldu ve teklifini geri çekti.	{0} found it too much and withdrew the offer.
+{0} ilk teklifinde duruyor.	{0} stands by the first offer.
+Bir kariyer bitti	A career has ended
+Başka bir futbolcuyla başla	Start with another player
+Gerçek hayatta en çok {0} gücüne çıkmıştı. Senin kararlarınla {1} oldu.	The real-life peak rating was {0}. With your decisions it was {1}.
+Gerçek hayatta {0} gücüne çıkmıştı. Bu hayatta {1} seviyesinde kaldı.	The real-life peak rating was {0}. In this life it stayed at {1}.
+Gerçek hayattaki kadar iyi oldu: {0}.	As good as in real life: {0}.
+Tek bir futbolcunun hayatını yaşa.	Live the life of one footballer.
+Bu maç yarım kalır. Dönünce baştan izler ya da hızlıca geçersin.	This match stays unfinished. When you return, watch it from the start or play it quickly.
+Yeni mod, Futbolcu kariyeri: tek bir futbolcunun hayatını yaşıyorsun. Adıyla ara ya da ülke, lig, sezon ve takımdan seç	New mode, Player career: you live the life of one footballer. Search by name or choose by country, league, season and team
+Potansiyeli var ama garanti değil. Antrenman planın, aldığın süre, yorgunluğun ve yaşam düzenin onu gerçekte olduğundan daha iyi de yapabilir, daha kötü de	There is potential, but no guarantee. Your training plan, playing time, fatigue and lifestyle can make the player better than in real life, or worse
+Yedi akşamını sen planlarsın. Kramponunu, menajerini, sponsorlarını, evini, yatırımlarını ve röportajlarda ne diyeceğini sen seçersin	You plan seven evenings a week. You choose the boots, the agent, the sponsors, the home, the investments and what to say in interviews
+Maçı izleyebilir ya da hızlı geçebilirsin. Yazın teklifler gelir, maaş pazarlığı yaparsın, iyiysen milli takıma ve büyük turnuvalara gidersin	Watch the match or play it quickly. In summer offers arrive and you negotiate your wage. If you are good, you go to the national team and big tournaments

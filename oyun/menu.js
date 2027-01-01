@@ -50,16 +50,17 @@ const bolunmez = s => s.replace(/-/g, '\u2060-\u2060');
 const kartB = (id, ad, alt, gor, ek = '') => `<button class="mkb" id="${id}">${gor}<b>${ad}</b><small>${alt}</small>${ek}</button>`, krtR = k => `<img src="gorsel/mod-${k}.webp?v=1" alt=""${k === 'kar' ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
 function giris() {
   if (iptal) { iptal(); iptal = null; } D.sz = null; D.don = null; D.evs = -1; D.bas = null; Z.bitir = null; Z.gun = null; Z.gunS = 0; document.title = 'Legend Football Simulator';
-  const t = tuttugun(), R = t ? forma(t) : null, K = bolum(() => oku(KAR)) || null, y = YARIM.var_('tek'), Y = ['kupa', 'lig'].map(x => oku(KYT[x])).filter(c => c && !c.bitti);
+  const t = tuttugun(), R = t ? forma(t) : null, K = bolum(() => oku(KAR)) || null, Fk = (k => k && !k.bitti ? k : null)(bolum(() => oku(FKK))), y = YARIM.var_('tek'), Y = ['kupa', 'lig'].map(x => oku(KYT[x])).filter(c => c && !c.bitti);
   kok.innerHTML = `<div class="sar gir mnu" ${R ? `style="--k1:${R[0]};--k2:${R[1]}"` : ''}><div class="mnt"><button class="mrkd" id="mrk" lang="en" title="Açılış ekranı">${LOGO()}</button><div class="mns"><button id="tkD" aria-label="Takım renkleri">${R ? formaSvg(...R, '') : formaSvg('#94a59b', '#4d6157', '')}<span>${t ? e(t) : 'Takım renkleri'}</span></button><button id="ayR" aria-label="Ayarlar" title="Ayarlar">${CARK}<span>Ayarlar</span></button></div></div>
   ${y ? `<div class="pn yrm"><p>Yarım kalan maçın: <b>${e(y.ad[0])} ${bolunmez(y.g.join('-'))} ${e(y.ad[1])}</b>, ${y.dk}. dakika.</p><button id="tekD">Kaldığın yerden sür</button></div>` : ''}
   <div class="mnk">
   ${kartB('mKar', 'Kariyer', K ? `${e(SEZON.kulAd(K.klp, K.y))}, ${KY.sezonAd(K.y, K.l)}. Kaldığın yerden sürer.` : 'Bir kulübün başına geç, futbol tarihini değiştir.', krtR('kar'), K ? formaSvg(...forma(K.klp, K.y), '') : '')}
+  ${kartB('mFut', 'Futbolcu kariyeri', Fk ? `${e(Fk.ad)}, ${KY.sezonAd(Fk.y, Fk.l)}. Kaldığın yerden sürer.` : 'Tek bir futbolcunun hayatını yaşa.', krtR('hyl'), Fk ? formaSvg(...forma(Fk.klp, Fk.y), Fk.no) : '')}
   ${kartB('mTek', 'Tek maç', 'Gerçek takım, kendi kadron ya da yıldızlar karması.', krtR('gun'))}
   ${kartB('mKl', 'Kupa ve lig', Y.length ? `${Y.map(c => e(c.ad)).join(', ')} sürüyor.` : 'Dünya Kupası ya da gerçek bir lig sezonu.', krtR('kup'))}
   ${kartB('kirB', 'Kırılma anları', `${KIR.length} gerçek maç, gerçek dakikasında.`, `<img src="${ACG('kopenhag', 0)}" alt="" class="ack">`)}</div>
   <div class="kum mna">${bolum(kurGiris)}</div>${surumDugme()}</div>`;
-  $('#mrk').onclick = acilis; $('#tkD').onclick = takimRenk; $('#ayR').onclick = ayarlar; if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mTek').onclick = () => ikiTakim(); $('#mKl').onclick = () => altMenu('kl');
+  $('#mrk').onclick = acilis; $('#tkD').onclick = takimRenk; $('#ayR').onclick = ayarlar; if (y) $('#tekD').onclick = v => tekDevam(v.currentTarget); $('#mKar').onclick = () => altMenu('kar'); $('#mFut').onclick = futbolcuMenu; $('#mTek').onclick = () => ikiTakim(); $('#mKl').onclick = () => altMenu('kl');
   $('#kirB').onclick = kirilma;
   bolum(kurBagla); surumBagla(giris); scrollTo(0, 0);
 }

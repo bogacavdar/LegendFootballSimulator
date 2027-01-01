@@ -1,0 +1,1 @@
+ISIM('jd',"Oleksandr Jdanov|1984|53|UA2008-2011|655875")

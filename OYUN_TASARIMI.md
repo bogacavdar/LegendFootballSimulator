@@ -212,3 +212,8 @@ Lig erken koparsa yönetim sezonda bir kez iddia önerir: ligi yenilgisiz ya da 
 | `oyun/kadro/`, `havuz/`, `sezon/`, `kart/` | Hazırlanmış oyuncu verisi |
 
 Kayıtlar tarayıcıda durur: `lfs-kar` kariyer, `lfs-bas` başarımlar, `lfs-lig` lig, `lfs-kupa` kupa, `lfs-muze` müze.
+
+## Kariyerin günleri
+- `oyun/gun.js`, durum `K.gm` (`b` önceki maç, `d` sıradaki maç, `g` bugün) ve `K.tkB` (günü gelmemiş teklifler). `GUN.kur` masaya her dönüşte çağrılır, maç değişince yeni aralık kurar. Maça gitmeden hafta geçiren her düğme önce `GUN.son` çağırır.
+- Lig haftaları ağustos ile mayıs (tek takvim yılında oynanan liglerde mart ile aralık) arasına yayılır, kupa maçı lig maçından önceki çarşambadır.
+- Masa: takvim şeridi (`gunSerit`), sıradaki maç, kutular (`gunKutular`: kadro, antrenman, transfer, fikstür, puan durumu, kulüp).

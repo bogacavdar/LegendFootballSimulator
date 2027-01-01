@@ -284,7 +284,7 @@ function isle(c, mac, KS, m, eleme) {   // KS: motora verilen iki kadro; m: fiks
       if (o.sakat) { d.sk = sakSure(); const kal = o.sahada && mac.sn - (o.sakSn || 0) > 240, zr = mac.tk[n].deg >= mac.hak; if (kal) d.sk += 1 + Math.floor(R() * 3); haber.push([K.ti, `${o.ad} sakatlandı, ${d.sk} maç yok.${kal ? (zr ? ' Değişiklik hakkı kalmadığı için sahada kaldı, iyileşmesi uzadı.' : ' Sakat sakat oynadığı için iyileşmesi uzadı.') : ''}`]); } });
     const bos_ = c.kar && t.insan != null && D.sonMac && D.sonMac(c, t);   // sezonun son maçı oynandı, kaçıracak maç kalmadı
     if (c.tip === 'lig' || kk) t.d.forEach((d, i) => { if (d.st || d.sk || R() > antSak(t.L[i]) || bos_) return; d.sk = sakSure(); haber.push([K.ti, `${t.L[i][0]} antrenmanda sakatlandı, ${d.sk} maç yok.`]); });
-    t.d.forEach((d, i) => { const fz = t.L[i][5][5], ys = t.L[i][3]; d.k = Math.round(kis(d.k + (100 - d.k) * kis(donme + (fz - 70) * .002 - Math.max(0, ys - 30) * .008, .45, .95), 20, 100));
+    t.d.forEach((d, i) => { const fz = t.L[i][5][5], ys = t.L[i][3]; if (c.kar && t.insan != null) d.k0 = d.k; /* gün gün toplanma ekranda buradan başlar (gun.js) */ d.k = Math.round(kis(d.k + (100 - d.k) * kis(donme + (fz - 70) * .002 - Math.max(0, ys - 30) * .008, .45, .95), 20, 100));
       d.m = Math.round(kis(55 + (d.m - 55) * (oyn.has(i) ? .6 : .85) + z * (eleme ? 6 : 4) + (Math.abs(f) > 2 ? Math.sign(f) * 3 : 0) - (oyn.has(i) ? 0 : 1), 22, 88)); }); });
   const ters = KS[0].ti !== m[0], y = a => ters ? [a[1], a[0]] : a, p = mac.penalti ? y(mac.penalti.g) : [null, null];
   m[2] = [...y(g), ...p, mac.kazanan < 0 ? -1 : ters ? 1 - mac.kazanan : mac.kazanan, mac.faz > 2 ? 1 : 0, ...sonEk(c)];

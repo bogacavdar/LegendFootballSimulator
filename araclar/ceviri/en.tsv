@@ -6429,7 +6429,6 @@ GOOOL! Tam gelişine! {0} harika bir vole!	GOAL! First time! A superb volley fro
 GOOOL! {0} havadan gelen topu bekletmedi, vole ve gol!	GOAL! {0} did not let it bounce. Volley, goal!
 Öne çıkan yıldızların	Your standout stars
 {0} bir hafta dinlendi: kondisyonu {1} idi, {2} oldu.	{0} rested for a week: fitness went from {1} to {2}.
-Gelişmeler ve kulüp	News and club
 Kasa:	Funds:
 Sezonu yaklaşık {0} ile açarsın:	You will start the season with about {0}:
 kalan {0}	{0} left over
@@ -6759,3 +6758,52 @@ Zamanda geri dönebilirsin: kadrolar, yıldızlar ve bütçeler o yılın gerçe
 Bütün oyuncular	All players
 Üstte sahaya çıkacak on birin ve yedeklerin durur, yerlerini buradan değiştirirsin. Alttaki listede bir oyuncuya dokununca kartı açılır: geçmişi, sözleşmesi, satışı ve kiralığı oradadır.	Your starting eleven and substitutes are at the top, and you change them there. Tap a player in the list below to open their card: history, contract, sale and loan are all there.
 Kadro'ya basınca on birin sahada, yedeklerin yanında duruyor. Yerleri oradan değiştiriyorsun, alttaki listede oynayanlar İlk 11 diye işaretli	Open Squad to see your starting eleven on the pitch with the substitutes beside it. You swap players there, and starters are tagged in the list below
+Takvim	Calendar
+Maç gününe git	Go to match day
+Bir gün ilerle	Advance one day
+Maça {0} gün var.	{0} days until the match.
+Yarın maç var.	There is a match tomorrow.
+Bugün maç günü.	Today is match day.
+Maç günü	Match day
+Son idman	Final session
+İzin	Day off
+Son maç	Last match
+Son dokunuşları yap, takımınla konuş ve sahaya çık.	Make the final touches, talk to your team and take the field.
+Bugün son idman ve basın toplantısı var.	The final session and the press conference are today.
+Takım bugün izinli.	The team has the day off.
+Takım bugün antrenmanda.	The team is training today.
+Transfer teklifi geldi	A transfer offer has arrived
+Teklife bak	See the offer
+Sonra bakarım	I'll look later
+{0} teklif daha var.	There are {0} more offers.
+Kadroyu düzenle	Edit squad
+İlk 11 gücü	First 11 rating
+Antrenmanı ayarla	Set training
+Bu haftanın yükü	This week's load
+Özel çalışan	Own plans
+Gelen teklif	Offers in
+Dönem	Window
+Dönem {0} hafta daha açık.	The window is open for {0} more weeks.
+Dönem sıradaki maçla kapanıyor.	The window closes with the next match.
+Dönem açılınca oyuncu alıp satabilirsin.	You can buy and sell when the window opens.
+Eksik oyuncun yok.	Nobody is missing.
+{0} oyuncu daha eksik	{0} more players missing
+Bütün fikstür	All fixtures
+Bütün tablo	Full table
+Rakip belli değil	Opponent not known yet
+Takımla son konuşma	Final team talk
+Soyunma odası kıpır kıpır. Oyuncular bir an önce sahaya çıkmak istiyor.	The dressing room is buzzing. The players can't wait to get out there.
+Soyunma odası sessiz. Oyuncular gergin, gözler sende.	The dressing room is quiet. The players are tense and looking at you.
+Size güveniyorum	I trust you
+Hata istemiyorum	I want no mistakes
+Konuşmadan çık	Go out without a talk
+Kadroya dön	Back to the squad
+Son konuşmaya geç	Go to the team talk
+Gelişmeler	News
+Takvim ve günler geldi: sezon gün gün ilerliyor. Bir gün ilerleyebilir ya da tek dokunuşla maç gününe gidebilirsin	Calendar and days: the season now moves day by day. Advance one day or jump to match day with one tap
+Transfer teklifleri haftanın bir gününde gelir, basın toplantısı maçtan önceki gün yapılır, takımın kondisyonu gün gün toparlanır	Transfer offers arrive on a day of the week, the press conference is the day before the match, and fitness recovers day by day
+Maç günü takımınla son konuşmanı yapıp sahaya çıkıyorsun. Doğru söz odanın havasına göre değişir	On match day you give your final team talk before taking the field. The right words depend on the mood in the room
+Kariyer ekranı bütün genişliği kullanıyor: menü hep elinin altında, kadro, idman, transfer, fikstür ve puan durumu tek bakışta	The career screen uses the full width: the menu is always at hand, with squad, training, transfers, fixtures and table at a glance
+Bu hızla gücünün artması çok uzun sürer.	At this pace it will take very long to improve.
+Şu an açık	Open now
+Şu an kapalı	Closed now

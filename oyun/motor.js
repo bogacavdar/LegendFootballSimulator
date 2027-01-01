@@ -183,6 +183,9 @@ const SOZN = {
 };
 /* Konuşma hiçbir şey değiştirmediyse nedeni */
 const SOZB = { rahat: { ates: 'Zaten öndeydiler, ateşli konuşma pek bir şey değiştirmedi.' }, suskun: { ates: 'Sessizce dinlediler, ateşli konuşma onları açmadı.' }, kizgin: { azar: 'Zaten kızgınlardı, azar pek bir şey değiştirmedi.', sakin: 'Kızgınlıkları geçmedi, sakin konuşma pek işlemedi.' } };
+const sozYaz = (h, tur, a) => a > 5 ? { ov: 'Övgün odayı havaya soktu. Oyuncular sahaya gülerek çıkıyor.', ates: 'Soyunma odası ayağa kalktı. Oyuncular sahaya koşarak çıkıyor.', azar: 'Azarın yerini buldu. Kimse itiraz etmedi, sahaya dişlerini sıkarak çıkıyorlar.', sakin: 'Sakin sözlerin odaya güven verdi. Sahaya başları dik çıkıyorlar.' }[tur] : a > 1.5 ? { ov: 'Övgün iyi geldi, güvenleri arttı.', ates: 'Ateşli konuşman onları canlandırdı.', azar: 'Azarın işe yaradı, kendilerine geldiler.', sakin: h === 'rahat' || h === 'gevsek' ? 'Sakin sözlerin iyi geldi, akılları yeniden maçta.' : 'Sakin sözlerin iyi geldi, toparlandılar.' }[tur] : a > -1.5 ? (SOZB[h] || {})[tur] || 'Oyuncular dinledi ama pek bir şey değişmedi.' : `Konuşma ters tepti. ${(SOZN[h] || {})[tur] || 'Bazı oyuncular başını öne eğdi.'}`;
+/* Maçtan önce odanın havası yalnız moraldir, devre arasındaki beraberlik gibi okunur */
+const odaOnce = ort => ort > 56 ? 'hevesli' : 'suskun', sozOnce = (h, tur) => ({ e: SOZ[h][tur], m: sozYaz(h, tur, SOZ[h][tur] * 7) });
 /* Savunmanın en zayıf yeri, ona karşı oynayanın hücum yönü olarak: -1 sol, 2 orta, 1 sağ */
 const zayif = (L, ilk, diz) => { const G = { '-1': [], 2: [], 1: [] }; DIZ[diz].forEach((s, k) => { const o = L[ilk[k]]; if (o && s.m !== 'KL' && s.x < 34) G[s.y > 66 ? -1 : s.y < 34 ? 1 : 2].push(o.ov * yerUy(s, o)); }); return +Object.keys(G).filter(k => G[k].length).map(k => [k, G[k].reduce((a, b) => a + b, 0) / G[k].length]).sort((a, b) => a[1] - b[1]).concat([[2]])[0][0]; };
 /* Yorulan savunma son bölgede boşluk bırakır; şut ve gol maçın sonuna doğru azalmaz. es: etkisiz yorgunluk */
@@ -371,8 +374,10 @@ class Mac {
   konusma(n, tur) {
     const T = this.tk[n], h = this.havaOda(n), e = SOZ[h][tur], L = this.sahadakiler(T);
     for (const [o] of L) o.mor = kis(o.mor + e * 7 * (.7 + this.r() * .6) - (tur === 'azar' && o.mor < 40 ? 5 : 0), 10, 96);
-    T.soz = e; const a = e * 7; return a > 5 ? { ov: 'Övgün odayı havaya soktu. Oyuncular sahaya gülerek çıkıyor.', ates: 'Soyunma odası ayağa kalktı. Oyuncular sahaya koşarak çıkıyor.', azar: 'Azarın yerini buldu. Kimse itiraz etmedi, sahaya dişlerini sıkarak çıkıyorlar.', sakin: 'Sakin sözlerin odaya güven verdi. Sahaya başları dik çıkıyorlar.' }[tur] : a > 1.5 ? { ov: 'Övgün iyi geldi, güvenleri arttı.', ates: 'Ateşli konuşman onları canlandırdı.', azar: 'Azarın işe yaradı, kendilerine geldiler.', sakin: h === 'rahat' || h === 'gevsek' ? 'Sakin sözlerin iyi geldi, akılları yeniden maçta.' : 'Sakin sözlerin iyi geldi, toparlandılar.' }[tur] : a > -1.5 ? (SOZB[h] || {})[tur] || 'Oyuncular dinledi ama pek bir şey değişmedi.' : `Konuşma ters tepti. ${(SOZN[h] || {})[tur] || 'Bazı oyuncular başını öne eğdi.'}`;
+    T.soz = e; return sozYaz(h, tur, e * 7);
   }
+  /* Maçtan önceki son konuşma, etkisi devre arasının yarısı kadar */
+  sozOnce(n, e) { const T = this.tk[n]; for (const i of T.ilk) if (i >= 0) T.L[i].mor = kis(T.L[i].mor + e * 3.5, 10, 96); }
   /* Soyunma odasının havası: skor ve moral. Yardımcı bunu sözle değil, gördüğüyle anlatır */
   havaOda(n) { const T = this.tk[n], f = T.gol - this.tk[1 - n].gol, L = this.sahadakiler(T).map(q => q[0]), ort = L.reduce((s, o) => s + o.mor, 0) / (L.length || 1), kot = L.filter(o => o.not < 6.1).length; return f > 1 ? 'gevsek' : f > 0 ? 'rahat' : f === 0 ? ort > 56 ? 'hevesli' : 'suskun' : ort < 46 ? 'yikik' : kot > 3 ? 'uyusuk' : 'kizgin'; }
   sakatla(o, neden) { if (o.sakat) return; o.sakat = true; o.sakSn = this.sn; o.kond = Math.min(o.kond, 35); o.mor -= 10; this.ekSn += 50; this.yeniSakat = o; this.kayit('sakat', o, neden === 'yorgunluk' ? `${o.ad} adalesini tutuyor, devam etmekte zorlanıyor.` : `${o.ad} yerde kaldı, sakatlandı.`); }
@@ -749,6 +754,6 @@ class Mac {
 }
 /* Ekransız hızlı maç */
 function hizli(ev, dep, ay) { const m = new Mac(ev, dep, ay); let k = 0; while (!m.bitti && k++ < 5000) m.ilerle(); return m; }
-const D = { OMUZ, KURF, TOPP, KRT, EV, evKat, DEGK, DEG, KONTRA, YIG, AGR, KOSD, INIS, katsay, HAKEM, NOT, IKRAM, golYaz, varMi, derbi, GERI, KAFA, ORAN, OLAY, ROL, FARK, HAT, SECIM, zayif, DUVAR, SOZ, imza, ustalik, SAV, SUT, soy, soyad, kisaAd, DIZ, UY, uyum, yerUy, TERS, bag, eskiKur, eskiBag, komsu, kimya, KIMYA, yerlestir, yerGuc, yerV, ata, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
+const D = { odaOnce, sozOnce, OMUZ, KURF, TOPP, KRT, EV, evKat, DEGK, DEG, KONTRA, YIG, AGR, KOSD, INIS, katsay, HAKEM, NOT, IKRAM, golYaz, varMi, derbi, GERI, KAFA, ORAN, OLAY, ROL, FARK, HAT, SECIM, zayif, DUVAR, SOZ, imza, ustalik, SAV, SUT, soy, soyad, kisaAd, DIZ, UY, uyum, yerUy, TERS, bag, eskiKur, eskiBag, komsu, kimya, KIMYA, yerlestir, yerGuc, yerV, ata, otoDiz, guc, oyuncu, ek, Mac, hizli, kis };
 if (typeof module !== 'undefined') module.exports = D; else g.MOTOR = D;
 })(typeof window !== 'undefined' ? window : globalThis);

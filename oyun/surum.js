@@ -1,6 +1,7 @@
 'use strict';
 /* Oyunun sürümü ve yenilikleri, en yenisi başta. Siteye her yüklemede buraya bir satır eklenir: yeni bölümde ortadaki, küçük düzeltmede sondaki sayı artar. */
 const SURUM = [
+  ['0.70.0', '01.01.2027', ['Takvim ve günler geldi: sezon gün gün ilerliyor. Bir gün ilerleyebilir ya da tek dokunuşla maç gününe gidebilirsin', 'Transfer teklifleri haftanın bir gününde gelir, basın toplantısı maçtan önceki gün yapılır, takımın kondisyonu gün gün toparlanır', 'Maç günü takımınla son konuşmanı yapıp sahaya çıkıyorsun. Doğru söz odanın havasına göre değişir', 'Kariyer ekranı bütün genişliği kullanıyor: menü hep elinin altında, kadro, idman, transfer, fikstür ve puan durumu tek bakışta']],
   ['0.69.2', '31.12.2026', ['Kadro\'ya basınca on birin sahada, yedeklerin yanında duruyor. Yerleri oradan değiştiriyorsun, alttaki listede oynayanlar İlk 11 diye işaretli']],
   ['0.69.1', '31.12.2026', ['Sezon seçme ekranı sadeleşti: yalnız sezonlar alt alta duruyor, istediğine dokunup geçiyorsun']],
   ['0.69.0', '31.12.2026', ['Ana menü dört kutuya indi: Kariyer, Tek maç, Kupa ve lig, Kırılma anları', 'Tek maç: önce rakibini seç, bilgisayar ya da yanındaki arkadaşın. Sonra kadroyu seç: gerçek kulüp, milli takım, kendin kur ya da hayal kadrosu', 'Arkadaşınla artık gerçek takımlarla ve hayal kadrosuyla da oynanıyor']],

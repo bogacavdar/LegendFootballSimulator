@@ -1,6 +1,6 @@
 """Suren sezonun gercek kadrolari -> veri/guncel_kadro.json (havuz_verisi.py kullanir). Once: guncel_cek.py kulup, kisi, takim
 {'yil':2026,'kulup':{kimlik:{'t':tarih,'L':[[oyuncu,numara,kiralik]]}},'yeni':{oyuncu:kayit}}
-Yeni oyuncu ancak kendi Vikipedi sayfasi varsa kesindir (adi, yasi, mevkisi, kulupleri oradan). Sayfasi olmayan yalniz kadro 20 kisiden azsa alinir, yasi tahmindir.
+Yeni oyuncu ancak kendi Vikipedi sayfasi varsa kesindir (adi, yasi, mevkisi, kulupleri oradan). Sayfasi olmayan, kulubun 6 hafta onceki listesinde de varsa alinir, yoksa yalniz kadro 20 kisiden azsa alinir; yasi tahmindir.
 Puan: verimizdeki oyuncularda ayni ligde yas, kulubun gucu ve mac sayisinin puana etkisi olculur, yeni oyuncuya o uygulanir."""
 import json,gzip,pathlib,re,collections,sys,hashlib,math
 K=pathlib.Path(__file__).resolve().parent.parent; V=K/'veri'; H=K.parent/'veri/guncel_ham'; sys.path.insert(0,str(K/'araclar'))
@@ -10,7 +10,7 @@ for g in sorted((V/'oyuncular').glob('*.gz')):
     if int(g.name[:4])>=1980:
         for p,c in json.loads(gzip.decompress(g.read_bytes())).items():
             if not c.get('kadin'): D[p]=esle(c)
-BS=oku('baslik.json'); KS=oku('kulup.json'); KM=oku('kimlik.json'); KI=oku('kisi.json'); TM=oku('takim.json') if (H/'takim.json').exists() else {}
+BS=oku('baslik.json'); KS=oku('kulup.json'); KM=oku('kimlik.json'); KI=oku('kisi.json'); TM,GC=[oku(a) if (H/a).exists() else {} for a in ('takim.json','gecmis.json')]
 T=json.loads((V/'takimlar.json').read_text('utf-8')); LG=json.loads((V/'ligler.json').read_text('utf-8')); LIG={asil(q):l for l,v in LG.items() for q,_ in v.get(str(YIL),()) if q}
 SU=collections.defaultdict(list); ADI=collections.defaultdict(list)   # kulup -> su an orada bildiklerimiz; ad -> oyuncular
 for p,c in D.items():
@@ -32,17 +32,20 @@ for q0,l in sorted(LIG.items()):
     e=BS.get(q0,{}).get('en') or next((BS[x]['en'] for x in BS if asil(x)==q0 and 'en' in BS[x]),None)
     if e not in KS: say['sayfasiz']+=1; continue
     L,t=ayikla(KS[e][1])
-    if t and t<f'{YIL}-07': say['eski liste']+=1; print('eski liste',l,e,t); continue
+    if t and t<f'{YIL}-07':   # sayfadaki tarih unutulmus olabilir: bu yil gelenler listede, bu yil gidenler degilse liste gunceldir
+        B=[p for p in (KM.get(x[2]) for x in L) if p in D]; gel=sum(any(k[0]==q0 and (k[1] or 0)>=YIL for k in D[p]['kulup']) for p in B); git=sum(p not in SU[q0] and max((k[1] or 0 for k in D[p]['kulup']),default=0)>=YIL for p in B)
+        if gel<4 or git*3>gel: say['eski liste']+=1; print('eski liste',l,e,t,gel,git); continue
+        say['tarihi eski, kadrosu guncel']+=1; print('guncel sayildi',l,e,t,gel,git)
     A=[]; acik=[]
     for no,ad,b,ps,ul,kira in L:
         p=KM.get(b) or None
         if p and p not in D and b not in KI: say['sayfasi okunmadi']+=1; p=None
         if p in D and YIL-D[p]['dog']>41 and p not in SU[q0]: print('yasi tutmuyor',e,ad,D[p]['dog']); say['yasi tutmuyor']+=1; continue
         if not p: p=benzer(ad,q0,ps); say['adla bulundu']+=bool(p)
-        if not p: acik.append([no,ad,ps,ul,kira]); continue
+        if not p: acik.append([no,ad,ps,ul,kira,b]); continue
         if p in D and D[p]['uyruk']: ULK[ul][D[p]['uyruk'][0]]+=1
         if p not in [x[0] for x in A]: A.append([p,no,kira,b,ps,ul])
-    KU[q0]=dict(t=t,L=A,l=l,n=len(L)); ACIK[q0]=acik
+    es={(x[0],duz(x[1])) for x in GC.get(e,[0,[]])[1]}; KU[q0]=dict(t=t,L=A,l=l,n=len(L),ul=collections.Counter(x[4] for x in L).most_common(1)[0][0]); ACIK[q0]=[x+[(x[0],duz(x[1])) in es and x[0]>0] for x in acik]
 UL={a:c.most_common(1)[0][0] for a,c in ULK.items() if a}
 # iki kadroda gorunen oyuncu: kiralik oldugu, yoksa listesi daha yeni olan, yoksa yeni gittigi kulup
 Y=collections.defaultdict(list)
@@ -106,7 +109,7 @@ for q,k in KU.items():
         o=sayfa(KI[b]) or {}; dog=o.get('dog')
         if not dog:
             m=re.search(r'\{\{birth date[^}]*?\|(19[89]\d|20[01]\d)\|',KI[b],re.I) or re.search(r'born[^)]{0,40}?(19[89]\d|200\d|2010)',KI[b]); dog=int(m[1]) if m else None
-        if not dog or not 1980<=dog<=2011: say['dogumu yok']+=1; ACIK[q].append([no,re.sub(r' \(.*','',b),ps,ul,kira]); continue
+        if not dog or not 1980<=dog<=2011: say['dogumu yok']+=1; ACIK[q].append([no,re.sub(r' \(.*','',b),ps,ul,kira,b,True]); continue
         mv,mt=mevkiler(o.get('mev') or [],ps,o.get('boy')); kul=[]
         for a in o.get('kul',()):
             t=asil(TM.get(a[2]) or '')
@@ -118,12 +121,12 @@ for q,k in KU.items():
         if t_ and p[0]=='Q': TAR[p]=t_
         c['yil']=puanla(p,q,dog,mac(c),mv[0]); YENI[p]=c; A.append([p,no,kira]); say['yeni']+=1
     # sayfasi olmayanlar: yalniz kadro eksikse, uydurma ekleme gorunen (40'tan uzun) listeden hic
-    for no,ad,ps,ul,kira in sorted(ACIK[q],key=lambda x:(x[2]!='GK' if sum((D.get(a[0]) or YENI.get(a[0]))['mevki'][0]=='KL' for a in A)<2 else 0,x[0] or 99)):
+    for no,ad,ps,ul,kira,b,es in sorted(ACIK[q],key=lambda x:(not x[6],x[2]!='GK' if sum((D.get(a[0]) or YENI.get(a[0]))['mevki'][0]=='KL' for a in A)<2 else 0,x[0] or 99)):
         kl=sum((D.get(a[0]) or YENI[a[0]])['mevki'][0]=='KL' for a in A)
-        if k['n']>40 or len(A)>=20 and not (ps=='GK' and kl<2) or len(ad.split())<2: continue
-        p='V'+hashlib.md5(f'guncel|{q}|{ad}'.encode()).hexdigest()[:8]; dog=YIL-(19 if no>40 else 22)-round(zar(p,'d')*3); mv,_=mevkiler([],ps,None)
+        if k['n']>40 or len(A)>=(40 if es else 20) and not (ps=='GK' and kl<2) or not es and len(ad.split())<2: continue   # tek adli oyuncu (Brezilyalilar) ancak eski listede de varsa
+        p='V'+hashlib.md5(f'guncel|{q}|{ad}'.encode()).hexdigest()[:8]; yb=ul!=k['ul']; yl_=re.search(r'born (?:\w+ )*(19[89]\d|20[01]\d)',b or ''); dog=int(yl_[1]) if yl_ else YIL-(24 if yb else 19 if no>40 else 22)-round(zar(p,'d')*3); mv,_=mevkiler([],ps,None)
         if ps=='DF' and zar(p,'m')<.45: mv=['BEK']
-        YENI[p]=dict(ad=ad,dog=dog,uyruk=[UL[ul]] if ul in UL else [],mevki=mv,kulup=[],milli=[],yil=puanla(p,q,dog,5,mv[0]),dog_tahmin=1,mevki_tahmin=1,guven=1); A.append([p,no,kira]); say['sayfasiz eklendi']+=1
+        YENI[p]=dict(ad=ad,dog=dog,uyruk=[UL[ul]] if ul in UL else [],mevki=mv,kulup=[],milli=[],yil=puanla(p,q,dog,max(5,(YIL-dog-19)*20) if yb else 5,mv[0]),dog_tahmin=0 if yl_ else 1,mevki_tahmin=1,guven=1); A.append([p,no,kira]); say['sayfasiz eklendi']+=1
     k['L']=A
 f_=V/'taraf.tsv'; s_=f_.read_text('utf-8'); var={x.split('\t')[0] for x in s_.splitlines()}
 f_.write_text(s_.rstrip('\n')+'\n'+''.join(f'{p[1:]}\t{t}\n' for p,t in sorted(TAR.items()) if p[1:] not in var),'utf-8')

@@ -1,7 +1,8 @@
 #!/bin/sh
 # Oyunun bütün verisini doğru sırayla yeniden üretir (5 dakika kadar, internet gerekmez): sh araclar/veri_yenile.sh
 set -e; cd "$(dirname "$0")/.."
-for a in havuz_verisi avrupa_verisi; do echo "$a"; python -B -X utf8 araclar/$a.py > /dev/null; done
+for a in form havuz_verisi avrupa_verisi; do   # form: o sezonki performans, atlanirsa puanlar eski sezon farkiyla kalir
+  echo "$a"; python -B -X utf8 araclar/$a.py > /dev/null; done
 node araclar/kadro_sira.js                         # atlanırsa kulüp listesi ile sözleşme ayrı kadro sırası yazar
 node araclar/avrupa_gercek.js                      # atlanırsa Avrupa kupalarından takımlar eksilir
 python -B -X utf8 araclar/oyun_verisi.py > /dev/null

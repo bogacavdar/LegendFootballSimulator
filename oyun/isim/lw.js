@@ -1,0 +1,1 @@
+ISIM('lw',"Essayas Lwampindy Bofua|2002|50|SE2026|10209246893")

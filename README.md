@@ -37,7 +37,7 @@ Futbolun ilk günlerinden 2026'ya, yıl yıl puanlanmış futbolcular.
 
 ## Puanlar nasıl hesaplanıyor?
 
-Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanınırlık, milli maç, kulüplerin seviyesi, maç sayısı ve ödüllere göre, oyuncunun kendi kuşağı içindeki sırasından gelir. Yıllık puanı yaş, o yılki kulüp, gol oranı, ödüller ve turnuva kadrosunda olması değiştirir. Sezon tablosu olan yaklaşık 56 bin oyuncuda o yıl gerçekten oynadığı maç ve attığı gol, ötekilerde kulüp dönemi toplamları kullanılır. 1925'ten önce doğanların puanı biraz düşürülür. Kadın futbolcular kendi aralarında sıralanır.
+Overall ve özellikler **tahmindir, ölçüm değildir**. Zirve puanı; tanınırlık, milli maç, kulüplerin seviyesi, maç sayısı ve ödüllere göre, oyuncunun kendi kuşağı içindeki sırasından gelir. Yıllık puanı yaş, o yılki kulüp, gol oranı, ödüller ve turnuva kadrosunda olması değiştirir. Sezon tablosu olan yaklaşık 56 bin oyuncuda o yıl gerçekten oynadığı maç ve attığı gol, ötekilerde kulüp dönemi toplamları kullanılır. Son adımda her sezon ayrıca ölçülür (`araclar/form.py`, sonucu `veri/form.json.gz`): oyuncunun golü, oynadığı maç ve takımının ligdeki sırası, gücüne göre beklenenle karşılaştırılır ve puanı iki yöne de değiştirir. 1925'ten önce doğanların puanı biraz düşürülür. Kadın futbolcular kendi aralarında sıralanır.
 
 ## Kaynak ve lisans
 

@@ -59,3 +59,12 @@ if __name__=='__main__':
         Q=oku('takim.json')
         def kay3(o): Q.update({t:x.get('pageprops',{}).get('wikibase_item','') for t,x in o.items()}); yaz('takim.json',Q)
         baslik(50,sorted(a for a in A if a not in Q),'pageprops',kay3,ppprop='wikibase_item'); print('bitti',len(A),sum(not v for v in Q.values()))
+    if sys.argv[1]=='gecmis':   # sayfasi olmayan oyuncular icin: ayni kulubun 6 hafta onceki listesi. Uydurma ekleme bu kadar durmaz
+        sys.path.insert(0,str(K/'araclar')); from guncel_ayik import ayikla
+        Q=oku('kimlik.json'); G=oku('gecmis.json'); A=[t for t,(z,s) in oku('kulup.json').items() if t not in G and any(not Q.get(x[2]) for x in ayikla(s)[0])]
+        for n,t in enumerate(A):
+            r=(api('en.wikipedia.org',action='query',titles=t,redirects=1,prop='revisions',rvprop='content|timestamp',rvslots='main',rvlimit=1,rvstart=sys.argv[2]+'T00:00:00Z',maxlag=5).get('query',{}).get('pages') or [{}])[0].get('revisions')
+            if r: G[t]=[r[0]['timestamp'][:10],[[x[0],x[1]] for x in ayikla(r[0]['slots']['main']['content'])[0]]]
+            if n%20==0 or n==len(A)-1: yaz('gecmis.json',G); print(n,'/',len(A),flush=True)
+            time.sleep(.6)
+        print('bitti',len(G))

@@ -53,7 +53,7 @@ def ad_duzelt(p,c,kisa=1):
     a=AD_.get(p) or ' '.join(re.sub(r'\s*\(\d{4}\)$','',re.sub('[\u0307\ufe20\ufe21\xad]','',re.sub('[\xa0\u202f]',' ',c['ad']))).replace('=','').split())
     k=a.split(' ')
     if p not in AD_ and any(w[:1].islower() and not KUCUK_.match(w) for w in k): a=' '.join(w if i and KUCUK_.match(w) else ('-'.join(q[:1].upper()+q[1:] for q in w.split('-')) if w[:1].islower() else w) for i,w in enumerate(k))
-    c['ad0']=a; c['ad']=kisa and p not in AD_ and KISA_.get(p) or a   # ad0: elle_puan.txt ve DUZ uzun adla da bulunur
+    c['id_']=p; c['ad0']=a; c['ad']=kisa and p not in AD_ and KISA_.get(p) or a   # ad0: elle_puan.txt ve DUZ uzun adla da bulunur
 def sezon_temiz(c):
     """Kaynagin bozuk sezon satirlari. Tek kulupte bir sezonda 60 lig macini asan satir toplam satiridir, atilir; ayni satirin tekrari ve ayni kulubun 60'i asan ikinci satiri sayilmaz. Kalecinin yedigi gol attigi gol gibi yazilmissa (bir sezonda maclarin %40'indan cok) gol bos sayilir. Alex, Chilavert gibi gercekten atanlara dokunmaz"""
     S=c.get('sezon'); kl='KL' in c['mevki'][:1]
@@ -61,6 +61,7 @@ def sezon_temiz(c):
         L=[]; G=collections.defaultdict(list)
         for x in S:
             if not isinstance(x[0],int) or not 1860<=x[0]<=SONYIL+1 or (x[3] or 0)>60: continue
+            if (x[3] or 0)>46 and any(d[0]==x[2] and d[3]==x[3] and d[1] and d[2] and d[2]-d[1]>1 for d in c['kulup']): continue   # kulupteki butun yillarin toplami tek sezona yazilmis
             x=list(x)
             if (x[5] or 0)>90 or x[5] is not None and x[3] and x[5]<x[3]: x[5]=x[6]=None
             if x[3] and x[2]:
@@ -104,8 +105,24 @@ def kulup_temiz(d,dog):
 def yukselt(c,lig):
     if c['yil']: uzat(c)
     n=0
-    if not elle_(c): n=yukselt_(c,lig); n=seviye(c,lig) or n; tavan_(c)
+    e=elle_(c)
+    if not e: n=yukselt_(c,lig); n=seviye(c,lig) or n
+    form_(c)
+    if not e: tavan_(c)
     ozellik_(c); return n
+FORM={}
+def elli(c): return c.get('guven')==4 or bool(ELLE.get((c['ad'],c['dog'])) or ELLE.get((c.get('ad0'),c['dog'])))
+def form_(c):
+    """O sezonki performans: veri/form.json.gz (form.py). Puan iki yone de gider; hucumcuda farkin coguna sut ve dripling karsilik gelir"""
+    if 'kapali' in FORM or c.get('form_'): return
+    if not FORM:
+        import json,gzip; f=pathlib.Path(__file__).resolve().parent.parent/'veri/form.json.gz'; FORM.update(json.loads(gzip.decompress(f.read_bytes())) if f.exists() else {}); FORM['']={}
+    c['form_']=1
+    for y,(d,g) in FORM.get(c.get('id_'),{}).items():
+        v=c['yil'].get(y)
+        if not v: continue
+        n=max(40,min(98 if v[0]>97 else 97,v[0]+d)); f=n-v[0]; h=max(-abs(f),min(abs(f),g)) if set(c['mevki'][:1])&{'SF','OOS','KNT'} else 0
+        c['yil'][y]=[n]+[max(12,min(98,round(a+f+h*k))) for a,k in zip(v[1:],(-.3,.35,-.3,-.1,-.8,-.3))]
 AGR={'STP':[.1,0,.08,.04,.53,.25],'BEK':[.23,.02,.17,.14,.32,.12],'DOS':[.06,.05,.25,.12,.32,.2],'OS':[.1,.12,.35,.23,.1,.1],'OOS':[.13,.22,.27,.32,0,.06],'KNT':[.25,.2,.16,.34,0,.05],'SF':[.18,.44,.08,.18,0,.12]}   # motor.js'teki AGR ile ayni
 def ozellik_(c):
     """Iki genel kural, guc degismez. Ikinci mevkisi bek olan kanat: savunmasi iki mevkinin ortalamasi (+20), gucunu asmaz. 31 yasindan sonra hiz en cok 94-2,4x(yas-30); inen pay, mevkinin agirligiyla oteki ozelliklere dagilir ki agirlikli toplam ayni kalsin"""

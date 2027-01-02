@@ -636,3 +636,4 @@ summary{padding-block:11px}.kod>summary{padding-block:0;line-height:44px}.pn.kod
 @media(min-width:1500px){.fkm .fkgs{grid-column:span 2}}
 .soa>.pn:empty{display:none}
 .fkm .kyd{overflow-x:auto}@media(max-width:520px){.fkgs .tbl :is(th,td){padding-inline:4px;font-size:14px}.fkgs .tbl :is(th,td):nth-child(5),.fkgs .tbl :is(th,td):nth-child(6){display:none}}
+/* iki kadro karşılaştırma */.krs2 .esl{display:none}.krs2 .kri{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.krs2 .kri section{margin:0;min-width:0}.krs2 .krb{text-align:center;padding-block:12px}.krs2 .krb .kum{justify-content:center;margin:0}@media(max-width:859px){.krs2 .kri{grid-template-columns:minmax(0,1fr)}.krs2 .krt{margin:12px 0}}@media(min-width:1180px){.hzr.krs2{display:block}.hzr.krs2>.ust{margin-bottom:16px}.hzr.krs2>.krb{margin:0 0 16px!important}}

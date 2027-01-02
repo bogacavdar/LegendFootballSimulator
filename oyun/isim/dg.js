@@ -1,1 +1,1 @@
-ISIM('dg',"Kakhaber Dgebuadze|1972|51|UA1999|25440775")
+ISIM('dg',"Kakhaber Dgebuadze|1972|52|UA1999|25440775")

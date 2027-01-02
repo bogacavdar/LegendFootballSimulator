@@ -53,7 +53,7 @@ Kırılma anı bitince "Tekrar dene" ve "Sıradaki an" gelir. Takvimin sonuna va
 - **Kariyer:** yıl ve kulüp seç, sezonlar boyunca yönet.
 - **Kupa:** gruplar ve eleme turları.
 - **Lig:** gerçek bir sezonun takımlarıyla ya da seçilmiş kadrolarla.
-- **Tek maç:** gerçek milli takım kadroları ya da kendi takımın.
+- **Tek maç:** gerçek kulüp ya da milli takım kadroları, kendi takımın ya da hayal kadrosu. Takımları sen ve bilgisayar, sen ve arkadaşın ya da yalnız bilgisayar yönetir. Son seçenekte iki on bir yan yana kurulur, maç izlenir ya da 1.000 kez oynatılır.
 
 ### Hayal kadrosu (tek maç)
 Her futbolcu en iyi yılıyla gelir, bütün dönemler karışır. Yalnızca tek maçtadır, kariyere karışmaz (`oyun/hayal.js`, veri `oyun/yildiz.js`, üreten `araclar/yildiz_verisi.js`).

@@ -1,6 +1,7 @@
 """Kadro secme modu: her kulup ve milli takim icin orada oynamis herkes -> oyun/havuz/<id>.js, liste -> oyun/havuz/dizin.js
 Satir: [ad, mevkiler, dogum, tahmin(0/1), agirlik, [[yil, ov, 6 ozellik], ...]]  (yalnizca o takimda oldugu yillar)"""
-import json,gzip,pathlib,re,collections
+import json,gzip,pathlib,re,collections,gc
+gc.disable()   # dongu yok; bellek darken tam tarama sanal bellegi diskten geri okutuyor
 K=pathlib.Path(__file__).resolve().parent.parent; V=K/'veri'; C=K/'oyun/havuz'; C.mkdir(parents=True,exist_ok=True)
 T=json.loads((V/'takimlar.json').read_text('utf-8')); BU=2026; AC=2027; ILK=1975   # oyunda bu yildan oncesi yok
 from importlib import util
